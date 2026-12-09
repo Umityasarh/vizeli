@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vizeli · Hangi ülke vize randevusunu en son ne zaman açtı?</title>
+<meta name="description" content="Schengen vize randevularının açıldığı günler, takvim ve ne sıklıkla açıldığına dair tahmin.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand">Vizeli</div>
+  <p class="tag">Hangi ülke vize randevusunu en son ne zaman açtı, ne sıklıkla açıyor?</p>
+</div></header>
+
+<main class="wrap">
+  <section class="notice">Vizeli resmi bir kurum değildir, randevu satmaz. Bilgiler herkese açık Telegram kanallarından otomatik toplanır ve tespit anını gösterir; tarih şu an dolmuş olabilir. Randevuyu yalnızca resmi siteden alın.</section>
+
+  <section class="bar-row">
+    <label>Ülke seç <select id="country"><option value="">Tüm ülkeler</option></select></label>
+    <a id="tg" class="btn primary" target="_blank" rel="noopener" hidden>Telegram'dan bildirim al</a>
+    <span id="updated" class="muted small"></span>
+  </section>
+
+  <section id="overview">
+    <h2>Son açılışlar</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Ülke</th><th>En son</th><th>Şehir</th><th>Açılan tarihler</th><th>Ortalama aralık</th><th>Tahmini sonraki</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="6" class="muted">Yükleniyor…</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <section id="detail" hidden>
+    <h2 id="dTitle"></h2>
+    <div class="cards">
+      <div class="card stat"><div class="k">En son açılış</div><div class="v" id="sLast"></div><div class="s" id="sLastSub"></div></div>
+      <div class="card stat"><div class="k">Ne sıklıkla?</div><div class="v" id="sGap"></div><div class="s" id="sGapSub"></div></div>
+      <div class="card stat"><div class="k">Tahmini sonraki açılış</div><div class="v" id="sNext"></div><div class="s">Geçmiş aralıklara göre kaba tahmin, garanti değildir.</div></div>
+      <div class="card stat"><div class="k">Genelde ne zaman?</div><div class="v" id="sWhen"></div><div class="s" id="sWhenSub"></div></div>
+    </div>
+    <div class="card">
+      <h3>Açılış takvimi</h3>
+      <p class="small muted">Renkli günler o gün randevu ya da bekleme listesi açıldığının tespit edildiği günlerdir.</p>
+      <div id="calendar" class="calendar"></div>
+      <div class="legend small"><span><i class="c-open"></i>Randevu açıldı</span><span><i class="c-waitlist"></i>Bekleme listesi</span><span><i class="c-recap"></i>Özet mesajında görüldü</span></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Haftanın günlerine göre</h3><div id="wdBars" class="bars"></div></div>
+      <div class="card"><h3>Saate göre (Türkiye saati)</h3><div id="hrBars" class="hours"></div></div>
+    </div>
+    <div class="card"><h3>Son kayıtlar</h3><ul id="events" class="events"></ul></div>
+  </section>
+</main>
+
+<footer class="wrap foot small muted">
+  <p>Kaynak: herkese açık Telegram kanalları. Mesaj metinleri saklanmaz; yalnızca ülke, şehir, tarih ve kaynağın linki gösterilir. Veriler yaklaşık 10-15 dakikada bir güncellenir.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

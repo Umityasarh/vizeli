@@ -1,0 +1,238 @@
+"""Herkese açık Telegram kanal önizlemelerini (t.me/s/<kanal>) okur, olayları çıkarır,
+docs/data altına yazar ve yeni olaylar için (isteğe bağlı) Telegram bildirimi gönderir.
+
+Ham mesaj metni saklanmaz/yayınlanmaz; yalnızca ülke, şehir, tarih ve mesaj linki tutulur.
+Kullanım: python -m scripts.collect   (depo kökünden)
+"""
+import json
+import os
+import pathlib
+import re
+import statistics
+import sys
+import time
+from collections import Counter
+from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+
+import httpx
+from bs4 import BeautifulSoup
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from core.catalog import COUNTRIES, country_name, country_operator  # noqa: E402
+from core.extract import extract_events  # noqa: E402
+
+DATA = ROOT / "docs" / "data"
+IST = ZoneInfo("Europe/Istanbul")
+UA = "VizeliCollector/0.1 (public channel preview reader)"
+MAX_BACKFILL_PAGES = int(os.getenv("MAX_BACKFILL_PAGES", "80"))
+PAGE_DELAY = 2.0  # sayfalar arası bekleme (sn), Telegram'ı yormamak için
+
+
+def load(name, default):
+    p = DATA / name
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else default
+
+
+def save(name, obj):
+    DATA.mkdir(parents=True, exist_ok=True)
+    (DATA / name).write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def channels() -> list[str]:
+    raw = (ROOT / "channels.txt").read_text(encoding="utf-8").splitlines()
+    out = []
+    for l in raw:
+        l = l.split("#")[0].strip()
+        if not l:
+            continue
+        for p in ("https://", "http://", "t.me/s/", "t.me/", "@"):
+            if l.lower().startswith(p):
+                l = l[len(p):]
+        out.append(l.split("/")[0].lower())
+    return list(dict.fromkeys(out))
+
+
+def parse_page(html: str) -> list[dict]:
+    """t.me/s sayfasındaki mesajları döner: [{id, posted_at, text}] (eskiden yeniye)."""
+    soup = BeautifulSoup(html, "html.parser")
+    msgs = []
+    for div in soup.select("div.tgme_widget_message[data-post]"):
+        post = div["data-post"]
+        try:
+            mid = int(post.rsplit("/", 1)[1])
+        except (ValueError, IndexError):
+            continue
+        t = div.select_one(".tgme_widget_message_date time[datetime]") or div.select_one("time[datetime]")
+        if not t:
+            continue
+        txt_el = div.select_one(".tgme_widget_message_text")
+        text = ""
+        if txt_el:
+            for br in txt_el.find_all("br"):
+                br.replace_with("\n")
+            text = txt_el.get_text()
+        msgs.append({"id": mid, "posted_at": t["datetime"], "text": text})
+    msgs.sort(key=lambda m: m["id"])
+    return msgs
+
+
+def fetch(client: httpx.Client, channel: str, before: int | None = None) -> list[dict]:
+    url = f"https://t.me/s/{channel}" + (f"?before={before}" if before else "")
+    for attempt in range(3):
+        r = client.get(url)
+        if r.status_code == 429:
+            time.sleep(10 * (attempt + 1))
+            continue
+        r.raise_for_status()
+        return parse_page(r.text)
+    return []
+
+
+def collect_channel(client, channel: str, last_id: int | None) -> list[dict]:
+    """last_id'den yeni tüm mesajları getirir. last_id yoksa geçmişi tarar (backfill)."""
+    got: dict[int, dict] = {}
+    page = fetch(client, channel)
+    pages = 1
+    while page:
+        for m in page:
+            got[m["id"]] = m
+        oldest = page[0]["id"]
+        if last_id is not None and oldest <= last_id + 1:
+            break
+        if pages >= MAX_BACKFILL_PAGES or oldest <= 1:
+            break
+        time.sleep(PAGE_DELAY)
+        page = fetch(client, channel, before=oldest)
+        pages += 1
+    new = [m for i, m in sorted(got.items()) if last_id is None or i > last_id]
+    print(f"{channel}: {pages} sayfa, {len(new)} yeni mesaj")
+    return new
+
+
+def to_events(channel: str, msgs: list[dict]) -> list[dict]:
+    out = []
+    for m in msgs:
+        posted = datetime.fromisoformat(m["posted_at"]).astimezone(IST)
+        for i, e in enumerate(extract_events(m["text"], posted.date())):
+            out.append({
+                "id": f"{channel}/{m['id']}#{i}",
+                "channel": channel,
+                "link": f"https://t.me/{channel}/{m['id']}",
+                "posted_at": posted.isoformat(),
+                **e,
+            })
+    return out
+
+
+DAYS_TR = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
+
+
+def summarize(events: list[dict], today: date | None = None) -> dict:
+    today = today or datetime.now(IST).date()
+    by_country: dict[str, list[dict]] = {}
+    for e in events:
+        by_country.setdefault(e["country"], []).append(e)
+    countries = []
+    for slug, evs in by_country.items():
+        evs.sort(key=lambda e: e["posted_at"])
+        live = [e for e in evs if e["kind"] != "recap"]
+        days = sorted({e["posted_at"][:10] for e in live})
+        dd = [date.fromisoformat(d) for d in days]
+        gaps = [(b - a).days for a, b in zip(dd, dd[1:])]
+        median_gap = statistics.median(gaps) if gaps else None
+        last = live[-1] if live else evs[-1]
+        next_est = None
+        if median_gap and len(dd) >= 3:
+            nxt = dd[-1] + timedelta(days=round(median_gap))
+            while nxt < today:
+                nxt += timedelta(days=max(1, round(median_gap)))
+            next_est = nxt.isoformat()
+        wd = Counter(datetime.fromisoformat(e["posted_at"]).weekday() for e in live)
+        hr = Counter(datetime.fromisoformat(e["posted_at"]).hour for e in live)
+        countries.append({
+            "slug": slug,
+            "name": country_name(slug),
+            "operator": country_operator(slug),
+            "last_posted_at": last["posted_at"],
+            "last_kind": last["kind"],
+            "last_dates": last["dates"],
+            "last_cities": last["cities"],
+            "last_link": last["link"],
+            "open_days": days,
+            "open_count": len(days),
+            "last_30_days": sum(1 for d in dd if (today - d).days <= 30),
+            "median_gap_days": median_gap,
+            "mean_gap_days": round(statistics.mean(gaps), 1) if gaps else None,
+            "next_estimate": next_est,
+            "by_weekday": [wd.get(i, 0) for i in range(7)],
+            "by_hour": [hr.get(i, 0) for i in range(24)],
+            "top_weekday": DAYS_TR[wd.most_common(1)[0][0]] if wd else None,
+            "top_hour": hr.most_common(1)[0][0] if hr else None,
+        })
+    countries.sort(key=lambda c: c["last_posted_at"], reverse=True)
+    return {"generated_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
+            "countries": countries,
+            "catalog": [{"slug": k, "name": v[0], "operator": v[1]} for k, v in COUNTRIES.items()]}
+
+
+TR_MONTHS = ["", "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül",
+             "Ekim", "Kasım", "Aralık"]
+
+
+def fmt_dates(ds: list[str]) -> str:
+    out = []
+    for iso in ds[:10]:
+        b = iso.split("-")
+        out.append(f"{TR_MONTHS[int(b[1])]} {b[0]}" if len(b) == 2 else f"{int(b[2])} {TR_MONTHS[int(b[1])]}")
+    return ", ".join(out) + (f" (+{len(ds) - 10})" if len(ds) > 10 else "") if out else "tarih belirtilmedi"
+
+
+def notify(client: httpx.Client, events: list[dict]):
+    token, chat = os.getenv("TELEGRAM_BOT_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
+    site = os.getenv("SITE_URL", "")
+    if not (token and chat):
+        return
+    for e in events:
+        if e["kind"] == "recap":
+            continue
+        head = "🟡 Bekleme listesi açıldı" if e["kind"] == "waitlist" else "🟢 Randevu açıldı"
+        city = " • " + ", ".join(e["cities"]) if e["cities"] else ""
+        text = (f"{head}: {country_name(e['country'])}{city}\n📅 {fmt_dates(e['dates'])}\n"
+                f"🏢 {country_operator(e['country'])}\n#{e['country']}\n"
+                f"Randevuyu yalnızca resmi siteden alın.\n{site}#{e['country']}")
+        client.post(f"https://api.telegram.org/bot{token}/sendMessage",
+                    json={"chat_id": chat, "text": text, "disable_web_page_preview": True})
+        time.sleep(1)
+
+
+def main():
+    state = load("state.json", {})
+    events = load("events.json", [])
+    known = {e["id"] for e in events}
+    fresh: list[dict] = []
+    with httpx.Client(timeout=30, headers={"User-Agent": UA, "Accept-Language": "tr"}, follow_redirects=True) as c:
+        for ch in channels():
+            last_id = state.get(ch)
+            try:
+                msgs = collect_channel(c, ch, last_id)
+            except httpx.HTTPError as ex:
+                print(f"{ch}: okunamadı ({ex})")
+                continue
+            if msgs:
+                state[ch] = max(m["id"] for m in msgs)
+            new_ev = [e for e in to_events(ch, msgs) if e["id"] not in known]
+            events.extend(new_ev)
+            if last_id is not None:  # geçmiş taramasında bildirim atma
+                fresh.extend(new_ev)
+        events.sort(key=lambda e: e["posted_at"])
+        save("events.json", events)
+        save("state.json", state)
+        save("summary.json", summarize(events))
+        notify(c, fresh)
+    print(f"Toplam olay: {len(events)}, yeni: {len(fresh)}")
+
+
+if __name__ == "__main__":
+    main()

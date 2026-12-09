@@ -1,0 +1,146 @@
+{
+ "generated_at": "2026-12-09T20:26:17+00:00",
+ "countries": [],
+ "catalog": [
+  {
+   "slug": "cekya",
+   "name": "Çekya",
+   "operator": "VFS Global"
+  },
+  {
+   "slug": "almanya",
+   "name": "Almanya",
+   "operator": "iDATA"
+  },
+  {
+   "slug": "italya",
+   "name": "İtalya",
+   "operator": "iDATA"
+  },
+  {
+   "slug": "fransa",
+   "name": "Fransa",
+   "operator": "VFS Global"
+  },
+  {
+   "slug": "hollanda",
+   "name": "Hollanda",
+   "operator": "VFS Global"
+  },
+  {
+   "slug": "ingiltere",
+   "name": "İngiltere",
+   "operator": "VFS Global"
+  },
+  {
+   "slug": "ispanya",
+   "name": "İspanya",
+   "operator": "BLS International"
+  },
+  {
+   "slug": "yunanistan",
+   "name": "Yunanistan",
+   "operator": "Kosmos"
+  },
+  {
+   "slug": "avusturya",
+   "name": "Avusturya",
+   "operator": "VFS Global"
+  },
+  {
+   "slug": "belcika",
+   "name": "Belçika",
+   "operator": "VFS Global"
+  },
+  {
+   "slug": "isvicre",
+   "name": "İsviçre",
+   "operator": "VFS Global"
+  },
+  {
+   "slug": "danimarka",
+   "name": "Danimarka",
+   "operator": "VFS Global"
+  },
+  {
+   "slug": "finlandiya",
+   "name": "Finlandiya",
+   "operator": "VFS Global"
+  },
+  {
+   "slug": "bulgaristan",
+   "name": "Bulgaristan",
+   "operator": "VFS Global"
+  },
+  {
+   "slug": "polonya",
+   "name": "Polonya",
+   "operator": "VFS Global"
+  },
+  {
+   "slug": "macaristan",
+   "name": "Macaristan",
+   "operator": "AS Visa"
+  },
+  {
+   "slug": "portekiz",
+   "name": "Portekiz",
+   "operator": "AS Visa"
+  },
+  {
+   "slug": "isvec",
+   "name": "İsveç",
+   "operator": "VFS Global"
+  },
+  {
+   "slug": "norvec",
+   "name": "Norveç",
+   "operator": "VFS Global"
+  },
+  {
+   "slug": "hirvatistan",
+   "name": "Hırvatistan",
+   "operator": "VFS Global"
+  },
+  {
+   "slug": "malta",
+   "name": "Malta",
+   "operator": "VFS Global"
+  },
+  {
+   "slug": "litvanya",
+   "name": "Litvanya",
+   "operator": "VFS Global"
+  },
+  {
+   "slug": "letonya",
+   "name": "Letonya",
+   "operator": "VFS Global"
+  },
+  {
+   "slug": "estonya",
+   "name": "Estonya",
+   "operator": "VFS Global"
+  },
+  {
+   "slug": "slovenya",
+   "name": "Slovenya",
+   "operator": "VFS Global"
+  },
+  {
+   "slug": "slovakya",
+   "name": "Slovakya",
+   "operator": "VFS Global"
+  },
+  {
+   "slug": "luksemburg",
+   "name": "Lüksemburg",
+   "operator": "VFS Global"
+  },
+  {
+   "slug": "romanya",
+   "name": "Romanya",
+   "operator": "VFS Global"
+  }
+ ]
+}
