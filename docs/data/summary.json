@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T20:38:27+00:00",
+ "generated_at": "2026-12-09T21:14:24+00:00",
  "countries": [
   {
    "slug": "cekya",
@@ -12,7 +12,6 @@
     "İstanbul",
     "İzmir"
    ],
-   "last_link": "https://t.me/schengenradar/360",
    "open_days": [
     "2026-08-06",
     "2026-12-04",
@@ -23,7 +22,7 @@
    "last_30_days": 3,
    "median_gap_days": 2,
    "mean_gap_days": 41,
-   "next_estimate": "2026-12-09",
+   "next_estimate": "2026-12-11",
    "by_weekday": [
     1,
     0,
@@ -72,7 +71,6 @@
    "last_cities": [
     "İzmir"
    ],
-   "last_link": "https://t.me/schengenradar/359",
    "open_days": [
     "2026-12-02",
     "2026-12-04",
@@ -82,7 +80,7 @@
    "last_30_days": 3,
    "median_gap_days": 1.5,
    "mean_gap_days": 1.5,
-   "next_estimate": "2026-12-09",
+   "next_estimate": "2026-12-11",
    "by_weekday": [
     0,
     0,
@@ -131,7 +129,6 @@
    "last_cities": [
     "Ankara"
    ],
-   "last_link": "https://t.me/schengenradar/359",
    "open_days": [
     "2026-11-23",
     "2026-11-26",
@@ -190,7 +187,6 @@
    "last_cities": [
     "Ankara"
    ],
-   "last_link": "https://t.me/schengenradar/359",
    "open_days": [
     "2026-02-10",
     "2026-02-12",
@@ -271,7 +267,6 @@
    "last_cities": [
     "Ankara"
    ],
-   "last_link": "https://t.me/schengenradar/359",
    "open_days": [
     "2026-04-13",
     "2026-04-16",
@@ -288,7 +283,7 @@
    "last_30_days": 3,
    "median_gap_days": 4,
    "mean_gap_days": 26.2,
-   "next_estimate": "2026-12-09",
+   "next_estimate": "2026-12-13",
    "by_weekday": [
     3,
     0,
@@ -337,7 +332,6 @@
    "last_cities": [
     "İstanbul"
    ],
-   "last_link": "https://t.me/schengenradar/359",
    "open_days": [
     "2026-02-24",
     "2026-02-27",
@@ -349,7 +343,7 @@
    "last_30_days": 3,
    "median_gap_days": 2.0,
    "mean_gap_days": 71,
-   "next_estimate": "2026-12-09",
+   "next_estimate": "2026-12-11",
    "by_weekday": [
     0,
     1,
@@ -398,7 +392,6 @@
    "last_cities": [
     "İstanbul"
    ],
-   "last_link": "https://t.me/schengenradar/359",
    "open_days": [
     "2026-09-28",
     "2026-11-17",
@@ -459,7 +452,6 @@
    "last_cities": [
     "Bursa"
    ],
-   "last_link": "https://t.me/schengenradar/359",
    "open_days": [
     "2026-02-07",
     "2026-12-03",
@@ -470,7 +462,7 @@
    "last_30_days": 3,
    "median_gap_days": 1,
    "mean_gap_days": 100.3,
-   "next_estimate": "2026-12-09",
+   "next_estimate": "2026-12-10",
    "by_weekday": [
     0,
     0,
@@ -519,7 +511,6 @@
    "last_cities": [
     "İstanbul"
    ],
-   "last_link": "https://t.me/schengenradar/359",
    "open_days": [
     "2026-11-23",
     "2026-11-30",
@@ -579,7 +570,6 @@
    "last_cities": [
     "İzmir"
    ],
-   "last_link": "https://t.me/schengenradar/359",
    "open_days": [
     "2026-04-16",
     "2026-11-25",
@@ -638,7 +628,6 @@
    "last_cities": [
     "Ankara"
    ],
-   "last_link": "https://t.me/schengenradar/359",
    "open_days": [
     "2026-12-01",
     "2026-12-03"
@@ -696,7 +685,6 @@
    "last_cities": [
     "İzmir"
    ],
-   "last_link": "https://t.me/schengenradar/359",
    "open_days": [
     "2026-12-03"
    ],
@@ -760,7 +748,6 @@
    "last_cities": [
     "İstanbul"
    ],
-   "last_link": "https://t.me/schengenradar/357",
    "open_days": [
     "2026-02-12",
     "2026-02-18",
@@ -829,7 +816,6 @@
    "last_cities": [
     "İstanbul"
    ],
-   "last_link": "https://t.me/schengenradar/359",
    "open_days": [
     "2026-11-30",
     "2026-12-01",
@@ -839,7 +825,7 @@
    "last_30_days": 3,
    "median_gap_days": 1.5,
    "mean_gap_days": 1.5,
-   "next_estimate": "2026-12-09",
+   "next_estimate": "2026-12-11",
    "by_weekday": [
     1,
     1,
@@ -888,7 +874,6 @@
    "last_cities": [
     "Ankara"
    ],
-   "last_link": "https://t.me/schengenradar/356",
    "open_days": [
     "2026-03-13",
     "2026-03-27",
@@ -963,7 +948,6 @@
    "last_cities": [
     "İstanbul"
    ],
-   "last_link": "https://t.me/schengenradar/354",
    "open_days": [
     "2026-03-05",
     "2026-06-04",
@@ -1036,7 +1020,6 @@
     "İstanbul",
     "Bursa"
    ],
-   "last_link": "https://t.me/schengenradar/350",
    "open_days": [
     "2026-02-07",
     "2026-03-26",
@@ -1100,7 +1083,6 @@
    "last_kind": "open",
    "last_dates": [],
    "last_cities": [],
-   "last_link": "https://t.me/schengenradar/349",
    "open_days": [
     "2026-08-12",
     "2026-09-25",
@@ -1163,7 +1145,6 @@
    "last_cities": [
     "Ankara"
    ],
-   "last_link": "https://t.me/schengenradar/348",
    "open_days": [
     "2026-04-17",
     "2026-07-01",
@@ -1225,7 +1206,6 @@
    "last_cities": [
     "Ankara"
    ],
-   "last_link": "https://t.me/schengenradar/359",
    "open_days": [
     "2026-11-16"
    ],
@@ -1282,7 +1262,6 @@
    "last_cities": [
     "İzmir"
    ],
-   "last_link": "https://t.me/schengenradar/359",
    "open_days": [
     "2026-11-14"
    ],
@@ -1339,7 +1318,6 @@
     "2026-11-30"
    ],
    "last_cities": [],
-   "last_link": "https://t.me/schengenradar/320",
    "open_days": [
     "2026-10-17"
    ],
@@ -1396,7 +1374,6 @@
    "last_cities": [
     "İstanbul"
    ],
-   "last_link": "https://t.me/schengenradar/300",
    "open_days": [
     "2026-02-07",
     "2026-02-10",
@@ -1410,7 +1387,7 @@
    "last_30_days": 0,
    "median_gap_days": 14.5,
    "mean_gap_days": 39.2,
-   "next_estimate": "2026-12-09",
+   "next_estimate": "2026-12-23",
    "by_weekday": [
     0,
     1,
@@ -1461,7 +1438,6 @@
    "last_cities": [
     "İstanbul"
    ],
-   "last_link": "https://t.me/schengenradar/99",
    "open_days": [
     "2026-03-11"
    ],
@@ -1518,7 +1494,6 @@
     "2026-03"
    ],
    "last_cities": [],
-   "last_link": "https://t.me/schengenradar/75",
    "open_days": [
     "2026-02-16",
     "2026-02-24"
