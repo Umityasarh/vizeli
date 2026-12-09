@@ -50,7 +50,7 @@ function route(){
   $("#sWhen").textContent=c.top_weekday||"—";
   $("#sWhenSub").textContent=c.top_hour!=null?`En sık saat ${String(c.top_hour).padStart(2,"0")}:00 civarı`:"";
   const evs=E.filter(e=>e.country===slug);
-  renderCalendar(evs);
+  renderCalendar(evs,c.next_estimate);
   const mx=Math.max(1,...c.by_weekday);
   $("#wdBars").innerHTML=c.by_weekday.map((n,i)=>`<div><span>${DAYS[i]}</span><i style="width:${n/mx*100}%"></i><span>${n}</span></div>`).join("");
   const mh=Math.max(1,...c.by_hour);
@@ -59,21 +59,21 @@ function route(){
   $("#detail").scrollIntoView({behavior:"smooth"});
 }
 
-function renderCalendar(evs){
+function renderCalendar(evs,next){
   const rank={seen:1,waitlist:2,open:3}, mark={};
   evs.forEach(e=>{const d=e.posted_at.slice(0,10);if(!mark[d]||rank[e.kind]>rank[mark[d]])mark[d]=e.kind});
-  const appt={};
-  evs.forEach(e=>(e.dates||[]).forEach(d=>{if(d.length===10)appt[d]=true}));
   const t=todayIso(); const [ty,tm]=t.split("-").map(Number);
+  let ahead=1;
+  if(next){const [ny,nm]=next.split("-").map(Number);ahead=Math.min(6,Math.max(1,(ny-ty)*12+nm-tm))}
   let html="";
-  for(let k=4;k>=-2;k--){
+  for(let k=4;k>=-ahead;k--){
     let y=ty,m=tm-k; while(m<1){m+=12;y--} while(m>12){m-=12;y++}
     const first=new Date(Date.UTC(y,m-1,1)), n=new Date(Date.UTC(y,m,0)).getUTCDate();
     const pad=(first.getUTCDay()+6)%7;
     let cells=["Pt","Sa","Ça","Pe","Cu","Ct","Pz"].map(d=>`<span class="h">${d}</span>`).join("")+"<span class='e'></span>".repeat(pad);
     for(let d=1;d<=n;d++){const iso=`${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
-      const tip=[iso,mark[iso]?KIND[mark[iso]]:"",appt[iso]?"Randevu günü":""].filter(Boolean).join(" · ");
-      cells+=`<span class="${mark[iso]||""} ${appt[iso]?"appt":""} ${iso===t?"today":""}" title="${tip}">${d}</span>`}
+      const tip=[iso,mark[iso]?KIND[mark[iso]]:"",iso===next?"Tahmini sonraki açılış":""].filter(Boolean).join(" · ");
+      cells+=`<span class="${mark[iso]||""} ${iso===next?"next":""} ${iso===t?"today":""}" title="${tip}">${d}</span>`}
     html+=`<div class="month"><h4>${MON[m-1]} ${y}</h4><div class="days">${cells}</div></div>`;
   }
   $("#calendar").innerHTML=html;
