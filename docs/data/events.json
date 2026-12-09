@@ -1,1 +1,2549 @@
-[]
+[
+ {
+  "id": "schengenradar/6#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/6",
+  "posted_at": "2026-02-07T10:41:50+03:00",
+  "country": "hirvatistan",
+  "cities": [],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/8#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/8",
+  "posted_at": "2026-02-07T11:05:25+03:00",
+  "country": "isvicre",
+  "cities": [],
+  "visa_type": "Turistik",
+  "dates": [],
+  "kind": "waitlist"
+ },
+ {
+  "id": "schengenradar/10#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/10",
+  "posted_at": "2026-02-07T11:49:31+03:00",
+  "country": "italya",
+  "cities": [],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/13#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/13",
+  "posted_at": "2026-02-07T13:54:44+03:00",
+  "country": "isvicre",
+  "cities": [],
+  "visa_type": "Turistik",
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/14#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/14",
+  "posted_at": "2026-02-07T14:01:49+03:00",
+  "country": "isvicre",
+  "cities": [],
+  "visa_type": "Turistik",
+  "dates": [],
+  "kind": "waitlist"
+ },
+ {
+  "id": "schengenradar/20#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/20",
+  "posted_at": "2026-02-07T15:05:52+03:00",
+  "country": "isvicre",
+  "cities": [],
+  "visa_type": "Turistik",
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/25#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/25",
+  "posted_at": "2026-02-07T18:02:12+03:00",
+  "country": "isvicre",
+  "cities": [],
+  "visa_type": "Turistik",
+  "dates": [],
+  "kind": "waitlist"
+ },
+ {
+  "id": "schengenradar/36#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/36",
+  "posted_at": "2026-02-10T11:00:26+03:00",
+  "country": "fransa",
+  "cities": [
+   "Ankara"
+  ],
+  "visa_type": "Turistik",
+  "dates": [
+   "2026-02"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/47#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/47",
+  "posted_at": "2026-02-10T16:01:22+03:00",
+  "country": "isvicre",
+  "cities": [],
+  "visa_type": "Turistik",
+  "dates": [],
+  "kind": "waitlist"
+ },
+ {
+  "id": "schengenradar/50#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/50",
+  "posted_at": "2026-02-12T09:45:14+03:00",
+  "country": "fransa",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": "Turistik",
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/52#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/52",
+  "posted_at": "2026-02-12T10:11:10+03:00",
+  "country": "fransa",
+  "cities": [
+   "İstanbul",
+   "İzmir"
+  ],
+  "visa_type": "Turistik",
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/53#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/53",
+  "posted_at": "2026-02-12T10:33:11+03:00",
+  "country": "fransa",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": "Turistik",
+  "dates": [
+   "2026-03-17"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/54#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/54",
+  "posted_at": "2026-02-12T10:39:01+03:00",
+  "country": "ispanya",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/58#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/58",
+  "posted_at": "2026-02-13T16:19:25+03:00",
+  "country": "fransa",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": "Turistik",
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/59#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/59",
+  "posted_at": "2026-02-13T16:20:18+03:00",
+  "country": "fransa",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": "Turistik",
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/60#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/60",
+  "posted_at": "2026-02-13T16:46:43+03:00",
+  "country": "fransa",
+  "cities": [],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/64#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/64",
+  "posted_at": "2026-02-16T11:38:43+03:00",
+  "country": "fransa",
+  "cities": [
+   "İstanbul",
+   "Ankara"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/66#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/66",
+  "posted_at": "2026-02-16T16:14:53+03:00",
+  "country": "avusturya",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "waitlist"
+ },
+ {
+  "id": "schengenradar/67#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/67",
+  "posted_at": "2026-02-16T16:43:18+03:00",
+  "country": "avusturya",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "waitlist"
+ },
+ {
+  "id": "schengenradar/70#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/70",
+  "posted_at": "2026-02-18T20:19:22+03:00",
+  "country": "ispanya",
+  "cities": [
+   "Ankara"
+  ],
+  "visa_type": null,
+  "dates": [
+   "2026-03"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/71#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/71",
+  "posted_at": "2026-02-19T19:07:02+03:00",
+  "country": "isvicre",
+  "cities": [],
+  "visa_type": "Turistik",
+  "dates": [],
+  "kind": "waitlist"
+ },
+ {
+  "id": "schengenradar/74#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/74",
+  "posted_at": "2026-02-21T14:09:02+03:00",
+  "country": "ispanya",
+  "cities": [],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/75#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/75",
+  "posted_at": "2026-02-24T08:19:56+03:00",
+  "country": "avusturya",
+  "cities": [],
+  "visa_type": null,
+  "dates": [
+   "2026-03"
+  ],
+  "kind": "waitlist"
+ },
+ {
+  "id": "schengenradar/77#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/77",
+  "posted_at": "2026-02-24T10:18:23+03:00",
+  "country": "bulgaristan",
+  "cities": [
+   "Ankara"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "waitlist"
+ },
+ {
+  "id": "schengenradar/78#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/78",
+  "posted_at": "2026-02-24T16:13:11+03:00",
+  "country": "ispanya",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [
+   "2026-04"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/81#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/81",
+  "posted_at": "2026-02-27T09:02:42+03:00",
+  "country": "bulgaristan",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "waitlist"
+ },
+ {
+  "id": "schengenradar/84#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/84",
+  "posted_at": "2026-03-03T10:48:29+03:00",
+  "country": "ispanya",
+  "cities": [
+   "İstanbul",
+   "Ankara"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/87#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/87",
+  "posted_at": "2026-03-05T13:02:20+03:00",
+  "country": "yunanistan",
+  "cities": [],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/97#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/97",
+  "posted_at": "2026-03-11T10:46:55+03:00",
+  "country": "fransa",
+  "cities": [],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/98#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/98",
+  "posted_at": "2026-03-11T11:06:06+03:00",
+  "country": "isvicre",
+  "cities": [],
+  "visa_type": "Turistik",
+  "dates": [],
+  "kind": "waitlist"
+ },
+ {
+  "id": "schengenradar/99#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/99",
+  "posted_at": "2026-03-11T11:25:13+03:00",
+  "country": "isvec",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [
+   "2026-05"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/105#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/105",
+  "posted_at": "2026-03-13T11:02:14+03:00",
+  "country": "macaristan",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/106#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/106",
+  "posted_at": "2026-03-13T11:02:18+03:00",
+  "country": "macaristan",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/108#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/108",
+  "posted_at": "2026-03-16T12:24:33+03:00",
+  "country": "fransa",
+  "cities": [],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/113#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/113",
+  "posted_at": "2026-03-18T13:42:31+03:00",
+  "country": "fransa",
+  "cities": [],
+  "visa_type": null,
+  "dates": [
+   "2026-04-29"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/120#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/120",
+  "posted_at": "2026-03-26T13:18:18+03:00",
+  "country": "italya",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": "Turistik",
+  "dates": [
+   "2026-03-31",
+   "2026-04-30"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/124#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/124",
+  "posted_at": "2026-03-26T18:23:09+03:00",
+  "country": "italya",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": "Turistik",
+  "dates": [
+   "2026-04"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/127#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/127",
+  "posted_at": "2026-03-27T09:31:37+03:00",
+  "country": "italya",
+  "cities": [],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/128#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/128",
+  "posted_at": "2026-03-27T10:16:59+03:00",
+  "country": "macaristan",
+  "cities": [
+   "Ankara"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/129#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/129",
+  "posted_at": "2026-03-27T10:35:44+03:00",
+  "country": "macaristan",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/129#1",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/129",
+  "posted_at": "2026-03-27T10:35:44+03:00",
+  "country": "macaristan",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/141#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/141",
+  "posted_at": "2026-04-02T12:29:46+03:00",
+  "country": "italya",
+  "cities": [],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/142#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/142",
+  "posted_at": "2026-04-02T14:02:54+03:00",
+  "country": "macaristan",
+  "cities": [],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/152#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/152",
+  "posted_at": "2026-04-13T11:46:49+03:00",
+  "country": "hollanda",
+  "cities": [
+   "İstanbul",
+   "Ankara",
+   "İzmir"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "waitlist"
+ },
+ {
+  "id": "schengenradar/161#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/161",
+  "posted_at": "2026-04-16T12:48:57+03:00",
+  "country": "malta",
+  "cities": [
+   "Ankara"
+  ],
+  "visa_type": "Turistik",
+  "dates": [
+   "2026-04-28"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/162#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/162",
+  "posted_at": "2026-04-16T13:17:20+03:00",
+  "country": "hollanda",
+  "cities": [
+   "Gaziantep"
+  ],
+  "visa_type": "Aile ziyareti",
+  "dates": [
+   "2026-05-11"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/166#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/166",
+  "posted_at": "2026-04-17T10:09:01+03:00",
+  "country": "hollanda",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "waitlist"
+ },
+ {
+  "id": "schengenradar/170#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/170",
+  "posted_at": "2026-04-17T13:28:43+03:00",
+  "country": "hollanda",
+  "cities": [],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/170#1",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/170",
+  "posted_at": "2026-04-17T13:28:43+03:00",
+  "country": "polonya",
+  "cities": [],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/171#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/171",
+  "posted_at": "2026-04-20T09:35:49+03:00",
+  "country": "fransa",
+  "cities": [],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/172#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/172",
+  "posted_at": "2026-04-20T10:00:05+03:00",
+  "country": "hollanda",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "waitlist"
+ },
+ {
+  "id": "schengenradar/176#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/176",
+  "posted_at": "2026-04-20T18:02:02+03:00",
+  "country": "italya",
+  "cities": [
+   "İzmir",
+   "Antalya",
+   "Adana"
+  ],
+  "visa_type": null,
+  "dates": [
+   "2026-05"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/179#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/179",
+  "posted_at": "2026-04-22T14:08:39+03:00",
+  "country": "fransa",
+  "cities": [
+   "İzmir"
+  ],
+  "visa_type": null,
+  "dates": [
+   "2026-05-11"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/181#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/181",
+  "posted_at": "2026-04-24T10:04:50+03:00",
+  "country": "macaristan",
+  "cities": [
+   "Ankara"
+  ],
+  "visa_type": "Turistik",
+  "dates": [
+   "2026-05-13"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/184#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/184",
+  "posted_at": "2026-04-27T10:40:26+03:00",
+  "country": "fransa",
+  "cities": [
+   "Ankara",
+   "İzmir"
+  ],
+  "visa_type": "Turistik",
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/193#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/193",
+  "posted_at": "2026-05-21T09:05:27+03:00",
+  "country": "macaristan",
+  "cities": [],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/194#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/194",
+  "posted_at": "2026-05-24T16:48:10+03:00",
+  "country": "italya",
+  "cities": [
+   "İstanbul",
+   "Bursa"
+  ],
+  "visa_type": "Turistik",
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/195#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/195",
+  "posted_at": "2026-05-25T21:33:01+03:00",
+  "country": "italya",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": "Ticari",
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/197#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/197",
+  "posted_at": "2026-06-03T12:31:39+03:00",
+  "country": "ispanya",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": "Turistik",
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/199#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/199",
+  "posted_at": "2026-06-04T10:49:00+03:00",
+  "country": "yunanistan",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": "Turistik",
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/200#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/200",
+  "posted_at": "2026-06-07T19:40:25+03:00",
+  "country": "hollanda",
+  "cities": [],
+  "visa_type": "Turistik",
+  "dates": [],
+  "kind": "waitlist"
+ },
+ {
+  "id": "schengenradar/200#1",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/200",
+  "posted_at": "2026-06-07T19:40:25+03:00",
+  "country": "hollanda",
+  "cities": [],
+  "visa_type": "Turistik",
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/200#2",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/200",
+  "posted_at": "2026-06-07T19:40:25+03:00",
+  "country": "hollanda",
+  "cities": [],
+  "visa_type": "Turistik",
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/200#3",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/200",
+  "posted_at": "2026-06-07T19:40:25+03:00",
+  "country": "isvicre",
+  "cities": [
+   "Gaziantep"
+  ],
+  "visa_type": "Turistik",
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/202#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/202",
+  "posted_at": "2026-06-08T13:29:28+03:00",
+  "country": "fransa",
+  "cities": [
+   "Ankara"
+  ],
+  "visa_type": "Turistik",
+  "dates": [
+   "2026-08-03"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/204#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/204",
+  "posted_at": "2026-06-10T13:43:40+03:00",
+  "country": "yunanistan",
+  "cities": [
+   "İstanbul",
+   "Bursa"
+  ],
+  "visa_type": "Turistik",
+  "dates": [
+   "2026-06"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/206#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/206",
+  "posted_at": "2026-06-11T11:51:25+03:00",
+  "country": "isvicre",
+  "cities": [],
+  "visa_type": "Turistik",
+  "dates": [],
+  "kind": "waitlist"
+ },
+ {
+  "id": "schengenradar/206#1",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/206",
+  "posted_at": "2026-06-11T11:51:25+03:00",
+  "country": "isvicre",
+  "cities": [],
+  "visa_type": "Turistik",
+  "dates": [],
+  "kind": "waitlist"
+ },
+ {
+  "id": "schengenradar/206#2",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/206",
+  "posted_at": "2026-06-11T11:51:25+03:00",
+  "country": "isvicre",
+  "cities": [],
+  "visa_type": "Turistik",
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/206#3",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/206",
+  "posted_at": "2026-06-11T11:51:25+03:00",
+  "country": "hollanda",
+  "cities": [
+   "Ankara"
+  ],
+  "visa_type": "Turistik",
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/218#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/218",
+  "posted_at": "2026-06-18T14:04:28+03:00",
+  "country": "yunanistan",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [
+   "2026-07"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/224#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/224",
+  "posted_at": "2026-06-27T17:57:43+03:00",
+  "country": "hollanda",
+  "cities": [],
+  "visa_type": null,
+  "dates": [],
+  "kind": "waitlist"
+ },
+ {
+  "id": "schengenradar/227#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/227",
+  "posted_at": "2026-07-01T14:04:45+03:00",
+  "country": "polonya",
+  "cities": [],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/230#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/230",
+  "posted_at": "2026-07-06T15:53:40+03:00",
+  "country": "fransa",
+  "cities": [],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/241#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/241",
+  "posted_at": "2026-07-19T21:48:59+03:00",
+  "country": "yunanistan",
+  "cities": [
+   "İzmir"
+  ],
+  "visa_type": null,
+  "dates": [
+   "2026-07-24"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/244#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/244",
+  "posted_at": "2026-07-21T20:32:30+03:00",
+  "country": "macaristan",
+  "cities": [],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/244#1",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/244",
+  "posted_at": "2026-07-21T20:32:30+03:00",
+  "country": "macaristan",
+  "cities": [],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/244#2",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/244",
+  "posted_at": "2026-07-21T20:32:30+03:00",
+  "country": "macaristan",
+  "cities": [],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/250#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/250",
+  "posted_at": "2026-07-29T11:15:54+03:00",
+  "country": "macaristan",
+  "cities": [],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/261#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/261",
+  "posted_at": "2026-08-06T10:05:42+03:00",
+  "country": "cekya",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [
+   "2026-08"
+  ],
+  "kind": "waitlist"
+ },
+ {
+  "id": "schengenradar/262#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/262",
+  "posted_at": "2026-08-07T10:22:53+03:00",
+  "country": "fransa",
+  "cities": [
+   "Ankara"
+  ],
+  "visa_type": "Turistik",
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/264#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/264",
+  "posted_at": "2026-08-10T16:09:27+03:00",
+  "country": "macaristan",
+  "cities": [],
+  "visa_type": null,
+  "dates": [
+   "2026-08-24",
+   "2026-08-25",
+   "2026-08-26"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/266#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/266",
+  "posted_at": "2026-08-10T16:09:44+03:00",
+  "country": "macaristan",
+  "cities": [],
+  "visa_type": null,
+  "dates": [
+   "2026-08-24",
+   "2026-08-25",
+   "2026-08-26"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/268#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/268",
+  "posted_at": "2026-08-12T18:47:04+03:00",
+  "country": "macaristan",
+  "cities": [],
+  "visa_type": null,
+  "dates": [
+   "2026-08-15"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/268#1",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/268",
+  "posted_at": "2026-08-12T18:47:04+03:00",
+  "country": "portekiz",
+  "cities": [],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/268#2",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/268",
+  "posted_at": "2026-08-12T18:47:04+03:00",
+  "country": "macaristan",
+  "cities": [],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/270#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/270",
+  "posted_at": "2026-08-12T19:02:10+03:00",
+  "country": "macaristan",
+  "cities": [],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/270#1",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/270",
+  "posted_at": "2026-08-12T19:02:10+03:00",
+  "country": "macaristan",
+  "cities": [],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/274#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/274",
+  "posted_at": "2026-08-18T00:45:17+03:00",
+  "country": "ispanya",
+  "cities": [
+   "Antalya"
+  ],
+  "visa_type": "Turistik",
+  "dates": [
+   "2026-09-01",
+   "2026-09-04",
+   "2026-09-07",
+   "2026-09-09",
+   "2026-09-11",
+   "2026-09-14"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/276#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/276",
+  "posted_at": "2026-08-20T16:49:05+03:00",
+  "country": "fransa",
+  "cities": [
+   "İzmir"
+  ],
+  "visa_type": null,
+  "dates": [
+   "2026-09-08",
+   "2026-09-09"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/277#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/277",
+  "posted_at": "2026-08-29T12:03:17+03:00",
+  "country": "fransa",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/278#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/278",
+  "posted_at": "2026-09-09T13:40:38+03:00",
+  "country": "fransa",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [
+   "2026-10"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/280#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/280",
+  "posted_at": "2026-09-17T15:31:56+03:00",
+  "country": "yunanistan",
+  "cities": [
+   "Ankara"
+  ],
+  "visa_type": null,
+  "dates": [
+   "2026-10"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/281#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/281",
+  "posted_at": "2026-09-21T09:09:03+03:00",
+  "country": "fransa",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [
+   "2026-09-22"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/282#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/282",
+  "posted_at": "2026-09-21T11:34:15+03:00",
+  "country": "fransa",
+  "cities": [
+   "Ankara"
+  ],
+  "visa_type": "Turistik",
+  "dates": [
+   "2026-10-05"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/284#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/284",
+  "posted_at": "2026-09-21T13:32:27+03:00",
+  "country": "fransa",
+  "cities": [
+   "İstanbul",
+   "Ankara",
+   "İzmir",
+   "Antalya"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/286#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/286",
+  "posted_at": "2026-09-21T16:37:20+03:00",
+  "country": "yunanistan",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [
+   "2026-09-25"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/287#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/287",
+  "posted_at": "2026-09-22T10:37:52+03:00",
+  "country": "yunanistan",
+  "cities": [
+   "İstanbul",
+   "İzmir"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/289#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/289",
+  "posted_at": "2026-09-22T16:17:52+03:00",
+  "country": "fransa",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [
+   "2026-09-25"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/290#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/290",
+  "posted_at": "2026-09-23T13:06:23+03:00",
+  "country": "yunanistan",
+  "cities": [
+   "İstanbul",
+   "İzmir",
+   "Bursa"
+  ],
+  "visa_type": "Turistik",
+  "dates": [
+   "2026-09-29",
+   "2026-10-14",
+   "2026-10-22"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/292#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/292",
+  "posted_at": "2026-09-23T13:18:58+03:00",
+  "country": "ispanya",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [
+   "2026-10-05",
+   "2026-10-09",
+   "2026-10-20",
+   "2026-10-27"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/293#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/293",
+  "posted_at": "2026-09-24T13:19:28+03:00",
+  "country": "fransa",
+  "cities": [
+   "İzmir"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/294#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/294",
+  "posted_at": "2026-09-25T10:37:52+03:00",
+  "country": "macaristan",
+  "cities": [],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/294#1",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/294",
+  "posted_at": "2026-09-25T10:37:52+03:00",
+  "country": "portekiz",
+  "cities": [],
+  "visa_type": null,
+  "dates": [
+   "2026-10"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/296#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/296",
+  "posted_at": "2026-09-28T12:33:39+03:00",
+  "country": "polonya",
+  "cities": [
+   "Ankara"
+  ],
+  "visa_type": null,
+  "dates": [
+   "2026-10-05"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/297#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/297",
+  "posted_at": "2026-09-28T15:45:53+03:00",
+  "country": "norvec",
+  "cities": [
+   "İstanbul",
+   "Ankara",
+   "İzmir"
+  ],
+  "visa_type": null,
+  "dates": [
+   "2026-10"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/298#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/298",
+  "posted_at": "2026-09-28T16:52:07+03:00",
+  "country": "yunanistan",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/299#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/299",
+  "posted_at": "2026-09-29T14:57:04+03:00",
+  "country": "yunanistan",
+  "cities": [
+   "Ankara"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/300#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/300",
+  "posted_at": "2026-09-30T14:39:07+03:00",
+  "country": "isvicre",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "waitlist"
+ },
+ {
+  "id": "schengenradar/303#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/303",
+  "posted_at": "2026-10-06T13:51:08+03:00",
+  "country": "fransa",
+  "cities": [
+   "Ankara"
+  ],
+  "visa_type": null,
+  "dates": [
+   "2026-10-08"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/304#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/304",
+  "posted_at": "2026-10-06T14:27:00+03:00",
+  "country": "fransa",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [
+   "2026-10-19"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/305#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/305",
+  "posted_at": "2026-10-07T09:57:50+03:00",
+  "country": "macaristan",
+  "cities": [],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/308#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/308",
+  "posted_at": "2026-10-13T14:36:11+03:00",
+  "country": "fransa",
+  "cities": [],
+  "visa_type": null,
+  "dates": [
+   "2026-10-15"
+  ],
+  "kind": "waitlist"
+ },
+ {
+  "id": "schengenradar/309#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/309",
+  "posted_at": "2026-10-14T09:38:31+03:00",
+  "country": "yunanistan",
+  "cities": [
+   "Ankara"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/310#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/310",
+  "posted_at": "2026-10-15T09:32:28+03:00",
+  "country": "fransa",
+  "cities": [
+   "İstanbul",
+   "Ankara"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/311#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/311",
+  "posted_at": "2026-10-15T10:48:08+03:00",
+  "country": "yunanistan",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [
+   "2026-11-02",
+   "2026-11-06",
+   "2026-11-09",
+   "2026-11-13"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/314#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/314",
+  "posted_at": "2026-10-15T15:23:18+03:00",
+  "country": "fransa",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": "Turistik",
+  "dates": [
+   "2026-10-15",
+   "2026-10-19"
+  ],
+  "kind": "waitlist"
+ },
+ {
+  "id": "schengenradar/317#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/317",
+  "posted_at": "2026-10-16T10:46:46+03:00",
+  "country": "fransa",
+  "cities": [
+   "İstanbul",
+   "Ankara",
+   "İzmir",
+   "Gaziantep"
+  ],
+  "visa_type": null,
+  "dates": [
+   "2026-10-16"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/318#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/318",
+  "posted_at": "2026-10-16T12:51:51+03:00",
+  "country": "macaristan",
+  "cities": [],
+  "visa_type": null,
+  "dates": [
+   "2026-11"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/320#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/320",
+  "posted_at": "2026-10-17T10:16:53+03:00",
+  "country": "almanya",
+  "cities": [],
+  "visa_type": "Turistik",
+  "dates": [
+   "2026-11-30"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/321#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/321",
+  "posted_at": "2026-10-20T12:09:42+03:00",
+  "country": "ispanya",
+  "cities": [
+   "İstanbul",
+   "Ankara",
+   "İzmir",
+   "Antalya",
+   "Gaziantep"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/322#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/322",
+  "posted_at": "2026-10-20T13:09:48+03:00",
+  "country": "polonya",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/329#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/329",
+  "posted_at": "2026-10-28T15:27:26+03:00",
+  "country": "polonya",
+  "cities": [
+   "Ankara"
+  ],
+  "visa_type": "Turistik",
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/330#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/330",
+  "posted_at": "2026-10-29T17:50:41+03:00",
+  "country": "italya",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/333#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/333",
+  "posted_at": "2026-11-02T16:18:21+03:00",
+  "country": "portekiz",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/333#1",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/333",
+  "posted_at": "2026-11-02T16:18:21+03:00",
+  "country": "macaristan",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/337#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/337",
+  "posted_at": "2026-11-10T11:09:26+03:00",
+  "country": "macaristan",
+  "cities": [],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/337#1",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/337",
+  "posted_at": "2026-11-10T11:09:26+03:00",
+  "country": "portekiz",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/337#2",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/337",
+  "posted_at": "2026-11-10T11:09:26+03:00",
+  "country": "macaristan",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "seen/letonya/Bursa/2026-11-14T07:56",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-11-14T07:56:00+03:00",
+  "country": "letonya",
+  "cities": [
+   "Bursa"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/letonya/İzmir/2026-11-14T07:57",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-11-14T07:57:00+03:00",
+  "country": "letonya",
+  "cities": [
+   "İzmir"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "schengenradar/340#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/340",
+  "posted_at": "2026-11-16T09:28:36+03:00",
+  "country": "ispanya",
+  "cities": [
+   "İstanbul",
+   "Ankara",
+   "İzmir",
+   "Antalya"
+  ],
+  "visa_type": null,
+  "dates": [
+   "2026-11-16"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "seen/luksemburg/İzmir/2026-11-16T09:32",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-11-16T09:32:00+03:00",
+  "country": "luksemburg",
+  "cities": [
+   "İzmir"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/luksemburg/İstanbul/2026-11-16T10:34",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-11-16T10:34:00+03:00",
+  "country": "luksemburg",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/luksemburg/Ankara/2026-11-16T11:47",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-11-16T11:47:00+03:00",
+  "country": "luksemburg",
+  "cities": [
+   "Ankara"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "schengenradar/342#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/342",
+  "posted_at": "2026-11-17T14:56:13+03:00",
+  "country": "norvec",
+  "cities": [],
+  "visa_type": "Turistik",
+  "dates": [
+   "2026-12"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "seen/litvanya/Bursa/2026-11-23T10:36",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-11-23T10:36:00+03:00",
+  "country": "litvanya",
+  "cities": [
+   "Bursa"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "schengenradar/345#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/345",
+  "posted_at": "2026-11-23T11:21:26+03:00",
+  "country": "macaristan",
+  "cities": [],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/345#1",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/345",
+  "posted_at": "2026-11-23T11:21:26+03:00",
+  "country": "macaristan",
+  "cities": [
+   "Ankara"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "seen/estonya/Bursa/2026-11-23T19:16",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-11-23T19:16:00+03:00",
+  "country": "estonya",
+  "cities": [
+   "Bursa"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "schengenradar/346#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/346",
+  "posted_at": "2026-11-24T19:28:01+03:00",
+  "country": "italya",
+  "cities": [
+   "Ankara",
+   "Gaziantep"
+  ],
+  "visa_type": "Turistik",
+  "dates": [
+   "2026-12"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "seen/fransa/İzmir/2026-11-25T11:16",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-11-25T11:16:00+03:00",
+  "country": "fransa",
+  "cities": [
+   "İzmir"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "schengenradar/348#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/348",
+  "posted_at": "2026-11-25T13:40:00+03:00",
+  "country": "polonya",
+  "cities": [
+   "Ankara"
+  ],
+  "visa_type": null,
+  "dates": [
+   "2026-12-02"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "seen/malta/İstanbul/2026-11-25T21:00",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-11-25T21:00:00+03:00",
+  "country": "malta",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/malta/Bursa/2026-11-25T21:02",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-11-25T21:02:00+03:00",
+  "country": "malta",
+  "cities": [
+   "Bursa"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "schengenradar/349#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/349",
+  "posted_at": "2026-11-26T13:31:59+03:00",
+  "country": "portekiz",
+  "cities": [],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/349#1",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/349",
+  "posted_at": "2026-11-26T13:31:59+03:00",
+  "country": "macaristan",
+  "cities": [],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "seen/estonya/İzmir/2026-11-26T17:45",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-11-26T17:45:00+03:00",
+  "country": "estonya",
+  "cities": [
+   "İzmir"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "schengenradar/350#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/350",
+  "posted_at": "2026-11-26T18:36:42+03:00",
+  "country": "italya",
+  "cities": [
+   "İstanbul",
+   "Bursa"
+  ],
+  "visa_type": null,
+  "dates": [
+   "2026-12"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/351#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/351",
+  "posted_at": "2026-11-29T10:18:54+03:00",
+  "country": "ispanya",
+  "cities": [
+   "Antalya"
+  ],
+  "visa_type": null,
+  "dates": [
+   "2026-11-30"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/353#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/353",
+  "posted_at": "2026-11-30T13:23:49+03:00",
+  "country": "norvec",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [
+   "2026-12"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "seen/slovakya/İzmir/2026-11-30T13:50",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-11-30T13:50:00+03:00",
+  "country": "slovakya",
+  "cities": [
+   "İzmir"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/hollanda/İzmir/2026-11-30T14:05",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-11-30T14:05:00+03:00",
+  "country": "hollanda",
+  "cities": [
+   "İzmir"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/litvanya/İzmir/2026-11-30T15:07",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-11-30T15:07:00+03:00",
+  "country": "litvanya",
+  "cities": [
+   "İzmir"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/ispanya/Ankara/2026-12-01T07:07",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-12-01T07:07:00+03:00",
+  "country": "ispanya",
+  "cities": [
+   "Ankara"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/ispanya/İstanbul/2026-12-01T07:26",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-12-01T07:26:00+03:00",
+  "country": "ispanya",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/ispanya/İzmir/2026-12-01T07:26",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-12-01T07:26:00+03:00",
+  "country": "ispanya",
+  "cities": [
+   "İzmir"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/slovakya/Ankara/2026-12-01T12:00",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-12-01T12:00:00+03:00",
+  "country": "slovakya",
+  "cities": [
+   "Ankara"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "schengenradar/354#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/354",
+  "posted_at": "2026-12-01T13:25:54+03:00",
+  "country": "yunanistan",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [
+   "2026-12-03"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "schengenradar/356#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/356",
+  "posted_at": "2026-12-01T15:55:40+03:00",
+  "country": "macaristan",
+  "cities": [
+   "Ankara"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "open"
+ },
+ {
+  "id": "seen/slovenya/İzmir/2026-12-01T21:00",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-12-01T21:00:00+03:00",
+  "country": "slovenya",
+  "cities": [
+   "İzmir"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/litvanya/Ankara/2026-12-01T21:30",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-12-01T21:30:00+03:00",
+  "country": "litvanya",
+  "cities": [
+   "Ankara"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/finlandiya/İstanbul/2026-12-02T07:08",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-12-02T07:08:00+03:00",
+  "country": "finlandiya",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/bulgaristan/İzmir/2026-12-03T12:44",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-12-03T12:44:00+03:00",
+  "country": "bulgaristan",
+  "cities": [
+   "İzmir"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/slovakya/İstanbul/2026-12-03T18:48",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-12-03T18:48:00+03:00",
+  "country": "slovakya",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "schengenradar/357#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/357",
+  "posted_at": "2026-12-03T19:04:24+03:00",
+  "country": "ispanya",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [
+   "2026-12-17",
+   "2026-12-18",
+   "2026-12-21",
+   "2026-12-23",
+   "2026-12-28",
+   "2026-12-29"
+  ],
+  "kind": "open"
+ },
+ {
+  "id": "seen/danimarka/Ankara/2026-12-03T21:00",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-12-03T21:00:00+03:00",
+  "country": "danimarka",
+  "cities": [
+   "Ankara"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/malta/Ankara/2026-12-03T21:00",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-12-03T21:00:00+03:00",
+  "country": "malta",
+  "cities": [
+   "Ankara"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/slovenya/Ankara/2026-12-03T21:00",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-12-03T21:00:00+03:00",
+  "country": "slovenya",
+  "cities": [
+   "Ankara"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/danimarka/İzmir/2026-12-03T21:00",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-12-03T21:00:00+03:00",
+  "country": "danimarka",
+  "cities": [
+   "İzmir"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/hirvatistan/Ankara/2026-12-03T21:01",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-12-03T21:01:00+03:00",
+  "country": "hirvatistan",
+  "cities": [
+   "Ankara"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/malta/İzmir/2026-12-03T21:02",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-12-03T21:02:00+03:00",
+  "country": "malta",
+  "cities": [
+   "İzmir"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/cekya/İzmir/2026-12-04T02:04",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-12-04T02:04:00+03:00",
+  "country": "cekya",
+  "cities": [
+   "İzmir"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/hollanda/İstanbul/2026-12-04T08:01",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-12-04T08:01:00+03:00",
+  "country": "hollanda",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/hollanda/Bursa/2026-12-04T08:02",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-12-04T08:02:00+03:00",
+  "country": "hollanda",
+  "cities": [
+   "Bursa"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/norvec/Ankara/2026-12-04T11:01",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-12-04T11:01:00+03:00",
+  "country": "norvec",
+  "cities": [
+   "Ankara"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/norvec/İzmir/2026-12-04T16:40",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-12-04T16:40:00+03:00",
+  "country": "norvec",
+  "cities": [
+   "İzmir"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/litvanya/İstanbul/2026-12-04T16:44",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-12-04T16:44:00+03:00",
+  "country": "litvanya",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/finlandiya/Ankara/2026-12-04T17:02",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-12-04T17:02:00+03:00",
+  "country": "finlandiya",
+  "cities": [
+   "Ankara"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/bulgaristan/Bursa/2026-12-04T17:07",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-12-04T17:07:00+03:00",
+  "country": "bulgaristan",
+  "cities": [
+   "Bursa"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/hirvatistan/İzmir/2026-12-04T18:06",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-12-04T18:06:00+03:00",
+  "country": "hirvatistan",
+  "cities": [
+   "İzmir"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/hirvatistan/Bursa/2026-12-05T06:08",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-12-05T06:08:00+03:00",
+  "country": "hirvatistan",
+  "cities": [
+   "Bursa"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/cekya/Ankara/2026-12-05T10:04",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-12-05T10:04:00+03:00",
+  "country": "cekya",
+  "cities": [
+   "Ankara"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/norvec/İstanbul/2026-12-05T10:36",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-12-05T10:36:00+03:00",
+  "country": "norvec",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/bulgaristan/Ankara/2026-12-05T13:02",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-12-05T13:02:00+03:00",
+  "country": "bulgaristan",
+  "cities": [
+   "Ankara"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/estonya/İstanbul/2026-12-05T13:24",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-12-05T13:24:00+03:00",
+  "country": "estonya",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/bulgaristan/İstanbul/2026-12-05T15:13",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-12-05T15:13:00+03:00",
+  "country": "bulgaristan",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/hollanda/Ankara/2026-12-05T18:08",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-12-05T18:08:00+03:00",
+  "country": "hollanda",
+  "cities": [
+   "Ankara"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/fransa/Ankara/2026-12-05T18:11",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-12-05T18:11:00+03:00",
+  "country": "fransa",
+  "cities": [
+   "Ankara"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/estonya/Ankara/2026-12-05T21:03",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-12-05T21:03:00+03:00",
+  "country": "estonya",
+  "cities": [
+   "Ankara"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "seen/finlandiya/İzmir/2026-12-05T21:12",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/359",
+  "posted_at": "2026-12-05T21:12:00+03:00",
+  "country": "finlandiya",
+  "cities": [
+   "İzmir"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "seen"
+ },
+ {
+  "id": "schengenradar/360#0",
+  "channel": "schengenradar",
+  "link": "https://t.me/schengenradar/360",
+  "posted_at": "2026-12-07T11:04:40+03:00",
+  "country": "cekya",
+  "cities": [
+   "İstanbul",
+   "İzmir"
+  ],
+  "visa_type": null,
+  "dates": [],
+  "kind": "waitlist"
+ }
+]
