@@ -2,7 +2,7 @@ name: Kanalları oku ve sayfayı güncelle
 
 on:
   schedule:
-    - cron: "*/10 * * * *"   # GitHub yoğunlukta birkaç dakika geciktirebilir
+    - cron: "7,17,27,37,47,57 * * * *"   # saat başı yoğunluğundan kaçınmak için 7. dakikadan başlar
   workflow_dispatch: {}
   push:
     paths: ["channels.txt"]  # yeni kanal eklenince hemen çalışır
