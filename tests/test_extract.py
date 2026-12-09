@@ -25,17 +25,24 @@ def test_ad_dropped():
     assert extract_events("Randevu hizmetlerimizde %20 indirim! Çekya Almanya için bize ulaşın @ornekdestek", D) == []
 
 
-def test_multi_country_recap_split():
-    msg = ("📍 İstanbul son görülen randevular (şu an müsait olmayabilir)\n"
-           "🇩🇪 Almanya: 15 Ocak\n"
-           "🇫🇷 Fransa: 20 Ocak\n"
-           "📍 Ankara\n"
-           "🇮🇹 İtalya: 18 Aralık\n")
-    ev = {e["country"]: e for e in extract_events(msg, D)}
-    assert ev["almanya"]["dates"] == ["2027-01-15"] and ev["almanya"]["cities"] == ["İstanbul"]
-    assert ev["fransa"]["dates"] == ["2027-01-20"]
-    assert ev["italya"]["dates"] == ["2026-12-18"] and ev["italya"]["cities"] == ["Ankara"]
-    assert all(e["kind"] == "recap" for e in ev.values())
+def test_tracking_report_seen_times():
+    msg = ("TÜRKİYE SCHENGEN RANDEVU TAKİP RAPORU\nİstanbul, Ankara\n"
+           "Son tespit zamanlarıdır, şu an müsait olmayabilir.\n"
+           "İSTANBUL\n"
+           "• 🇩🇪 Almanya — TR · 05.12, 14:32\n"
+           "• 🇨🇿 Çekya — TR · 28.11, 09:10\n"
+           "ANKARA\n"
+           "• 🇮🇹 İtalya — TR · 06.12, 10:05\n")
+    ev = extract_events(msg, date(2026, 12, 6))
+    got = {(e["country"], tuple(e["cities"]), e["detected_at"], e["kind"]) for e in ev}
+    assert got == {("almanya", ("İstanbul",), "2026-12-05T14:32", "seen"),
+                   ("cekya", ("İstanbul",), "2026-11-28T09:10", "seen"),
+                   ("italya", ("Ankara",), "2026-12-06T10:05", "seen")}
+
+
+def test_seen_year_rollback():
+    ev = extract_events("Takip raporu\n• 🇫🇷 Fransa İstanbul — 30.12, 10:00\n• 🇩🇪 Almanya — 02.01, 09:00", date(2027, 1, 3))
+    assert {e["detected_at"] for e in ev} == {"2026-12-30T10:00", "2027-01-02T09:00"}
 
 
 def test_closed():

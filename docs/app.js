@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s);
 const MON=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
 const DAYS=["Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi","Pazar"];
-const KIND={open:"Randevu açıldı",waitlist:"Bekleme listesi",recap:"Özette görüldü"};
+const KIND={open:"Randevu açıldı",waitlist:"Bekleme listesi",seen:"Açık görüldü"};
 let S=null,E=[];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const todayIso=()=>new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Istanbul"});
@@ -60,7 +60,7 @@ function route(){
 }
 
 function renderCalendar(evs){
-  const rank={recap:1,waitlist:2,open:3}, mark={};
+  const rank={seen:1,waitlist:2,open:3}, mark={};
   evs.forEach(e=>{const d=e.posted_at.slice(0,10);if(!mark[d]||rank[e.kind]>rank[mark[d]])mark[d]=e.kind});
   const t=todayIso(); const [ty,tm]=t.split("-").map(Number);
   let html="";

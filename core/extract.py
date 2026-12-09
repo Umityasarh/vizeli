@@ -2,15 +2,15 @@
 
 - Satış/iletişim satırları atılır; tamamen reklam olan mesajlar hiç kullanılmaz.
 - Birden çok ülke içeren mesajlar satır satır bölünür; her ülke kendi tarihlerini alır.
-- "Son görülen tarihler" türü özet mesajlar 'recap' olarak işaretlenir ve sıklık hesabına katılmaz.
+- "Son tespit" özet raporlarındaki her 'DD.MM, HH:MM' zamanı ayrı bir 'seen' olayı olur (tespit anı).
 """
 import re
-from datetime import date
+from datetime import date, datetime
 
 from .catalog import tr_lower
 from .parser import _SALE_RE, APPOINTMENT_WORDS, NEGATIVE_WORDS, extract_dates, parse
 
-RECAP_RE = re.compile(r"son (görülen|gorulen|tespit)|güncel (değil|degil)|müsait olmayabilir|musait olmayabilir|"
+RECAP_RE = re.compile(r"takip raporu|son (görülen|gorulen|tespit)|güncel (değil|degil)|müsait olmayabilir|musait olmayabilir|"
                       r"şu an (açık|acik|müsait|musait) olmayabilir|haftalık|haftalik|özet|ozet", re.I)
 WAITLIST_RE = re.compile(r"bekleme listesi|waiting ?list", re.I)
 HANDLE_RE = re.compile(r"@\w{4,}")
@@ -35,6 +35,24 @@ def is_pure_ad(text: str) -> bool:
     rest = "\n".join(clean_lines(text))
     p = parse(rest)
     return not (p.countries and APPOINTMENT_WORDS.search(tr_lower(rest)))
+
+
+SEEN_RE = re.compile(r"(?<!\d)(\d{1,2})[./](\d{1,2})\s*,?\s*(\d{1,2})[:.](\d{2})(?!\d)")
+
+
+def seen_times(seg: str, posted: date) -> list[str]:
+    """Özet raporlardaki 'DD.MM, HH:MM' son tespit zamanlarını geçmiş tarih olarak çözer."""
+    out = []
+    for m in SEEN_RE.finditer(seg):
+        d, mo, h, mi = (int(x) for x in m.groups())
+        try:
+            t = datetime(posted.year, mo, d, h, mi)
+            if t.date() > posted:
+                t = t.replace(year=posted.year - 1)
+        except ValueError:
+            continue
+        out.append(t.isoformat(timespec="minutes"))
+    return out
 
 
 def extract_events(text: str, posted: date) -> list[dict]:
@@ -78,11 +96,18 @@ def extract_events(text: str, posted: date) -> list[dict]:
         p = parse(seg_text, posted)
         if NEGATIVE_WORDS.search(tr_lower(seg_text)) and not re.search(r"açıldı|acildi|açık|acik", tr_lower(seg_text)):
             continue
+        if recap:
+            # "Son tespit" raporu: her zaman damgası, o ülkenin o şehirde açık görüldüğü ayrı bir andır.
+            for ts in seen_times(seg_text, posted):
+                for city in (cities or [None]):
+                    events.append({"country": country, "cities": [city] if city else [],
+                                   "visa_type": None, "dates": [], "kind": "seen", "detected_at": ts})
+            continue
         events.append({
             "country": country,
             "cities": cities or [],
             "visa_type": p.visa_type or whole.visa_type,
             "dates": extract_dates(seg_text, posted),
-            "kind": "recap" if recap else ("waitlist" if WAITLIST_RE.search(seg_text) else "open"),
+            "kind": "waitlist" if WAITLIST_RE.search(seg_text) else "open",
         })
     return events

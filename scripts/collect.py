@@ -116,11 +116,18 @@ def to_events(channel: str, msgs: list[dict]) -> list[dict]:
     for m in msgs:
         posted = datetime.fromisoformat(m["posted_at"]).astimezone(IST)
         for i, e in enumerate(extract_events(m["text"], posted.date())):
+            ts = e.pop("detected_at", None)
+            if ts:
+                # Özet raporundaki tespit anı: aynı ülke/şehir/zaman birden çok raporda tekrar eder, tek kayıt olsun
+                when = datetime.fromisoformat(ts).replace(tzinfo=IST)
+                eid = f"seen/{e['country']}/{'-'.join(e['cities']) or 'x'}/{ts}"
+            else:
+                when, eid = posted, f"{channel}/{m['id']}#{i}"
             out.append({
-                "id": f"{channel}/{m['id']}#{i}",
+                "id": eid,
                 "channel": channel,
                 "link": f"https://t.me/{channel}/{m['id']}",
-                "posted_at": posted.isoformat(),
+                "posted_at": when.isoformat(),
                 **e,
             })
     return out
@@ -137,7 +144,7 @@ def summarize(events: list[dict], today: date | None = None) -> dict:
     countries = []
     for slug, evs in by_country.items():
         evs.sort(key=lambda e: e["posted_at"])
-        live = [e for e in evs if e["kind"] != "recap"]
+        live = evs
         days = sorted({e["posted_at"][:10] for e in live})
         dd = [date.fromisoformat(d) for d in days]
         gaps = [(b - a).days for a, b in zip(dd, dd[1:])]
@@ -195,8 +202,8 @@ def notify(client: httpx.Client, events: list[dict]):
     if not (token and chat):
         return
     for e in events:
-        if e["kind"] == "recap":
-            continue
+        if e["kind"] == "seen":
+            continue  # özet raporundan gelen geçmiş tespitler bildirim olarak gönderilmez
         head = "🟡 Bekleme listesi açıldı" if e["kind"] == "waitlist" else "🟢 Randevu açıldı"
         city = " • " + ", ".join(e["cities"]) if e["cities"] else ""
         text = (f"{head}: {country_name(e['country'])}{city}\n📅 {fmt_dates(e['dates'])}\n"
@@ -222,7 +229,11 @@ def main():
                 continue
             if msgs:
                 state[ch] = max(m["id"] for m in msgs)
-            new_ev = [e for e in to_events(ch, msgs) if e["id"] not in known]
+            new_ev = []
+            for e in to_events(ch, msgs):
+                if e["id"] not in known:
+                    known.add(e["id"])
+                    new_ev.append(e)
             events.extend(new_ev)
             if last_id is not None:  # geçmiş taramasında bildirim atma
                 fresh.extend(new_ev)
