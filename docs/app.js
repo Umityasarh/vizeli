@@ -72,7 +72,7 @@ function renderCalendar(evs){
     const pad=(first.getUTCDay()+6)%7;
     let cells=["Pt","Sa","Ça","Pe","Cu","Ct","Pz"].map(d=>`<span class="h">${d}</span>`).join("")+"<span class='e'></span>".repeat(pad);
     for(let d=1;d<=n;d++){const iso=`${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
-      const tip=[iso,mark[iso]?KIND[mark[iso]]+" (tespit günü)":"",appt[iso]?"Açılan randevu tarihi":""].filter(Boolean).join(" · ");
+      const tip=[iso,mark[iso]?KIND[mark[iso]]:"",appt[iso]?"Randevu günü":""].filter(Boolean).join(" · ");
       cells+=`<span class="${mark[iso]||""} ${appt[iso]?"appt":""} ${iso===t?"today":""}" title="${tip}">${d}</span>`}
     html+=`<div class="month"><h4>${MON[m-1]} ${y}</h4><div class="days">${cells}</div></div>`;
   }

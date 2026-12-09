@@ -32,7 +32,7 @@ tr.clk{cursor:pointer}tr.clk:hover{background:#f5f8ff}
 .days span.e{background:none}
 .days span.open{background:var(--open);color:#fff}.days span.waitlist{background:var(--wait);color:#fff}.days span.seen{background:var(--seen);color:#1d2430}
 .days span.today{outline:2px solid var(--ink)}
-.legend{display:flex;gap:14px;margin-top:10px;color:var(--muted)}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;color:var(--muted)}.legend b{color:var(--ink);font-weight:600}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
 .c-open{background:var(--open)}.c-waitlist{background:var(--wait)}.c-seen{background:var(--seen)}
 .bars{display:flex;flex-direction:column;gap:5px}.bars div{display:grid;grid-template-columns:80px 1fr 28px;gap:8px;align-items:center;font-size:13px}
 .bars i{display:block;height:10px;border-radius:5px;background:var(--brand)}
