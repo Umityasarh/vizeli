@@ -40,3 +40,6 @@ tr.clk{cursor:pointer}tr.clk:hover{background:#f5f8ff}
 .hours i{display:block;width:100%;background:var(--brand);border-radius:3px 3px 0 0;min-height:1px}
 .events{list-style:none;margin:0;padding:0}.events li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 .foot{padding:20px 16px 40px}
+.days span.appt{box-shadow:inset 0 0 0 2px var(--brand);color:var(--brand);font-weight:700}
+.days span.appt.open,.days span.appt.waitlist{box-shadow:inset 0 0 0 2px var(--brand);color:#fff}
+.c-appt{background:#fff;box-shadow:inset 0 0 0 2px var(--brand)}

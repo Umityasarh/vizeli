@@ -1,7 +1,7 @@
 """Herkese açık Telegram kanal önizlemelerini (t.me/s/<kanal>) okur, olayları çıkarır,
 docs/data altına yazar ve yeni olaylar için (isteğe bağlı) Telegram bildirimi gönderir.
 
-Ham mesaj metni saklanmaz/yayınlanmaz; yalnızca ülke, şehir, tarih ve mesaj linki tutulur.
+Ham mesaj metni ve kaynak linki saklanmaz/yayınlanmaz; yalnızca ülke, şehir, tarih ve zaman tutulur.
 Kullanım: python -m scripts.collect   (depo kökünden)
 """
 import json
@@ -125,8 +125,6 @@ def to_events(channel: str, msgs: list[dict]) -> list[dict]:
                 when, eid = posted, f"{channel}/{m['id']}#{i}"
             out.append({
                 "id": eid,
-                "channel": channel,
-                "link": f"https://t.me/{channel}/{m['id']}",
                 "posted_at": when.isoformat(),
                 **e,
             })
@@ -166,7 +164,6 @@ def summarize(events: list[dict], today: date | None = None) -> dict:
             "last_kind": last["kind"],
             "last_dates": last["dates"],
             "last_cities": last["cities"],
-            "last_link": last["link"],
             "open_days": days,
             "open_count": len(days),
             "last_30_days": sum(1 for d in dd if (today - d).days <= 30),
@@ -217,6 +214,9 @@ def notify(client: httpx.Client, events: list[dict]):
 def main():
     state = load("state.json", {})
     events = load("events.json", [])
+    for e in events:  # eski kayıtlardan kaynak bilgisini temizle
+        e.pop("link", None)
+        e.pop("channel", None)
     known = {e["id"] for e in events}
     fresh: list[dict] = []
     with httpx.Client(timeout=30, headers={"User-Agent": UA, "Accept-Language": "tr"}, follow_redirects=True) as c:

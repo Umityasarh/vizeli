@@ -27,7 +27,7 @@ def test_to_events_and_summary():
     ev = collect.to_events("schengenradar", collect.parse_page(HTML))
     by = {e["country"]: e for e in ev}
     assert by["almanya"]["dates"] == ["2027-01-15", "2027-01-16"]
-    assert by["almanya"]["link"] == "https://t.me/schengenradar/359"
+    assert "link" not in by["almanya"]
     assert by["cekya"]["kind"] == "waitlist"
     assert "text" not in by["cekya"]  # ham metin saklanmaz
     s = collect.summarize(ev, today=date(2026, 12, 9))
@@ -35,7 +35,7 @@ def test_to_events_and_summary():
 
 
 def test_gaps_and_estimate():
-    ev = [{"country": "cekya", "kind": "open", "dates": [], "cities": [], "link": "x",
+    ev = [{"country": "cekya", "kind": "open", "dates": [], "cities": [],
            "posted_at": f"2026-11-{d:02d}T10:00:00+03:00"} for d in (1, 8, 15, 22)]
     c = collect.summarize(ev, today=date(2026, 11, 25))["countries"][0]
     assert c["median_gap_days"] == 7 and c["next_estimate"] == "2026-11-29"

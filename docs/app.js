@@ -43,7 +43,7 @@ function route(){
   $("#detail").hidden=!c; if(!c)return;
   $("#dTitle").textContent=`${c.name} (${c.operator})`;
   $("#sLast").textContent=daysAgo(c.last_posted_at);
-  $("#sLastSub").innerHTML=`${fmtWhen(c.last_posted_at)} · <a href="${esc(c.last_link)}" target="_blank" rel="noopener nofollow">kaynak</a>`;
+  $("#sLastSub").textContent=fmtWhen(c.last_posted_at);
   $("#sGap").textContent=gapTxt(c);
   $("#sGapSub").textContent=c.mean_gap_days?`Ortalama ${c.mean_gap_days} gün · son 30 günde ${c.last_30_days} kez`:"Tahmin için en az 3 açılış günü gerekiyor";
   $("#sNext").textContent=c.next_estimate?fmtD(c.next_estimate):"—";
@@ -55,22 +55,25 @@ function route(){
   $("#wdBars").innerHTML=c.by_weekday.map((n,i)=>`<div><span>${DAYS[i]}</span><i style="width:${n/mx*100}%"></i><span>${n}</span></div>`).join("");
   const mh=Math.max(1,...c.by_hour);
   $("#hrBars").innerHTML=c.by_hour.map((n,h)=>`<div title="${h}:00 · ${n}"><i style="height:${n/mh*100}%"></i>${h%3===0?h:""}</div>`).join("");
-  $("#events").innerHTML=evs.slice().reverse().slice(0,30).map(e=>`<li><span class="pill p-${e.kind}">${KIND[e.kind]}</span> ${fmtWhen(e.posted_at)}${e.cities.length?" · "+esc(e.cities.join(", ")):""} · ${fmtDates(e.dates)} · <a href="${esc(e.link)}" target="_blank" rel="noopener nofollow">kaynak</a></li>`).join("");
+  $("#events").innerHTML=evs.slice().reverse().slice(0,30).map(e=>`<li><span class="pill p-${e.kind}">${KIND[e.kind]}</span> ${fmtWhen(e.posted_at)}${e.cities.length?" · "+esc(e.cities.join(", ")):""} · ${fmtDates(e.dates)}</li>`).join("");
   $("#detail").scrollIntoView({behavior:"smooth"});
 }
 
 function renderCalendar(evs){
   const rank={seen:1,waitlist:2,open:3}, mark={};
   evs.forEach(e=>{const d=e.posted_at.slice(0,10);if(!mark[d]||rank[e.kind]>rank[mark[d]])mark[d]=e.kind});
+  const appt={};
+  evs.forEach(e=>(e.dates||[]).forEach(d=>{if(d.length===10)appt[d]=true}));
   const t=todayIso(); const [ty,tm]=t.split("-").map(Number);
   let html="";
-  for(let k=5;k>=0;k--){
-    let y=ty,m=tm-k; while(m<1){m+=12;y--}
+  for(let k=4;k>=-2;k--){
+    let y=ty,m=tm-k; while(m<1){m+=12;y--} while(m>12){m-=12;y++}
     const first=new Date(Date.UTC(y,m-1,1)), n=new Date(Date.UTC(y,m,0)).getUTCDate();
     const pad=(first.getUTCDay()+6)%7;
     let cells=["Pt","Sa","Ça","Pe","Cu","Ct","Pz"].map(d=>`<span class="h">${d}</span>`).join("")+"<span class='e'></span>".repeat(pad);
     for(let d=1;d<=n;d++){const iso=`${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
-      cells+=`<span class="${mark[iso]||""} ${iso===t?"today":""}" title="${iso}${mark[iso]?" · "+KIND[mark[iso]]:""}">${d}</span>`}
+      const tip=[iso,mark[iso]?KIND[mark[iso]]+" (tespit günü)":"",appt[iso]?"Açılan randevu tarihi":""].filter(Boolean).join(" · ");
+      cells+=`<span class="${mark[iso]||""} ${appt[iso]?"appt":""} ${iso===t?"today":""}" title="${tip}">${d}</span>`}
     html+=`<div class="month"><h4>${MON[m-1]} ${y}</h4><div class="days">${cells}</div></div>`;
   }
   $("#calendar").innerHTML=html;
