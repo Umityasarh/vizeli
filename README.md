@@ -22,6 +22,13 @@ Kaydettiğin an toplayıcı yeniden başlar; zaten çalışıyorsa en geç 10 da
 3. Settings → Actions → General → Workflow permissions: *Read and write*.
 4. Actions sekmesinden "Kanalları oku ve sayfayı güncelle" iş akışını bir kez elle çalıştır.
 
+### Telefona bildirim (ntfy, ücretsiz, en kolay yol)
+1. Telefona **ntfy** uygulamasını kur (App Store / Google Play, üyelik gerekmez).
+2. Uygulamada **+** → tahmin edilmesi zor bir konu adı yaz (ör. rastgele harf ve rakamlardan oluşan uzun bir ad) → abone ol. Bu ad bir şifre gibidir, kimseyle paylaşma.
+3. GitHub'da Settings → Secrets and variables → Actions → *New repository secret*: ad `NTFY_TOPIC`, değer aynı konu adı.
+4. Actions → "Telefona deneme bildirimi gönder" → *Run workflow*. Telefona deneme bildirimi gelirse kurulum tamamdır.
+Yeni açılışta bildirimde ülke, durum (randevu / bekleme listesi), kanal duyuru saati ve Vizeli'nin tespit saati yer alır.
+
 ### Telegram bildirimi (isteğe bağlı, ücretsiz)
 1. @BotFather → `/newbot` → token al.
 2. Bir kanal aç (ör. @vizeli_bildirim), botu yönetici yap.

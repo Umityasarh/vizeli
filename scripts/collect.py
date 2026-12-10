@@ -193,22 +193,74 @@ def fmt_dates(ds: list[str]) -> str:
     return ", ".join(out) + (f" (+{len(ds) - 10})" if len(ds) > 10 else "") if out else "tarih belirtilmedi"
 
 
+KIND_TR = {"open": "Randevu açıldı", "waitlist": "Bekleme listesi açıldı"}
+
+
+def fmt_time(iso: str) -> str:
+    t = datetime.fromisoformat(iso).astimezone(IST)
+    return f"{t.day} {TR_MONTHS[t.month]} {t:%H:%M}"
+
+
+def ntfy_payload(e: dict, topic: str, site: str = "", now: datetime | None = None) -> dict:
+    """Telefona (ntfy uygulaması) gidecek bildirim: ülke, durum, duyuru ve tespit zamanı."""
+    now = now or datetime.now(IST)
+    city = " • " + ", ".join(e["cities"]) if e["cities"] else ""
+    msg = (f"Durum: {KIND_TR.get(e['kind'], e['kind'])}\n"
+           f"Ülke: {country_name(e['country'])}{city}\n"
+           f"Tarihler: {fmt_dates(e['dates'])}\n"
+           f"Kanal duyurusu: {fmt_time(e['posted_at'])}\n"
+           f"Vizeli tespiti: {fmt_time(now.isoformat())}\n"
+           f"Kaynak: Herkese açık Telegram duyuruları. Randevuyu yalnızca resmî siteden alın.")
+    p = {"topic": topic, "title": f"{country_name(e['country'])}: {KIND_TR.get(e['kind'], e['kind'])}",
+         "message": msg, "tags": ["green_circle" if e["kind"] == "open" else "yellow_circle"],
+         "priority": 4}
+    if site:
+        p["click"] = f"{site}#{e['country']}"
+    return p
+
+
+def send_ntfy(client: httpx.Client, payload: dict):
+    server = os.getenv("NTFY_SERVER", "https://ntfy.sh").rstrip("/")
+    try:
+        client.post(server + "/", json=payload).raise_for_status()
+    except httpx.HTTPError as ex:
+        print(f"ntfy bildirimi gönderilemedi ({type(ex).__name__})")
+
+
 def notify(client: httpx.Client, events: list[dict]):
     token, chat = os.getenv("TELEGRAM_BOT_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
+    topic = os.getenv("NTFY_TOPIC")
     site = os.getenv("SITE_URL", "")
-    if not (token and chat):
+    if not ((token and chat) or topic):
         return
     for e in events:
         if e["kind"] == "seen":
             continue  # özet raporundan gelen geçmiş tespitler bildirim olarak gönderilmez
-        head = "🟡 Bekleme listesi açıldı" if e["kind"] == "waitlist" else "🟢 Randevu açıldı"
-        city = " • " + ", ".join(e["cities"]) if e["cities"] else ""
-        text = (f"{head}: {country_name(e['country'])}{city}\n📅 {fmt_dates(e['dates'])}\n"
-                f"🏢 {country_operator(e['country'])}\n#{e['country']}\n"
-                f"Randevuyu yalnızca resmi siteden alın.\n{site}#{e['country']}")
-        client.post(f"https://api.telegram.org/bot{token}/sendMessage",
-                    json={"chat_id": chat, "text": text, "disable_web_page_preview": True})
+        if topic:
+            send_ntfy(client, ntfy_payload(e, topic, site))
+        if token and chat:
+            head = "🟡 Bekleme listesi açıldı" if e["kind"] == "waitlist" else "🟢 Randevu açıldı"
+            city = " • " + ", ".join(e["cities"]) if e["cities"] else ""
+            text = (f"{head}: {country_name(e['country'])}{city}\n📅 {fmt_dates(e['dates'])}\n"
+                    f"🏢 {country_operator(e['country'])}\n#{e['country']}\n"
+                    f"Randevuyu yalnızca resmi siteden alın.\n{site}#{e['country']}")
+            client.post(f"https://api.telegram.org/bot{token}/sendMessage",
+                        json={"chat_id": chat, "text": text, "disable_web_page_preview": True})
         time.sleep(1)
+
+
+def test_notify():
+    """Kurulumu doğrulamak için telefona tek bir deneme bildirimi gönderir."""
+    topic = os.getenv("NTFY_TOPIC")
+    if not topic:
+        sys.exit("NTFY_TOPIC gizli bilgisi tanımlı değil (Settings → Secrets and variables → Actions).")
+    now = datetime.now(IST)
+    p = {"topic": topic, "title": "Vizeli deneme bildirimi", "priority": 3, "tags": ["sunny"],
+         "message": f"Kurulum çalışıyor. Gönderim: {fmt_time(now.isoformat())}. "
+                    "Gerçek açılışlarda ülke, durum ve tespit zamanı burada görünecek."}
+    with httpx.Client(timeout=30) as c:
+        c.post(os.getenv("NTFY_SERVER", "https://ntfy.sh").rstrip("/") + "/", json=p).raise_for_status()
+    print("Deneme bildirimi gönderildi.")
 
 
 def main():
@@ -246,4 +298,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    test_notify() if "--test-notify" in sys.argv else main()

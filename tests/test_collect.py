@@ -55,3 +55,35 @@ def test_channels_file(tmp_path, monkeypatch):
     (tmp_path / "channels.txt").write_text("schengenradar\nhttps://t.me/Baska_Kanal\n# yorum\n@ucuncu\n")
     monkeypatch.setattr(collect, "ROOT", tmp_path)
     assert collect.channels() == ["schengenradar", "baska_kanal", "ucuncu"]
+
+
+def test_ntfy_payload():
+    from datetime import datetime
+    e = {"country": "cekya", "kind": "waitlist", "cities": ["İzmir"], "dates": [],
+         "posted_at": "2026-12-09T05:04:00+00:00"}
+    p = collect.ntfy_payload(e, "konu", "https://site/", now=datetime(2026, 12, 9, 8, 14, tzinfo=collect.IST))
+    assert p["topic"] == "konu" and p["click"] == "https://site/#cekya"
+    assert "Bekleme listesi açıldı" in p["title"]
+    assert "Kanal duyurusu: 9 Aralık 08:04" in p["message"]
+    assert "Vizeli tespiti: 9 Aralık 08:14" in p["message"]
+
+
+def test_notify_skips_seen_and_sends_ntfy(monkeypatch):
+    sent = []
+
+    class C:
+        def post(self, url, json):
+            sent.append(json)
+
+            class R:
+                def raise_for_status(self):
+                    pass
+            return R()
+
+    monkeypatch.setenv("NTFY_TOPIC", "konu")
+    monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
+    monkeypatch.setattr(collect.time, "sleep", lambda s: None)
+    base = {"cities": [], "dates": [], "posted_at": "2026-12-09T05:04:00+00:00"}
+    collect.notify(C(), [{**base, "country": "cekya", "kind": "seen"},
+                         {**base, "country": "almanya", "kind": "open"}])
+    assert len(sent) == 1 and "Randevu açıldı" in sent[0]["title"]
