@@ -14,7 +14,7 @@ Tamamen ücretsizdir: veri toplama **GitHub Actions**, site **GitHub Pages** üz
 
 ## Yeni kanal eklemek
 `channels.txt` dosyasını GitHub'da açıp ✏️ ile düzenle, her satıra bir kanal yaz (`https://t.me/kanaladi` de olur) ve kaydet.
-Kaydettiğin an toplayıcı çalışır ve kanalın geçmişini de tarar.
+Kaydettiğin an toplayıcı yeniden başlar; zaten çalışıyorsa en geç 10 dakika içinde yeni kanalı da okur ve geçmişini tarar.
 
 ## Kurulum
 1. Bu depoyu GitHub'da **herkese açık** (public) olarak oluştur. (Ücretsiz Actions dakikası ve ücretsiz Pages için gerekli.)
@@ -32,9 +32,9 @@ Kaydettiğin an toplayıcı çalışır ve kanalın geçmişini de tarar.
 4. `docs/config.json` içinde `telegram_channel` alanına kanal adını yaz (sitede "Telegram'dan bildirim al" düğmesi çıkar).
 
 ## Sınırlar
-- GitHub zamanlanmış işleri yoğunlukta birkaç dakika geciktirebilir; bildirimler anlık değildir (~10-15 dk).
+- Toplayıcı kendi kendini sürdürür: her çalışma yaklaşık 5,5 saat boyunca 10 dakikada bir toplar ve bitince bir sonrakini başlatır. Zincir koparsa iki saatte bir çalışan zamanlanmış tetik yeniden başlatır. Bildirimler anlık değildir (~10-15 dk).
 - Herkese açık depoda zamanlanmış işler 60 gün hiç commit olmazsa durur; veri commit'leri bunu engeller.
-- Tahmin, geçmiş açılış günleri arasındaki ortanca aralığa dayanır; garanti değildir.
+- Tahmin, geçmiş açılış günleri arasındaki ortalama aralığa dayanır; garanti değildir.
 
 ## Yerelde
 ```bash
