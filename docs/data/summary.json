@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T12:31:41+00:00",
+ "generated_at": "2026-12-11T12:41:44+00:00",
  "countries": [
   {
    "slug": "cekya",
@@ -20,9 +20,8 @@
    ],
    "open_count": 4,
    "last_30_days": 3,
-   "median_gap_days": 2,
    "mean_gap_days": 41,
-   "next_estimate": "2026-12-11",
+   "next_estimate": "2027-01-17",
    "by_weekday": [
     1,
     0,
@@ -78,7 +77,6 @@
    ],
    "open_count": 3,
    "last_30_days": 3,
-   "median_gap_days": 1.5,
    "mean_gap_days": 1.5,
    "next_estimate": "2026-12-11",
    "by_weekday": [
@@ -136,7 +134,6 @@
    ],
    "open_count": 3,
    "last_30_days": 3,
-   "median_gap_days": 6.0,
    "mean_gap_days": 6,
    "next_estimate": "2026-12-11",
    "by_weekday": [
@@ -216,9 +213,8 @@
    ],
    "open_count": 25,
    "last_30_days": 2,
-   "median_gap_days": 8.0,
    "mean_gap_days": 12.4,
-   "next_estimate": "2026-12-13",
+   "next_estimate": "2026-12-17",
    "by_weekday": [
     9,
     5,
@@ -281,9 +277,8 @@
    ],
    "open_count": 10,
    "last_30_days": 3,
-   "median_gap_days": 4,
    "mean_gap_days": 26.2,
-   "next_estimate": "2026-12-13",
+   "next_estimate": "2026-12-31",
    "by_weekday": [
     3,
     0,
@@ -341,9 +336,8 @@
    ],
    "open_count": 5,
    "last_30_days": 3,
-   "median_gap_days": 2.0,
    "mean_gap_days": 71,
-   "next_estimate": "2026-12-11",
+   "next_estimate": "2027-02-14",
    "by_weekday": [
     0,
     1,
@@ -401,9 +395,8 @@
    ],
    "open_count": 5,
    "last_30_days": 4,
-   "median_gap_days": 8.5,
    "mean_gap_days": 17,
-   "next_estimate": "2026-12-13",
+   "next_estimate": "2026-12-22",
    "by_weekday": [
     2,
     1,
@@ -460,9 +453,8 @@
    ],
    "open_count": 4,
    "last_30_days": 3,
-   "median_gap_days": 1,
    "mean_gap_days": 100.3,
-   "next_estimate": "2026-12-11",
+   "next_estimate": "2027-03-15",
    "by_weekday": [
     0,
     0,
@@ -519,9 +511,8 @@
    ],
    "open_count": 4,
    "last_30_days": 4,
-   "median_gap_days": 3,
    "mean_gap_days": 3.7,
-   "next_estimate": "2026-12-13",
+   "next_estimate": "2026-12-12",
    "by_weekday": [
     2,
     1,
@@ -577,7 +568,6 @@
    ],
    "open_count": 3,
    "last_30_days": 2,
-   "median_gap_days": 115.5,
    "mean_gap_days": 115.5,
    "next_estimate": "2027-03-29",
    "by_weekday": [
@@ -634,7 +624,6 @@
    ],
    "open_count": 2,
    "last_30_days": 2,
-   "median_gap_days": 2,
    "mean_gap_days": 2,
    "next_estimate": null,
    "by_weekday": [
@@ -690,7 +679,6 @@
    ],
    "open_count": 1,
    "last_30_days": 1,
-   "median_gap_days": null,
    "mean_gap_days": null,
    "next_estimate": null,
    "by_weekday": [
@@ -765,9 +753,8 @@
    ],
    "open_count": 13,
    "last_30_days": 4,
-   "median_gap_days": 10.0,
    "mean_gap_days": 24.5,
-   "next_estimate": "2026-12-13",
+   "next_estimate": "2026-12-27",
    "by_weekday": [
     1,
     7,
@@ -823,7 +810,6 @@
    ],
    "open_count": 3,
    "last_30_days": 3,
-   "median_gap_days": 1.5,
    "mean_gap_days": 1.5,
    "next_estimate": "2026-12-11",
    "by_weekday": [
@@ -895,9 +881,8 @@
    ],
    "open_count": 17,
    "last_30_days": 3,
-   "median_gap_days": 12.0,
    "mean_gap_days": 16.4,
-   "next_estimate": "2026-12-13",
+   "next_estimate": "2026-12-17",
    "by_weekday": [
     5,
     6,
@@ -966,9 +951,8 @@
    ],
    "open_count": 14,
    "last_30_days": 1,
-   "median_gap_days": 6,
    "mean_gap_days": 20.8,
-   "next_estimate": "2026-12-13",
+   "next_estimate": "2026-12-22",
    "by_weekday": [
     2,
     3,
@@ -1034,9 +1018,8 @@
    ],
    "open_count": 10,
    "last_30_days": 2,
-   "median_gap_days": 18,
    "mean_gap_days": 32.4,
-   "next_estimate": "2026-12-14",
+   "next_estimate": "2026-12-28",
    "by_weekday": [
     2,
     1,
@@ -1092,9 +1075,8 @@
    ],
    "open_count": 5,
    "last_30_days": 1,
-   "median_gap_days": 27.0,
    "mean_gap_days": 26.5,
-   "next_estimate": "2026-12-23",
+   "next_estimate": "2026-12-22",
    "by_weekday": [
     1,
     1,
@@ -1155,9 +1137,8 @@
    ],
    "open_count": 6,
    "last_30_days": 1,
-   "median_gap_days": 28,
    "mean_gap_days": 44.4,
-   "next_estimate": "2026-12-23",
+   "next_estimate": "2027-01-08",
    "by_weekday": [
     1,
     1,
@@ -1211,7 +1192,6 @@
    ],
    "open_count": 1,
    "last_30_days": 1,
-   "median_gap_days": null,
    "mean_gap_days": null,
    "next_estimate": null,
    "by_weekday": [
@@ -1267,7 +1247,6 @@
    ],
    "open_count": 1,
    "last_30_days": 1,
-   "median_gap_days": null,
    "mean_gap_days": null,
    "next_estimate": null,
    "by_weekday": [
@@ -1323,7 +1302,6 @@
    ],
    "open_count": 1,
    "last_30_days": 0,
-   "median_gap_days": null,
    "mean_gap_days": null,
    "next_estimate": null,
    "by_weekday": [
@@ -1385,9 +1363,8 @@
    ],
    "open_count": 7,
    "last_30_days": 0,
-   "median_gap_days": 14.5,
    "mean_gap_days": 39.2,
-   "next_estimate": "2026-12-23",
+   "next_estimate": "2026-12-17",
    "by_weekday": [
     0,
     1,
@@ -1443,7 +1420,6 @@
    ],
    "open_count": 1,
    "last_30_days": 0,
-   "median_gap_days": null,
    "mean_gap_days": null,
    "next_estimate": null,
    "by_weekday": [
@@ -1500,7 +1476,6 @@
    ],
    "open_count": 2,
    "last_30_days": 0,
-   "median_gap_days": 8,
    "mean_gap_days": 8,
    "next_estimate": null,
    "by_weekday": [
