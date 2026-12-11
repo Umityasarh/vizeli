@@ -457,7 +457,13 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
   function to(n){ if(rm){i=n;draw();return;} b.classList.add('out'); setTimeout(function(){i=n;draw();b.classList.remove('out');},300); }
   function start(){ if(rm) return; stop(); t=setInterval(function(){to((i+1)%S.length);},4500); }
   function stop(){ if(t){clearInterval(t);t=null;} }
-  b.addEventListener('click',function(){ var s=S[i]; location.hash='#'+s[5]; setTimeout(function(){ var el=document.getElementById(s[6]||('p-'+s[5])); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },80); });
+  var tx=0, ty=0, kay=false, bx=document.getElementById('bnr');
+  bx.style.touchAction='pan-y';
+  bx.addEventListener('touchstart',function(e){ var p=e.touches[0]; tx=p.clientX; ty=p.clientY; kay=false; stop(); },{passive:true});
+  bx.addEventListener('touchend',function(e){ var p=e.changedTouches[0], dx=p.clientX-tx, dy=p.clientY-ty;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){ kay=true; to(dx<0?(i+1)%S.length:(i-1+S.length)%S.length); }
+    start(); },{passive:true});
+  b.addEventListener('click',function(e){ if(kay){ kay=false; e.preventDefault(); return; } var s=S[i]; location.hash='#'+s[5]; setTimeout(function(){ var el=document.getElementById(s[6]||('p-'+s[5])); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },80); });
   d.addEventListener('click',function(e){var k=e.target.getAttribute('data-k'); if(k!==null){to(+k);start();}});
   ['mouseenter','focusin'].forEach(function(ev){document.getElementById('bnr').addEventListener(ev,stop);});
   ['mouseleave','focusout'].forEach(function(ev){document.getElementById('bnr').addEventListener(ev,start);});
