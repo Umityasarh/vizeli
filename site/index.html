@@ -785,6 +785,7 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
       <div class="seg" role="radiogroup" aria-label="Konaklama türü" id="tmT"><label><input type="radio" name="tmt" value="o" checked><span>Otel</span></label><label><input type="radio" name="tmt" value="h"><span>Hostel</span></label><label><input type="radio" name="tmt" value="e"><span>Kiralık ev</span></label></div>
       <div class="seg" role="radiogroup" aria-label="Şehir merkezine uzaklık" id="tmM" style="margin-top:8px"><label><input type="radio" name="tmm" value="a" checked><span>Merkeze 1 km'den yakın</span></label><label><input type="radio" name="tmm" value="b"><span>1–2 km</span></label><label><input type="radio" name="tmm" value="c"><span>2 km'den uzak</span></label></div>
       <div class="out" id="tmKon" aria-live="polite" style="margin-top:10px"></div>
+      <p style="margin:10px 0 0"><a id="tmBk" class="btn" href="https://www.booking.com/" target="_blank" rel="sponsored noopener" style="display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;background:var(--brand);color:var(--surface);font-weight:700;text-decoration:none">Booking.com'da konaklama ara ↗</a><br><small class="note" id="tmBkN">Seçtiğin şehir, tarihler, kişi sayısı ve konaklama türüyle açılır. Fiyatlar Booking.com'dan gelir.</small></p>
       <div class="fld" style="margin-top:10px"><label for="tmN">Gecelik fiyat, tüm grup için (TL)</label><input type="number" id="tmN" min="0" step="1" placeholder="Ortalama varsa kişi sayısına göre dolar"></div>
       <button type="button" class="mini p" id="tmGo" style="width:100%;margin-top:12px">Hesapla</button>
       <div class="out" id="tmOut" aria-live="polite" hidden></div>
@@ -2336,5 +2337,18 @@ function senk(){ var L=document.querySelectorAll('input[type=date]'); for(var i=
 function ciftle(){ CIFT.forEach(function(c){ var a=document.getElementById(c[0]), b=document.getElementById(c[1]); if(a&&b&&!a._vzCift){ var o={a:a,b:b}; a._vzCift=o; b._vzCift=o; } }); }
 function bas(){ ciftle(); senk(); }
 bas(); document.addEventListener('DOMContentLoaded',bas); window.addEventListener('load',bas); setInterval(senk,500);
+})();</script>
+<script>(function(){
+/* Booking.com arama bağlantısı. Ortaklık numarası (aid) onaylanınca AID'e yazılır. */
+var AID='';
+var TUR={o:'204',h:'203',e:'220'}, UZ={a:'1000',b:'3000'};
+function $(i){return document.getElementById(i);}
+function sec(n){var r=document.querySelector('input[name="'+n+'"]:checked');return r?r.value:'';}
+function guncelle(){ var a=$('tmBk'); if(!a) return; var c=$('tmC'), o=c&&c.options[c.selectedIndex], sehir=o?o.textContent.split(' (')[0].trim():'', ulke=($('tmU')||{}).value||'';
+  var f=['review_score=70'], t=TUR[sec('tmt')], m=UZ[sec('tmm')]; if(t) f.push('ht_id='+t); if(m) f.push('distance='+m);
+  var q={ss:(sehir?sehir+', ':'')+ulke, checkin:($('tmG')||{}).value||'', checkout:($('tmD')||{}).value||'', group_adults:Math.max(1,parseInt(($('tmK')||{}).value,10)||1), no_rooms:1, group_children:0, lang:'tr', nflt:f.join(';')};
+  if(AID) q.aid=AID;
+  a.href='https://www.booking.com/searchresults.tr.html?'+Object.keys(q).filter(function(k){return q[k]!=='';}).map(function(k){return k+'='+encodeURIComponent(q[k]);}).join('&'); }
+document.addEventListener('change',guncelle,true); document.addEventListener('input',guncelle,true); window.addEventListener('load',guncelle); setInterval(guncelle,1500); guncelle();
 })();</script>
 </body></html>
