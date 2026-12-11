@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T20:54:31+00:00",
+ "generated_at": "2026-12-11T21:04:34+00:00",
  "countries": [
   {
    "slug": "cekya",
@@ -78,7 +78,7 @@
    "open_count": 3,
    "last_30_days": 3,
    "mean_gap_days": 1.5,
-   "next_estimate": "2026-12-11",
+   "next_estimate": "2026-12-13",
    "by_weekday": [
     0,
     0,
@@ -135,7 +135,7 @@
    "open_count": 3,
    "last_30_days": 3,
    "mean_gap_days": 6,
-   "next_estimate": "2026-12-11",
+   "next_estimate": "2026-12-17",
    "by_weekday": [
     1,
     0,
@@ -811,7 +811,7 @@
    "open_count": 3,
    "last_30_days": 3,
    "mean_gap_days": 1.5,
-   "next_estimate": "2026-12-11",
+   "next_estimate": "2026-12-13",
    "by_weekday": [
     1,
     1,
