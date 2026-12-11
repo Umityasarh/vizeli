@@ -1,0 +1,37 @@
+name: Günlük kur ve bilet fiyatı
+
+# TCMB günlük kurları 15:30'da yayımlar; 16:10 (TSİ) civarında okunur.
+# Bilet fiyatları yalnızca TRAVELPAYOUTS_TOKEN sırrı tanımlıysa güncellenir.
+# Sonuçlar docs/data/kur.json ve docs/data/bilet.json dosyalarına yazılır.
+
+on:
+  schedule:
+    - cron: "10 13 * * 1-5"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  fiyat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Kur ve bilet verisini oku
+        env:
+          TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
+        run: python -m scripts.fiyat || echo "Bazı veriler okunamadı; ayrıntı yukarıda"
+      - name: Kaydet
+        run: |
+          git config user.name "vizeli-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/kur.json docs/data/bilet.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "değişiklik yok"; exit 0; fi
+          git commit -q -m "Kur ve bilet fiyatı güncellendi"
+          for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && break; sleep 10; done
