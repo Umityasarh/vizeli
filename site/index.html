@@ -80,6 +80,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
 .q.hot:hover{background:#ffd45f}
 .q:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .trust{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;position:relative}
+.trust[hidden]{display:none}
 .trust span{font-size:.76rem;color:#e4dafb;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:5px 10px}
 .trust b{color:var(--sun);font-family:var(--f-display)}
 .pick{margin-top:16px;position:relative}
@@ -482,7 +483,7 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
       <div class="pop" id="pop"></div>
       <div class="pres" id="pickRes" aria-live="polite" hidden></div>
     </form>
-    <div class="trust">
+    <div class="trust" hidden>
       <span><b id="sBut">0</b> ülke bütçe</span>
       <span><b id="sKap">0</b> rota</span>
       <span><b>Resmi</b> kaynak</span>
