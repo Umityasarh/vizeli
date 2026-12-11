@@ -559,6 +559,7 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
   function addD(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x;}
   function addM(d,n){var x=new Date(d);x.setMonth(x.getMonth()+n);return x;}
   function bt(l,t,to,pf){return '<button type="button" class="mini" data-kt="'+t+'" data-kto="'+(to||'')+'"'+(pf?' data-kpf="'+pf+'"':'')+'>'+e(l)+' →</button>';}
+  window.VZ=window.VZ||{}; VZ.PART=VZ.PART||{esim:'',transfer:''}; /* Travelpayouts ortaklık bağlantıları gelince buraya */
   function st(n,title,body,acts,src){return '<li class="kvs"><span class="kvn">'+n+'</span><div><b>'+title+'</b><div class="note" style="margin-top:2px">'+body+'</div>'+(acts?'<div class="kva">'+acts+'</div>':'')+(src?'<small class="kvsrc">'+src+'</small>':'')+'</div></li>';}
   function plan(){
     var u=$('kvU').value, tv=$('kvT').value, a=$('kvA').value, du=$('kvD').value;
@@ -587,6 +588,9 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
     var ev={w:'çalışma belgesi, izin yazısı, son 3 ay maaş bordrosu, SGK dökümü',o:'vergi levhası, ticaret sicil gazetesi, imza sirküleri',s:'öğrenci belgesi; masrafları veli karşılıyorsa veli belgeleri ve muvafakatname',r:'emekli belgesi ve maaş dökümü'}[du];
     h+=st(++n,'Evrak','Pasaport, biyometrik fotoğraf, uçuş ve konaklama rezervasyonu, banka dökümü'+(sch?', en az 30.000 € teminatlı seyahat sağlık sigortası':'')+'; durumuna göre: '+ev+(a==='v'?'; davet mektubu ve davet edenin kimlik/oturum belgesi':'')+(a==='b'?'; davet eden firmanın mektubu':'')+'.',bt('Kontrol listesi','evrak')+(sch?bt('Bütçe hesapla','butce'):'')+(sch?bt('Sigorta','sigorta'):''),'Ülkenin resmî evrak listesi esastır');
     h+=st(++n,'Dilekçe ve niyet mektubu','Bilgilerin aşağıdaki formlara aktarılır; kalanını doldurup oluştur.',(sch?bt('Dilekçeyi hazırla','basvuru','dlk','d'):'')+bt('Niyet mektubunu hazırla','basvuru','nmk','n'),'');
+    var PART=VZ.PART||{}, pl=function(u,t){ return '<a class="mini" href="'+u+'" target="_blank" rel="sponsored noopener">'+t+' ↗</a>'; };
+    var yol=(PART.esim?pl(PART.esim,'eSIM al'):'')+(PART.transfer?pl(PART.transfer,'Havalimanı transferi ayarla'):'');
+    h+=st(++n,'Vizeli oldun mu? Yolculuğa hazırlan','Hey vizeli, vizeni aldığına göre gerisini de beraber planlayalım: varınca internetin hazır olsun (eSIM), havalimanından otele transferin ayarlansın.'+(yol?'':' <b>Yakında</b> buradan ayarlayabileceksin.'),yol,yol?'Bağlantılar ortaklık bağlantısıdır; Vizeli komisyon alabilir, fiyatı etkilemez.':'');
     $('kvOut').innerHTML=(warn?'<p class="warn" style="margin-top:12px">'+warn+'</p>':'')+'<ol class="kvl">'+h+'</ol><p class="src">Plan genel kurallardan hesaplanır; son söz başvuracağın temsilciliğin resmî sayfasındadır.</p>';
   }
   $('kvGo').addEventListener('click',plan);
