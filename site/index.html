@@ -8,6 +8,26 @@
 .vzhm .vzsel{outline:2px solid var(--brand);outline-offset:1px}
 .vzlg{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:middle;margin:0 2px 0 6px}
 .chip.vzpah{border-color:#fca5a5}
+.vzr{border:2px solid var(--brand);background:linear-gradient(180deg,var(--brand-soft),var(--surface) 140px)}
+.vzr-f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.vzr-f label{display:flex;flex-direction:column;gap:4px;font-size:.82rem;font-weight:600;color:var(--muted)}
+.vzr-f select{font:500 .95rem var(--f-body);padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.vzr-i{display:flex;flex-wrap:wrap;gap:6px}
+.vzr-i label{cursor:pointer}.vzr-i input{position:absolute;opacity:0;pointer-events:none}
+.vzr-i span{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:.86rem;background:var(--surface)}
+.vzr-i input:checked+span{background:var(--brand);color:var(--surface);border-color:var(--brand)}
+.vzr-i input:focus-visible+span{outline:2px solid var(--brand);outline-offset:2px}
+.vzr-d{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface)}
+.vzr-d h3{margin:0 0 2px;font:700 1rem var(--f-display)}
+.vzr-d ol{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.vzr-d li{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:start}
+.vzr-d .sl{font:600 .7rem var(--f-mono);text-transform:uppercase;color:var(--brand);padding-top:3px}
+.vzr-d .tg{display:inline-block;font-size:.7rem;padding:1px 7px;border-radius:999px;background:var(--brand-soft);color:var(--brand);margin-left:6px;vertical-align:middle}
+.vzr-d a{color:var(--brand)}
+.vzr-p{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.vzr-p>*{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:.85rem}
+.vzr-p b{font-size:.92rem}.vzr-p .yk{opacity:.6}
+@media(max-width:640px){.vzr-f{grid-template-columns:1fr 1fr}.vzr-f label:first-child{grid-column:1/-1}.vzr-p{grid-template-columns:1fr 1fr}.vzr-d li{grid-template-columns:52px 1fr}}
 </style><style>:root{--fo0:#fff;--fo1:rgba(255,255,255,.93);--fo2:rgba(255,255,255,.64)}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--fo0:#221a3a;--fo1:rgba(34,26,58,.93);--fo2:rgba(34,26,58,.62)}}:root[data-theme="dark"]{--fo0:#221a3a;--fo1:rgba(34,26,58,.93);--fo2:rgba(34,26,58,.62)}</style></head><body>
 <title>Vizeli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -532,6 +552,20 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
     <p class="src">Pencereler resmî kurallardan hesaplanır: Schengen için seyahatten en erken 6 ay, en geç 15 gün önce (Avrupa Komisyonu); İngiltere için en erken 3 ay önce (GOV.UK). Randevunun hangi gün açılacağı resmî olarak yayınlanmaz; topluluk bildirimleri geldikçe tabloya işlenecek. İstatistik: Avrupa Komisyonu 2025 konsolosluk bazında vize istatistikleri (1.268.376 başvuru, 183.196 verilmeyen).</p>
   </section>
 
+  <section class="card vzr" id="rota" aria-labelledby="rotaH">
+    <p class="kick2">Vizeli olanlar için · yeni</p>
+    <h2 id="rotaH" class="s" style="margin:0 0 4px">Hey vizeli! Vizeni aldığına göre gerisini de beraber planlayalım</h2>
+    <p class="note" style="margin:0 0 12px">Birkaç soru seç, gün gün rotan çıksın. Yanında uçak, konaklama, eSIM ve transfer de tek yerde.</p>
+    <div class="vzr-f">
+      <label>Şehir<select id="rtS"></select></label>
+      <label>Kaç gün?<select id="rtG"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
+      <label>Tempo<select id="rtT"><option value="5">Sakin</option><option value="7" selected>Dengeli</option><option value="9">Dolu dolu</option></select></label>
+    </div>
+    <p class="note" style="margin:12px 0 6px"><b>Neleri seversin?</b> (birden çok seçebilirsin)</p>
+    <div class="vzr-i" id="rtI"></div>
+    <button type="button" class="btn" id="rtGo" style="margin-top:14px;background:var(--brand);color:var(--surface);border-radius:999px;padding:10px 18px;font-weight:700">Rotamı çıkar</button>
+    <div id="rtOut" hidden></div>
+  </section>
   <section class="card" id="kvp" aria-labelledby="kvpH">
     <p class="kick2">Kişisel vize planı · yeni</p><h2 id="kvpH" class="s" style="margin:0 0 4px">Planını 30 saniyede çıkar</h2>
     <p class="note">Nereye, ne zaman ve hangi durumda gittiğini seç; adım adım planın hazırlansın. Bilgilerin bu sayfadan çıkmaz.</p>
@@ -590,7 +624,7 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
     h+=st(++n,'Dilekçe ve niyet mektubu','Bilgilerin aşağıdaki formlara aktarılır; kalanını doldurup oluştur.',(sch?bt('Dilekçeyi hazırla','basvuru','dlk','d'):'')+bt('Niyet mektubunu hazırla','basvuru','nmk','n'),'');
     var PART=VZ.PART||{}, pl=function(u,t){ return '<a class="mini" href="'+u+'" target="_blank" rel="sponsored noopener">'+t+' ↗</a>'; };
     var yol=(PART.esim?pl(PART.esim,'eSIM al'):'')+(PART.transfer?pl(PART.transfer,'Havalimanı transferi ayarla'):'');
-    h+=st(++n,'Vizeli oldun mu? Yolculuğa hazırlan','Hey vizeli, vizeni aldığına göre gerisini de beraber planlayalım: varınca internetin hazır olsun (eSIM), havalimanından otele transferin ayarlansın.'+(yol?'':' <b>Yakında</b> buradan ayarlayabileceksin.'),yol,yol?'Bağlantılar ortaklık bağlantısıdır; Vizeli komisyon alabilir, fiyatı etkilemez.':'');
+    h+=st(++n,'Vizeli oldun mu? Yolculuğa hazırlan','Hey vizeli, vizeni aldığına göre gerisini de beraber planlayalım: gün gün rotanı çıkaralım, varınca internetin hazır olsun (eSIM), havalimanından otele transferin ayarlansın.'+(yol?'':' eSIM ve transfer <b>yakında</b>.'),bt('Rotamı çıkar','home','rota')+yol,yol?'Bağlantılar ortaklık bağlantısıdır; Vizeli komisyon alabilir, fiyatı etkilemez.':'');
     $('kvOut').innerHTML=(warn?'<p class="warn" style="margin-top:12px">'+warn+'</p>':'')+'<ol class="kvl">'+h+'</ol><p class="src">Plan genel kurallardan hesaplanır; son söz başvuracağın temsilciliğin resmî sayfasındadır.</p>';
   }
   $('kvGo').addEventListener('click',plan);
@@ -2407,4 +2441,111 @@ function guncelle(){ var a=$('tmBk'); if(!a) return; var c=$('tmC'), o=c&&c.opti
   a.href='https://www.booking.com/searchresults.tr.html?'+Object.keys(q).filter(function(k){return q[k]!=='';}).map(function(k){return k+'='+encodeURIComponent(q[k]);}).join('&'); }
 document.addEventListener('change',guncelle,true); document.addEventListener('input',guncelle,true); window.addEventListener('load',guncelle); setInterval(guncelle,1500); guncelle();
 })();</script>
+<script>
+/* ---------- Vizeli rota (vize sonrası) ---------- */
+(function(){
+  function $(i){return document.getElementById(i);}
+  var IL={tarih:'Tarih',muze:'Müze ve sanat',sokak:'Sokak ve mahalle',yemek:'Yemek ve pazar',manzara:'Manzara',alis:'Alışveriş',gece:'Akşam ve gece',doga:'Park ve doğa'};
+  var DEF=['tarih','muze','sokak','yemek'];
+  /* n: ad, z: bölge, k: ilgi, h: tahmini saat, u: resmî site, b: bilet/rezervasyon gerekebilir, m: öne çıkan, d: günübirlik, t: not */
+  var R={
+   'Roma':{ulke:'İtalya',t:'turismoroma.it',zo:['Vatikan','Trastevere','Testaccio','Antik Roma','Monti','Merkez','Borghese'],s:[
+    {n:'Kolezyum',z:'Antik Roma',k:['tarih'],h:2.5,u:'https://colosseo.it/',b:1,m:1},
+    {n:'Roma Forumu ve Palatin Tepesi',z:'Antik Roma',k:['tarih','manzara'],h:2,u:'https://colosseo.it/',b:1,m:1},
+    {n:'Capitolini Müzeleri',z:'Antik Roma',k:['muze','tarih'],h:2,u:'https://www.museicapitolini.org/',b:1},
+    {n:'Vatikan Müzeleri ve Sistina Şapeli',z:'Vatikan',k:['muze','tarih'],h:3,u:'https://www.museivaticani.va/',b:1,m:1,t:'Bileti önceden al.'},
+    {n:'Aziz Petrus Bazilikası',z:'Vatikan',k:['tarih'],h:1.5,u:'https://www.basilicasanpietro.va/',m:1},
+    {n:"Castel Sant'Angelo",z:'Vatikan',k:['tarih','manzara'],h:1.5,u:'https://www.turismoroma.it/',b:1},
+    {n:'Pantheon',z:'Merkez',k:['tarih'],h:0.75,u:'https://www.turismoroma.it/',m:1},
+    {n:'Trevi Çeşmesi',z:'Merkez',k:['sokak','tarih'],h:0.5,u:'https://www.turismoroma.it/',m:1},
+    {n:'İspanyol Merdivenleri',z:'Merkez',k:['sokak'],h:0.5,u:'https://www.turismoroma.it/'},
+    {n:'Piazza Navona',z:'Merkez',k:['sokak'],h:0.75,u:'https://www.turismoroma.it/',m:1},
+    {n:"Campo de' Fiori pazarı",z:'Merkez',k:['yemek','sokak'],h:1,u:'https://www.turismoroma.it/'},
+    {n:'Via del Corso',z:'Merkez',k:['alis'],h:1.5,u:'https://www.turismoroma.it/'},
+    {n:'Trastevere mahallesi',z:'Trastevere',k:['yemek','sokak','gece'],h:2.5,u:'https://www.turismoroma.it/',m:1},
+    {n:'Gianicolo Tepesi',z:'Trastevere',k:['manzara'],h:1,u:'https://www.turismoroma.it/'},
+    {n:'Borghese Galerisi',z:'Borghese',k:['muze'],h:2,u:'https://galleriaborghese.beniculturali.it/',b:1,t:'Giriş rezervasyonla.'},
+    {n:'Villa Borghese parkı',z:'Borghese',k:['doga'],h:1.5,u:'https://www.turismoroma.it/'},
+    {n:'Pincio Terası',z:'Borghese',k:['manzara'],h:0.5,u:'https://www.turismoroma.it/'},
+    {n:'Monti mahallesi',z:'Monti',k:['sokak','gece','yemek'],h:2,u:'https://www.turismoroma.it/'},
+    {n:'Testaccio pazarı',z:'Testaccio',k:['yemek'],h:1.5,u:'https://www.turismoroma.it/'},
+    {n:'Appia Antica Parkı',z:'Appia',k:['doga','tarih'],h:4,u:'https://www.turismoroma.it/',d:1}]},
+   'Paris':{ulke:'Fransa',t:'parisjetaime.com',zo:['Montmartre','Opéra','Champs-Élysées','7. bölge','Louvre','Île de la Cité','Latin Mahallesi','Marais','Canal','20. bölge'],s:[
+    {n:'Eyfel Kulesi',z:'7. bölge',k:['manzara','tarih'],h:2,u:'https://www.toureiffel.paris/',b:1,m:1,t:'Bileti önceden al.'},
+    {n:"Orsay Müzesi",z:'7. bölge',k:['muze'],h:2.5,u:'https://www.musee-orsay.fr/',b:1,m:1},
+    {n:'Rodin Müzesi',z:'7. bölge',k:['muze','doga'],h:1.5,u:'https://www.musee-rodin.fr/',b:1},
+    {n:'Rue Cler pazar sokağı',z:'7. bölge',k:['yemek'],h:1,u:'https://parisjetaime.com/'},
+    {n:'Louvre Müzesi',z:'Louvre',k:['muze','tarih'],h:3,u:'https://www.louvre.fr/',b:1,m:1,t:'Saatli bilet önceden alınır.'},
+    {n:'Tuileries Bahçesi',z:'Louvre',k:['doga'],h:0.75,u:'https://parisjetaime.com/'},
+    {n:"Orangerie Müzesi",z:'Louvre',k:['muze'],h:1.5,u:'https://www.musee-orangerie.fr/',b:1},
+    {n:'Notre-Dame Katedrali',z:'Île de la Cité',k:['tarih'],h:1,u:'https://www.notredamedeparis.fr/',m:1},
+    {n:'Sainte-Chapelle',z:'Île de la Cité',k:['tarih','muze'],h:1,u:'https://www.sainte-chapelle.fr/',b:1},
+    {n:'Latin Mahallesi',z:'Latin Mahallesi',k:['sokak','yemek','gece'],h:2,u:'https://parisjetaime.com/'},
+    {n:'Lüksemburg Bahçesi',z:'Latin Mahallesi',k:['doga'],h:1,u:'https://parisjetaime.com/'},
+    {n:'Le Marais',z:'Marais',k:['sokak','alis','yemek'],h:2.5,u:'https://parisjetaime.com/',m:1},
+    {n:'Montmartre ve Sacré-Cœur',z:'Montmartre',k:['sokak','manzara','tarih'],h:2.5,u:'https://parisjetaime.com/',m:1},
+    {n:"Champs-Élysées ve Zafer Takı",z:'Champs-Élysées',k:['alis','manzara'],h:2,u:'https://parisjetaime.com/',m:1},
+    {n:'Galeries Lafayette',z:'Opéra',k:['alis','manzara'],h:1.5,u:'https://parisjetaime.com/'},
+    {n:'Canal Saint-Martin',z:'Canal',k:['sokak','gece'],h:1.5,u:'https://parisjetaime.com/'},
+    {n:'Seine nehrinde tekne turu',z:'Île de la Cité',k:['manzara'],h:1,u:'https://parisjetaime.com/',b:1},
+    {n:'Père Lachaise Mezarlığı',z:'20. bölge',k:['tarih','doga'],h:1.5,u:'https://parisjetaime.com/'},
+    {n:'Versay Sarayı',z:'Versay',k:['tarih','doga','muze'],h:5,u:'https://www.chateauversailles.fr/',b:1,d:1}]},
+   'Amsterdam':{ulke:'Hollanda',t:'iamsterdam.com',zo:['Müze Meydanı','De Pijp','Merkez','Jordaan','West','Noord'],s:[
+    {n:'Rijksmuseum',z:'Müze Meydanı',k:['muze','tarih'],h:3,u:'https://www.rijksmuseum.nl/',b:1,m:1},
+    {n:'Van Gogh Müzesi',z:'Müze Meydanı',k:['muze'],h:2,u:'https://www.vangoghmuseum.nl/',b:1,m:1,t:'Saatli bilet önceden alınır.'},
+    {n:'Stedelijk Müzesi',z:'Müze Meydanı',k:['muze'],h:2,u:'https://www.stedelijk.nl/',b:1},
+    {n:'Vondelpark',z:'Müze Meydanı',k:['doga'],h:1,u:'https://www.iamsterdam.com/'},
+    {n:'Anne Frank Evi',z:'Jordaan',k:['tarih','muze'],h:1.5,u:'https://www.annefrank.org/',b:1,m:1,t:'Bilet yalnızca online, önceden.'},
+    {n:'Jordaan mahallesi',z:'Jordaan',k:['sokak','yemek'],h:2,u:'https://www.iamsterdam.com/',m:1},
+    {n:'Dokuz Sokak (De 9 Straatjes)',z:'Jordaan',k:['alis','sokak'],h:1.5,u:'https://www.iamsterdam.com/'},
+    {n:'Dam Meydanı ve Kraliyet Sarayı',z:'Merkez',k:['tarih'],h:1,u:'https://www.paleisamsterdam.nl/',m:1},
+    {n:'Begijnhof',z:'Merkez',k:['tarih','sokak'],h:0.5,u:'https://www.iamsterdam.com/'},
+    {n:'Kanal turu',z:'Merkez',k:['manzara'],h:1,u:'https://www.iamsterdam.com/',b:1,m:1},
+    {n:'Rembrandt Evi',z:'Merkez',k:['muze'],h:1.5,u:'https://www.rembrandthuis.nl/',b:1},
+    {n:'Leidseplein',z:'Merkez',k:['gece'],h:2,u:'https://www.iamsterdam.com/'},
+    {n:'Albert Cuyp pazarı',z:'De Pijp',k:['yemek'],h:1,u:'https://www.iamsterdam.com/'},
+    {n:'De Pijp mahallesi',z:'De Pijp',k:['yemek','gece','sokak'],h:2,u:'https://www.iamsterdam.com/'},
+    {n:'Foodhallen',z:'West',k:['yemek'],h:1.5,u:'https://www.iamsterdam.com/'},
+    {n:"A'DAM Lookout",z:'Noord',k:['manzara'],h:1.5,u:'https://www.iamsterdam.com/',b:1},
+    {n:'NDSM ve Kuzey Amsterdam',z:'Noord',k:['sokak','gece'],h:2,u:'https://www.iamsterdam.com/'},
+    {n:'Zaanse Schans',z:'Zaanse Schans',k:['tarih','doga'],h:4,u:'https://www.iamsterdam.com/',d:1}]}
+  };
+  var s=$('rtS'); if(!s) return;
+  s.innerHTML=Object.keys(R).map(function(n){return '<option>'+n+'</option>';}).join('');
+  $('rtI').innerHTML=Object.keys(IL).map(function(k){return '<label><input type="checkbox" value="'+k+'"'+(DEF.indexOf(k)>=0?' checked':'')+'><span>'+IL[k]+'</span></label>';}).join('');
+  function e(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function plan(){
+    var city=s.value, C=R[city], G=+$('rtG').value, cap=+$('rtT').value;
+    var I=[].slice.call(document.querySelectorAll('#rtI input:checked')).map(function(x){return x.value;}); if(!I.length) I=DEF;
+    var L=C.s.map(function(x,i){ var sc=x.k.filter(function(k){return I.indexOf(k)>=0;}).length; return {x:x,i:i,sc:sc+(x.m?1.5:0)}; })
+      .filter(function(o){return o.sc>=1;}).sort(function(a,b){return b.sc-a.sc||a.i-b.i;});
+    var D=[]; for(var i=0;i<G;i++) D.push({st:[],h:0,z:{}});
+    var trip=null, nd=G; if(G>=4){ trip=L.filter(function(o){return o.x.d;})[0]; if(trip) nd=G-1; }
+    var budget=nd*cap, sel=[], used=0; L.forEach(function(o){ if(o.x.d) return; if(used+o.x.h<=budget){ sel.push(o.x); used+=o.x.h; } });
+    var zi=function(z){ var k=(C.zo||[]).indexOf(z); return k<0?99:k; };
+    sel.sort(function(a,b){ return zi(a.z)-zi(b.z); });
+    var di=0; sel.forEach(function(x){ while(di<nd-1&&D[di].h+x.h>cap) di++; var d=D[di]; d.st.push(x); d.h+=x.h; d.z[x.z]=1; });
+    if(trip){ var td=D[G-1]; td.st.push(trip.x); td.h=trip.x.h; td.trip=1; td.z[trip.x.z]=1; }
+    var ord=function(x){ return x.k.indexOf('gece')>=0?3:(x.k.indexOf('yemek')>=0?1.5:(x.k.indexOf('muze')>=0||x.k.indexOf('tarih')>=0?0:1)); };
+    var h='', mp=function(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+', '+city);};
+    D.forEach(function(d,j){ if(!d.st.length) return; d.st.sort(function(a,b){return ord(a)-ord(b);}); var t=0;
+      var zs=Object.keys(d.z); h+='<div class="vzr-d"><h3>'+(j+1)+'. gün'+(d.trip?' · günübirlik gezi':(zs.length?' · '+e(zs.slice(0,2).join(', ')):''))+'</h3><span class="note">Yaklaşık '+String(Math.round(d.h*2)/2).replace('.',',')+' saat gezi (yol ve mola hariç)</span><ol>';
+      d.st.forEach(function(x){ var sl=x.k.indexOf('gece')>=0?'Akşam':(t<3?'Sabah':(t<6?'Öğlen':'Akşam')); t+=x.h;
+        h+='<li><span class="sl">'+sl+'</span><div><b>'+e(x.n)+'</b>'+(x.b?'<span class="tg">bilet/rezervasyon</span>':'')+'<div class="note">'+x.k.map(function(k){return IL[k];}).join(' · ')+' · tahmini '+String(x.h).replace('.',',')+' sa'+(x.t?' · '+e(x.t):'')+'</div><div class="note"><a href="'+x.u+'" target="_blank" rel="noopener">Resmî site ↗</a> · <a href="'+mp(x.n)+'" target="_blank" rel="noopener">Haritada aç ↗</a></div></div></li>'; });
+      if(I.indexOf('yemek')>=0&&!d.st.some(function(x){return x.k.indexOf('yemek')>=0;})&&!d.trip) h+='<li><span class="sl">Öğle</span><div class="note">Yemeği '+e(zs[0]||'bulunduğun bölge')+' civarında yerel bir yerde ye.</div></li>';
+      h+='</ol></div>'; });
+    var P=(window.VZ&&VZ.PART)||{};
+    function card(t,d,u,ext){ return u?'<a href="'+u+'"'+(ext?' target="_blank" rel="sponsored noopener"':'')+'><b>'+t+(ext?' ↗':'')+'</b><span class="note">'+d+'</span></a>':'<div class="yk"><b>'+t+'</b><span class="note">'+d+' · yakında</span></div>'; }
+    h+='<p class="kick2" style="margin:16px 0 0">Yolculuk paketin</p><div class="vzr-p">'+
+      card('✈️ Uçak bileti','Ucuz ve pahalı günleri gör','#butce')+card('🏨 Konaklama','Booking.com\'da ara','#butce')+
+      card('📶 eSIM','Varınca internetin hazır',P.esim,1)+card('🚕 Havalimanı transferi','Otele doğrudan git',P.transfer,1)+
+      card('🎟️ Şehir kartı ve müze biletleri','Toplu giriş, sıra beklemeden','')+card('🎶 Konser ve etkinlik','Gittiğin tarihlerde neler var?','')+'</div>';
+    h+='<p class="src">Duraklar şehrin resmî turizm sitesi ('+e(C.t)+') ve mekanların kendi resmî sitelerine bağlanır. Açılış saatleri ve bilet fiyatlarını burada yazmıyoruz, sık değişir; gitmeden önce resmî siteden bak. Süreler tahminidir. Son kontrol: 12 Aralık 2026.</p>';
+    var o=$('rtOut'); o.innerHTML=h; o.hidden=false;
+  }
+  $('rtGo').addEventListener('click',function(){ plan(); $('rtOut').scrollIntoView({behavior:'smooth',block:'start'}); });
+  $('rtOut').addEventListener('click',function(ev){ var a=ev.target.closest('a[href="#butce"]'); if(!a) return; var u=R[s.value].ulke, x=$('tmU'); if(x){ for(var i=0;i<x.options.length;i++){ if(x.options[i].text===u){ x.value=u; x.dispatchEvent(new Event('change')); } } } });
+  window.VZ=window.VZ||{}; VZ.ROTA=R;
+})();
+</script>
 </body></html>
