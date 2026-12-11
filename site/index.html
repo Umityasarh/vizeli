@@ -1,4 +1,13 @@
-<!doctype html><html lang="tr"><head><link rel="icon" type="image/png" sizes="64x64" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"%3E%3Ccircle cx="24" cy="24" r="22" fill="none" stroke="%23ffc93c" stroke-width="2.4" stroke-dasharray="2 4"/%3E%3Ccircle cx="24" cy="24" r="17" fill="%23ffc93c"/%3E%3Ccircle cx="18.5" cy="21" r="2.4" fill="%232a1850"/%3E%3Ccircle cx="29.5" cy="21" r="2.4" fill="%232a1850"/%3E%3Cpath d="M17 27.5q7 7.5 14 0" stroke="%232a1850" stroke-width="2.8" fill="none" stroke-linecap="round"/%3E%3C/svg%3E"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>:root{--fo0:#fff;--fo1:rgba(255,255,255,.93);--fo2:rgba(255,255,255,.64)}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--fo0:#221a3a;--fo1:rgba(34,26,58,.93);--fo2:rgba(34,26,58,.62)}}:root[data-theme="dark"]{--fo0:#221a3a;--fo1:rgba(34,26,58,.93);--fo2:rgba(34,26,58,.62)}</style></head><body>
+<!doctype html><html lang="tr"><head><link rel="icon" type="image/png" sizes="64x64" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"%3E%3Ccircle cx="24" cy="24" r="22" fill="none" stroke="%23ffc93c" stroke-width="2.4" stroke-dasharray="2 4"/%3E%3Ccircle cx="24" cy="24" r="17" fill="%23ffc93c"/%3E%3Ccircle cx="18.5" cy="21" r="2.4" fill="%232a1850"/%3E%3Ccircle cx="29.5" cy="21" r="2.4" fill="%232a1850"/%3E%3Cpath d="M17 27.5q7 7.5 14 0" stroke="%232a1850" stroke-width="2.8" fill="none" stroke-linecap="round"/%3E%3C/svg%3E"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.vzhm{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:420px}
+.vzhm b{font-size:.7rem;color:var(--muted);text-align:center;font-weight:600}
+.vzhm button,.vzhm .vzh0{border:0;border-radius:8px;padding:4px 0;font:inherit;font-size:.8rem;font-weight:600;line-height:1.1;display:flex;flex-direction:column;align-items:center;cursor:pointer;color:#1e1530}
+.vzhm small{font-size:.62rem;font-weight:500;opacity:.8}
+.vzhm .vzh0{background:transparent;color:var(--muted);cursor:default;opacity:.6}
+.vzhu{background:#bbf7d0}.vzho{background:#fef3c7}.vzhp{background:#fecaca}
+.vzhm .vzsel{outline:2px solid var(--brand);outline-offset:1px}
+.vzlg{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:middle;margin:0 2px 0 6px}
+.chip.vzpah{border-color:#fca5a5}
+</style><style>:root{--fo0:#fff;--fo1:rgba(255,255,255,.93);--fo2:rgba(255,255,255,.64)}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--fo0:#221a3a;--fo1:rgba(34,26,58,.93);--fo2:rgba(34,26,58,.62)}}:root[data-theme="dark"]{--fo0:#221a3a;--fo1:rgba(34,26,58,.93);--fo2:rgba(34,26,58,.62)}</style></head><body>
 <title>Vizeli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:search" content="Vizeli: Schengen, İngiltere, ABD ve Kanada vizesi için resmî kaynaklı rehber. Başvuru merkezleri, ülke bazlı bütçe hesaplayıcı, Almanya iDATA bekleme listesi raporları, kendini güncelleyen randevu radarı, kapıda vize ve vizesiz ülkeler, Bali rehberi, evrak kontrol listesi.">
@@ -881,10 +890,22 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
     function o(x){return '<option value="'+x.kod+'">'+x.ad+'</option>';}
     var L=UL.sehirler||[{ad:UL.sehir,kod:UL.kod,populer:true}], P=L.filter(function(x){return x.populer;}), D=L.filter(function(x){return !x.populer;});
     s.innerHTML='<optgroup label="Popüler">'+P.map(o).join('')+'</optgroup>'+(D.length?'<optgroup label="Diğer şehirler">'+D.map(o).join('')+'</optgroup>':''); }
+  var AVIA_MARKER='820708'; /* Travelpayouts marker numarası gelince buraya yazılacak */
+  function vzAvia(U,g){ var d=$('tmD').value, k=Math.max(1,Math.round(+$('tmK').value)||1), kod=U&&U.kod; if(!kod||!g) return '';
+    function dm(x){ return x.slice(8,10)+x.slice(5,7); }
+    var url='https://www.aviasales.com/search/IST'+dm(g)+kod+(d?dm(d):'')+k+(AVIA_MARKER?'?marker='+AVIA_MARKER:'');
+    return '<p style="margin:10px 0 0"><a class="btn" href="'+url+'" target="_blank" rel="sponsored noopener" style="display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;background:var(--brand);color:var(--surface);font-weight:700;text-decoration:none">Aviasales\'te bu bileti ara ↗</a></p><p class="note" style="margin:4px 0 0">Seçtiğin şehir, tarihler ve kişi sayısıyla açılır. Fiyatlar Aviasales\'ten gelir.</p>'; }
+  function vzIsi(A,g){ var G=A.gunler; if(!G) return ''; var ks=Object.keys(G); if(ks.length<5) return '';
+    var v=ks.map(function(k){return G[k];}).slice().sort(function(a,b){return a-b;}), lo=v[Math.floor(v.length/3)], hi=v[Math.floor(2*v.length/3)];
+    var y=+g.slice(0,4), m=+g.slice(5,7), n=new Date(y,m,0).getDate(), off=(new Date(y,m-1,1).getDay()+6)%7, h='';
+    for(var i=0;i<off;i++) h+='<span></span>';
+    for(var d=1;d<=n;d++){ var k=g.slice(0,8)+(d<10?'0':'')+d, p=G[k], c=p==null?'':(p<=lo?'u':(p>=hi?'p':'o'));
+      h+=p==null?'<span class="vzh0">'+d+'</span>':'<button type="button" class="vzh'+c+(k===g?' vzsel':'')+'" data-tg="'+k+'" title="'+fd(k)+' · '+tl(p)+'">'+d+'<small>'+String(Math.round(p/100)/10).replace('.',',')+'</small></button>'; }
+    return '<p class="note" style="margin:10px 0 4px">Ay görünümü (gidiş günü, kişi başı; dokun tarih değişsin):</p><div class="vzhm">'+['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'].map(function(x){return '<b>'+x+'</b>';}).join('')+h+'</div><p class="note" style="margin:4px 0 0"><span class="vzlg vzhu"></span> ucuz <span class="vzlg vzho"></span> orta <span class="vzlg vzhp"></span> pahalı · sayılar bin TL · boş günlerde veri yok</p>'; }
   function bil(){ var u=$('tmU').value, g=$('tmG').value, el=$('tmBN'); el.hidden=!GO;
     if(BIL===null){ el.innerHTML='<p class="note" style="margin:0">Tahmini bilet fiyatları yükleniyor…</p>'; return; }
     var UL=BIL&&BIL.ulkeler&&BIL.ulkeler[u], U=UL; sehirSec(UL);
-    if(UL&&UL.sehirler){ var c=$('tmC').value, S=UL.sehirler.filter(function(x){return x.kod===c;})[0]||UL.sehirler[0]; U={sehir:S.ad,aylar:S.aylar}; }
+    if(UL&&UL.sehirler){ var c=$('tmC').value, S=UL.sehirler.filter(function(x){return x.kod===c;})[0]||UL.sehirler[0]; U={sehir:S.ad,kod:S.kod,aylar:S.aylar}; }
     var A=U&&g&&U.aylar&&U.aylar[g.slice(0,7)];
     if(!A){ el.innerHTML='<p class="note" style="margin:0">'+(BIL?(U?'İstanbul – '+U.sehir+' için bu ayda bilet verisi yok, <b>veri az</b>.':'Bu ülke için bilet verisi yok.'):'Tahmini bilet verisi henüz bağlı değil.')+' Bulduğun fiyatı yaz.</p>'; if(autoB){ $('tmB').value=''; } hesap(); return; }
     var wd=(new Date(g+'T12:00:00').getDay()+6)%7, W=A.hafta_gunu.filter(function(h){return h.gun===GN[wd];})[0], E=A.en_ucuz_gunler||[];
@@ -893,12 +914,18 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
       rw(GN[wd]+' kalkış ortalaması',W?tl(W.ortalama)+' <small class="note">('+W.n+' gün)</small>':'veri yok')+
       rw('Ay ortalaması',tl(A.ortalama)+' <small class="note">('+A.gun_sayisi+' gün)</small>')+'</div>'+
       (E.length?'<p class="note" style="margin:8px 0 4px">En ucuz günler, dokun tarih değişsin:</p><div class="chips">'+E.map(function(x){return '<button type="button" class="chip" data-tg="'+x.tarih+'"><b>'+fd(x.tarih)+'</b> '+tl(x.fiyat)+'</button>';}).join('')+'</div>':'')+
+      (function(){ var H=(A.hafta_gunu||[]).filter(function(h){return h.n>=2;}).slice().sort(function(x,y){return x.ortalama-y.ortalama;}); if(H.length<3) return '';
+        return '<p class="note" style="margin:8px 0 0">Bu ayda en ucuz kalkış günleri: <b>'+H.slice(0,2).map(function(h){return h.gun;}).join(', ')+'</b> · en pahalı: <b>'+H.slice(-2).reverse().map(function(h){return h.gun;}).join(', ')+'</b></p>'; })()+
+      vzIsi(A,g)+
+      ((A.en_pahali_gunler||[]).length?'<p class="note" style="margin:8px 0 4px">En pahalı günler, bu tarihlerden kaçın:</p><div class="chips">'+A.en_pahali_gunler.map(function(x){return '<button type="button" class="chip vzpah" data-tg="'+x.tarih+'"><b>'+fd(x.tarih)+'</b> '+tl(x.fiyat)+'</button>';}).join('')+'</div>':'')+
+      vzAvia(U,g)+
       '<p class="note" style="margin:8px 0 0">'+(A.veri_az?'<b>Veri az.</b> ':'')+'Tahmini, resmî değil. Kaynak: Aviasales arama verisi, '+fd(String(BIL.okundu).slice(0,10))+'. Ortalamalar aritmetik ortalamadır.</p>';
     var X=E.filter(function(x){return x.tarih===g;})[0]; if(autoB) $('tmB').value=X?X.fiyat:(W?W.ortalama:A.ortalama); hesap(); }
   $('tmBN').addEventListener('click',function(ev){ var b=ev.target.closest('[data-tg]'); if(!b) return; var g0=$('tmG').value, d0=$('tmD').value, n=b.getAttribute('data-tg'), gun=5;
     if(g0&&d0){ gun=Math.round((new Date(d0+'T12:00:00')-new Date(g0+'T12:00:00'))/864e5)||5; }
     var dd=new Date(n+'T12:00:00'); dd.setDate(dd.getDate()+gun); $('tmG').value=n; $('tmD').value=iso(dd); donusMin(false); autoB=true; bil(); });
   $('tmB').addEventListener('input',function(){autoB=false;});
+  $('tmD').addEventListener('change',function(){ if(GO) bil(); }); $('tmK').addEventListener('change',function(){ if(GO) bil(); });
   $('tmC').addEventListener('change',function(){autoB=true;bil();});
   var GO=false; $('tmGo').addEventListener('click',function(){ var b=this; b.disabled=true; b.textContent='Hesaplanıyor…';
     setTimeout(function(){ GO=true; b.disabled=false; b.textContent='Yeniden hesapla'; $('tmOut').hidden=false; bil(); hesap(); $('tmOut').scrollIntoView({behavior:'smooth',block:'center'}); },350); });
