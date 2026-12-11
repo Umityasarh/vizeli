@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="tr"><head><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"%3E%3Ccircle cx="24" cy="24" r="22" fill="none" stroke="%23ffc93c" stroke-width="2.4" stroke-dasharray="2 4"/%3E%3Ccircle cx="24" cy="24" r="17" fill="%23ffc93c"/%3E%3Ccircle cx="18.5" cy="21" r="2.4" fill="%232a1850"/%3E%3Ccircle cx="29.5" cy="21" r="2.4" fill="%232a1850"/%3E%3Cpath d="M17 27.5q7 7.5 14 0" stroke="%232a1850" stroke-width="2.8" fill="none" stroke-linecap="round"/%3E%3C/svg%3E"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Vizeli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:search" content="Vizeli: Schengen, İngiltere, ABD ve Kanada vizesi için resmi kaynaklı rehber. Başvuru merkezleri, ülke bazlı bütçe hesaplayıcı, Almanya iDATA bekleme listesi raporları, kendini güncelleyen randevu radarı, kapıda vize ve vizesiz ülkeler, Bali rehberi, evrak kontrol listesi.">
@@ -848,6 +848,11 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
   var t0=new Date(); t0.setDate(t0.getDate()+60); var t1=new Date(t0); t1.setDate(t1.getDate()+5);
   function iso(x){return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2);}
   $('tmG').value=iso(t0); $('tmD').value=iso(t1);
+  function donusMin(ac){ var g=$('tmG').value; if(!g) return; var m=new Date(g+'T12:00:00'); m.setDate(m.getDate()+1); var mi=iso(m); $('tmD').min=mi;
+    if(!$('tmD').value||$('tmD').value<mi){ var v=new Date(g+'T12:00:00'); v.setDate(v.getDate()+5); $('tmD').value=iso(v); }
+    if(ac){ try{ $('tmD').focus(); if($('tmD').showPicker) $('tmD').showPicker(); }catch(e){} } }
+  $('tmG').min=iso(new Date()); donusMin(false);
+  $('tmG').addEventListener('change',function(){ donusMin(true); hesap(); });
   var KUR=0, BIL=null, autoB=true, BASE='https://umityasarh.github.io/vizeli/data/', GN=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'], AYN=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
   function fd(s){ var p=String(s||'').split('-'); return p.length<3?s:(+p[2])+' '+AYN[+p[1]-1]+' '+p[0]; }
   function getj(f,fb){ return fetch(BASE+f,{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).catch(function(){ if(fb) return fb; throw 0; }); }
@@ -873,7 +878,7 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
     var X=E.filter(function(x){return x.tarih===g;})[0]; if(autoB) $('tmB').value=X?X.fiyat:(W?W.ortalama:A.ortalama); hesap(); }
   $('tmBN').addEventListener('click',function(ev){ var b=ev.target.closest('[data-tg]'); if(!b) return; var g0=$('tmG').value, d0=$('tmD').value, n=b.getAttribute('data-tg'), gun=5;
     if(g0&&d0){ gun=Math.round((new Date(d0+'T12:00:00')-new Date(g0+'T12:00:00'))/864e5)||5; }
-    var dd=new Date(n+'T12:00:00'); dd.setDate(dd.getDate()+gun); $('tmG').value=n; $('tmD').value=iso(dd); autoB=true; bil(); });
+    var dd=new Date(n+'T12:00:00'); dd.setDate(dd.getDate()+gun); $('tmG').value=n; $('tmD').value=iso(dd); donusMin(false); autoB=true; bil(); });
   $('tmB').addEventListener('input',function(){autoB=false;});
   $('tmC').addEventListener('change',function(){autoB=true;bil();});
   var GO=false; $('tmGo').addEventListener('click',function(){ var b=this; b.disabled=true; b.textContent='Hesaplanıyor…';
