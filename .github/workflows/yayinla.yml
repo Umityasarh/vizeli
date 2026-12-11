@@ -11,6 +11,7 @@ on:
     branches: [main]
     paths:
       - "site/**"
+      - ".github/workflows/yayinla.yml"
 
 permissions:
   contents: read
@@ -33,6 +34,25 @@ jobs:
         run: |
           for v in S U P; do [ -n "${!v}" ] || { echo "FTP sırlarından biri eksik (FTP_SERVER, FTP_USERNAME, FTP_PASSWORD)"; exit 1; }; done
           echo "Sırlar tamam"
+      - name: Hedef klasörü bul
+        id: hedef
+        env:
+          S: ${{ secrets.FTP_SERVER }}
+          U: ${{ secrets.FTP_USERNAME }}
+          P: ${{ secrets.FTP_PASSWORD }}
+          ELLE: ${{ vars.FTP_DIR }}
+        run: |
+          if [ -n "$ELLE" ]; then echo "dir=$ELLE" >> "$GITHUB_OUTPUT"; echo "Elle verilen klasör: $ELLE"; exit 0; fi
+          H="${S#ftp://}"; H="${H%/}"
+          liste() { curl -s --list-only --user "$U:$P" "ftp://$H/$1" || true; }
+          echo "Kök klasör:"; liste "" | sed 's/^/  /'
+          if liste "domains/" | grep -qx "vizeli.online"; then
+            D="domains/vizeli.online/public_html/"
+          else
+            D="public_html/"
+          fi
+          echo "Seçilen klasör: $D"
+          echo "dir=$D" >> "$GITHUB_OUTPUT"
       - name: Yükle
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -40,4 +60,4 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./site/
-          server-dir: ${{ vars.FTP_DIR || 'public_html/' }}
+          server-dir: ${{ steps.hedef.outputs.dir }}
