@@ -32,7 +32,8 @@ def test_ozetle_aritmetik_ortalama():
 
 
 def test_aylar_yil_gecisi():
-    assert fiyat.aylar(date(2026, 12, 11)) == ["2026-12", "2027-01", "2027-02"]
+    assert fiyat.aylar(date(2026, 12, 11), 3) == ["2026-12", "2027-01", "2027-02"]
+    assert len(fiyat.aylar(date(2026, 12, 11))) == 12 and fiyat.aylar(date(2026, 12, 11))[-1] == "2027-11"
 
 
 def test_varis_listesi():
