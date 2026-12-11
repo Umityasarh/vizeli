@@ -1,12 +1,12 @@
 name: Günlük kur ve bilet fiyatı
 
-# TCMB günlük kurları 15:30'da yayımlar; 16:10 (TSİ) civarında okunur.
+# Her gün 04:10, 10:10, 16:10 ve 22:10 (TSİ) çalışır. TCMB kurları hafta içi 15:30.da yayımlar.
 # Bilet fiyatları yalnızca TRAVELPAYOUTS_TOKEN sırrı tanımlıysa güncellenir.
 # Sonuçlar docs/data/kur.json ve docs/data/bilet.json dosyalarına yazılır.
 
 on:
   schedule:
-    - cron: "10 13 * * 1-5"
+    - cron: "10 1,7,13,19 * * *"
   workflow_dispatch: {}
 
 permissions:
