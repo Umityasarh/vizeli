@@ -2,7 +2,7 @@ name: Siteyi vizeli.online'a yükle
 
 # site/ klasörünü Hostinger'a FTP ile yükler.
 # Gerekli sırlar: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD (yalnızca GitHub Secrets'ta).
-# İsteğe bağlı değişken: FTP_DIR (varsayılan "public_html/").
+# İsteğe bağlı değişken: FTP_DIR. Verilmezse Hostinger FTP kökü site klasörü sayılır ("./").
 # site/ altında bir değişiklik main'e girince ya da elle başlatılınca çalışır.
 
 on:
@@ -11,6 +11,7 @@ on:
     branches: [main]
     paths:
       - "site/**"
+      - ".github/workflows/yayinla.yml"
 
 permissions:
   contents: read
@@ -33,6 +34,26 @@ jobs:
         run: |
           for v in S U P; do [ -n "${!v}" ] || { echo "FTP sırlarından biri eksik (FTP_SERVER, FTP_USERNAME, FTP_PASSWORD)"; exit 1; }; done
           echo "Sırlar tamam"
+      - name: Hedef klasörü bul
+        id: hedef
+        env:
+          S: ${{ secrets.FTP_SERVER }}
+          U: ${{ secrets.FTP_USERNAME }}
+          P: ${{ secrets.FTP_PASSWORD }}
+          ELLE: ${{ vars.FTP_DIR }}
+        run: |
+          if [ -n "$ELLE" ]; then echo "dir=$ELLE" >> "$GITHUB_OUTPUT"; echo "Elle verilen klasör: $ELLE"; exit 0; fi
+          H="${S#ftp://}"; H="${H%/}"
+          liste() { curl -s --list-only --user "$U:$P" "ftp://$H/$1" || true; }
+          echo "Kök klasör:"; liste "" | sed 's/^/  /'
+          KOK="$(liste "" | tr -d '\r')"
+          if echo "$KOK" | grep -qx "domains" && liste "domains/" | tr -d '\r' | grep -qx "vizeli.online"; then
+            D="domains/vizeli.online/public_html/"
+          else
+            D="./"
+          fi
+          echo "Seçilen klasör: $D"
+          echo "dir=$D" >> "$GITHUB_OUTPUT"
       - name: Yükle
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -40,4 +61,4 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./site/
-          server-dir: ${{ vars.FTP_DIR || 'public_html/' }}
+          server-dir: ${{ steps.hedef.outputs.dir }}
