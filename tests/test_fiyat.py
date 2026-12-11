@@ -29,6 +29,8 @@ def test_ozetle_aritmetik_ortalama():
     pzt = [h for h in o["hafta_gunu"] if h["gun"] == "Pazartesi"][0]
     assert pzt == {"gun": "Pazartesi", "ortalama": 5000, "n": 2}
     assert o["en_ucuz_gunler"][0] == {"tarih": "2027-01-06", "fiyat": 3000}
+    assert o["gunler"]["2027-01-06"] == 3000
+    assert o["en_pahali_gunler"][0]["fiyat"] == max(o["gunler"].values())
 
 
 def test_aylar_yil_gecisi():

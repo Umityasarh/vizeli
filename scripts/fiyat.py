@@ -128,6 +128,8 @@ def ozetle(biletler):
         "ortalama": round(sum(fiyatlar) / len(fiyatlar)),
         "en_ucuz": round(min(fiyatlar)),
         "en_ucuz_gunler": [{"tarih": g, "fiyat": round(p)} for g, p in sorted(gun_min.items(), key=lambda x: x[1])[:5]],
+        "en_pahali_gunler": [{"tarih": g, "fiyat": round(p)} for g, p in sorted(gun_min.items(), key=lambda x: -x[1])[:5]],
+        "gunler": {g: round(p) for g, p in sorted(gun_min.items())},
         "hafta_gunu": [{"gun": GUNLER[i], "ortalama": round(sum(v) / len(v)), "n": len(v)}
                        for i, v in sorted(hafta.items())],
     }
