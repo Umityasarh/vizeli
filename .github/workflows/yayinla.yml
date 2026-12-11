@@ -44,8 +44,7 @@ jobs:
         run: |
           if [ -n "$ELLE" ]; then echo "dir=$ELLE" >> "$GITHUB_OUTPUT"; echo "Elle verilen klasör: $ELLE"; exit 0; fi
           H="${S#ftp://}"; H="${H%/}"
-          liste() { curl -s --list-only --user "$U:$P" "ftp://$H/$1" || true; }
-                    # FTP girişte hesabın kendi public_html'ine düşer; site ise /domains/vizeli.online/public_html'de.
+          # FTP girişte hesabın kendi public_html'ine düşer; site ise /domains/vizeli.online/public_html'de.
           if curl -s --list-only --user "$U:$P" "ftp://$H/%2Fdomains/" | tr -d '\r' | grep -qx "vizeli.online"; then
             D="/domains/vizeli.online/public_html/"
           else
