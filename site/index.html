@@ -589,6 +589,9 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
     if(pf==='d'){ setv('dUlke',u); setv('dTur',a); setv('dDur',du); setv('dBas',tv); }
     if(pf==='n'){ setv('nmUlke',u); setv('nmAmac',a); setv('nmDur',du); setv('nmBas',tv); }
     if(b.getAttribute('data-kt')==='plan'&&$('ptarih')){ setv('ptarih',tv); }
+    if(b.getAttribute('data-kt')==='butce'){ var has=function(id){ var x=$(id); if(!x) return false; for(var i=0;i<x.options.length;i++){ if((x.options[i].value||x.options[i].text)===u) return true; } return false; };
+      if(has('tmU')) setv('tmU',u); if(has('bulke')) setv('bulke',u);
+      if(tv&&$('tmG')&&(!$('tmG').min||tv>=$('tmG').min)){ setv('tmG',tv); if($('tmD')&&$('tmD').value&&$('tmD').value<=tv) setv('tmD',''); } }
     if(b.getAttribute('data-kt')==='merkez'&&VZ.showMerkez){ VZ.showMerkez(u); go('merkez','mSel'); return; }
     go(b.getAttribute('data-kt'),b.getAttribute('data-kto'));
   });
