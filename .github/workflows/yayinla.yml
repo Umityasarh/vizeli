@@ -1,0 +1,43 @@
+name: Siteyi vizeli.online'a yükle
+
+# site/ klasörünü Hostinger'a FTP ile yükler.
+# Gerekli sırlar: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD (yalnızca GitHub Secrets'ta).
+# İsteğe bağlı değişken: FTP_DIR (varsayılan "public_html/").
+# site/ altında bir değişiklik main'e girince ya da elle başlatılınca çalışır.
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: yayinla
+  cancel-in-progress: false
+
+jobs:
+  yukle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: FTP sırları tanımlı mı?
+        env:
+          S: ${{ secrets.FTP_SERVER }}
+          U: ${{ secrets.FTP_USERNAME }}
+          P: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          for v in S U P; do [ -n "${!v}" ] || { echo "FTP sırlarından biri eksik (FTP_SERVER, FTP_USERNAME, FTP_PASSWORD)"; exit 1; }; done
+          echo "Sırlar tamam"
+      - name: Yükle
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./site/
+          server-dir: ${{ vars.FTP_DIR || 'public_html/' }}
