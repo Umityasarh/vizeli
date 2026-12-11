@@ -38,7 +38,7 @@ def test_gaps_and_estimate():
     ev = [{"country": "cekya", "kind": "open", "dates": [], "cities": [],
            "posted_at": f"2026-11-{d:02d}T10:00:00+03:00"} for d in (1, 8, 15, 22)]
     c = collect.summarize(ev, today=date(2026, 11, 25))["countries"][0]
-    assert c["median_gap_days"] == 7 and c["next_estimate"] == "2026-11-29"
+    assert c["mean_gap_days"] == 7 and c["next_estimate"] == "2026-11-29"
     assert c["top_weekday"] == "Pazar" and c["top_hour"] == 10
 
 

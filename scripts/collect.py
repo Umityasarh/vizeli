@@ -146,13 +146,13 @@ def summarize(events: list[dict], today: date | None = None) -> dict:
         days = sorted({e["posted_at"][:10] for e in live})
         dd = [date.fromisoformat(d) for d in days]
         gaps = [(b - a).days for a, b in zip(dd, dd[1:])]
-        median_gap = statistics.median(gaps) if gaps else None
+        mean_gap = statistics.mean(gaps) if gaps else None  # proje kuralı: aritmetik ortalama
         last = live[-1] if live else evs[-1]
         next_est = None
-        if median_gap and len(dd) >= 3:
-            nxt = dd[-1] + timedelta(days=round(median_gap))
+        if mean_gap and len(dd) >= 3:
+            nxt = dd[-1] + timedelta(days=round(mean_gap))
             while nxt < today:
-                nxt += timedelta(days=max(1, round(median_gap)))
+                nxt += timedelta(days=max(1, round(mean_gap)))
             next_est = nxt.isoformat()
         wd = Counter(datetime.fromisoformat(e["posted_at"]).weekday() for e in live)
         hr = Counter(datetime.fromisoformat(e["posted_at"]).hour for e in live)
@@ -167,8 +167,7 @@ def summarize(events: list[dict], today: date | None = None) -> dict:
             "open_days": days,
             "open_count": len(days),
             "last_30_days": sum(1 for d in dd if (today - d).days <= 30),
-            "median_gap_days": median_gap,
-            "mean_gap_days": round(statistics.mean(gaps), 1) if gaps else None,
+            "mean_gap_days": round(mean_gap, 1) if gaps else None,
             "next_estimate": next_est,
             "by_weekday": [wd.get(i, 0) for i in range(7)],
             "by_hour": [hr.get(i, 0) for i in range(24)],
