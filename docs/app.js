@@ -9,7 +9,7 @@ function fmtD(iso){const b=iso.split("-");return b.length===2?`${MON[+b[1]-1]} $
 function fmtDates(a){if(!a||!a.length)return'<span class="muted">belirtilmedi</span>';return a.slice(0,6).map(fmtD).join(", ")+(a.length>6?` +${a.length-6}`:"")}
 function daysAgo(iso){const d=Math.round((new Date(todayIso())-new Date(iso.slice(0,10)))/864e5);return d<=0?"bugün":d===1?"dün":`${d} gün önce`}
 function fmtWhen(iso){const t=new Date(iso);return t.toLocaleString("tr-TR",{timeZone:"Europe/Istanbul",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}
-function gapTxt(c){return c.median_gap_days?`~${Math.round(c.median_gap_days)} günde bir`:"—"}
+function gapTxt(c){return c.mean_gap_days?`ortalama ${Math.round(c.mean_gap_days)} günde bir`:"—"}
 
 async function init(){
   const bust=`?t=${Date.now()}`;
