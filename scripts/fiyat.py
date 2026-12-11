@@ -25,18 +25,40 @@ KURLAR = ["EUR", "USD", "GBP", "CAD", "CHF"]
 VERI_AZ = 5  # bu sayının altındaki örneklerde "veri az" denir
 GUNLER = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
 
-# Ülke -> Aviasales şehir kodu (İstanbul çıkışlı, IST+SAW birlikte "IST" şehir kodudur)
+# Ülke -> varış şehirleri (Aviasales şehir kodu). İlk sıradakiler "popüler" olarak öne çıkar.
+# İstanbul çıkışlı (IST şehir kodu İstanbul Havalimanı ve Sabiha Gökçen'i birlikte kapsar).
+POPULER = 3
 VARIS = {
-    "Almanya": ("BER", "Berlin"), "Avusturya": ("VIE", "Viyana"), "Belçika": ("BRU", "Brüksel"),
-    "Bulgaristan": ("SOF", "Sofya"), "Çekya": ("PRG", "Prag"), "Danimarka": ("CPH", "Kopenhag"),
-    "Estonya": ("TLL", "Tallinn"), "Finlandiya": ("HEL", "Helsinki"), "Fransa": ("PAR", "Paris"),
-    "Hırvatistan": ("ZAG", "Zagreb"), "Hollanda": ("AMS", "Amsterdam"), "İspanya": ("MAD", "Madrid"),
-    "İsveç": ("STO", "Stokholm"), "İsviçre": ("ZRH", "Zürih"), "İtalya": ("ROM", "Roma"),
-    "İzlanda": ("REK", "Reykjavik"), "Letonya": ("RIX", "Riga"), "Litvanya": ("VNO", "Vilnius"),
-    "Lüksemburg": ("LUX", "Lüksemburg"), "Macaristan": ("BUD", "Budapeşte"), "Malta": ("MLA", "Malta"),
-    "Norveç": ("OSL", "Oslo"), "Polonya": ("WAW", "Varşova"), "Portekiz": ("LIS", "Lizbon"),
-    "Romanya": ("BUH", "Bükreş"), "Slovakya": ("BTS", "Bratislava"), "Slovenya": ("LJU", "Ljubljana"),
-    "Yunanistan": ("ATH", "Atina"),
+    "Almanya": [("Berlin", "BER"), ("Münih", "MUC"), ("Frankfurt", "FRA"), ("Düsseldorf", "DUS"),
+                ("Hamburg", "HAM"), ("Köln", "CGN"), ("Stuttgart", "STR"), ("Hannover", "HAJ"), ("Nürnberg", "NUE")],
+    "Avusturya": [("Viyana", "VIE"), ("Salzburg", "SZG"), ("Innsbruck", "INN")],
+    "Belçika": [("Brüksel", "BRU")],
+    "Bulgaristan": [("Sofya", "SOF"), ("Varna", "VAR")],
+    "Çekya": [("Prag", "PRG")],
+    "Danimarka": [("Kopenhag", "CPH"), ("Billund", "BLL")],
+    "Estonya": [("Tallinn", "TLL")],
+    "Finlandiya": [("Helsinki", "HEL")],
+    "Fransa": [("Paris", "PAR"), ("Nice", "NCE"), ("Lyon", "LYS"), ("Marsilya", "MRS"), ("Strazburg", "SXB")],
+    "Hırvatistan": [("Zagreb", "ZAG"), ("Dubrovnik", "DBV"), ("Split", "SPU")],
+    "Hollanda": [("Amsterdam", "AMS"), ("Rotterdam", "RTM"), ("Eindhoven", "EIN")],
+    "İspanya": [("Madrid", "MAD"), ("Barselona", "BCN"), ("Valensiya", "VLC"), ("Malaga", "AGP"), ("Palma", "PMI")],
+    "İsveç": [("Stokholm", "STO"), ("Göteborg", "GOT")],
+    "İsviçre": [("Zürih", "ZRH"), ("Cenevre", "GVA"), ("Basel", "BSL")],
+    "İtalya": [("Roma", "ROM"), ("Milano", "MIL"), ("Venedik", "VCE"), ("Napoli", "NAP"),
+               ("Bolonya", "BLQ"), ("Floransa", "FLR"), ("Pisa", "PSA")],
+    "İzlanda": [("Reykjavik", "REK")],
+    "Letonya": [("Riga", "RIX")],
+    "Litvanya": [("Vilnius", "VNO")],
+    "Lüksemburg": [("Lüksemburg", "LUX")],
+    "Macaristan": [("Budapeşte", "BUD")],
+    "Malta": [("Malta", "MLA")],
+    "Norveç": [("Oslo", "OSL"), ("Bergen", "BGO")],
+    "Polonya": [("Varşova", "WAW"), ("Krakov", "KRK")],
+    "Portekiz": [("Lizbon", "LIS"), ("Porto", "OPO")],
+    "Romanya": [("Bükreş", "BUH"), ("Kluj", "CLJ")],
+    "Slovakya": [("Bratislava", "BTS")],
+    "Slovenya": [("Ljubljana", "LJU")],
+    "Yunanistan": [("Atina", "ATH"), ("Selanik", "SKG")],
 }
 
 
@@ -120,20 +142,28 @@ def aylar(bugun, n=3):
     return out
 
 
+def sehir_ozeti(client, token, kod, bugun):
+    aylar_ = {}
+    for ay in aylar(bugun):
+        r = client.get(TP_URL, params={"origin": "IST", "destination": kod, "departure_at": ay,
+                                       "one_way": "false", "currency": "try", "sorting": "price",
+                                       "limit": 1000, "token": token})
+        if r.status_code != 200:
+            continue
+        o = ozetle((r.json() or {}).get("data") or [])
+        if o:
+            aylar_[ay] = o
+    return aylar_
+
+
 def bilet_guncelle(client, token, bugun=None):
     bugun = bugun or datetime.now(IST).date()
     sonuc = {}
-    for ulke, (kod, sehir) in VARIS.items():
-        sonuc[ulke] = {"sehir": sehir, "kod": kod, "aylar": {}}
-        for ay in aylar(bugun):
-            r = client.get(TP_URL, params={"origin": "IST", "destination": kod, "departure_at": ay,
-                                           "one_way": "false", "currency": "try", "sorting": "price",
-                                           "limit": 1000, "token": token})
-            if r.status_code != 200:
-                continue
-            o = ozetle((r.json() or {}).get("data") or [])
-            if o:
-                sonuc[ulke]["aylar"][ay] = o
+    for ulke, sehirler in VARIS.items():
+        liste = [{"ad": ad, "kod": kod, "populer": i < POPULER, "aylar": sehir_ozeti(client, token, kod, bugun)}
+                 for i, (ad, kod) in enumerate(sehirler)]
+        # Eski biçimle uyum: ülke düzeyinde ilk şehir (başkent) de durur.
+        sonuc[ulke] = {"sehir": liste[0]["ad"], "kod": liste[0]["kod"], "aylar": liste[0]["aylar"], "sehirler": liste}
     save("bilet.json", {
         "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
         "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, İstanbul çıkışlı, TL.",

@@ -33,3 +33,10 @@ def test_ozetle_aritmetik_ortalama():
 
 def test_aylar_yil_gecisi():
     assert fiyat.aylar(date(2026, 12, 11)) == ["2026-12", "2027-01", "2027-02"]
+
+
+def test_varis_listesi():
+    assert all(len(v) >= 1 for v in fiyat.VARIS.values())
+    kodlar = [k for v in fiyat.VARIS.values() for _, k in v]
+    assert len(kodlar) == len(set(kodlar))
+    assert fiyat.VARIS["İtalya"][0] == ("Roma", "ROM")
