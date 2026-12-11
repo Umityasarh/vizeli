@@ -10,6 +10,7 @@ import json
 import os
 import pathlib
 import sys
+import time
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timezone
 from zoneinfo import ZoneInfo
@@ -22,6 +23,7 @@ IST = ZoneInfo("Europe/Istanbul")
 TCMB_URL = "https://www.tcmb.gov.tr/kurlar/today.xml"
 TP_URL = "https://api.travelpayouts.com/aviasales/v3/prices_for_dates"
 KURLAR = ["EUR", "USD", "GBP", "CAD", "CHF"]
+AY_SAYISI = 12  # bugünden itibaren kaç ayın fiyatı toplanır
 VERI_AZ = 5  # bu sayının altındaki örneklerde "veri az" denir
 GUNLER = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
 
@@ -131,7 +133,7 @@ def ozetle(biletler):
     }
 
 
-def aylar(bugun, n=3):
+def aylar(bugun, n=AY_SAYISI):
     y, m = bugun.year, bugun.month
     out = []
     for _ in range(n):
@@ -148,6 +150,7 @@ def sehir_ozeti(client, token, kod, bugun):
         r = client.get(TP_URL, params={"origin": "IST", "destination": kod, "departure_at": ay,
                                        "one_way": "false", "currency": "try", "sorting": "price",
                                        "limit": 1000, "token": token})
+        time.sleep(0.2)  # API'yi yormamak için
         if r.status_code != 200:
             continue
         o = ozetle((r.json() or {}).get("data") or [])
