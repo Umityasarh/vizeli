@@ -209,6 +209,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
 .pop{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .pop button{font:600 .76rem var(--f-body);color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 10px;cursor:pointer}
 .pop button:hover{background:rgba(255,255,255,.2)}
+@media(max-width:639px){.pop-m{flex-wrap:nowrap;overflow:hidden;align-items:center}.pop-m button{flex:none;transition:opacity .35s,transform .35s}.pop-m button.pop-g{display:none}.pop-m.pop-out button{opacity:0;transform:translateY(-6px)}}
 .pres{margin-top:12px;background:var(--surface);color:var(--ink);border-radius:16px;padding:16px;box-shadow:0 14px 34px -14px rgba(0,0,0,.55)}
 .hero .pres p,.pres .note{color:var(--muted);max-width:none}
 .pres h3{margin:0;font:800 1.25rem var(--f-display);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -2172,6 +2173,15 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
   $('pickList').innerHTML=NAMES.map(function(n){return '<option value="'+e(n)+'">';}).join('');
   var POP=['İtalya','Almanya','Fransa','Yunanistan','İspanya','Hollanda','İngiltere','ABD','Kanada','Endonezya (Bali)','Tayland','Gürcistan','Japonya'];
   $('pop').innerHTML='<span class="qh" style="margin:0;align-self:center">Popüler:</span>'+POP.map(function(n){return '<button type="button" data-p="'+e(n)+'">'+e(n.replace('Endonezya (Bali)','Bali'))+'</button>';}).join('');
+  (function(){ // mobilde tek satır, ülkeler üçerli grup hâlinde sırayla değişir
+    var box=$('pop'), mq=matchMedia('(max-width:639px)'), rm=matchMedia('(prefers-reduced-motion: reduce)').matches, g=0, N=3, tm=null;
+    var bs=[].slice.call(box.querySelectorAll('button'));
+    function goster(){ var n=Math.ceil(bs.length/N); bs.forEach(function(b,i){ b.classList.toggle('pop-g',mq.matches&&Math.floor(i/N)!==g%n); }); }
+    function dongu(){ clearInterval(tm); goster(); if(!mq.matches||rm) return;
+      tm=setInterval(function(){ if(document.hidden||box.matches(':hover,:focus-within')) return; box.classList.add('pop-out');
+        setTimeout(function(){ g++; goster(); box.classList.remove('pop-out'); },350); },3200); }
+    box.classList.add('pop-m'); (mq.addEventListener?mq.addEventListener('change',dongu):mq.addListener(dongu)); dongu();
+  })();
   function find(q){ var k=sl(q); if(!k) return null; if(AL[k]) return AL[k];
     var hit=NAMES.filter(function(n){return sl(n)===k;})[0]||NAMES.filter(function(n){return sl(n).indexOf(k)===0;})[0]||NAMES.filter(function(n){return sl(n).indexOf(k)>=0;})[0];
     return hit||q.trim(); }
