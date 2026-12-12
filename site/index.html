@@ -345,6 +345,8 @@ body.vz-sf .vzbar{display:flex;align-items:center;gap:10px;position:sticky;top:0
 .evx-l{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
 .evx-l li{transition:opacity .26s,transform .26s}
 .evx-l li.evx-out{opacity:0;transform:translateX(24px)}
+#list li,#listOk li{transition:opacity .26s,transform .26s}#list li.evx-out,#listOk li.evx-out{opacity:0;transform:translateX(24px)}
+.evok{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}.evok summary{cursor:pointer;font-weight:600;color:#16a34a;display:flex;align-items:center;gap:8px}.evok #listOk span{color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--muted) 50%,transparent)}
 .evx-l button{width:100%;text-align:left;display:flex;gap:10px;align-items:flex-start;font:500 .88rem/1.45 var(--f-body);color:var(--ink);background:color-mix(in srgb,#db2777 6%,var(--surface));border:1px dashed color-mix(in srgb,#db2777 45%,var(--line));border-radius:12px;padding:9px 12px;cursor:pointer}
 .evx-l button::before{content:"";flex:none;width:16px;height:16px;margin-top:2px;border-radius:5px;border:2px solid #db2777}
 .evx-l button:hover{background:color-mix(in srgb,#db2777 12%,var(--surface))}
@@ -1544,9 +1546,9 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
         <span id="progTxt">0 / 0 hazır</span><span id="progPct" class="pill">%0</span>
       </div>
       <div class="prog"><i id="progBar"></i></div>
-      <ul class="check" id="list" style="margin-top:8px"></ul>
+      <ul class="check" id="list" style="margin-top:8px" aria-live="polite"></ul><p class="evx-ok" id="evTam" hidden>🎉 Tüm evrakın hazır görünüyor. Karar yine konsolosluğundur.</p>
+      <details class="evok" id="evOk" hidden><summary>✓ Hazır olanlar <span class="pill" id="evOkN">0</span></summary><ul class="check" id="listOk"></ul></details>
     </div>
-    <div class="card evx" id="evX" aria-live="polite"></div>
     <div class="card">
       <h2 class="s">Sık görülen ret nedenleri</h2>
       <ul class="plain">
@@ -2023,22 +2025,23 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
   }).join('');
 
   /* ---------- Evrak ---------- */
+  /* Ortak liste: AB Vize Kodu (Tüzük 810/2009 md. 10–15 ve Ek II, 2019/1155 değişikliğiyle). Ülkeye özel resmî liste varsa o kullanılır. */
   var common=[
-    'Pasaport (en az 3 ay geçerli, son 10 yıl içinde düzenlenmiş, en az 2 boş sayfa)',
-    'Eski vizelerin ve pasaport kimlik sayfasının fotokopisi',
-    'Doldurulmuş ve imzalanmış başvuru formu',
-    'Biyometrik fotoğraf (son 6 ay içinde çekilmiş)',
-    'Seyahat sağlık sigortası (en az 30.000 € teminat)',
-    'Gidiş-dönüş uçuş rezervasyonu',
-    'Konaklama rezervasyonu',
-    'Son 3 ayın banka hesap dökümü',
-    'Kimlik fotokopisi ve nüfus kayıt örneği'
+    'Başvuru formu: eksiksiz doldurulmuş ve imzalı',
+    'Pasaport: Schengen bölgesinden çıkış tarihinden sonra en az 3 ay geçerli, son 10 yıl içinde düzenlenmiş, en az 2 boş sayfalı',
+    '<span data-ev="foto">Fotoğraf: ICAO standartlarına uygun (biyometrik)</span>',
+    'Seyahat sağlık sigortası: tüm Schengen bölgesinde geçerli, kalış süreni kapsayan, en az 30.000 € teminatlı',
+    'Konaklamanı gösteren belge (otel rezervasyonu, davet ya da kira belgesi)',
+    'Kalış ve dönüş masraflarını karşılayabileceğini gösteren belgeler (örneğin banka hesap dökümü)',
+    'Türkiye\'ye döneceğini gösteren belgeler (çalışma, öğrenim, aile bağı gibi)',
+    '<span data-ev="ucret">Vize ücreti: 90 € (6–12 yaş 45 €, 6 yaş altı ücretsiz)</span>'
   ];
   var extra={
-    turizm:['İşyeri yazısı ve izin belgesi','SGK hizmet dökümü','Gün gün seyahat planı'],
-    ogrenci:['Öğrenci belgesi','Kabul mektubu','Erasmus anlaşması veya ders programı','Sponsor (veli) belgeleri ve muvafakatname'],
-    ticari:['Davet mektubu','Ticaret sicil belgesi ve faaliyet belgesi','Vergi levhası','Şirket görev yazısı']
+    turizm:['Gidiş-dönüş bileti ya da rezervasyonu veya seyahat güzergâhı'],
+    ogrenci:['Okul, kurs ya da üniversite kayıt belgesi','Katılacağın eğitimi ve dersleri gösteren belge'],
+    ticari:['Toplantı, konferans ya da fuar için şirket veya kurum davet mektubu','Ticari ya da iş ilişkisini gösteren diğer belgeler (fuar giriş kartı gibi)']
   };
+  var KVK='<b>Kaynak:</b> AB Vize Kodu (Tüzük 810/2009, md. 10–15 ve Ek II; 2019/1155 değişikliği). Başvuru merkezleri ülkeye göre ek belge isteyebilir.';
   var listEl=document.getElementById('list');
   var radios=document.querySelectorAll('input[name=tur]');
   function CZ(c){ var ist=c!=='ank'; var L=[
@@ -2072,11 +2075,11 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
   function esc2(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   /* Ayrıntılı resmî listesi olmayan ülkeler: genel liste + o ülkenin Merkezler bölümündeki resmî ücret/ödeme bilgisi */
   function ulkeEk(n){ var c=VZ.C&&VZ.C[n]; if(!c) return null; var L=[], src=(String(c.n||'').match(/Kaynak:[^]*$/)||[''])[0];
-    if(c.v||c.s) L.push('<b>'+esc2(n)+' ücreti:</b> vize '+esc2(c.v||'resmî sayfadan okunamadı')+(c.s?'; hizmet bedeli '+esc2(c.s):''));
+    if(c.v||c.s) L.push('<b data-ev="ucret">'+esc2(n)+' ücreti:</b> vize '+esc2(c.v||'resmî sayfadan okunamadı')+(c.s?'; hizmet bedeli '+esc2(c.s):''));
     if(c.y) L.push('<b>Ödeme:</b> '+esc2(c.y));
-    var f=String(c.n||'').match(/Fotoğraf[^.]*\./); if(f) L.push('<b>'+esc2(f[0].replace(/\.$/,''))+'</b>');
+    var f=String(c.n||'').match(/Fotoğraf[^.]*\./); if(f) L.push('<b data-ev="foto">'+esc2(f[0].replace(/\.$/,''))+'</b>');
     return {L:L,src:src}; }
-  function key(){ return curTur()+(evU.value?'-'+evU.value+'-'+evS.value:''); }
+  function key(){ return 'v2-'+curTur()+(evU.value?'-'+evU.value+'-'+evS.value:''); }
   var AP=['Pasaport: dönüşten sonra en az 3 ay geçerli, son 10 yılda alınmış','Eski ve yeni pasaportların kimlik sayfası ile önceki vizelerin fotokopisi; varsa diğer ve önceki pasaportların kendisi'],
     AF='2 biyometrik renkli fotoğraf (35×45 mm, açık renk fon; yüz, alın, kulaklar ve boyun görünür): biri formun sağ üstüne yapıştırılır, diğeri eklenir',
     AU='Uçak, tren veya otobüs gidiş-dönüş rezervasyonu. Özel araçla gidiyorsan ruhsat fotokopisi, uluslararası sürücü belgesi ve ayrıntılı güzergâh',
@@ -2105,37 +2108,37 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
       evN.innerHTML=n+'<br><b>Kaynak:</b> VFS Global Çekya İstanbul-İzmir turistik kontrol listesi, Çekya Ankara Büyükelçiliği C-10 turizm formu ve ek formlar (son güncelleme 10 Aralık 2026).'; evN.hidden=false;
       if(k==='turizm') return CZ(evS.value); }
     else { var ue=evU.value&&ulkeEk(evU.value);
-      if(ue){ evN.innerHTML=esc2(evU.value)+' için ülkeye özel ayrıntılı evrak listesi henüz resmî kaynaktan eklenmedi; genel liste ve bu ülkenin resmî ücret ve ödeme bilgisi gösteriliyor. Başvurmadan önce merkezin resmî kontrol listesine bak.'+(ue.src?'<br><b>'+esc2(ue.src)+'</b>':''); evN.hidden=false; return ue.L.concat(common,extra[k]); }
-      evN.hidden=true; }
+      if(ue){ evN.innerHTML=esc2(evU.value)+' için ülkeye özel resmî evrak listesi henüz eklenmedi; AB Vize Kodu\'ndaki ortak liste ve bu ülkenin resmî ücret ve ödeme bilgisi gösteriliyor. Başvurmadan önce merkezin resmî kontrol listesine bak.'+(ue.src?'<br><b>'+esc2(ue.src)+'</b>':'')+'<br>'+KVK; evN.hidden=false; var et=ue.L.join(' '); return ue.L.concat(common.filter(function(x){ var m=x.match(/data-ev="(\w+)"/); return !m||et.indexOf('data-ev="'+m[1]+'"')<0; }),extra[k]); }
+      evN.innerHTML=KVK; evN.hidden=false; }
     return common.concat(extra[k]); }
   evU.addEventListener('change',function(){ drawList(); }); evS.addEventListener('change',function(){ drawList(); });
   function curTur(){ for(var i=0;i<radios.length;i++){ if(radios[i].checked) return radios[i].value; } return 'turizm'; }
   function load(k){ try{ var v=localStorage.getItem('vr-evrak-'+k); return v?JSON.parse(v):[]; }catch(e){ return []; } }
   function save(k,arr){ try{ localStorage.setItem('vr-evrak-'+k,JSON.stringify(arr)); }catch(e){} }
+  var okEl=document.getElementById('listOk');
+  function li(t,i,c){ return '<li data-i="'+i+'"><label><input type="checkbox" data-i="'+i+'"'+(c?' checked':'')+'><span>'+t+'</span></label></li>'; }
   function drawList(){
     var k=key(), items=getItems(), done=load(k);
-    listEl.innerHTML=items.map(function(t,i){
-      return '<li><label><input type="checkbox" data-i="'+i+'" id="ck-'+i+'"'+(done.indexOf(i)>=0?' checked':'')+'><span>'+t+'</span></label></li>';
-    }).join('');
+    listEl.innerHTML=items.map(function(t,i){ return done.indexOf(i)<0?li(t,i,0):''; }).join('');
+    okEl.innerHTML=items.map(function(t,i){ return done.indexOf(i)>=0?li(t,i,1):''; }).join('');
     updateProg(items.length);
   }
+  function hepsi(){ return [].slice.call(listEl.querySelectorAll('input')).concat([].slice.call(okEl.querySelectorAll('input'))); }
   function updateProg(n){
-    var c=listEl.querySelectorAll('input:checked').length;
-    var pct=n?Math.round(c/n*100):0;
+    var c=okEl.querySelectorAll('input').length, pct=n?Math.round(c/n*100):0;
     document.getElementById('progTxt').textContent=c+' / '+n+' hazır';
     document.getElementById('progPct').textContent='%'+pct;
     document.getElementById('progBar').style.width=pct+'%';
-    var X=document.getElementById('evX'), m=[].slice.call(listEl.querySelectorAll('input:not(:checked)'));
-    X.innerHTML=n&&!m.length?'<p class="evx-ok">🎉 Tüm evrakın hazır görünüyor. Karar yine konsolosluğundur.</p>'
-      :'<h2 class="s">Eksik görünenler <span class="pill">'+m.length+'</span></h2><p class="note" style="margin-top:0">Dokununca hazır olarak işaretlenir.</p><ul class="evx-l">'+m.map(function(x){ return '<li><button type="button" data-ei="'+x.getAttribute('data-i')+'"><span>'+x.nextElementSibling.innerHTML+'</span></button></li>'; }).join('')+'</ul>';
+    document.getElementById('evOk').hidden=!c; document.getElementById('evOkN').textContent=c;
+    document.getElementById('evTam').hidden=!(n&&c===n);
   }
-  document.getElementById('evX').addEventListener('click',function(ev){ var b=ev.target.closest('[data-ei]'); if(!b) return; var c=listEl.querySelector('input[data-i="'+b.getAttribute('data-ei')+'"]'); if(!c) return;
-    b.parentNode.classList.add('evx-out'); setTimeout(function(){ c.checked=true; c.dispatchEvent(new Event('change',{bubbles:true})); },260); });
-  listEl.addEventListener('change',function(){
-    var arr=[]; listEl.querySelectorAll('input').forEach(function(x){ if(x.checked) arr.push(+x.getAttribute('data-i')); });
-    save(key(),arr);
-    updateProg(listEl.querySelectorAll('input').length);
-  });
+  function tasi(ev){ var x=ev.target; if(!x.matches('input[data-i]')) return; var l=x.closest('li'), hedef=x.checked?okEl:listEl;
+    l.classList.add('evx-out');
+    setTimeout(function(){ l.classList.remove('evx-out'); var i=+l.getAttribute('data-i'), on=null;
+      [].some.call(hedef.children,function(y){ if(+y.getAttribute('data-i')>i){ on=y; return true; } }); hedef.insertBefore(l,on);
+      var arr=hepsi().filter(function(y){return y.checked;}).map(function(y){return +y.getAttribute('data-i');}); save(key(),arr);
+      updateProg(hepsi().length); },260); }
+  listEl.addEventListener('change',tasi); okEl.addEventListener('change',tasi);
   radios.forEach(function(r){ r.addEventListener('change',drawList); });
   drawList();
 })();
