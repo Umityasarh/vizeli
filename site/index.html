@@ -1257,11 +1257,15 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
 <style>
 .vzsw{display:flex;align-items:center;gap:10px;min-width:0;max-width:100%}
 .vzsw>select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235d6480' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 12px center!important;background-size:12px 8px!important;flex:0 1 240px;width:auto!important;min-width:0;max-width:240px;display:block;height:44px;min-height:44px;box-sizing:border-box}
-.vzfl{flex:none;width:44px;height:31px;border-radius:8px;position:relative;overflow:hidden;box-shadow:0 0 0 1px rgba(15,23,42,.12),0 3px 8px -3px rgba(15,23,42,.35);transition:opacity .25s}
+.vzfk{flex:none;position:relative;width:44px;height:31px}
+.vzfl{position:absolute;inset:0;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px rgba(15,23,42,.12),0 3px 8px -3px rgba(15,23,42,.35);transition:opacity .25s}
 .vzfl::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.28) 0,rgba(255,255,255,0) 50%)}
 .vzfl[hidden]{display:block;opacity:0}
-.vzfl.pop{animation:vzflPop .4s cubic-bezier(.3,1.6,.5,1)}
-@keyframes vzflPop{from{transform:scale(.6)}to{transform:none}}
+.vzfl.cik{animation:vzflCik .5s cubic-bezier(.55,0,.75,.3) forwards;pointer-events:none}
+.vzfl.gir{animation:vzflGir .6s cubic-bezier(.2,.8,.25,1) both}
+@keyframes vzflCik{0%{transform:none;opacity:1}100%{transform:translate(46px,-22px) rotate(24deg) scale(.55);opacity:0}}
+@keyframes vzflGir{0%{transform:translate(-40px,14px) rotate(-22deg) scale(.6);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.vzfl.cik,.vzfl.gir{animation-duration:.01s}}
 </style>
 <script>(function(){
   function F(){ return window.VZ&&VZ.FLAG; }
@@ -1270,10 +1274,12 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
   function ulkeMi(s){ var c=0; for(var i=0;i<s.options.length&&c<3;i++) if(nm(s.options[i].textContent)) c++; return c>=3; }
   function paint(){ if(!F()) return; var S=document.querySelectorAll('select'); for(var i=0;i<S.length;i++){ var s=S[i];
       if(!s._vz){ if(!ulkeMi(s)) continue; var w=document.createElement('span'); w.className='vzsw'; s.parentNode.insertBefore(w,s); w.appendChild(s);
-        var fl=document.createElement('span'); fl.className='vzfl'; fl.setAttribute('aria-hidden','true'); fl.hidden=true; w.appendChild(fl); s._vz=fl; }
-      var n=name(s); if(s._fl===n) continue; var fl=s._vz;
+        var kp=document.createElement('span'); kp.className='vzfk'; kp.setAttribute('aria-hidden','true'); w.appendChild(kp);
+        var fl=document.createElement('span'); fl.className='vzfl'; fl.hidden=true; kp.appendChild(fl); s._vz=fl; }
+      var n=name(s); if(s._fl===n) continue; var fl=s._vz, kp=fl.parentNode;
+      if(s._fl&&!fl.hidden){ var g=fl.cloneNode(false); g.className='vzfl cik'; g.removeAttribute('title'); kp.appendChild(g); setTimeout(function(g){ return function(){ g.remove(); }; }(g),520); }
       if(!n){ fl.hidden=true; } else { var L=F()[n]; fl.style.backgroundImage=L.join(','); fl.style.backgroundSize=L.map(function(){return '100% 100%';}).join(','); fl.style.backgroundRepeat='no-repeat'; fl.hidden=false; fl.title=n;
-        if(s._fl!==undefined){ fl.classList.remove('pop'); void fl.offsetWidth; fl.classList.add('pop'); setTimeout(function(){ fl.classList.remove('pop'); },450); } }
+        if(s._fl!==undefined){ fl.classList.remove('gir'); void fl.offsetWidth; fl.classList.add('gir'); setTimeout(function(f){ return function(){ f.classList.remove('gir'); }; }(fl),650); } }
       s._fl=n; } }
   document.addEventListener('change',paint,true); window.addEventListener('load',paint); setInterval(paint,800); paint();
 })();</script>
