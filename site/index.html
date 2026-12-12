@@ -105,8 +105,8 @@ dialog.vzg::backdrop{background:rgba(25,15,50,.55);backdrop-filter:blur(3px)}
 .vzg-t{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;z-index:999;max-width:min(520px,calc(100vw - 32px));padding:12px 18px;border-radius:14px;background:#1e1530;color:#fff;font:600 .9rem var(--f-body,inherit);box-shadow:0 14px 40px -12px rgba(0,0,0,.5);transition:opacity .3s,transform .3s;pointer-events:none}
 .vzg-t.on{opacity:1;transform:translate(-50%,0)}
 .vzw{margin-bottom:14px}body:has(#p-home[hidden]) .vzw{display:none}
-body:not(.mode-vizeli) .vzt-vizeli,body:not(.mode-vizeli) #rota{display:none}
-body.mode-vizeli .vzt-vize,body.mode-vizeli nav.tabs,body.mode-vizeli #p-home>*:not(#rota){display:none}
+body:not(.mode-vizeli) .vzt-vizeli{display:none}
+body.mode-vizeli .vzt-vize,body.mode-vizeli nav.tabs,body.mode-vizeli #p-home>*{display:none}
 .vzm-out{animation:vzmOut .28s ease forwards}
 .vzm-in{animation:vzmIn .6s cubic-bezier(.2,.8,.2,1)}
 @keyframes vzmOut{to{opacity:0;transform:translateX(var(--vzx,-40px)) scale(.98);filter:blur(4px)}}
@@ -728,9 +728,9 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
     <div class="vzt-sky" aria-hidden="true"><i class="vzt-cl c1"></i><i class="vzt-cl c2"></i><i class="vzt-cl c3"></i><svg class="r"><defs><linearGradient id="vztG" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6" stop-opacity="0"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><path class="r0"/><path class="r1" pathLength="1"/></svg><span class="vzt-plane"><svg viewBox="0 0 24 24"><g transform="rotate(90 12 12)"><path fill="#f59e0b" stroke="#7c4a03" stroke-width=".6" stroke-linejoin="round" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></g></svg></span></div><div class="vzt-h"><p class="kick2">Hey vizeli!</p><h2>Vizeni aldığına göre <em>gerisini beraber planlayalım</em></h2><p>Rota, internet, transfer ve gezilecek yerler tek yerde.</p></div>
     <ol class="vzt-ol"><span class="vzt-fill" aria-hidden="true"></span>
       <li class="vzt-st"><button type="button" class="vzt-c" aria-expanded="false"><span class="vzt-top"><span class="vzt-e">🧭</span><span><b>Rotanı çıkar</b><small>Tarih, gün sayısı, sevdiklerin</small></span><span class="vzt-ar">⌄</span></span></button><span class="vzt-dot">1</span>
-        <div class="vzt-x"><div><p>Şehrini, gidiş tarihini, kaç gün kalacağını ve neleri sevdiğini seç; gün gün rotan çıksın.</p><button type="button" class="vzt-go" data-go="" data-to="rota">Rotamı çıkar →</button></div></div></li>
+        <div class="vzt-x"><div><p>Şehrini, gidiş tarihini, kaç gün kalacağını ve neleri sevdiğini seç; gün gün rotan çıksın.</p><button type="button" class="vzt-go" data-go="rota" data-to="rota">Rotamı çıkar →</button></div></div></li>
       <li class="vzt-st"><button type="button" class="vzt-c" aria-expanded="false"><span class="vzt-top"><span class="vzt-e">✈️</span><span><b>Uçak ve otel</b><small>Tarihlerinle hazır açılır</small></span><span class="vzt-ar">⌄</span></span></button><span class="vzt-dot">2</span>
-        <div class="vzt-x"><div><p>Rotanı çıkardığında uçak ve otel aramaları şehrin, tarihlerin ve kişi sayınla hazır açılır; tek tıkla bakarsın.</p><button type="button" class="vzt-go" data-go="" data-to="rota">Önce rotamı çıkar →</button></div></div></li>
+        <div class="vzt-x"><div><p>Rotanı çıkardığında uçak ve otel aramaları şehrin, tarihlerin ve kişi sayınla hazır açılır; tek tıkla bakarsın.</p><button type="button" class="vzt-go" data-go="rota" data-to="rota">Önce rotamı çıkar →</button></div></div></li>
       <li class="vzt-st"><button type="button" class="vzt-c" aria-expanded="false"><span class="vzt-top"><span class="vzt-e">📶</span><span><b>eSIM al</b><small>Varınca internet hazır</small></span><span class="vzt-ar">⌄</span></span></button><span class="vzt-dot">3</span>
         <div class="vzt-x"><div><p>İndiğin an internetin olsun; eSIM’i yola çıkmadan telefonuna kur.</p><a class="vzt-go" id="vzsEsim" href="#" target="_blank" rel="sponsored noopener">eSIM’e bak ↗</a></div></div></li>
       <li class="vzt-st"><button type="button" class="vzt-c" aria-expanded="false"><span class="vzt-top"><span class="vzt-e">🚕</span><span><b>Havalimanı transferi</b><small>Kapıdan kapıya</small></span><span class="vzt-ar">⌄</span></span></button><span class="vzt-dot">4</span>
@@ -756,22 +756,6 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
     <p class="src">Pencereler resmî kurallardan hesaplanır: Schengen için seyahatten en erken 6 ay, en geç 15 gün önce (Avrupa Komisyonu); İngiltere için en erken 3 ay önce (GOV.UK). Randevunun hangi gün açılacağı resmî olarak yayınlanmaz; topluluk bildirimleri geldikçe tabloya işlenecek. İstatistik: Avrupa Komisyonu 2025 konsolosluk bazında vize istatistikleri (1.268.376 başvuru, 183.196 verilmeyen).</p>
   </section>
 
-  <section class="card vzr" id="rota" aria-labelledby="rotaH">
-    <p class="kick2">Vizeli olanlar için · yeni</p>
-    <h2 id="rotaH" class="s" style="margin:0 0 4px">Hey vizeli! Vizeni aldığına göre gerisini de beraber planlayalım</h2>
-    <p class="note" style="margin:0 0 12px">Birkaç soru seç, gün gün rotan çıksın. Yanında uçak, konaklama, eSIM ve transfer de tek yerde.</p>
-    <div class="vzr-f">
-      <label>Şehir<select id="rtS"></select></label>
-      <label>Kaç gün?<select id="rtG"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
-      <label>Gidiş tarihi<input type="date" id="rtD"></label>
-      <label>Kişi<select id="rtK"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
-      <label>Tempo<select id="rtT"><option value="5">Sakin</option><option value="7" selected>Dengeli</option><option value="9">Dolu dolu</option></select></label>
-    </div>
-    <p class="note" style="margin:12px 0 6px"><b>Neleri seversin?</b> (birden çok seçebilirsin)</p>
-    <div class="vzr-i" id="rtI"></div>
-    <button type="button" class="btn" id="rtGo" style="margin-top:14px;background:var(--brand);color:var(--surface);border-radius:999px;padding:10px 18px;font-weight:700">Rotamı çıkar</button>
-    <div id="rtOut" hidden></div>
-  </section>
   <section class="card" id="kvp" aria-labelledby="kvpH">
     <p class="kick2">Kişisel vize planı · yeni</p><h2 id="kvpH" class="s" style="margin:0 0 4px">Planını 30 saniyede çıkar</h2>
     <p class="note">Nereye, ne zaman ve hangi durumda gittiğini seç; adım adım planın hazırlansın. Bilgilerin bu sayfadan çıkmaz.</p>
@@ -830,7 +814,7 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
     h+=st(++n,'Dilekçe ve niyet mektubu','Bilgilerin aşağıdaki formlara aktarılır; kalanını doldurup oluştur.',(sch?bt('Dilekçeyi hazırla','basvuru','dlk','d'):'')+bt('Niyet mektubunu hazırla','basvuru','nmk','n'),'');
     var PART=VZ.PART||{}, pl=function(u,t){ return '<a class="mini" href="'+u+'" target="_blank" rel="sponsored noopener">'+t+' ↗</a>'; };
     var yol=(PART.esim?pl(PART.esim,'eSIM al'):'')+(PART.transfer?pl(PART.transfer,'Havalimanı transferi ayarla'):'');
-    h+=st(++n,'Vizeli oldun mu? Yolculuğa hazırlan','Hey vizeli, vizeni aldığına göre gerisini de beraber planlayalım: gün gün rotanı çıkaralım, varınca internetin hazır olsun (eSIM), havalimanından otele transferin ayarlansın.'+(yol?'':' eSIM ve transfer <b>yakında</b>.'),bt('Rotamı çıkar','home','rota')+yol,yol?'Bağlantılar ortaklık bağlantısıdır; Vizeli komisyon alabilir, fiyatı etkilemez.':'');
+    h+=st(++n,'Vizeli oldun mu? Yolculuğa hazırlan','Hey vizeli, vizeni aldığına göre gerisini de beraber planlayalım: gün gün rotanı çıkaralım, varınca internetin hazır olsun (eSIM), havalimanından otele transferin ayarlansın.'+(yol?'':' eSIM ve transfer <b>yakında</b>.'),bt('Rotamı çıkar','rota','rota')+yol,yol?'Bağlantılar ortaklık bağlantısıdır; Vizeli komisyon alabilir, fiyatı etkilemez.':'');
     $('kvOut').innerHTML=(warn?'<p class="warn" style="margin-top:12px">'+warn+'</p>':'')+'<ol class="kvl">'+h+'</ol>'+(VZ.uyelik?'<p style="margin:10px 0 0"><button type="button" class="mini" id="kvKaydet">💾 Planımı kaydet</button></p>':'')+'<p class="src">Plan genel kurallardan hesaplanır; son söz başvuracağın temsilciliğin resmî sayfasındadır.</p>';
   }
   $('kvGo').addEventListener('click',plan);
@@ -1659,6 +1643,26 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
     </details>
   </section>
 
+  <section class="panel" id="p-rota" role="tabpanel" data-baslik="Rotamı Çıkar" hidden>
+  <section class="card vzr" id="rota" aria-labelledby="rotaH">
+    <p class="kick2">Vizeli olanlar için · yeni</p>
+    <h2 id="rotaH" class="s" style="margin:0 0 4px">Hey vizeli! Vizeni aldığına göre gerisini de beraber planlayalım</h2>
+    <p class="note" style="margin:0 0 12px">Birkaç soru seç, gün gün rotan çıksın. Yanında uçak, konaklama, eSIM ve transfer de tek yerde.</p>
+    <div class="vzr-f">
+      <label>Ülke<select id="rtU"></select></label>
+      <label>Şehir<select id="rtS"></select></label>
+      <label>Kaç gün?<select id="rtG"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
+      <label>Gidiş tarihi<input type="date" id="rtD"></label>
+      <label>Kişi<select id="rtK"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+      <label>Tempo<select id="rtT"><option value="5">Sakin</option><option value="7" selected>Dengeli</option><option value="9">Dolu dolu</option></select></label>
+    </div>
+    <p class="note" style="margin:12px 0 6px"><b>Neleri seversin?</b> (birden çok seçebilirsin)</p>
+    <div class="vzr-i" id="rtI"></div>
+    <button type="button" class="btn" id="rtGo" style="margin-top:14px;background:var(--brand);color:var(--surface);border-radius:999px;padding:10px 18px;font-weight:700">Rotamı çıkar</button>
+    <div id="rtOut" hidden></div>
+  </section>
+  </section>
+
   <footer>Beta sürüm. Randevu radarı herkese açık duyurulardan gecikmeli derlenir, canlı değildir; bekleme listesi verisi az ve yanlı. Bilgiler resmî tavsiye değildir; başvuru veya seyahat öncesi ilgili ülkenin resmî sitesinden doğrula. Her bölümün kaynağı ve tarihi altında yazıyor.</footer>
 </div>
 
@@ -1672,18 +1676,18 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
 </script>
 <script>
 (function(){
-  var TABS=['plan', 'merkez', 'atama', 'basvuru', 'evrak', 'sigorta', 'butce', 'cascade', 'arac', 'kapida', 'ukusa', 'rehber'];
+  var TABS=['plan', 'merkez', 'atama', 'basvuru', 'evrak', 'sigorta', 'butce', 'cascade', 'arac', 'kapida', 'ukusa', 'rehber', 'rota'];
   var vzB=document.body, vzBr=document.getElementById('vzBar'), vzHomeY=0, vzCur='';
   function show(name){
     var home=TABS.indexOf(name)<0;
     if(!home && vzCur==='') vzHomeY=window.scrollY;
     TABS.forEach(function(t){
       document.getElementById('p-'+t).hidden = home || t!==name;
-      document.getElementById('t-'+t).setAttribute('aria-selected', String(!home && t===name));
+      var tb=document.getElementById('t-'+t); if(tb) tb.setAttribute('aria-selected', String(!home && t===name));
     });
     document.getElementById('p-home').hidden=!home;
     vzB.classList.toggle('vz-sf',!home);
-    if(!home){ var lb=document.querySelector('#t-'+name+' .lb'); document.getElementById('vzBarT').textContent=lb?lb.textContent:''; }
+    if(!home){ var lb=document.querySelector('#t-'+name+' .lb'); document.getElementById('vzBarT').textContent=lb?lb.textContent:(document.getElementById('p-'+name).getAttribute('data-baslik')||''); }
     var el=home?null:document.getElementById('p-'+name), was=vzCur; vzCur=home?'':name;
     if(el && was!==name){ el.classList.remove('vz-in'); void el.offsetWidth; el.classList.add('vz-in'); vzBr.classList.remove('vz-in'); void vzBr.offsetWidth; vzBr.classList.add('vz-in'); window.scrollTo(0,0); }
     if(home && was){ var h=document.getElementById('p-home'); window.scrollTo(0,vzHomeY); h.classList.remove('vz-geri'); void h.offsetWidth; h.classList.add('vz-geri'); }
@@ -2806,7 +2810,65 @@ document.addEventListener('change',guncelle,true); document.addEventListener('in
     {n:'Zaanse Schans',z:'Zaanse Schans',k:['tarih','doga'],h:4,u:'https://www.iamsterdam.com/',d:1}]}
   };
   var s=$('rtS'); if(!s) return;
-  s.innerHTML=Object.keys(R).map(function(n){return '<option>'+n+'</option>';}).join('');
+  /* Ülke → şehir. Hazır rotası olan şehirler elle derlendi; diğer tüm şehirler ve duraklar OpenStreetMap'ten (ODbL) anlık gelir. */
+  var UL={'Almanya':'DE','Avusturya':'AT','Belçika':'BE','Bulgaristan':'BG','Çekya':'CZ','Danimarka':'DK','Estonya':'EE','Finlandiya':'FI','Fransa':'FR','Hırvatistan':'HR','Hollanda':'NL','İspanya':'ES','İsveç':'SE','İsviçre':'CH','İtalya':'IT','İzlanda':'IS','Letonya':'LV','Litvanya':'LT','Lüksemburg':'LU','Macaristan':'HU','Malta':'MT','Norveç':'NO','Polonya':'PL','Portekiz':'PT','Romanya':'RO','Slovakya':'SK','Slovenya':'SI','Yunanistan':'GR','İngiltere':'GB','ABD':'US','Kanada':'CA','Japonya':'JP','Güney Kore':'KR','Tayland':'TH','Endonezya':'ID','Vietnam':'VN','Singapur':'SG','Gürcistan':'GE','Birleşik Arap Emirlikleri':'AE','Mısır':'EG','Fas':'MA'};
+  var OP=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+  function op(q,i){ i=i||0; return fetch(OP[i],{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'}}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).catch(function(x){ if(i+1<OP.length) return op(q,i+1); throw x; }); }
+  function sk(k){ try{ return JSON.parse(sessionStorage.getItem(k)||'null'); }catch(x){ return null; } }
+  function sw(k,v){ try{ sessionStorage.setItem(k,JSON.stringify(v)); }catch(x){} }
+  var u=$('rtU'), SEH={};
+  u.innerHTML=Object.keys(UL).sort(function(a,b){return a.localeCompare(b,'tr');}).map(function(n){return '<option'+(n==='İtalya'?' selected':'')+'>'+n+'</option>';}).join('');
+  function hazir(ulke){ return Object.keys(R).filter(function(n){return R[n].ulke===ulke&&!R[n].osm;}); }
+  function sehirCiz(ulke,L){ var hz=hazir(ulke), cur=s.value; SEH={};
+    var h=hz.length?'<optgroup label="Hazır rota">'+hz.map(function(n){return '<option>'+n+'</option>';}).join('')+'</optgroup>':'';
+    var dg=(L||[]).filter(function(c){ SEH[c.n]=c; return hz.indexOf(c.n)<0; });
+    if(dg.length) h+='<optgroup label="'+(hz.length?'Diğer şehirler':'Şehirler')+'">'+dg.map(function(c){return '<option>'+e(c.n)+'</option>';}).join('')+'</optgroup>';
+    if(!L) h+='<option disabled>Şehirler yükleniyor…</option>';
+    else if(!dg.length&&!hz.length) h+='<option disabled>Şehir listesi şu an alınamadı</option>';
+    s.innerHTML=h; if(cur){ for(var i=0;i<s.options.length;i++) if(s.options[i].text===cur&&!s.options[i].disabled){ s.selectedIndex=i; break; } } }
+  function sehirler(ulke){ var iso=UL[ulke], k='vzSeh-'+iso, c=sk(k); sehirCiz(ulke,c); if(c) return;
+    op('[out:json][timeout:25];area["ISO3166-1"="'+iso+'"][admin_level=2]->.a;(node(area.a)[place=city];node(area.a)[place=town][population~"^[0-9]{5,}$"];);out 400;')
+      .then(function(j){ var L=(j.elements||[]).filter(function(x){return x.tags&&x.tags.name;}).map(function(x){ var t=x.tags; return {n:t['name:tr']||t['name:en']||t.name,en:t['name:en']||t.name,lat:x.lat,lon:x.lon,p:parseInt(String(t.population||'0').replace(/\D/g,''),10)||0}; })
+        .sort(function(a,b){return b.p-a.p;}).filter(function(x,i,a){ return a.findIndex(function(y){return y.n===x.n;})===i; }).slice(0,150);
+        sw(k,L); if(u.value===ulke) sehirCiz(ulke,L); })
+      .catch(function(){ if(u.value===ulke) sehirCiz(ulke,[]); }); }
+  u.addEventListener('change',function(){ s.value=''; sehirler(u.value); });
+  sehirler(u.value);
+  /* OSM'den durak listesi: ünlü (wikidata etiketli) yerler; tür → ilgi alanı ve tahmini süre */
+  function tur(t){
+    if(t.tourism==='museum'||t.tourism==='gallery') return {k:['muze'],h:2,b:1};
+    if(t.historic==='castle'||t.historic==='palace'||t.castle_type) return {k:['tarih','manzara'],h:1.5,b:1};
+    if(t.historic==='archaeological_site'||t.historic==='ruins') return {k:['tarih'],h:1.5};
+    if(t.historic==='monument'||t.historic==='memorial') return {k:['tarih'],h:0.5};
+    if(t.amenity==='place_of_worship'||t.building==='cathedral'||t.building==='basilica'||t.building==='church') return {k:['tarih'],h:0.75};
+    if(t.historic) return {k:['tarih'],h:0.75};
+    if(t.tourism==='viewpoint') return {k:['manzara'],h:0.5};
+    if(t.tourism==='zoo'||t.tourism==='theme_park'||t.tourism==='aquarium') return {k:['doga'],h:3,b:1};
+    if(t.leisure==='park'||t.leisure==='garden'||t.leisure==='nature_reserve') return {k:['doga'],h:1};
+    if(t.amenity==='marketplace') return {k:['yemek','sokak'],h:1};
+    if(t.shop) return {k:['alis'],h:1.5};
+    if(t.place==='square') return {k:['sokak'],h:0.5};
+    return {k:['sokak','tarih'],h:1}; }
+  function duraklar(c,ulke){ var k='vzDur-'+c.lat.toFixed(3)+','+c.lon.toFixed(3), v=sk(k); if(v) return Promise.resolve(v);
+    var a='(around:'+(c.p>500000?9000:c.p>100000?6000:3500)+','+c.lat+','+c.lon+')';
+    var q='[out:json][timeout:25];(nwr'+a+'[tourism~"^(museum|gallery|attraction|viewpoint|zoo|aquarium|theme_park)$"][wikidata];nwr'+a+'[historic][wikidata][name];nwr'+a+'[leisure~"^(park|garden)$"][wikidata];nwr'+a+'[amenity=marketplace][name];nwr'+a+'[place=square][wikidata];nwr'+a+'[building~"^(cathedral|basilica)$"][wikidata];nwr'+a+'[shop~"^(mall|department_store)$"][wikidata];);out center tags 120;'
+      +'nwr(around:45000,'+c.lat+','+c.lon+')[aeroway=aerodrome][iata];out center tags 10;';
+    return op(q).then(function(j){ var st=[], ap=[], gor={};
+      (j.elements||[]).forEach(function(x){ var t=x.tags||{}, la=x.lat||(x.center&&x.center.lat), lo=x.lon||(x.center&&x.center.lon); if(!la) return;
+        if(t.aeroway==='aerodrome'){ if(t.aerodrome==='private') return; ap.push({i:t.iata,d:Math.hypot(la-c.lat,lo-c.lon),s:/international|uluslararası/i.test((t.name||'')+' '+(t['aerodrome:type']||'')+' '+(t.aerodrome||''))?0:1}); return; }
+        var n=t['name:tr']||t.name; if(!n||gor[n]) return; gor[n]=1; var y=tur(t);
+        st.push({n:n,en:t['name:en']||t.name,la:la,lo:lo,k:y.k,h:y.h,b:y.b||0,m:(t.wikipedia&&t['name:tr'])?1:0,w:(t.wikipedia?1:0)+(t['name:tr']?1:0)+(t.tourism==='museum'||t.historic==='castle'?0.5:0),u:t.website||t['contact:website']||(t.wikipedia&&/^tr:/.test(t.wikipedia)?'https://tr.wikipedia.org/wiki/'+encodeURIComponent(t.wikipedia.slice(3)):'https://www.openstreetmap.org/'+x.type+'/'+x.id),r:!!(t.website||t['contact:website'])}); });
+      st.sort(function(a,b){return b.w-a.w;}); st=st.slice(0,45);
+      ap.sort(function(a,b){return a.s-b.s||a.d-b.d;});
+      var v={ulke:ulke,iata:ap.length?ap[0].i:'',t:'OpenStreetMap',osm:1,lat:c.lat,lon:c.lon,s:st}; sw(k,v); return v; }); }
+  /* Durakları yakınlığa göre bölgelere ayır (basit k-ortalama), bölgeye en bilinen durağın adı verilir */
+  function bolgele(C,G){ var S=C.s, kk=Math.max(2,Math.min(G+1,6,S.length)); if(!S.length) return;
+    var M=S.slice(0,kk).map(function(x){return [x.la,x.lo];});
+    for(var it=0;it<8;it++){ var T=M.map(function(){return [0,0,0];});
+      S.forEach(function(x){ var b=0,bd=1e9; M.forEach(function(m,i){ var d=Math.hypot(x.la-m[0],(x.lo-m[1])*Math.cos(x.la*Math.PI/180)); if(d<bd){bd=d;b=i;} }); x.c=b; T[b][0]+=x.la;T[b][1]+=x.lo;T[b][2]++; });
+      M=M.map(function(m,i){ return T[i][2]?[T[i][0]/T[i][2],T[i][1]/T[i][2]]:m; }); }
+    var ad=M.map(function(m,i){ var e2=S.filter(function(x){return x.c===i;}).sort(function(a,b){return b.w-a.w;})[0]; return e2?e2.n+' çevresi':''; });
+    S.forEach(function(x){ x.z=ad[x.c]; }); C.zo=ad.filter(Boolean); }
   $('rtI').innerHTML=Object.keys(IL).map(function(k){return '<label><input type="checkbox" value="'+k+'"'+(DEF.indexOf(k)>=0?' checked':'')+'><span>'+IL[k]+'</span></label>';}).join('');
   function e(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   (function(){ var d=$('rtD'), t=new Date(); t.setDate(t.getDate()+1); d.min=t.toISOString().slice(0,10); t.setDate(t.getDate()+29); if(!d.value) d.value=t.toISOString().slice(0,10); })();
@@ -2830,13 +2892,13 @@ document.addEventListener('change',guncelle,true); document.addEventListener('in
     D.forEach(function(d,j){ if(!d.st.length) return; d.st.sort(function(a,b){return ord(a)-ord(b);}); var t=0;
       var zs=Object.keys(d.z); var dt=D0?tarih(D0,j):null; h+='<div class="vzr-d"><h3>'+(j+1)+'. gün'+(dt?' · '+dt.getDate()+' '+AY[dt.getMonth()]+' '+GUN[dt.getDay()]:'')+(d.trip?' · günübirlik gezi':(zs.length?' · '+e(zs.slice(0,2).join(', ')):''))+'</h3><span class="note">Yaklaşık '+String(Math.round(d.h*2)/2).replace('.',',')+' saat gezi (yol ve mola hariç)</span><ol>';
       d.st.forEach(function(x){ var sl=x.k.indexOf('gece')>=0?'Akşam':(t<3?'Sabah':(t<6?'Öğlen':'Akşam')); t+=x.h;
-        h+='<li><span class="sl">'+sl+'</span><div><b>'+e(x.n)+'</b>'+(x.b?'<span class="tg">bilet/rezervasyon</span>':'')+'<div class="note">'+x.k.map(function(k){return IL[k];}).join(' · ')+' · tahmini '+String(x.h).replace('.',',')+' sa'+(x.t?' · '+e(x.t):'')+'</div><div class="note"><a href="'+x.u+'" target="_blank" rel="noopener">Resmî site ↗</a> · <a href="'+mp(x.n)+'" target="_blank" rel="noopener">Haritada aç ↗</a></div></div></li>'; });
+        h+='<li><span class="sl">'+sl+'</span><div><b>'+e(x.n)+'</b>'+(x.b?'<span class="tg">bilet/rezervasyon</span>':'')+'<div class="note">'+x.k.map(function(k){return IL[k];}).join(' · ')+' · tahmini '+String(x.h).replace('.',',')+' sa'+(x.t?' · '+e(x.t):'')+'</div><div class="note"><a href="'+x.u+'" target="_blank" rel="noopener">'+(C.osm&&!x.r?'Bilgi ↗':'Resmî site ↗')+'</a> · <a href="'+mp(x.n)+'" target="_blank" rel="noopener">Haritada aç ↗</a></div></div></li>'; });
       if(I.indexOf('yemek')>=0&&!d.st.some(function(x){return x.k.indexOf('yemek')>=0;})&&!d.trip) h+='<li><span class="sl">Öğle</span><div class="note">Yemeği '+e(zs[0]||'bulunduğun bölge')+' civarında yerel bir yerde ye.</div></li>';
       h+='</ol></div>'; });
     var P=(window.VZ&&VZ.PART)||{}, aid=VZ.AID?VZ.AID():'', uU='', bU='', uT='Önce gidiş tarihini seç', bT=uT;
     if(D0){ var gd=D0, dn=iso(tarih(D0,G)), dm=function(x){ return x.slice(8,10)+x.slice(5,7); }, kt=function(x){ return tarih(x,0).getDate()+' '+AY[tarih(x,0).getMonth()]; };
-      uU='https://www.aviasales.com/search/IST'+dm(gd)+C.iata+dm(dn)+K+'?marker=820708'; uT='İstanbul → '+city+', '+kt(gd)+' – '+kt(dn)+', '+K+' kişi';
-      var q={ss:city+', '+C.ulke,checkin:gd,checkout:dn,group_adults:K,no_rooms:1,group_children:0,lang:'tr'}; if(aid) q.aid=aid;
+      uU=C.iata?'https://www.aviasales.com/search/IST'+dm(gd)+C.iata+dm(dn)+K+'?marker=820708':'https://www.aviasales.com/?marker=820708'; uT='İstanbul → '+city+', '+kt(gd)+' – '+kt(dn)+', '+K+' kişi';
+      var q={ss:(C.en||city)+', '+C.ulke,checkin:gd,checkout:dn,group_adults:K,no_rooms:1,group_children:0,lang:'tr'}; if(aid) q.aid=aid;
       bU='https://www.booking.com/searchresults.tr.html?'+Object.keys(q).map(function(k){return k+'='+encodeURIComponent(q[k]);}).join('&'); bT=city+', '+G+' gece, '+K+' kişi'; }
     function card(t,d,u,ext){ return u?'<a href="'+u+'"'+(ext?' target="_blank" rel="sponsored noopener"':'')+'><b>'+t+(ext?' ↗':'')+'</b><span class="note">'+d+'</span></a>':'<div class="yk"><b>'+t+'</b><span class="note">'+d+' · yakında</span></div>'; }
     h+='<p class="kick2" style="margin:16px 0 0">Yolculuk paketin</p><div class="vzr-p">'+
@@ -2845,10 +2907,16 @@ document.addEventListener('change',guncelle,true); document.addEventListener('in
       card('🎟️ Şehir kartı ve müze biletleri','Toplu giriş, sıra beklemeden','')+card('🎶 Konser ve etkinlik','Gittiğin tarihlerde neler var?','')+'</div>';
     h+='<p class="note" style="margin:8px 0 0">Bilet ve otel bağlantıları Aviasales ve Booking.com\'da senin tarihlerinle açılır; fiyatı ve son kararı orada görürsün. En ucuz uçuş günlerini karşılaştırmak istersen <a href="#butce" style="color:var(--brand)">Bütçe takvimine</a> bak.</p>';
     if(window.VZ&&VZ.uyelik) h+='<p style="margin:12px 0 0"><button type="button" class="mini" id="rtKaydet">💾 Bu rotayı kaydet</button></p>';
-    h+='<p class="src">Duraklar şehrin resmî turizm sitesi ('+e(C.t)+') ve mekanların kendi resmî sitelerine bağlanır. Açılış saatleri ve bilet fiyatlarını burada yazmıyoruz, sık değişir; gitmeden önce resmî siteden bak. Süreler tahminidir. Son kontrol: 12 Aralık 2026.</p>';
+    h+=C.osm?'<p class="src">Duraklar OpenStreetMap katkıcılarının verisinden (ODbL lisansı) otomatik seçildi; tür ve süre tahminidir. Bağlantı varsa mekanın kendi sitesine, yoksa bilgi sayfasına gider. Açılış saatleri ve bilet fiyatlarını yazmıyoruz; gitmeden önce resmî siteden bak.</p>':'<p class="src">Duraklar şehrin resmî turizm sitesi ('+e(C.t)+') ve mekanların kendi resmî sitelerine bağlanır. Açılış saatleri ve bilet fiyatlarını burada yazmıyoruz, sık değişir; gitmeden önce resmî siteden bak. Süreler tahminidir. Son kontrol: 12 Aralık 2026.</p>';
     var o=$('rtOut'); o.innerHTML=h; o.hidden=false;
   }
-  $('rtGo').addEventListener('click',function(){ plan(); $('rtOut').scrollIntoView({behavior:'smooth',block:'start'}); });
+  $('rtGo').addEventListener('click',function(){ var city=s.value, o=$('rtOut'); if(!city){ o.hidden=false; o.innerHTML='<p class="note">Önce ülkeni ve şehrini seç.</p>'; return; }
+    function bitti(){ plan(); o.scrollIntoView({behavior:'smooth',block:'start'}); }
+    if(R[city]&&!R[city].osm){ bitti(); return; }
+    var c=SEH[city]; if(!c) return; o.hidden=false; o.innerHTML='<p class="note">'+e(city)+' için duraklar hazırlanıyor…</p>'; o.scrollIntoView({behavior:'smooth',block:'start'});
+    duraklar(c,u.value).then(function(C){ if(C.s.length<3){ o.innerHTML='<p class="note">'+e(city)+' için yeterli gezi noktası bulunamadı. Daha büyük bir şehir seçmeyi dene.</p>'; return; }
+      C.en=c.en; bolgele(C,+$('rtG').value); R[city]=C; bitti(); })
+      .catch(function(){ o.innerHTML='<p class="note">Şehir verisine şu an ulaşılamadı. Biraz sonra tekrar dene.</p>'; }); });
   $('rtOut').addEventListener('click',function(ev){ if(ev.target.id==='rtKaydet'&&VZ.uyelik){ var c=s.value; VZ.uyelik.kaydet('rota',c+', '+$('rtG').value+' gün'+($('rtD').value?' · '+$('rtD').value:''),{sehir:c,gun:+$('rtG').value,tarih:$('rtD').value,kisi:+$('rtK').value,tempo:+$('rtT').value,ilgi:[].slice.call(document.querySelectorAll('#rtI input:checked')).map(function(x){return x.value;})}); return; } var a=ev.target.closest('a[href="#butce"]'); if(!a) return; var u=R[s.value].ulke, x=$('tmU'); if(x){ for(var i=0;i<x.options.length;i++){ if(x.options[i].text===u){ x.value=u; x.dispatchEvent(new Event('change')); } } } });
   window.VZ=window.VZ||{}; VZ.ROTA=R;
 })();
