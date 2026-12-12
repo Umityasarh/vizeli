@@ -1698,12 +1698,15 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
   window.addEventListener('hashchange',function(){ show(location.hash.slice(1)); });
   window.addEventListener('popstate',function(){ show(location.hash.slice(1)); });
   show(location.hash.slice(1));
-  /* Sol kenardan sağa çekince geri (iPhone Safari bunu zaten kendisi yapıyor) */
-  (function(){ var ios=/iP(hone|ad|od)/.test(navigator.userAgent)&&!navigator.standalone; if(ios) return;
+  /* Sol kenardan sağa çekince geri (tüm dokunmatik cihazlar) */
+  (function(){
     var x0=null,y0=0,dx=0,el=null;
-    document.addEventListener('touchstart',function(e){ if(!vzCur||e.touches.length>1) return; var t=e.touches[0]; if(t.clientX>28) return; x0=t.clientX; y0=t.clientY; dx=0; el=document.getElementById('p-'+vzCur); },{passive:true});
+    document.addEventListener('touchstart',function(e){ if(!vzCur||e.touches.length>1) return; var t=e.touches[0]; if(t.clientX>40) return; x0=t.clientX; y0=t.clientY; dx=0; el=document.getElementById('p-'+vzCur); },{passive:true});
     document.addEventListener('touchmove',function(e){ if(x0===null) return; var t=e.touches[0]; dx=t.clientX-x0; if(Math.abs(t.clientY-y0)>Math.abs(dx)&&dx<30){ x0=null; el.style.transform=vzBr.style.transform=''; return; } if(dx>0){ el.style.transition=vzBr.style.transition='none'; el.style.transform=vzBr.style.transform='translateX('+dx+'px)'; } },{passive:true});
-    document.addEventListener('touchend',function(){ if(x0===null) return; x0=null; var e2=el; e2.style.transition=vzBr.style.transition='transform .25s ease'; if(dx>90){ e2.style.transform=vzBr.style.transform='translateX(100vw)'; setTimeout(function(){ e2.style.transition=e2.style.transform=vzBr.style.transition=vzBr.style.transform=''; vzGeriF(); },220); } else { e2.style.transform=vzBr.style.transform=''; } });
+    function sifirla(){ if(x0===null) return; x0=null; if(el){ el.style.transition=el.style.transform=''; } vzBr.style.transition=vzBr.style.transform=''; }
+    document.addEventListener('touchcancel',sifirla);
+    window.addEventListener('popstate',sifirla);
+    document.addEventListener('touchend',function(){ if(x0===null) return; x0=null; var e2=el; if(!vzCur||!e2||e2.hidden){ if(e2) e2.style.transition=e2.style.transform=''; vzBr.style.transition=vzBr.style.transform=''; return; } e2.style.transition=vzBr.style.transition='transform .25s ease'; if(dx>90){ e2.style.transform=vzBr.style.transform='translateX(100vw)'; setTimeout(function(){ e2.style.transition=e2.style.transform=vzBr.style.transition=vzBr.style.transform=''; if(vzCur) vzGeriF(); },220); } else { e2.style.transform=vzBr.style.transform=''; } });
   })();
   var now=new Date(); now.setHours(0,0,0,0);
   function iso(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
@@ -2658,7 +2661,7 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
 </style>
 <script>(function(){
 /* Vizeli takvimi: tüm tarih alanları için Türkçe takvim; çiftlerde (gidiş-dönüş) tek takvimde aralık seçimi. */
-var CIFT=[['tmG','tmD','Gidiş','Dönüş'],['sIn','sOut','Giriş','Çıkış'],['vS','vE','Başlangıç','Bitiş']];
+var CIFT=[['tmG','tmD','Gidiş','Dönüş'],['sIn','sOut','Giriş','Çıkış'],['vS','vE','Başlangıç','Bitiş'],['kVa','kVb','Başlangıç','Bitiş']];
 var AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'], AYK=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'], GUN=['Pt','Sa','Ça','Pe','Cu','Ct','Pz'], GUNU=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
 function p2(n){return ('0'+n).slice(-2);} function iso(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());}
 function prs(s){ if(!s||!/^\d{4}-\d\d-\d\d$/.test(s)) return null; return new Date(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10)); }
@@ -2712,7 +2715,7 @@ document.addEventListener('click',function(e){
     if(D.faz===1){ D.bas=d; D.a.value=t.dataset.k; if(D.son&&D.son<=d){ D.son=null; D.b.value=''; ates(D.b); } ates(D.a); D.faz=2; ciz(); senk(); return; }
     D.son=d; D.b.value=t.dataset.k; ates(D.b); senk(); var b2=D.btn; kapat(); b2.focus(); }
 });
-document.addEventListener('mouseover',function(e){ if(!pop||!durum||durum.faz!==2) return; var t=e.target.closest&&e.target.closest('.vzt-d'); var h=t&&!t.disabled?prs(t.dataset.k):null; if(String(h)!==String(durum.hover)){ durum.hover=h; ciz(); } });
+document.addEventListener('pointerover',function(e){ if(e.pointerType!=='mouse'||!pop||!durum||durum.faz!==2) return; var t=e.target.closest&&e.target.closest('.vzt-d'); var h=t&&!t.disabled?prs(t.dataset.k):null; if(String(h)!==String(durum.hover)){ durum.hover=h; ciz(); } });
 window.addEventListener('resize',yerles);
 function etiket(inp){ var l=inp.id&&document.querySelector('label[for="'+inp.id+'"]'); return l?l.textContent.replace(/\(.*?\)/g,'').trim():'Tarih'; }
 function kur(inp){ if(inp._vzBtn) return; var btn=document.createElement('button'); btn.type='button'; btn.className='vzt-btn'; btn.setAttribute('aria-haspopup','dialog'); btn.setAttribute('aria-expanded','false');
