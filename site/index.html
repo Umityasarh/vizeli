@@ -2079,6 +2079,111 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
     if(c.y) L.push('<b>Ödeme:</b> '+esc2(c.y));
     var f=String(c.n||'').match(/Fotoğraf[^.]*\./); if(f) L.push('<b data-ev="foto">'+esc2(f[0].replace(/\.$/,''))+'</b>');
     return {L:L,src:src}; }
+  /* Ülkelerin resmî turizm (C) evrak listeleri: konsolosluk / büyükelçilik / resmî başvuru merkezi kontrol listelerinden, kısaltılarak */
+  var EKT=' (belgede tarih yok; 12 Aralık 2026\'da eklendi)';
+  var RL={
+    'İsviçre':{src:'İsviçre İstanbul Başkonsolosluğu, turistik C vizesi evrak listesi (11.06.2024). Başvuru VFS Global\'e yapılır; sayfalar zımbalanmaz, listedeki sırayla dizilir.',L:[
+      'Başvuru formu: Almanca, Fransızca, İtalyanca ya da İngilizce, mavi veya siyah tükenmez kalemle eksiksiz doldurulmuş ve kendin imzalamış olmalı. Başvuruyu başkası verecekse tarihli vekâlet yazısı (noter onayı gerekmez)',
+      'Pasaport: son 10 yılda verilmiş, en az 2 boş sayfalı, Schengen\'den çıkıştan sonra en az 3 ay geçerli. Kimlik sayfalarının (2-3) ve varsa önceki tüm vize ve giriş-çıkış damgalarının fotokopisi',
+      '1 güncel biyometrik fotoğraf (6 aydan eski olmayan)',
+      'Tam tekmil (tüm aileyi gösteren) vukuatlı nüfus kayıt örneği',
+      'Kaza ve seyahat sağlık sigortası, aslı ve fotokopisi: imzalı ve kaşeli; en az 30.000 € / 50.000 USD / 50.000 CHF; tüm Schengen\'i ve seyahat süresini kapsamalı; hastalıkta geri dönüşü, acil tıbbi yardımı ve hastane tedavisini karşılamalı',
+      'Gidiş-dönüş uçak rezervasyonu. Otobüsle gidiyorsan otobüs bileti rezervasyonu; arabayla gidiyorsan araç ruhsatı ve Turing Kulübü\'nden alınmış "Triptik" belgesi',
+      'Otel rezervasyonu ya da seyahat planını gösteren belgeler',
+      'Son 3 aya ait, yeterli bakiyeli ve düzenli geliri gösteren, banka kaşeli ve imzalı hesap dökümü; son 3 ayın maaş bordrosu',
+      'Çalışıyorsan: antetli kâğıtta, imza yetkilisinin imzaladığı tarihli dilekçe (kişisel bilgiler, pasaport no, işe başlama tarihi, görev, seyahat amacı ve süresi, iznin ücretli mi ücretsiz mi olduğu). Ekleri: 6 aydan eski olmayan faaliyet belgesi, imza sirküleri, ticaret sicil gazetesi, güncel vergi levhası fotokopileri; QR kodlu SGK işe giriş bildirgesi ve tescil ve hizmet dökümü',
+      'Avukatsan güncel baro kaydı; çiftçiysen çiftçilik belgesi; emekliysen emekli cüzdanı fotokopisi ya da emekli maaşı yatan hesabın son 3 ay dökümü',
+      'Öğrenciysen güncel, ıslak imzalı öğrenci belgesi; üniversite öğrencisiysen YÖK\'ten okunaklı QR kodlu öğrenci belgesi',
+      '18 yaş altıysan: yasal veliden güncel, noter onaylı muvafakatname (aslı ve fotokopisi; aslı geri verilir); boşanmış ebeveynlerde velayet kararı, ebeveyn vefat etmişse ölüm belgesi. Bir veli ya da refakatçiyle gidiyorsan onun geçerli Schengen vizesi ve pasaport fotokopisi',
+      'Türk vatandaşı değilsen: Schengen\'den çıkıştan en az 3 ay sonrasına kadar geçerli Türkiye ikamet belgesi',
+      '<span data-ev="ucret">Vize ücreti: yetişkin 90 €, 6–12 yaş 45 €, 0–6 yaş ücretsiz; İsviçre ve AB/Schengen vatandaşlarının eşleri ücretsiz. Ödeme yalnızca Türk lirası ve nakit</span>']},
+    'Bulgaristan':{src:'Bulgaristan turizm vizesi kontrol listesi (VFS Global)'+EKT+'. Eksik dosyada ısrar edilirse başvuru reddedilebilir; vize ve hizmet ücreti hiçbir durumda iade edilmez.',L:[
+      'Başvuru formu: eksiksiz doldurulmuş ve kendin imzalamış olmalı (18 yaş altında yasal veli(ler) imzalar)',
+      '2 biyometrik renkli fotoğraf: 35×45 mm, beyaz fon, 6 aydan eski olmayan',
+      'Pasaport: son 10 yılda verilmiş, en az 2 boş sayfalı, vizenin bitişinden sonra en az 6 ay geçerli. Damga ve vize bulunan tüm sayfaların ve kişisel bilgi sayfasının fotokopisi',
+      'Ulaşım: uçak rezervasyonu ya da başka ulaşım aracının veya seyahat güzergâhının kanıtı',
+      'Tam tekmil vukuatlı nüfus kayıt örneği',
+      'Konaklama: otel rezervasyonu ya da başka konaklama kanıtı',
+      'Maddi durum: son 15 gün içinde alınmış, son 3 ayın hareketlerini ve düzenli gelir kaynağını gösteren banka dökümü; son 3 ay maaş bordrosu gibi düzenli gelir kanıtı; varsa emekli cüzdanı',
+      'Çalışıyorsan: işveren yazısı ya da izin onayı (hangi konsolosluğa yazıldığı, adın ve pasaport numaran, işverenin tam adresi ve iletişim bilgisi, işe başlama tarihin ve görevin, maaşın ve kıdemin, iznin süresi ve ücretli olup olmadığı, imzalayanın adı ve görevi); okunaklı QR kodlu SGK işe giriş bildirgesi ve tescil ve hizmet dökümü',
+      'Emekliysen emekli maaşı kanıtı (banka hesabı ya da emekli cüzdanı); çiftçiysen ziraat odasından çiftçi belgesi',
+      'Şirket sahibiysen: ticaret odası kaydı ve ticaret sicil gazetesi fotokopisi, vergi ödeme belgesi, faaliyet belgesi, imza sirküleri',
+      'Öğrenciysen: YÖK\'ten okunaklı QR kodlu öğrenci belgesi',
+      '18 yaş altıysan ve yalnız ya da tek ebeveynle gidiyorsan: ebeveyn(ler)den noter onaylı muvafakatname ya da noter onaylı tek velayet belgesi; ebeveynlerle gidiliyorsa da muvafakatname zorunlu',
+      'Türk vatandaşı değilsen: Schengen\'den ayrılıştan sonra en az 3 ay geçerli Türkiye ikamet belgesi',
+      'Seyahat sağlık sigortası: en az 30.000 €, gidiş ve dönüş tarihlerini kapsayan']},
+    'Belçika':{src:'Belçika İstanbul Başkonsolosluğu, turizm C vizesi evrak listesi'+EKT+'. Pasaportun aslıyla birlikte, her belgenin A4 fotokopisi listedeki sırayla bir dosyada verilir; belgeler süreç sonunda geri verilir.',L:[
+      'Başvuru formu: visa-on-web\'de doldurulup yazdırılmış, tarihli ve imzalı; 1 güncel renkli vesikalık fotoğrafla',
+      'Pasaport: Schengen\'den ayrılıştan sonra en az 3 ay geçerli, en az 2 boş sayfalı. Kişisel bilgi sayfasının ve kullanılmış (vize veya damga olan) tüm sayfaların sayfa sırasıyla fotokopisi',
+      'Kimlik kartı fotokopisi ve tam tekmil vukuatlı nüfus kayıt örneği. Türk vatandaşı değilsen ayrılıştan sonra en az 3 ay geçerli ikamet belgesi',
+      '18 yaş altıysan ve yalnız ya da tek ebeveynle gidiyorsan: gitmeyen ebeveyn(ler)den noter onaylı muvafakatname ya da noter onaylı tek velayet belgesi',
+      'Seyahat planı (ve rezervasyonlar) ya da organize tur rezervasyonu',
+      'Konaklama: rezervasyon, imzalı kira sözleşmesi ya da ev sahibinin konaklamayı sağlayacağına dair teyidi',
+      'Maddi durum: son 3 ayın hareketlerini ve düzenli geliri gösteren banka dökümü, son 3 ay maaş bordrosu, varsa emekli cüzdanı',
+      'Masrafları başkası karşılıyorsa: Belçika belediyesinden alınmış Ek 3bis taahhüt belgesinin aslı, karşılayan kişinin gelir belgeleri ve kimlik kartı ya da oturum izni',
+      'Dönüş güvencesi: çalışıyorsan işveren yazısı ya da izin onayı (hangi konsolosluğa yazıldığı, adın ve pasaport numaran, işe başlama tarihin ve görevin, iznin süresi ve ücretli olup olmadığı, işverenin iletişim bilgisi, imzalayanın adı ve görevi) ile QR kodlu SGK işe giriş bildirgesi ve tescil ve hizmet dökümü. Ayrıca varsa ev ya da mülk sahipliği ve bakmakla yükümlü olduğun kişileri gösteren belgeler',
+      'Şirket sahibiysen ticaret odası kaydı ve ticaret sicil gazetesi fotokopisi, vergi ödeme belgesi, faaliyet belgesi; çiftçiysen ziraat odasından çiftçi belgesi',
+      'Öğrenciysen: üniversitede YÖK\'ten okunaklı QR kodlu öğrenci belgesi; diğer öğrenciler için öğrenci belgesi',
+      'Seyahat sağlık sigortası: tüm Schengen\'de geçerli, tıbbi nedenle geri dönüşü, acil tıbbi ve hastane bakımını karşılayan, en az 30.000 €; tarihleri en az seyahat tarihlerini kapsamalı',
+      'Ulaşım: uçak rezervasyonu ya da başka ulaşım aracının veya güzergâhın kanıtı',
+      'Diğer: bu başlıklara girmeyen belgeler (en fazla 3 sayfa)']},
+    'Danimarka':{src:'Danimarka Dışişleri Bakanlığı, Ankara Büyükelçiliği turizm kontrol listesi (Aralık 2026, sürüm 1.0). Eksik belge 3 iş günü içinde tamamlanmazsa karar mevcut belgelerle verilir.',L:[
+      'Applyvisa.um.dk\'dan alınmış, imzalı ve tarihli kapak mektubunun (cover letter) aslı',
+      'Pasaport: son 10 yılda verilmiş, dönüşten sonra en az 3 ay geçerli, en az 2 boş sayfalı (merkezde taranır). Varsa diğer ve eski pasaportlardaki Schengen vizeleri ile giriş-çıkış damgalarının fotokopisi',
+      'Biyometri merkezde alınmıyorsa 1 vesikalık fotoğraf: en fazla 6 aylık, beyaz fon, 3,5×4,5 cm',
+      'Tam tekmil vukuatlı nüfus kayıt örneği (anne-baba, eş ve çocukları gösteren), doğrulama için QR kodlu',
+      'Çalışıyorsan: imzalı ve tarihli resmî izin yazısı (adın, pasaport numaran, görevin, maaşın, kıdemin ve şirketin iletişim bilgisi), son 3 ay maaş bordrosu, QR kodlu SGK işe giriş bildirgesi ve tescil ve hizmet dökümü',
+      'Şirket sahibiysen: ticaret sicil gazetesi, ticaret odası kaydı, vergi levhası, faaliyet belgesi ve düzenli gelir kanıtı',
+      'Emekliysen emekli maaşı ya da başka düzenli gelir kanıtı; öğrenciysen üniversite ya da okul kayıt belgesi',
+      'Çalışmıyorsan: evliysen eşinin işveren yazısı ve gelir belgesi; bekâr, boşanmış ya da dulsan başka bir düzenli gelir kanıtı',
+      'Seyahat sağlık sigortası: tüm Schengen kalışını kapsayan, en az 30.000 €',
+      'PNR kodlu gidiş-dönüş uçak rezervasyonu (vize çıkmadan bilet alınması önerilmez)',
+      'Tüm kalışı kapsayan konaklama kanıtı (ör. otel rezervasyonu)',
+      'Son 3 ayın hareketlerini gösteren, kaşeli ve imzalı ya da QR kodlu şahsi banka dökümü; sponsor olsa da öğrenci olsan da 18 yaş üstü herkes verir. Otelde kalacaksan günlük en az 500 DKK, birinin yanında kalacaksan günlük en az 350 DKK bakiye gerekir',
+      '18 yaş altıysan ve yalnız ya da tek ebeveynle gidiyorsan: ebeveyn(ler)den noter onaylı muvafakatname ya da tek velayet belgesi ve sponsorun son 3 aylık kaşeli-imzalı ya da QR kodlu banka dökümü',
+      'Türk vatandaşı değilsen: dönüşten sonra en az 3 ay geçerli Türkiye ikamet belgesi']},
+    'Estonya':{src:'Estonya Vize Başvuru Merkezi, kısa dönem vize kontrol listesi (Ocak 2025).',L:[
+      'Pasaport',
+      'Başvuru formu: eelviisataotlus.vm.ee adresinden',
+      'Varsa Schengen vizesi bulunan eski pasaport(lar)',
+      '1 güncel fotoğraf (6 aydan eski olmayan)',
+      'Seyahat sağlık sigortası: tüm Schengen bölgesinde geçerli, 30.000 € teminatlı',
+      'Konaklama kanıtı',
+      'Güzergâh (ulaşım) kanıtı ya da seyahatin yazılı açıklaması',
+      'Çalışma kanıtı ya da başka bir maddi güç kanıtı',
+      'Türk vatandaşı değilsen: Schengen\'den dönüşten sonra en az 3 ay geçerli Türkiye oturum izni']},
+    'Finlandiya':{src:'Finlandiya Büyükelçiliği turizm kontrol listesi (Vize Başvuru Merkezi)'+EKT+'. Tüm belgeler İngilizce, Fince ya da İsveççeye çevrilmeli; eksik belge kararı olumsuz etkileyebilir.',L:[
+      'Fotoğraflı başvuru formu: eksiksiz doldurulmuş, tarihli ve imzalı; fotoğraf ICAO kurallarına uygun',
+      'Pasaport: planlanan seyahatten sonra en az 3 ay geçerli, son 10 yılda verilmiş, en az 2 boş sayfalı',
+      'Seyahat sağlık sigortası: seyahat süresince ve tüm Schengen\'de geçerli, en az 30.000 €; ani hastalık, kaza, yerinde yardım ile tıbbi nedenle ya da ölüm halinde ülkene geri gönderilmeyi kapsamalı. Çok girişli vizede ilk seyahati kapsaması yeterli',
+      'Otel rezervasyonu ya da seyahat planı; tüm seyahat için konaklama kanıtı',
+      'Doğrulanabilir, rezervasyon numaralı (PNR) gidiş-dönüş uçuş rezervasyonu; varsa üçüncü ülke ve diğer Schengen ülkeleri dahil. Vize kararından önce bilet alınması önerilmez. Organize turda acente ya da tur şirketinden teyit',
+      'Kimlik fotokopisi',
+      'E-Devlet\'ten ya da nüfus müdürlüğünden QR kodlu tam tekmil vukuatlı nüfus kayıt örneği',
+      'Çalışıyorsan: işveren yazısı ya da izin belgesi, SGK işe giriş bildirgesi ve hizmet dökümü, ticaret odası kaydı ve ticaret sicil gazetesi fotokopisi, vergi levhası',
+      'Şirket sahibiysen ticaret odası kaydı, ticaret sicil gazetesi fotokopisi ve vergi levhası; çiftçiysen ziraat odasından onaylı çiftçilik belgesi; emekliysen emeklilik belgesi ya da emekli hesap cüzdanı',
+      'Öğrenciysen: öğrenci belgesinin aslı; üniversite öğrencileri için YÖK\'ten okunaklı QR kodlu',
+      'Son 3 ayın banka hesap dökümü ve son 3 ay maaş bordrosu gibi düzenli gelir kanıtı. Seyahatin tamamen sponsorlu olsa bile herkes kendi geçim kanıtını vermek zorunda',
+      'Doğum belgesi',
+      '18 yaş altıysan ve yalnız ya da tek ebeveynle gidiyorsan: ebeveyn(ler)den noter onaylı muvafakatname',
+      'Türk vatandaşı değilsen: dönüşten sonra en az 3 ay geçerli Türkiye oturum izni']},
+    'Hırvatistan':{src:'Hırvatistan Vize Başvuru Merkezi turizm kontrol listesi'+EKT+'. Başvuru gidişten en az 15 gün önce yapılır; belgeler 3 aydan eski olmamalı ve asılları geri verilmez.',L:[
+      'Başvuru formu: crovisa.mvep.hr\'de online doldurulmuş, yazdırılmış ve kendin imzalamış (18 yaş altında veli). Tüm belgeler ve fotoğraf formun 5. sayfasına bölüm bölüm yüklenir; toplam boyut 15 MB\'ı geçmemeli',
+      'Pasaport: Hırvatistan\'daki planlanan kalıştan sonra en az 3 ay geçerli, son 10 yılda verilmiş, en az 2 boş sayfalı',
+      'Mevcut pasaportun ve varsa eski pasaportların kullanılmış tüm sayfalarının fotokopisi; varsa önceki Schengen, İngiltere, İrlanda, Japonya, Avustralya, ABD ve Kanada vizelerinin giriş-çıkış damgalarıyla fotokopisi',
+      '2 güncel fotoğraf (son 6 ay): 34×45, renkli, biyometrik, beyaz fon; biri forma yapıştırılır. Nötr yüz ifadesi, gözler açık, ağız kapalı; başörtüsünde yanaklar, çene ve alın görünmeli',
+      'Seyahat sağlık sigortası: tıbbi nedenle geri dönüş, acil tıbbi yardım ve acil hastane masraflarını karşılayan, en az 30.000 €, tüm kalış boyunca Schengen\'de geçerli. Çok girişli vizede ilk ziyareti kapsamalı; sonraki ziyaretler için sigorta beyanı doldurulur',
+      'Parmak izi: 10 parmak (son 59 ayda alınmışsa tekrar alınmaz)',
+      'Schengen seyahat planı (mektup): uçuş ya da araç/tren/feribot düzenlemeleri, konaklama ve gün gün yapacakların',
+      'Tüm kalışı kapsayan onaylı otel rezervasyonu ya da seyahat planı; tarihler giriş-çıkışla uyumlu olmalı (özel daire kiralamada kiraya verme faaliyet belgesi)',
+      'Dönüş uçuşu rezervasyonu ya da başka ulaşım belgeleri (araç ruhsatı, ehliyet, araç sigortası/yeşil kart, otobüs bileti vb.); birden fazla ülke gezilecekse güzergâh; organize turda rezervasyon teyidi',
+      'Maddi durum: son 3 ayın hareketlerini gösteren banka dökümü, bakiyeyi teyit eden banka yazısı, tapu, kira sözleşmesi, araç ruhsatı ya da sponsorun belgeleri. Kalınan her gün için kişi başı en az 70 € (önceden ödenmiş tur paketi varsa günlük en az 30 €). 18 yaş altı ve geliri olmayanlar için masrafları karşılayacak kişinin onaylı taahhüdü ile meslek ve gelir belgeleri',
+      'Çalışıyorsan: işyerinin antetli, kaşeli, adres ve telefon içeren işveren yazısı ve izin onayı; son 3 ay maaş bordrosu; SGK işe giriş bildirgesi ve hizmet dökümü',
+      'Özel şirkette çalışıyor ya da şirket sahibiysen: imza sirküleri, ticaret odası kaydı, ticaret sicil gazetesi, şirketin vergi levhası. Çiftçiysen ziraat odasından çiftçi belgesi; emekliysen emekli maaşı kanıtı; öğrenciysen öğrenci belgesi',
+      '18 yaş altıysan ve yalnız ya da tek ebeveynle gidiyorsan: ebeveynlerin noter huzurunda imzaladığı, Hırvatça ya da İngilizceye çevrilmiş izin belgesi ve ebeveyn(ler)in kimlik fotokopisi (tek ebeveynli ya da velayet tek kişideyse gerekmez). Ayrıca doğum belgesi; birlikte gidecek ebeveynin başvurusu ayrı yapıldıysa onun Hırvatistan vizesinin fotokopisi',
+      'Türk vatandaşıysan tam tekmil vukuatlı nüfus kayıt örneği; değilsen Türkiye ikamet izni fotokopisi',
+      '<span data-ev="ucret">Vize ücreti: yetişkin turistik vize 90 €; 12 yaş altı ve AB veya İsviçre vatandaşlarının aile üyeleri için ücretsiz. Ret halinde ücret iade edilmez</span>']}
+  };
   function key(){ return 'v2-'+curTur()+(evU.value?'-'+evU.value+'-'+evS.value:''); }
   var AP=['Pasaport: dönüşten sonra en az 3 ay geçerli, son 10 yılda alınmış','Eski ve yeni pasaportların kimlik sayfası ile önceki vizelerin fotokopisi; varsa diğer ve önceki pasaportların kendisi'],
     AF='2 biyometrik renkli fotoğraf (35×45 mm, açık renk fon; yüz, alın, kulaklar ve boyun görünür): biri formun sağ üstüne yapıştırılır, diğeri eklenir',
@@ -2107,6 +2212,10 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
       if(k==='turizm') n+='Başvurudan sonra ek belge verilemiyor; dosyayı eksiksiz hazırla. Formları <a href="https://visa.vfsglobal.com/tur/tr/cze" target="_blank" rel="noopener">VFS Çekya sayfasından</a> indir. ';
       evN.innerHTML=n+'<br><b>Kaynak:</b> VFS Global Çekya İstanbul-İzmir turistik kontrol listesi, Çekya Ankara Büyükelçiliği C-10 turizm formu ve ek formlar (son güncelleme 10 Aralık 2026).'; evN.hidden=false;
       if(k==='turizm') return CZ(evS.value); }
+    else if(k==='turizm'&&RL[evU.value]){ var R1=RL[evU.value], ue1=ulkeEk(evU.value), ek=[];
+      if(ue1){ var lt=R1.L.join(' '); var lu=lt.indexOf('data-ev="ucret"')>=0; ek=ue1.L.filter(function(x){ return x.indexOf('data-ev="foto"')<0&&!(lu&&(x.indexOf('data-ev="ucret"')>=0||x.indexOf('<b>Ödeme:')===0)); }); }
+      evN.innerHTML='<b>Kaynak:</b> '+esc2(R1.src)+(ek.length&&ue1.src?'<br><b>Ücret ve ödeme kaynağı:</b> '+esc2(ue1.src.replace(/^Kaynak:\s*/,'')):'')+'<br>Konsolosluk ek belge isteyebilir ve mülakata çağırabilir.'; evN.hidden=false;
+      return R1.L.concat(ek); }
     else { var ue=evU.value&&ulkeEk(evU.value);
       if(ue){ evN.innerHTML=esc2(evU.value)+' için ülkeye özel resmî evrak listesi henüz eklenmedi; AB Vize Kodu\'ndaki ortak liste ve bu ülkenin resmî ücret ve ödeme bilgisi gösteriliyor. Başvurmadan önce merkezin resmî kontrol listesine bak.'+(ue.src?'<br><b>'+esc2(ue.src)+'</b>':'')+'<br>'+KVK; evN.hidden=false; var et=ue.L.join(' '); return ue.L.concat(common.filter(function(x){ var m=x.match(/data-ev="(\w+)"/); return !m||et.indexOf('data-ev="'+m[1]+'"')<0; }),extra[k]); }
       evN.innerHTML=KVK; evN.hidden=false; }
