@@ -1253,16 +1253,27 @@ function wrap(){ window.VZ=window.VZ||{}; var f=VZ.showMerkez; if(!f||f._kb) ret
 function go(){ card(); wrap(); }
 go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener('load',go);
 })();</script>
+<style>
+.vzsw{display:flex;align-items:center;gap:10px;min-width:0;max-width:100%}
+.vzsw>select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235d6480' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 12px center!important;background-size:12px 8px!important;flex:0 1 240px;width:auto!important;min-width:0;max-width:240px;display:block;height:44px;min-height:44px;box-sizing:border-box}
+.vzfl{flex:none;width:38px;height:27px;border-radius:7px;position:relative;overflow:hidden;box-shadow:0 0 0 1px rgba(15,23,42,.12),0 4px 10px -3px rgba(15,23,42,.35);transform:rotate(-4deg);transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .25s}
+.vzfl::after{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.45) 0,rgba(255,255,255,0) 45%,rgba(0,0,0,.12) 100%)}
+.vzfl[hidden]{display:block;opacity:0;transform:scale(.6) rotate(-20deg)}
+.vzfl.pop{animation:vzflPop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes vzflPop{from{transform:scale(.5) rotate(-18deg)}to{transform:rotate(-4deg)}}
+</style>
 <script>(function(){
-  var OV='linear-gradient(90deg,var(--fo1) 30%,var(--fo2) 100%)';
-  function name(s){ var o=s.options[s.selectedIndex]; var a=[s.value,o?o.textContent:'']; for(var i=0;i<a.length;i++){ var t=String(a[i]||'').trim(); if(window.VZ&&VZ.FLAG&&VZ.FLAG[t]) return t; t=t.split(' (')[0].trim(); if(window.VZ&&VZ.FLAG&&VZ.FLAG[t]) return t; } return ''; }
-  function paint(){ if(!window.VZ||!VZ.FLAG) return; var S=document.querySelectorAll('select'); for(var i=0;i<S.length;i++){ var s=S[i], n=name(s); if(s._fl===n) continue;
-    if(!s._bb){ var cs=getComputedStyle(s); s._bb={i:cs.backgroundImage,z:cs.backgroundSize,p:cs.backgroundPosition,r:cs.backgroundRepeat}; }
-    var b=s._bb, has=b.i&&b.i!=='none';
-    if(!n){ s.style.backgroundImage=''; s.style.backgroundSize=''; s.style.backgroundPosition=''; s.style.backgroundRepeat=''; }
-    else { var L=[OV].concat(VZ.FLAG[n]), sz=L.map(function(){return '100% 100%';}), ps=L.map(function(){return '0 0';}), rp=L.map(function(){return 'no-repeat';});
-      s.style.backgroundImage=(has?b.i+',':'')+L.join(','); s.style.backgroundSize=(has?b.z+',':'')+sz.join(','); s.style.backgroundPosition=(has?b.p+',':'')+ps.join(','); s.style.backgroundRepeat=(has?b.r+',':'')+rp.join(','); }
-    s._fl=n; } }
+  function F(){ return window.VZ&&VZ.FLAG; }
+  function nm(t){ t=String(t||'').trim(); var f=F(); if(f[t]) return t; t=t.split(' (')[0].trim(); return f[t]?t:''; }
+  function name(s){ var o=s.options[s.selectedIndex]; return nm(s.value)||nm(o?o.textContent:''); }
+  function ulkeMi(s){ var c=0; for(var i=0;i<s.options.length&&c<3;i++) if(nm(s.options[i].textContent)) c++; return c>=3; }
+  function paint(){ if(!F()) return; var S=document.querySelectorAll('select'); for(var i=0;i<S.length;i++){ var s=S[i];
+      if(!s._vz){ if(!ulkeMi(s)) continue; var w=document.createElement('span'); w.className='vzsw'; s.parentNode.insertBefore(w,s); w.appendChild(s);
+        var fl=document.createElement('span'); fl.className='vzfl'; fl.setAttribute('aria-hidden','true'); fl.hidden=true; w.appendChild(fl); s._vz=fl; }
+      var n=name(s); if(s._fl===n) continue; var fl=s._vz;
+      if(!n){ fl.hidden=true; } else { var L=F()[n]; fl.style.backgroundImage=L.join(','); fl.style.backgroundSize=L.map(function(){return '100% 100%';}).join(','); fl.style.backgroundRepeat='no-repeat'; fl.hidden=false; fl.title=n;
+        if(s._fl!==undefined){ fl.classList.remove('pop'); void fl.offsetWidth; fl.classList.add('pop'); } }
+      s._fl=n; } }
   document.addEventListener('change',paint,true); window.addEventListener('load',paint); setInterval(paint,800); paint();
 })();</script>
 <!-- EVRAK -->
