@@ -754,12 +754,12 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
     var PART=VZ.PART||{}, pl=function(u,t){ return '<a class="mini" href="'+u+'" target="_blank" rel="sponsored noopener">'+t+' ↗</a>'; };
     var yol=(PART.esim?pl(PART.esim,'eSIM al'):'')+(PART.transfer?pl(PART.transfer,'Havalimanı transferi ayarla'):'');
     h+=st(++n,'Vizeli oldun mu? Yolculuğa hazırlan','Hey vizeli, vizeni aldığına göre gerisini de beraber planlayalım: gün gün rotanı çıkaralım, varınca internetin hazır olsun (eSIM), havalimanından otele transferin ayarlansın.'+(yol?'':' eSIM ve transfer <b>yakında</b>.'),bt('Rotamı çıkar','home','rota')+yol,yol?'Bağlantılar ortaklık bağlantısıdır; Vizeli komisyon alabilir, fiyatı etkilemez.':'');
-    $('kvOut').innerHTML=(warn?'<p class="warn" style="margin-top:12px">'+warn+'</p>':'')+'<ol class="kvl">'+h+'</ol><p class="src">Plan genel kurallardan hesaplanır; son söz başvuracağın temsilciliğin resmî sayfasındadır.</p>';
+    $('kvOut').innerHTML=(warn?'<p class="warn" style="margin-top:12px">'+warn+'</p>':'')+'<ol class="kvl">'+h+'</ol>'+(VZ.uyelik?'<p style="margin:10px 0 0"><button type="button" class="mini" id="kvKaydet">💾 Planımı kaydet</button></p>':'')+'<p class="src">Plan genel kurallardan hesaplanır; son söz başvuracağın temsilciliğin resmî sayfasındadır.</p>';
   }
   $('kvGo').addEventListener('click',plan);
   function go(t,to){ location.hash='#'+t; setTimeout(function(){ var el=to&&$(to)||$('p-'+t); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },90); }
   function setv(id,v){var x=$(id); if(x&&v!=null){x.value=v; x.dispatchEvent(new Event('change'));}}
-  $('kvOut').addEventListener('click',function(ev){
+  $('kvOut').addEventListener('click',function(ev){ if(ev.target.id==='kvKaydet'&&VZ.uyelik){ var u=$('kvU').value, tv=$('kvT').value; VZ.uyelik.kaydet('plan',u+' · '+tv,{ulke:u,tarih:tv,amac:$('kvA').value,sure:$('kvD').value}); return; }
     var r=ev.target.closest('[data-krd]'); if(r){ var s=$('rdU'); if(s){ for(var i=0;i<s.options.length;i++){ if(s.options[i].text===r.getAttribute('data-krd')){ s.value=s.options[i].value; s.onchange&&s.onchange(); } } } $('radar').scrollIntoView({behavior:'smooth',block:'start'}); return; }
     var b=ev.target.closest('[data-kt]'); if(!b) return;
     var pf=b.getAttribute('data-kpf'), u=$('kvU').value, tv=$('kvT').value, a=$('kvA').value, du=$('kvD').value;
@@ -800,7 +800,7 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
   <section class="panel" id="p-plan" role="tabpanel" aria-labelledby="t-plan">
     <div class="card rdr" id="radar">
       <div class="tkh"><div><p class="kick2">Randevu radarı · beta</p><h2 class="s" style="margin:0">Tahmini randevu açılma dönemi</h2></div>
-        <label class="tksel">Ülke<select id="rdU"></select></label></div>
+        <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap"><label class="tksel">Ülke<select id="rdU"></select></label><button type="button" class="mini" id="rdHaber" hidden>🔔 Açılınca haber ver</button></div></div>
       <div class="tkst" id="rdSt"></div>
       <p id="rdTxt" style="margin:0;font-size:.9rem;line-height:1.5"></p>
       <div class="rdb">
@@ -2794,9 +2794,14 @@ document.addEventListener('change',guncelle,true); document.addEventListener('in
     else if(q.get('hesap')==='sifre'){ KOD=q.get('k')||''; goster('yenile'); }
     else goster('bilgi',msj('Bağlantının süresi dolmuş ya da daha önce kullanılmış. Giriş yapmayı dene ya da yeniden üye ol.'));
   } else yenile();
+  var RH=document.getElementById('rdHaber'); if(RH){ RH.hidden=false; RH.addEventListener('click',function(){ var u=document.getElementById('rdU'); VZ.uyelik.haberVer(u.options[u.selectedIndex].text.trim()); }); }
   VZ.uyelik={ ben:function(){ return BEN; }, ac:function(v){ goster(v||(BEN?'hesap':'giris')); }, bekleyen:null,
     kaydet:function(tur,baslik,veri){ var go=function(){ api({is:'plan_kaydet',tur:tur,baslik:baslik,veri:veri}).then(function(j){ if(j.hata) return goster('hesap',msj(j.hata)); yenile(function(){ goster('hesap',msj('“'+baslik+'” kaydedildi.',1)); }); }); };
-      if(BEN) go(); else { VZ.uyelik.bekleyen=go; goster('giris',msj('Planını kaydetmek için giriş yap ya da ücretsiz üye ol.',1)); } } };
+      if(BEN) go(); else uyeOl(go,'Planını kaydetmek için ücretsiz üye ol. Zaten üyeysen aşağıdan giriş yap.'); },
+    haberVer:function(ulke){ var go=function(){ var l=(BEN.ulkeler||[]).slice(); if(l.indexOf(ulke)<0) l.push(ulke); if(l.length>5) return goster('hesap',msj('En fazla 5 ülke seçebilirsin. Önce birini çıkar.'));
+        api({is:'tercih',ulkeler:l}).then(function(j){ if(j.hata) return goster('hesap',msj(j.hata)); yenile(function(){ goster('hesap',msj(ulke+' listene eklendi. Randevu e-postaları çok yakında başlıyor; başladığında yeni açılış görülünce sana yazacağız. Bildirimler gecikmeli olabilir.',1)); }); }); };
+      if(BEN) go(); else uyeOl(go,ulke+' için randevu açılınca haber almak için ücretsiz üye ol. Zaten üyeysen aşağıdan giriş yap.'); } };
+  function uyeOl(go,m){ VZ.uyelik.bekleyen=go; goster('kayit',msj(m,1)); }
 })();
 </script>
 </body></html>
