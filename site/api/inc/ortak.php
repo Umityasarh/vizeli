@@ -114,3 +114,12 @@ function yonetici(?array $u): bool { global $A; return $u && in_array(mb_strtolo
 function uye_sart(): array { $u = uye(); if (!$u) hata('Giriş yapman gerekiyor.', 401); return $u; }
 
 function site_adresi(): string { global $A; return rtrim($A['site'], '/'); }
+
+// Yöneticinin telefonuna (ntfy uygulaması) kısa bildirim. Konu yoksa ya da servis yanıt vermezse sessizce geçer.
+function telefon_bildir(string $baslik, string $metin, string $tik = ''): void {
+  $k = (string)($GLOBALS['A']['ntfy'] ?? ''); if ($k === '') return;
+  $g = ['topic' => $k, 'title' => $baslik, 'message' => $metin, 'priority' => 4, 'tags' => ['eyes']];
+  if ($tik !== '') $g['click'] = $tik;
+  $c = stream_context_create(['http' => ['method' => 'POST', 'header' => "Content-Type: application/json\r\n", 'content' => json_encode($g, JSON_UNESCAPED_UNICODE), 'timeout' => 4, 'ignore_errors' => true]]);
+  @file_get_contents('https://ntfy.sh/', false, $c);
+}
