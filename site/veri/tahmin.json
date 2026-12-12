@@ -1,18 +1,16 @@
 {
   "hafta": "14–20 Aralık 2026",
-  "bas": "2026-12-14",
   "bit": "2026-12-20",
-  "kaynak": "Instagram'da paylaşılan haftalık randevu tahmini",
   "tarih": "2026-12-12",
   "ulkeler": {
-    "Yunanistan": "14–16 Aralık, 09:00–15:00. Tüm yetki bölgeleri için bekleniyor.",
-    "İtalya": "16–18 Aralık. Ankara bölgesi için bekleniyor.",
-    "İspanya": "16 Aralık, 09:00. Ocak ayının ilk haftası için açılması bekleniyor.",
-    "Hollanda": "14–19 Aralık, bekleme listesi.",
-    "Belçika": "17–18 Aralık, yeni haftanın açılması.",
-    "Portekiz": "17–18 Aralık, İstanbul.",
-    "Macaristan": "17–18 Aralık, Ankara ve İstanbul.",
-    "Slovenya": "Tüm iller. 15 Aralık VFS; 17–18 Aralık Ocak ayı.",
-    "Hırvatistan": "Bekleme listesi açılması bekleniyor."
+    "Yunanistan": {"g": ["2026-12-14", "2026-12-15", "2026-12-16"], "m": "14–16 Aralık, 09:00–15:00 arası; tüm bölgeler için"},
+    "İtalya": {"g": ["2026-12-16", "2026-12-17", "2026-12-18"], "m": "16–18 Aralık; Ankara bölgesi için"},
+    "İspanya": {"g": ["2026-12-16"], "m": "16 Aralık, 09:00; Ocak'ın ilk haftası için"},
+    "Hollanda": {"g": ["2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18", "2026-12-19"], "m": "14–19 Aralık arası bekleme listesi"},
+    "Belçika": {"g": ["2026-12-17", "2026-12-18"], "m": "17–18 Aralık; yeni haftanın randevuları"},
+    "Portekiz": {"g": ["2026-12-17", "2026-12-18"], "m": "17–18 Aralık; İstanbul"},
+    "Macaristan": {"g": ["2026-12-17", "2026-12-18"], "m": "17–18 Aralık; Ankara ve İstanbul"},
+    "Slovenya": {"g": ["2026-12-15", "2026-12-17", "2026-12-18"], "m": "15 Aralık; 17–18 Aralık'ta Ocak randevuları"},
+    "Hırvatistan": {"g": [], "m": "Bu hafta bekleme listesi açılması bekleniyor"}
   }
 }

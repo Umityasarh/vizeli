@@ -305,6 +305,7 @@ summary .sm{display:block;font-weight:400;font-size:.8rem;color:var(--muted);mar
 .rdg .d.ko{background:var(--rdo);color:var(--rdo-ink);font-weight:800}
 .rdg .d.kw{background:var(--rdw);color:var(--rdw-ink);font-weight:800}
 .rdg .d.ks{background:var(--rds);color:var(--rds-ink);font-weight:800}
+.rdg .d.kg{position:relative}.rdg .d.kg::after{content:'';position:absolute;right:3px;top:3px;width:6px;height:6px;border-radius:50%;background:#f59e0b;box-shadow:0 0 0 1.5px var(--surface)}
 .rdg .d.x{background:var(--rdx);color:var(--rdx-ink);font-weight:800;outline:2px dashed var(--rdx-line);outline-offset:-2px}
 .rdg .d.t{box-shadow:inset 0 0 0 2px var(--ink)}
 .rdg .d.f{color:var(--muted)}
@@ -349,7 +350,6 @@ body.vz-sf .vzbar{display:flex;align-items:center;gap:10px;position:sticky;top:0
 .evx-ok{margin:0;font-weight:600;color:#16a34a}
 .rdkb{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;background:color-mix(in srgb,#f59e0b 7%,var(--surface))}
 .rdkb h3{margin:0 0 6px;font-size:.92rem}
-.rdth{border-style:solid;background:color-mix(in srgb,#8b5cf6 7%,var(--surface))}
 .rdkb ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:.88rem}
 .rdkb .tg{font:600 .68rem var(--f-body);background:#fde68a;color:#78350f;border-radius:999px;padding:1px 7px;margin-right:6px}
 .vzg .yl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
@@ -635,7 +635,7 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
   var S=[
    ['🛡️','#22d3ee','Sigorta','Sigortan hazır mı?','Schengen için en az 30.000 € teminat şart. Poliçende neye bakacağını adım adım gör.','Kontrol et','sigorta',''],
    ['✍️','#c084fc','Niyet mektubu','Niyet mektubunu birlikte yazalım','Bilgilerini gir, Türkçe ve İngilizce mektubun dakikalar içinde hazır olsun.','Başla','basvuru','nmk'],
-   ['🧭','#f472b6','Kişisel plan','Vize planını adım adım çıkar','Ülkeni ve tarihini seç; randevudan evraka kadar ne zaman ne yapacağını gör.','Planımı çıkar','home','kvp'],
+   ['🧭','#f472b6','Kişisel plan','Vize planını adım adım çıkar','Ülkeni ve tarihini seç; randevudan evraka kadar ne zaman ne yapacağını gör.','Planımı çıkar','kvp',''],
    ['🍁','#f87171','Kanada','Kanada vizesi: ücret ve adımlar','Vize CAN$100, biyometri CAN$85. Bilgiler resmî kaynaktan, tarihiyle.','Gör','ukusa','kanada'],
    ['🧮','#4ade80','Bütçe','Bu seyahat sana kaça mal olur?','Vize, merkez bedeli, sigorta, bilet ve konaklama tek toplamda; ucuz uçuş günleri takvimde.','Hesapla','butce','tmh'],
    ['📡','#a78bfa','Randevu Radarı','Randevular ne zaman açılıyor?','Ülkeni seç; herkese açık duyurulardan derlenen açılışları ve başvuru zamanını gör.','Radara bak','plan','']
@@ -715,9 +715,9 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
     <div class="vzt-h"><p class="kick2">Vize yolculuğu</p><h2>Vizeye giden yol <em>8 adım</em></h2><p>Bir adıma dokun, ne yapacağını gör. Aşağı kaydırdıkça yol ilerler.</p></div>
     <ol class="vzt-ol"><span class="vzt-fill" aria-hidden="true"></span>
       <li class="vzt-st"><button type="button" class="vzt-c" aria-expanded="false"><span class="vzt-top"><span class="vzt-e">🗺️</span><span><b>Planını çıkar</b><small>Ülke, tarih, amaç</small></span><span class="vzt-ar">⌄</span></span></button><span class="vzt-dot">1</span>
-        <div class="vzt-x"><div><p>Nereye, ne zaman ve neden gideceğini seç; sana özel adım adım bir plan çıkaralım.</p><button type="button" class="vzt-go" data-go="" data-to="kvp">Bu adıma git →</button></div></div></li>
+        <div class="vzt-x"><div><p>Nereye, ne zaman ve neden gideceğini seç; sana özel adım adım bir plan çıkaralım.</p><button type="button" class="vzt-go" data-go="kvp">Bu adıma git →</button></div></div></li>
       <li class="vzt-st"><button type="button" class="vzt-c" aria-expanded="false"><span class="vzt-top"><span class="vzt-e">📅</span><span><b>Randevu zamanını yakala</b><small>Ne zaman aramalısın?</small></span><span class="vzt-ar">⌄</span></span></button><span class="vzt-dot">2</span>
-        <div class="vzt-x"><div><p>Schengen için seyahatten en erken 6 ay önce başvurabilirsin. Radar, randevuların geçmişte hangi günlerde açıldığını gösterir.</p><button type="button" class="vzt-go" data-go="" data-to="radar">Bu adıma git →</button></div></div></li>
+        <div class="vzt-x"><div><p>Schengen için seyahatten en erken 6 ay önce başvurabilirsin. Radar, randevuların geçmişte hangi günlerde açıldığını gösterir.</p><button type="button" class="vzt-go" data-go="plan">Bu adıma git →</button></div></div></li>
       <li class="vzt-st"><button type="button" class="vzt-c" aria-expanded="false"><span class="vzt-top"><span class="vzt-e">🏢</span><span><b>Merkezi ve ücreti öğren</b><small>Resmî ücretler, ödeme şekli</small></span><span class="vzt-ar">⌄</span></span></button><span class="vzt-dot">3</span>
         <div class="vzt-x"><div><p>Hangi merkeze gideceğini, vize harcını ve hizmet bedelini resmî kaynaktan, tarihiyle gör.</p><button type="button" class="vzt-go" data-go="merkez">Bu adıma git →</button></div></div></li>
       <li class="vzt-st"><button type="button" class="vzt-c" aria-expanded="false"><span class="vzt-top"><span class="vzt-e">✈️</span><span><b>Uçak ve konaklama</b><small>Ucuz günler, bütçe</small></span><span class="vzt-ar">⌄</span></span></button><span class="vzt-dot">4</span>
@@ -760,89 +760,10 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
       <div><b>2.</b><span>Dünyada en çok başvuran ülke, Çin'den sonra</span></div>
       <div><b>%14,6</b><span>Türkiye'de ret oranı (2025), dünya ortalamasıyla aynı</span></div>
     </div>
-    <div class="tkcta"><button type="button" class="mini" disabled>Randevu gördüm, bildir</button><button type="button" class="mini" disabled>Açılınca haber ver</button><span class="note">Bildirim sistemi yakında vizeli.online'da açılacak.</span></div>
+    <div class="tkcta"><button type="button" class="mini" data-go="plan">📡 Randevu Radarına git</button></div>
     <p class="src">Pencereler resmî kurallardan hesaplanır: Schengen için seyahatten en erken 6 ay, en geç 15 gün önce (Avrupa Komisyonu); İngiltere için en erken 3 ay önce (GOV.UK). Randevunun hangi gün açılacağı resmî olarak yayınlanmaz; topluluk bildirimleri geldikçe tabloya işlenecek. İstatistik: Avrupa Komisyonu 2025 konsolosluk bazında vize istatistikleri (1.268.376 başvuru, 183.196 verilmeyen).</p>
   </section>
 
-  <section class="card" id="kvp" aria-labelledby="kvpH">
-    <p class="kick2">Kişisel vize planı · yeni</p><h2 id="kvpH" class="s" style="margin:0 0 4px">Planını 30 saniyede çıkar</h2>
-    <p class="note">Nereye, ne zaman ve hangi durumda gittiğini seç; adım adım planın hazırlansın. Bilgilerin bu sayfadan çıkmaz.</p>
-    <div class="grid2" style="margin-top:10px">
-      <div class="fld"><label for="kvU">Ülke</label><select id="kvU"></select></div>
-      <div class="fld"><label for="kvT">Seyahat tarihi</label><input type="date" id="kvT"></div>
-      <div class="fld"><label for="kvA">Amaç</label><select id="kvA"><option value="t">Turizm</option><option value="v">Aile / arkadaş ziyareti</option><option value="b">İş</option></select></div>
-      <div class="fld"><label for="kvD">Durumun</label><select id="kvD"><option value="w">Çalışan</option><option value="o">Şirket sahibi</option><option value="s">Öğrenci</option><option value="r">Emekli</option></select></div>
-    </div>
-    <button type="button" class="mini p" id="kvGo" style="width:100%;margin-top:10px">Planımı çıkar</button>
-    <div id="kvOut" aria-live="polite"></div>
-  </section>
-<script>
-(function(){
-  function $(i){return document.getElementById(i);}
-  function e(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  var SCH=['Almanya','Avusturya','Belçika','Bulgaristan','Çekya','Danimarka','Estonya','Finlandiya','Fransa','Hırvatistan','Hollanda','İspanya','İsveç','İsviçre','İtalya','İzlanda','Letonya','Lihtenştayn','Litvanya','Lüksemburg','Macaristan','Malta','Norveç','Polonya','Portekiz','Romanya','Slovakya','Slovenya','Yunanistan'];
-  var OTH=['İngiltere','Kanada','ABD'], R='resmî sayfadan okunamadı';
-  $('kvU').innerHTML='<optgroup label="Schengen">'+SCH.map(function(n){return '<option'+(n==='Yunanistan'?' selected':'')+'>'+n+'</option>';}).join('')+'</optgroup><optgroup label="Diğer">'+OTH.map(function(n){return '<option>'+n+'</option>';}).join('')+'</optgroup>';
-  var d0=new Date(); d0.setHours(0,0,0,0); var d9=new Date(d0); d9.setDate(d9.getDate()+90);
-  function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
-  $('kvT').value=iso(d9);
-  var AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
-  function fd(d){return d.getDate()+' '+AY[d.getMonth()]+' '+d.getFullYear();}
-  function addD(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x;}
-  function addM(d,n){var x=new Date(d);x.setMonth(x.getMonth()+n);return x;}
-  function bt(l,t,to,pf){return '<button type="button" class="mini" data-kt="'+t+'" data-kto="'+(to||'')+'"'+(pf?' data-kpf="'+pf+'"':'')+'>'+e(l)+' →</button>';}
-  window.VZ=window.VZ||{}; VZ.PART=VZ.PART||{esim:'https://airalo.tpk.lu/C7LjKZJK',transfer:''}; /* Travelpayouts ortaklık bağlantıları gelince buraya */
-  function st(n,title,body,acts,src){return '<li class="kvs"><span class="kvn">'+n+'</span><div><b>'+title+'</b><div class="note" style="margin-top:2px">'+body+'</div>'+(acts?'<div class="kva">'+acts+'</div>':'')+(src?'<small class="kvsrc">'+src+'</small>':'')+'</div></li>';}
-  function plan(){
-    var u=$('kvU').value, tv=$('kvT').value, a=$('kvA').value, du=$('kvD').value;
-    if(!tv){$('kvOut').innerHTML='<p class="warn" style="margin-top:10px">Seyahat tarihini seç.</p>';return;}
-    var p=tv.split('-'), T=new Date(+p[0],+p[1]-1,+p[2]), sch=SCH.indexOf(u)>=0, h='', n=0, warn='';
-    if(T<=d0){$('kvOut').innerHTML='<p class="warn" style="margin-top:10px">Seyahat tarihi bugünden sonra olmalı.</p>';return;}
-    if(sch){ var ea=addM(T,-6), la=addD(T,-15), sf=addD(T,-45);
-      if(d0>la) warn='Schengen için en geç başvuru tarihi geçmiş görünüyor (seyahatten en geç 15 gün önce).'; else if(d0>sf) warn='Güvenli son tarihi geçtin; hemen randevu ara.';
-      h+=st(++n,'Başvuru zamanı','En erken <b>'+fd(ea<d0?d0:ea)+'</b>, en geç <b>'+fd(la)+'</b>. Karar en fazla 45 gün sürebildiği için güvenli son tarih <b>'+fd(sf)+'</b>.',bt('Takvimi aç','plan','tkv'),'Avrupa Komisyonu, Schengen başvuru kuralları');
-    } else if(u==='İngiltere'){ var eu=addM(T,-3);
-      h+=st(++n,'Başvuru zamanı','En erken <b>'+fd(eu<d0?d0:eu)+'</b>. Karar genellikle 3 hafta; en geç <b>'+fd(addD(T,-21))+'</b> civarında başvurmuş ol.',bt('İngiltere ayrıntıları','ukusa'),'GOV.UK Standard Visitor');
-    } else if(u==='Kanada'){
-      h+=st(++n,'Başvuru zamanı','Türkiye için işlem süresi '+R+'. canada.ca\'daki "Check processing times" aracına bak ve olabildiğince erken başvur.',bt('Kanada ayrıntıları','ukusa','kanada'),'canada.ca, 16 Kasım 2026');
-    } else {
-      h+=st(++n,'Başvuru zamanı','Mülakat bekleme süresi için travel.state.gov\'daki "Visa Appointment Wait Times" aracına bak. Ücret '+R+'.',bt('ABD ayrıntıları','ukusa'),'ABD Büyükelçiliği Türkiye');
-    }
-    var C=(window.VZ&&VZ.C&&VZ.C[u])||null;
-    if(sch) h+=st(++n,'Merkez ve ücret',C?('Başvuru merkezi: <b>'+e(C.m)+'</b>. Vize ücreti: '+e(String(C.v).split('. ')[0])+'. Merkez bedeli: '+e(C.s)+'. Ödeme: '+e(C.y)+'.'):'Başvuru merkezi ve ücret '+R+'.',bt('Merkez ve ödeme','merkez'),'Merkezlerin resmî sayfaları');
-    else if(u==='İngiltere') h+=st(++n,'Ücret','6 aylık Standard Visitor vizesi <b>£135</b>. Online başvuru, sonra VFS merkezinde parmak izi ve fotoğraf.','','GOV.UK');
-    else if(u==='Kanada') h+=st(++n,'Ücret','Vize <b>CAN$100</b> + biyometri <b>CAN$85</b>, IRCC sitesinden online ödenir. Biyometri VFS Ankara merkezinde.','','IRCC ücret listesi, 1 Aralık 2026');
-    else h+=st(++n,'Başvuru formu','DS-160 formunu doldur, sonra ücret ve randevu adımlarına geç.','','ABD Dışişleri');
-    if(sch){ var RD=window.VZ&&VZ.RADAR, rc=RD&&RD.c?RD.c.filter(function(c){return c.n===u;})[0]:null, lt=rc&&rc.e.length?rc.e[rc.e.length-1][0]:'';
-      h+=st(++n,'Randevu durumu',lt?('Radarda son duyuru: <b>'+fd(new Date(+lt.slice(0,4),+lt.slice(5,7)-1,+lt.slice(8,10)))+'</b>. Açılış sıklığını ve tahmini sonraki açılışı radarda gör.'):'Bu ülke için radarda henüz duyuru yok; <b>veri az</b>.',lt?'<button type="button" class="mini" data-krd="'+e(u)+'">Radarda gör →</button>':'','Herkese açık Telegram duyuruları');
-      if(u==='Almanya'||u==='Avusturya'||u==='Çekya'||u==='İtalya') h+=st(++n,'Bekleme listesi','Bu ülkede randevudan önce bekleme listesi olabiliyor. Bildirilen süreleri gör ve erken kayıt ol.',bt('Bekleme süreleri','atama'),'Kullanıcı bildirimi');
-    }
-    var ev={w:'çalışma belgesi, izin yazısı, son 3 ay maaş bordrosu, SGK dökümü',o:'vergi levhası, ticaret sicil gazetesi, imza sirküleri',s:'öğrenci belgesi; masrafları veli karşılıyorsa veli belgeleri ve muvafakatname',r:'emekli belgesi ve maaş dökümü'}[du];
-    h+=st(++n,'Evrak','Pasaport, biyometrik fotoğraf, uçuş ve konaklama rezervasyonu, banka dökümü'+(sch?', en az 30.000 € teminatlı seyahat sağlık sigortası':'')+'; durumuna göre: '+ev+(a==='v'?'; davet mektubu ve davet edenin kimlik/oturum belgesi':'')+(a==='b'?'; davet eden firmanın mektubu':'')+'.',bt('Kontrol listesi','evrak')+(sch?bt('Bütçe hesapla','butce'):'')+(sch?bt('Sigorta','sigorta'):''),'Ülkenin resmî evrak listesi esastır');
-    h+=st(++n,'Dilekçe ve niyet mektubu','Bilgilerin aşağıdaki formlara aktarılır; kalanını doldurup oluştur.',(sch?bt('Dilekçeyi hazırla','basvuru','dlk','d'):'')+bt('Niyet mektubunu hazırla','basvuru','nmk','n'),'');
-    var PART=VZ.PART||{}, pl=function(u,t){ return '<a class="mini" href="'+u+'" target="_blank" rel="sponsored noopener">'+t+' ↗</a>'; };
-    var yol=(PART.esim?pl(PART.esim,'eSIM al'):'')+(PART.transfer?pl(PART.transfer,'Havalimanı transferi ayarla'):'');
-    h+=st(++n,'Vizeli oldun mu? Yolculuğa hazırlan','Hey vizeli, vizeni aldığına göre gerisini de beraber planlayalım: gün gün rotanı çıkaralım, varınca internetin hazır olsun (eSIM), havalimanından otele transferin ayarlansın.'+(yol?'':' eSIM ve transfer <b>yakında</b>.'),bt('Rotamı çıkar','rota','rota')+yol,yol?'Bağlantılar ortaklık bağlantısıdır; Vizeli komisyon alabilir, fiyatı etkilemez.':'');
-    $('kvOut').innerHTML=(warn?'<p class="warn" style="margin-top:12px">'+warn+'</p>':'')+'<ol class="kvl">'+h+'</ol>'+(VZ.uyelik?'<p style="margin:10px 0 0"><button type="button" class="mini" id="kvKaydet">💾 Planımı kaydet</button></p>':'')+'<p class="src">Plan genel kurallardan hesaplanır; son söz başvuracağın temsilciliğin resmî sayfasındadır.</p>';
-  }
-  $('kvGo').addEventListener('click',plan);
-  function go(t,to){ location.hash='#'+t; setTimeout(function(){ var el=to&&$(to)||$('p-'+t); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },90); }
-  function setv(id,v){var x=$(id); if(x&&v!=null){x.value=v; x.dispatchEvent(new Event('change'));}}
-  $('kvOut').addEventListener('click',function(ev){ if(ev.target.id==='kvKaydet'&&VZ.uyelik){ var u=$('kvU').value, tv=$('kvT').value; VZ.uyelik.kaydet('plan',u+' · '+tv,{ulke:u,tarih:tv,amac:$('kvA').value,sure:$('kvD').value}); return; }
-    var r=ev.target.closest('[data-krd]'); if(r){ var s=$('rdU'); if(s){ for(var i=0;i<s.options.length;i++){ if(s.options[i].text===r.getAttribute('data-krd')){ s.value=s.options[i].value; s.onchange&&s.onchange(); } } } $('radar').scrollIntoView({behavior:'smooth',block:'start'}); return; }
-    var b=ev.target.closest('[data-kt]'); if(!b) return;
-    var pf=b.getAttribute('data-kpf'), u=$('kvU').value, tv=$('kvT').value, a=$('kvA').value, du=$('kvD').value;
-    if(pf==='d'){ setv('dUlke',u); setv('dTur',a); setv('dDur',du); setv('dBas',tv); }
-    if(pf==='n'){ setv('nmUlke',u); setv('nmAmac',a); setv('nmDur',du); setv('nmBas',tv); }
-    if(b.getAttribute('data-kt')==='plan'&&$('ptarih')){ setv('ptarih',tv); }
-    if(b.getAttribute('data-kt')==='butce'){ var has=function(id){ var x=$(id); if(!x) return false; for(var i=0;i<x.options.length;i++){ if((x.options[i].value||x.options[i].text)===u) return true; } return false; };
-      if(has('tmU')) setv('tmU',u); if(has('bulke')) setv('bulke',u);
-      if(tv&&$('tmG')&&(!$('tmG').min||tv>=$('tmG').min)){ setv('tmG',tv); if($('tmD')&&$('tmD').value&&$('tmD').value<=tv) setv('tmD',''); } }
-    if(b.getAttribute('data-kt')==='merkez'&&VZ.showMerkez){ VZ.showMerkez(u); go('merkez','mSel'); return; }
-    go(b.getAttribute('data-kt'),b.getAttribute('data-kto'));
-  });
-})();
-</script>
   <section class="card krn" id="krn" aria-labelledby="krnH">
     <div class="tkh"><div><p class="kick2">Vizeli Karnesi · resmî veri</p><h2 id="krnH">Türkiye'de hangi ülke ne kadar ret verdi?</h2></div>
       <label class="tksel">Konsolosluk şehri<select id="krCity"><option value="">Tüm Türkiye</option><option>İstanbul</option><option>Ankara</option><option>İzmir</option><option>Edirne</option><option>Bursa</option></select></label></div>
@@ -877,14 +798,13 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
           <h3>Açılış takvimi</h3>
           <div class="rdmh"><button type="button" id="rdP" aria-label="Önceki ay">‹</button><b id="rdAy"></b><button type="button" id="rdN" aria-label="Sonraki ay">›</button></div>
           <div class="rdg" id="rdG"></div>
-          <div class="rdlg"><span><i class="l rko"></i><span><b>Randevu açıldı:</b> Boş randevu bu gün görüldü.</span></span><span><i class="l rkw"></i><span><b>Bekleme listesi:</b> Sıraya girme bu gün açıldı.</span></span><span><i class="l rks"></i><span><b>Açık görüldü:</b> Kontrolde bu gün boş yer vardı.</span></span><span><i class="l rdx"></i><span><b>Tahmini sonraki açılış:</b> Geçmiş açılışlara göre tahmin, garanti değil.</span></span></div>
+          <div class="rdlg"><span><i class="l rko"></i><span><b>Randevu açıldı:</b> Boş randevu bu gün görüldü.</span></span><span><i class="l rkw"></i><span><b>Bekleme listesi:</b> Sıraya girme bu gün açıldı.</span></span><span><i class="l rks"></i><span><b>Açık görüldü:</b> Kontrolde bu gün boş yer vardı.</span></span><span><i class="l rdx"></i><span><b>Tahmini açılış:</b> Vizeli tahmini; geçmiş açılışlara ve duyurulara göre, kesin değil.</span></span><span><i class="l" style="position:relative"><b style="position:absolute;right:1px;top:1px;width:6px;height:6px;border-radius:50%;background:#f59e0b"></b></i><span><b>Turuncu nokta:</b> Üyelerimiz o gün randevu gördüğünü bildirdi.</span></span></div>
         </div>
         <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
           <div class="rdch"><h3>Hangi aylarda açıldı?</h3><div class="rdbars" id="rdAylar"></div><p class="note" style="margin:0">Bir aya dokun, takvim o aya gitsin.</p></div>
           <div class="rdch"><h3>Haftanın hangi günü?</h3><div class="rdbars" id="rdGun"></div></div>
         </div>
       </div>
-      <div class="rdkb rdth" id="rdTh" hidden></div>
       <div class="rdkb" id="rdKb" hidden></div>
       <p class="note" id="rdSez" style="margin:0"></p>
       <p class="note" style="margin:0">Vizeli randevu satmaz. Tarihler tespit anını gösterir, şu an dolmuş olabilir; randevuyu yalnızca resmî siteden al.</p>
@@ -1333,16 +1253,27 @@ function wrap(){ window.VZ=window.VZ||{}; var f=VZ.showMerkez; if(!f||f._kb) ret
 function go(){ card(); wrap(); }
 go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener('load',go);
 })();</script>
+<style>
+.vzsw{display:flex;align-items:center;gap:10px;min-width:0;max-width:100%}
+.vzsw>select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235d6480' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 12px center!important;background-size:12px 8px!important;flex:0 1 240px;width:auto!important;min-width:0;max-width:240px;display:block;height:44px;min-height:44px;box-sizing:border-box}
+.vzfl{flex:none;width:38px;height:27px;border-radius:7px;position:relative;overflow:hidden;box-shadow:0 0 0 1px rgba(15,23,42,.12),0 4px 10px -3px rgba(15,23,42,.35);transform:rotate(-4deg);transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .25s}
+.vzfl::after{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.45) 0,rgba(255,255,255,0) 45%,rgba(0,0,0,.12) 100%)}
+.vzfl[hidden]{display:block;opacity:0;transform:scale(.6) rotate(-20deg)}
+.vzfl.pop{animation:vzflPop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes vzflPop{from{transform:scale(.5) rotate(-18deg)}to{transform:rotate(-4deg)}}
+</style>
 <script>(function(){
-  var OV='linear-gradient(90deg,var(--fo1) 30%,var(--fo2) 100%)';
-  function name(s){ var o=s.options[s.selectedIndex]; var a=[s.value,o?o.textContent:'']; for(var i=0;i<a.length;i++){ var t=String(a[i]||'').trim(); if(window.VZ&&VZ.FLAG&&VZ.FLAG[t]) return t; t=t.split(' (')[0].trim(); if(window.VZ&&VZ.FLAG&&VZ.FLAG[t]) return t; } return ''; }
-  function paint(){ if(!window.VZ||!VZ.FLAG) return; var S=document.querySelectorAll('select'); for(var i=0;i<S.length;i++){ var s=S[i], n=name(s); if(s._fl===n) continue;
-    if(!s._bb){ var cs=getComputedStyle(s); s._bb={i:cs.backgroundImage,z:cs.backgroundSize,p:cs.backgroundPosition,r:cs.backgroundRepeat}; }
-    var b=s._bb, has=b.i&&b.i!=='none';
-    if(!n){ s.style.backgroundImage=''; s.style.backgroundSize=''; s.style.backgroundPosition=''; s.style.backgroundRepeat=''; }
-    else { var L=[OV].concat(VZ.FLAG[n]), sz=L.map(function(){return '100% 100%';}), ps=L.map(function(){return '0 0';}), rp=L.map(function(){return 'no-repeat';});
-      s.style.backgroundImage=(has?b.i+',':'')+L.join(','); s.style.backgroundSize=(has?b.z+',':'')+sz.join(','); s.style.backgroundPosition=(has?b.p+',':'')+ps.join(','); s.style.backgroundRepeat=(has?b.r+',':'')+rp.join(','); }
-    s._fl=n; } }
+  function F(){ return window.VZ&&VZ.FLAG; }
+  function nm(t){ t=String(t||'').trim(); var f=F(); if(f[t]) return t; t=t.split(' (')[0].trim(); return f[t]?t:''; }
+  function name(s){ var o=s.options[s.selectedIndex]; return nm(s.value)||nm(o?o.textContent:''); }
+  function ulkeMi(s){ var c=0; for(var i=0;i<s.options.length&&c<3;i++) if(nm(s.options[i].textContent)) c++; return c>=3; }
+  function paint(){ if(!F()) return; var S=document.querySelectorAll('select'); for(var i=0;i<S.length;i++){ var s=S[i];
+      if(!s._vz){ if(!ulkeMi(s)) continue; var w=document.createElement('span'); w.className='vzsw'; s.parentNode.insertBefore(w,s); w.appendChild(s);
+        var fl=document.createElement('span'); fl.className='vzfl'; fl.setAttribute('aria-hidden','true'); fl.hidden=true; w.appendChild(fl); s._vz=fl; }
+      var n=name(s); if(s._fl===n) continue; var fl=s._vz;
+      if(!n){ fl.hidden=true; } else { var L=F()[n]; fl.style.backgroundImage=L.join(','); fl.style.backgroundSize=L.map(function(){return '100% 100%';}).join(','); fl.style.backgroundRepeat='no-repeat'; fl.hidden=false; fl.title=n;
+        if(s._fl!==undefined){ fl.classList.remove('pop'); void fl.offsetWidth; fl.classList.add('pop'); } }
+      s._fl=n; } }
   document.addEventListener('change',paint,true); window.addEventListener('load',paint); setInterval(paint,800); paint();
 })();</script>
 <!-- EVRAK -->
@@ -1653,6 +1584,87 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
     </details>
   </section>
 
+  <section class="panel" id="p-kvp" role="tabpanel" data-baslik="Kişisel Vize Planı" hidden>
+  <section class="card" id="kvp" aria-labelledby="kvpH">
+    <p class="kick2">Kişisel vize planı · yeni</p><h2 id="kvpH" class="s" style="margin:0 0 4px">Planını 30 saniyede çıkar</h2>
+    <p class="note">Nereye, ne zaman ve hangi durumda gittiğini seç; adım adım planın hazırlansın. Bilgilerin bu sayfadan çıkmaz.</p>
+    <div class="grid2" style="margin-top:10px">
+      <div class="fld"><label for="kvU">Ülke</label><select id="kvU"></select></div>
+      <div class="fld"><label for="kvT">Seyahat tarihi</label><input type="date" id="kvT"></div>
+      <div class="fld"><label for="kvA">Amaç</label><select id="kvA"><option value="t">Turizm</option><option value="v">Aile / arkadaş ziyareti</option><option value="b">İş</option></select></div>
+      <div class="fld"><label for="kvD">Durumun</label><select id="kvD"><option value="w">Çalışan</option><option value="o">Şirket sahibi</option><option value="s">Öğrenci</option><option value="r">Emekli</option></select></div>
+    </div>
+    <button type="button" class="mini p" id="kvGo" style="width:100%;margin-top:10px">Planımı çıkar</button>
+    <div id="kvOut" aria-live="polite"></div>
+  </section>
+<script>
+(function(){
+  function $(i){return document.getElementById(i);}
+  function e(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  var SCH=['Almanya','Avusturya','Belçika','Bulgaristan','Çekya','Danimarka','Estonya','Finlandiya','Fransa','Hırvatistan','Hollanda','İspanya','İsveç','İsviçre','İtalya','İzlanda','Letonya','Lihtenştayn','Litvanya','Lüksemburg','Macaristan','Malta','Norveç','Polonya','Portekiz','Romanya','Slovakya','Slovenya','Yunanistan'];
+  var OTH=['İngiltere','Kanada','ABD'], R='resmî sayfadan okunamadı';
+  $('kvU').innerHTML='<optgroup label="Schengen">'+SCH.map(function(n){return '<option'+(n==='Yunanistan'?' selected':'')+'>'+n+'</option>';}).join('')+'</optgroup><optgroup label="Diğer">'+OTH.map(function(n){return '<option>'+n+'</option>';}).join('')+'</optgroup>';
+  var d0=new Date(); d0.setHours(0,0,0,0); var d9=new Date(d0); d9.setDate(d9.getDate()+90);
+  function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+  $('kvT').value=iso(d9);
+  var AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+  function fd(d){return d.getDate()+' '+AY[d.getMonth()]+' '+d.getFullYear();}
+  function addD(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x;}
+  function addM(d,n){var x=new Date(d);x.setMonth(x.getMonth()+n);return x;}
+  function bt(l,t,to,pf){return '<button type="button" class="mini" data-kt="'+t+'" data-kto="'+(to||'')+'"'+(pf?' data-kpf="'+pf+'"':'')+'>'+e(l)+' →</button>';}
+  window.VZ=window.VZ||{}; VZ.PART=VZ.PART||{esim:'https://airalo.tpk.lu/C7LjKZJK',transfer:''}; /* Travelpayouts ortaklık bağlantıları gelince buraya */
+  function st(n,title,body,acts,src){return '<li class="kvs"><span class="kvn">'+n+'</span><div><b>'+title+'</b><div class="note" style="margin-top:2px">'+body+'</div>'+(acts?'<div class="kva">'+acts+'</div>':'')+(src?'<small class="kvsrc">'+src+'</small>':'')+'</div></li>';}
+  function plan(){
+    var u=$('kvU').value, tv=$('kvT').value, a=$('kvA').value, du=$('kvD').value;
+    if(!tv){$('kvOut').innerHTML='<p class="warn" style="margin-top:10px">Seyahat tarihini seç.</p>';return;}
+    var p=tv.split('-'), T=new Date(+p[0],+p[1]-1,+p[2]), sch=SCH.indexOf(u)>=0, h='', n=0, warn='';
+    if(T<=d0){$('kvOut').innerHTML='<p class="warn" style="margin-top:10px">Seyahat tarihi bugünden sonra olmalı.</p>';return;}
+    if(sch){ var ea=addM(T,-6), la=addD(T,-15), sf=addD(T,-45);
+      if(d0>la) warn='Schengen için en geç başvuru tarihi geçmiş görünüyor (seyahatten en geç 15 gün önce).'; else if(d0>sf) warn='Güvenli son tarihi geçtin; hemen randevu ara.';
+      h+=st(++n,'Başvuru zamanı','En erken <b>'+fd(ea<d0?d0:ea)+'</b>, en geç <b>'+fd(la)+'</b>. Karar en fazla 45 gün sürebildiği için güvenli son tarih <b>'+fd(sf)+'</b>.',bt('Takvimi aç','plan','tkv'),'Avrupa Komisyonu, Schengen başvuru kuralları');
+    } else if(u==='İngiltere'){ var eu=addM(T,-3);
+      h+=st(++n,'Başvuru zamanı','En erken <b>'+fd(eu<d0?d0:eu)+'</b>. Karar genellikle 3 hafta; en geç <b>'+fd(addD(T,-21))+'</b> civarında başvurmuş ol.',bt('İngiltere ayrıntıları','ukusa'),'GOV.UK Standard Visitor');
+    } else if(u==='Kanada'){
+      h+=st(++n,'Başvuru zamanı','Türkiye için işlem süresi '+R+'. canada.ca\'daki "Check processing times" aracına bak ve olabildiğince erken başvur.',bt('Kanada ayrıntıları','ukusa','kanada'),'canada.ca, 16 Kasım 2026');
+    } else {
+      h+=st(++n,'Başvuru zamanı','Mülakat bekleme süresi için travel.state.gov\'daki "Visa Appointment Wait Times" aracına bak. Ücret '+R+'.',bt('ABD ayrıntıları','ukusa'),'ABD Büyükelçiliği Türkiye');
+    }
+    var C=(window.VZ&&VZ.C&&VZ.C[u])||null;
+    if(sch) h+=st(++n,'Merkez ve ücret',C?('Başvuru merkezi: <b>'+e(C.m)+'</b>. Vize ücreti: '+e(String(C.v).split('. ')[0])+'. Merkez bedeli: '+e(C.s)+'. Ödeme: '+e(C.y)+'.'):'Başvuru merkezi ve ücret '+R+'.',bt('Merkez ve ödeme','merkez'),'Merkezlerin resmî sayfaları');
+    else if(u==='İngiltere') h+=st(++n,'Ücret','6 aylık Standard Visitor vizesi <b>£135</b>. Online başvuru, sonra VFS merkezinde parmak izi ve fotoğraf.','','GOV.UK');
+    else if(u==='Kanada') h+=st(++n,'Ücret','Vize <b>CAN$100</b> + biyometri <b>CAN$85</b>, IRCC sitesinden online ödenir. Biyometri VFS Ankara merkezinde.','','IRCC ücret listesi, 1 Aralık 2026');
+    else h+=st(++n,'Başvuru formu','DS-160 formunu doldur, sonra ücret ve randevu adımlarına geç.','','ABD Dışişleri');
+    if(sch){ var RD=window.VZ&&VZ.RADAR, rc=RD&&RD.c?RD.c.filter(function(c){return c.n===u;})[0]:null, lt=rc&&rc.e.length?rc.e[rc.e.length-1][0]:'';
+      h+=st(++n,'Randevu durumu',lt?('Radarda son duyuru: <b>'+fd(new Date(+lt.slice(0,4),+lt.slice(5,7)-1,+lt.slice(8,10)))+'</b>. Açılış sıklığını ve tahmini sonraki açılışı radarda gör.'):'Bu ülke için radarda henüz duyuru yok; <b>veri az</b>.',lt?'<button type="button" class="mini" data-krd="'+e(u)+'">Radarda gör →</button>':'','Herkese açık Telegram duyuruları');
+      if(u==='Almanya'||u==='Avusturya'||u==='Çekya'||u==='İtalya') h+=st(++n,'Bekleme listesi','Bu ülkede randevudan önce bekleme listesi olabiliyor. Bildirilen süreleri gör ve erken kayıt ol.',bt('Bekleme süreleri','atama'),'Kullanıcı bildirimi');
+    }
+    var ev={w:'çalışma belgesi, izin yazısı, son 3 ay maaş bordrosu, SGK dökümü',o:'vergi levhası, ticaret sicil gazetesi, imza sirküleri',s:'öğrenci belgesi; masrafları veli karşılıyorsa veli belgeleri ve muvafakatname',r:'emekli belgesi ve maaş dökümü'}[du];
+    h+=st(++n,'Evrak','Pasaport, biyometrik fotoğraf, uçuş ve konaklama rezervasyonu, banka dökümü'+(sch?', en az 30.000 € teminatlı seyahat sağlık sigortası':'')+'; durumuna göre: '+ev+(a==='v'?'; davet mektubu ve davet edenin kimlik/oturum belgesi':'')+(a==='b'?'; davet eden firmanın mektubu':'')+'.',bt('Kontrol listesi','evrak')+(sch?bt('Bütçe hesapla','butce'):'')+(sch?bt('Sigorta','sigorta'):''),'Ülkenin resmî evrak listesi esastır');
+    h+=st(++n,'Dilekçe ve niyet mektubu','Bilgilerin aşağıdaki formlara aktarılır; kalanını doldurup oluştur.',(sch?bt('Dilekçeyi hazırla','basvuru','dlk','d'):'')+bt('Niyet mektubunu hazırla','basvuru','nmk','n'),'');
+    var PART=VZ.PART||{}, pl=function(u,t){ return '<a class="mini" href="'+u+'" target="_blank" rel="sponsored noopener">'+t+' ↗</a>'; };
+    var yol=(PART.esim?pl(PART.esim,'eSIM al'):'')+(PART.transfer?pl(PART.transfer,'Havalimanı transferi ayarla'):'');
+    h+=st(++n,'Vizeli oldun mu? Yolculuğa hazırlan','Hey vizeli, vizeni aldığına göre gerisini de beraber planlayalım: gün gün rotanı çıkaralım, varınca internetin hazır olsun (eSIM), havalimanından otele transferin ayarlansın.'+(yol?'':' eSIM ve transfer <b>yakında</b>.'),bt('Rotamı çıkar','rota','rota')+yol,yol?'Bağlantılar ortaklık bağlantısıdır; Vizeli komisyon alabilir, fiyatı etkilemez.':'');
+    $('kvOut').innerHTML=(warn?'<p class="warn" style="margin-top:12px">'+warn+'</p>':'')+'<ol class="kvl">'+h+'</ol>'+(VZ.uyelik?'<p style="margin:10px 0 0"><button type="button" class="mini" id="kvKaydet">💾 Planımı kaydet</button></p>':'')+'<p class="src">Plan genel kurallardan hesaplanır; son söz başvuracağın temsilciliğin resmî sayfasındadır.</p>';
+  }
+  $('kvGo').addEventListener('click',plan);
+  function go(t,to){ location.hash='#'+t; setTimeout(function(){ var el=to&&$(to)||$('p-'+t); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },90); }
+  function setv(id,v){var x=$(id); if(x&&v!=null){x.value=v; x.dispatchEvent(new Event('change'));}}
+  $('kvOut').addEventListener('click',function(ev){ if(ev.target.id==='kvKaydet'&&VZ.uyelik){ var u=$('kvU').value, tv=$('kvT').value; VZ.uyelik.kaydet('plan',u+' · '+tv,{ulke:u,tarih:tv,amac:$('kvA').value,sure:$('kvD').value}); return; }
+    var r=ev.target.closest('[data-krd]'); if(r){ var s=$('rdU'); if(s){ for(var i=0;i<s.options.length;i++){ if(s.options[i].text===r.getAttribute('data-krd')){ s.value=s.options[i].value; s.onchange&&s.onchange(); } } } $('radar').scrollIntoView({behavior:'smooth',block:'start'}); return; }
+    var b=ev.target.closest('[data-kt]'); if(!b) return;
+    var pf=b.getAttribute('data-kpf'), u=$('kvU').value, tv=$('kvT').value, a=$('kvA').value, du=$('kvD').value;
+    if(pf==='d'){ setv('dUlke',u); setv('dTur',a); setv('dDur',du); setv('dBas',tv); }
+    if(pf==='n'){ setv('nmUlke',u); setv('nmAmac',a); setv('nmDur',du); setv('nmBas',tv); }
+    if(b.getAttribute('data-kt')==='plan'&&$('ptarih')){ setv('ptarih',tv); }
+    if(b.getAttribute('data-kt')==='butce'){ var has=function(id){ var x=$(id); if(!x) return false; for(var i=0;i<x.options.length;i++){ if((x.options[i].value||x.options[i].text)===u) return true; } return false; };
+      if(has('tmU')) setv('tmU',u); if(has('bulke')) setv('bulke',u);
+      if(tv&&$('tmG')&&(!$('tmG').min||tv>=$('tmG').min)){ setv('tmG',tv); if($('tmD')&&$('tmD').value&&$('tmD').value<=tv) setv('tmD',''); } }
+    if(b.getAttribute('data-kt')==='merkez'&&VZ.showMerkez){ VZ.showMerkez(u); go('merkez','mSel'); return; }
+    go(b.getAttribute('data-kt'),b.getAttribute('data-kto'));
+  });
+})();
+</script>
+  </section>
   <section class="panel" id="p-rota" role="tabpanel" data-baslik="Rotamı Çıkar" hidden>
   <section class="card vzr" id="rota" aria-labelledby="rotaH">
     <p class="kick2">Vizeli olanlar için · yeni</p>
@@ -1686,7 +1698,7 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
 </script>
 <script>
 (function(){
-  var TABS=['plan', 'merkez', 'atama', 'basvuru', 'evrak', 'sigorta', 'butce', 'cascade', 'arac', 'kapida', 'ukusa', 'rehber', 'rota'];
+  var TABS=['kvp', 'plan', 'merkez', 'atama', 'basvuru', 'evrak', 'sigorta', 'butce', 'cascade', 'arac', 'kapida', 'ukusa', 'rehber', 'rota'];
   var vzB=document.body, vzBr=document.getElementById('vzBar'), vzHomeY=0, vzCur='';
   function show(name){
     var home=TABS.indexOf(name)<0;
@@ -2439,9 +2451,12 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
   function est(c){ if(c.gap==null) return null; var x=day(c.last.t); x.setDate(x.getDate()+Math.round(c.gap)); return x; }
   function seg(arr){ var n={o:0,w:0,s:0}; arr.forEach(function(o){ n[{1:'s',2:'w',3:'o'}[o.r]]++; }); var t=arr.length||1; return ['o','w','s'].filter(function(k){return n[k];}).map(function(k){ return '<u class="'+k+'" style="height:'+(n[k]/t*100)+'%"></u>'; }).join(''); }
   function gtxt(g){ var r=Math.round(g); return r<=1?'neredeyse her gün':'ortalama '+r+' günde bir'; }
+  function thAl(n){ var T=VZ.TH, t=T&&T.ulkeler&&T.ulkeler[n]; if(!t||new Date(T.bit+'T23:59:59')<today) return null; return t; }
+  if(!VZ.thYuk){ VZ.thYuk=1; fetch('veri/tahmin.json',{cache:'no-cache'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){ if(j){ VZ.TH=j; try{ VZ.rdCiz&&VZ.rdCiz(); }catch(x){} } }).catch(function(){}); }
+  VZ.rdCiz=function(){ draw(); };
   function drawCal(){
     var c=cur, set={}, x=est(c), y=vm.getFullYear(), m=vm.getMonth();
-    c.days.forEach(function(s){ set[s]=1; });
+    c.days.forEach(function(s){ set[s]=1; }); var TT=thAl(c.n), tg={}; if(TT) TT.g.forEach(function(q){ tg[q]=1; }); var kg={}; (KB||[]).forEach(function(q){ if(q.ulke===c.n) kg[ky(new Date(q.zaman*1e3))]=1; });
     $('rdAy').textContent=AY[m]+' '+y;
     var MX=new Date(MN.getFullYear(),MN.getMonth()+1,1); if(x){ var ma=new Date(x.getFullYear(),x.getMonth(),1); if(ma>MX) MX=ma; }
     $('rdP').disabled=vm<=M0; $('rdN').disabled=vm>=MX;
@@ -2449,8 +2464,8 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
     var first=new Date(y,m,1), off=(first.getDay()+6)%7, n=new Date(y,m+1,0).getDate();
     for(var i=0;i<off;i++) h+='<span></span>';
     for(var dd=1;dd<=n;dd++){ var d=new Date(y,m,dd), k=ky(d), cl='d';
-      var isx=x&&x>=today&&k===ky(x); if(set[k]) cl+=' '+KC[c.dk[k]]; else if(isx) cl+=' x'; if(k===ky(today)) cl+=' t'; if(d>today&&!set[k]&&!isx) cl+=' f';
-      var tip=[set[k]?{ko:'Randevu açıldı',kw:'Bekleme listesi',ks:'Açık görüldü'}[KC[c.dk[k]]]:'',isx?'Tahmini sonraki açılış':''].filter(Boolean).join(' · ');
+      var vt=!!tg[k]&&d>=today, isx=vt||(!TT&&x&&x>=today&&k===ky(x)); if(set[k]) cl+=' '+KC[c.dk[k]]; else if(isx) cl+=' x'; if(k===ky(today)) cl+=' t'; if(kg[k]) cl+=' kg'; if(d>today&&!set[k]&&!isx) cl+=' f';
+      var tip=[set[k]?{ko:'Randevu açıldı',kw:'Bekleme listesi',ks:'Açık görüldü'}[KC[c.dk[k]]]:'',isx?(vt?'Vizeli tahmini: '+TT.m:'Tahmini sonraki açılış'):'',kg[k]?'Üye bildirimi: randevu görüldü':''].filter(Boolean).join(' · ');
       h+='<span class="'+cl+'"'+(tip?' title="'+tip+'"':'')+'>'+dd+'</span>'; }
     $('rdG').innerHTML=h;
     var cnt=[], mm=new Date(M0); while(mm<=MN){ var yy=mm.getFullYear(), mo=mm.getMonth(); var am=c.A.filter(function(o){return o.t.getFullYear()===yy&&o.t.getMonth()===mo;}); cnt.push([new Date(mm),am.length,seg(am)]); mm.setMonth(mm.getMonth()+1); }
@@ -2462,9 +2477,10 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
     var c=cur, n=c.A.length, lo=c.last, x=est(c), tw=n>=5?top(c.w):-1, th=n>=5?top(c.h):-1;
     var st='<div><b>'+fd(lo.t)+'</b><span>Son: '+e(KIND[lo.k]||'duyuru')+(lo.c.length?', '+e(lo.c.join(', ')):'')+' · '+ago(lo.t)+'</span></div>';
     st+='<div><b>'+c.c30+' açılış</b><span>Son 30 günde</span></div>';
-    if(x){ var k=Math.round((today-day(lo.t))/864e5);
+    var TT=thAl(c.n); if(TT) st+='<div class="thv"><b>🔮 Bu hafta</b><span>Vizeli tahmini: '+e(TT.m)+'</span></div>';
+    if(x&&!TT){ var k=Math.round((today-day(lo.t))/864e5);
       st+=x<today?'<div><b>Her an</b><span>'+gtxt(c.gap).charAt(0).toUpperCase()+gtxt(c.gap).slice(1)+' açılıyor; son açılıştan beri '+k+' gün geçti</span></div>':'<div><b>≈ '+fd(x)+'</b><span>Tahmini sonraki açılış · '+gtxt(c.gap)+' açılıyor</span></div>'; }
-    else st+='<div><b>Veri az</b><span>Tahmin için en az 5 farklı günde açılış gerekiyor ('+c.days.length+' var)</span></div>';
+    else if(!TT) st+='<div><b>Veri az</b><span>Tahmin için en az 5 farklı günde açılış gerekiyor ('+c.days.length+' var)</span></div>';
     $('rdSt').innerHTML=st;
     var t='<b>'+e(c.n)+'</b> ('+e(c.op)+') için Şubat 2026\'dan beri <b>'+n+' açılış</b> kaydı var.';
     if(tw>=0) t+=' En sık <b>'+GUNL[tw]+'</b> günleri'+(th>=0?', duyurular çoğunlukla <b>'+('0'+th).slice(-2)+':00</b> civarında':'')+'.';
@@ -2487,20 +2503,14 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
     $('rdSrc').innerHTML='<b>Kaynak:</b> herkese açık Telegram duyuruları, yaklaşık 10 dakika gecikmeli; satış ve aracı ilanları ayıklanır, aynı saat içindeki tekrar eden duyurular tek açılış sayılır. Veri: '+g.getDate()+' '+AY[g.getMonth()]+' '+g.getFullYear()+', '+('0'+g.getHours()).slice(-2)+':'+('0'+g.getMinutes()).slice(-2)+(D.live?' (canlı; sayfa açıkken 10 dakikada bir yenilenir)':' (sayfaya gömülü son kopya)')+'. Tahmin, geçmiş açılış günleri arasındaki ortalama aralığa dayanır, garanti değildir.';
     drawCal();
   }
-  $('rdU').onchange=function(){ cur=L[+this.value]; VZ.rdSel=cur.n; vm=new Date(MN); draw(); kbCiz(); thCiz(); };
+  $('rdU').onchange=function(){ cur=L[+this.value]; VZ.rdSel=cur.n; vm=new Date(MN); draw(); kbCiz(); };
   /* Onaylı "Randevu gördüm" kullanıcı bildirimleri (kim bildirdiği gösterilmez) */
   var KB=null;
-  function kbCiz(){ var el=$('rdKb'); if(!el) return; var l=(KB||[]).filter(function(x){return x.ulke===cur.n;}).slice(0,5);
+  function kbCiz(){ try{ drawCal(); }catch(x){} var el=$('rdKb'); if(!el) return; var l=(KB||[]).filter(function(x){return x.ulke===cur.n;}).slice(0,3);
     if(!l.length){ el.hidden=true; return; } el.hidden=false;
     el.innerHTML='<h3>👀 Kullanıcıların gördükleri</h3><ul>'+l.map(function(x){ var d=new Date(x.zaman*1e3); return '<li><span class="tg">kullanıcı bildirimi</span><b>'+e(x.sehir)+'</b> · '+d.getDate()+' '+AY[d.getMonth()]+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+' · '+ago(d)+(x.not?'<div class="note" style="margin:2px 0 0">'+e(x.not)+'</div>':'')+'</li>'; }).join('')+'</ul><p class="note" style="margin:6px 0 0">Üyelerin bildirdiği, kontrol edilip onaylanan görülmeler; resmî kaynak değildir. Randevu o sırada dolmuş olabilir.</p>'; }
   VZ.rdKb=function(yeni){ fetch('/api/bildirimler.php'+(yeni?'?t='+Date.now():''),{cache:yeni?'no-store':'default'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){ if(j){ KB=j.bildirimler||[]; kbCiz(); } }).catch(function(){}); };
   VZ.rdKb();
-  var TH=null;
-  function thCiz(){ var el=$('rdTh'); if(!el) return; var t=TH&&TH.ulkeler&&TH.ulkeler[cur.n], bugun=new Date(); bugun.setHours(0,0,0,0);
-    if(!t||new Date(TH.bit+'T23:59:59')<bugun){ el.hidden=true; return; } el.hidden=false;
-    var d=new Date(TH.tarih+'T12:00:00');
-    el.innerHTML='<h3>🔮 Bu hafta beklenen ('+e(TH.hafta)+')</h3><p style="margin:0;font-size:.9rem"><span class="tg">kullanıcı bildirimi</span> '+e(t)+'</p><p class="note" style="margin:6px 0 0">Kaynak: '+e(TH.kaynak)+', '+d.getDate()+' '+AY[d.getMonth()]+' '+d.getFullYear()+'. Resmî duyuru değil, tahmindir; açılış kaymayabilir de, hiç olmayabilir de.</p>'; }
-  fetch('veri/tahmin.json',{cache:'no-cache'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){ TH=j; thCiz(); }).catch(function(){});
   $('rdP').onclick=function(){ vm.setMonth(vm.getMonth()-1); drawCal(); };
   $('rdN').onclick=function(){ vm.setMonth(vm.getMonth()+1); drawCal(); };
   $('rdAylar').onclick=function(ev){ var b=ev.target.closest('[data-m]'); if(!b) return; var p=b.getAttribute('data-m').split('-'); vm=new Date(+p[0],+p[1],1); drawCal(); };
