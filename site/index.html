@@ -429,6 +429,43 @@ footer{font-size:.78rem;color:var(--muted);border-top:1px solid var(--line);padd
 .fm b{font-weight:600}
 @media(max-width:560px){.fm{grid-template-columns:1fr;gap:2px}.fm span{margin-bottom:10px;color:var(--muted)}}
 .tag{display:inline-block;font:600 .68rem var(--f-mono);padding:2px 6px;border-radius:5px;background:var(--sun);color:var(--sun-ink);margin-left:6px}
+.hs{position:relative;margin:-4px -4px 0}
+.hs-bg{position:absolute;inset:-60px -40px -20px;pointer-events:none;background:radial-gradient(420px 260px at 78% 40%,color-mix(in srgb,var(--hbc,#ffc93c) 38%,transparent),transparent 70%);transition:background .9s ease;z-index:0}
+.hs-t{position:relative;z-index:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;outline:none}
+.hs-t::-webkit-scrollbar{display:none}
+.hs-s{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;padding:4px}
+.hs-s>.htop{width:100%;transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1),filter .6s}
+.hs-s:not(.on)>.htop{opacity:.25;transform:scale(.94);filter:blur(2px)}
+.hs-s .htxt>*{transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.hs-s:not(.on) .htxt>*{opacity:0;transform:translateY(18px)}
+.hs-s.on .htxt>:nth-child(2){transition-delay:.08s}.hs-s.on .htxt>:nth-child(3){transition-delay:.16s}.hs-s.on .htxt>:nth-child(4){transition-delay:.24s}
+.hs-s .kick{color:var(--bc)}
+.hs-h{font-family:var(--f-display);font-weight:800;font-size:2.15rem;line-height:1.05;margin:0;letter-spacing:-.025em;max-width:16ch;text-wrap:balance;color:#fff}
+.hs-c{margin-top:16px;display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border:0;border-radius:999px;background:var(--sun);color:var(--sun-ink,#2a1850);font:800 .95rem var(--f-body,inherit);cursor:pointer;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);transition:transform .25s}
+.hs-c:hover{transform:translateY(-2px)}.hs-c span{transition:transform .25s}.hs-c:hover span{transform:translateX(4px)}
+.hs-art{position:relative;width:100%;max-width:300px;aspect-ratio:1.5;justify-self:center;display:grid;place-items:center}
+.hs-blob{position:absolute;width:62%;aspect-ratio:1;border-radius:42% 58% 55% 45%/48% 42% 58% 52%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--bc) 85%,#fff),var(--bc));opacity:.9;box-shadow:0 30px 60px -20px var(--bc);animation:hsBlob 9s ease-in-out infinite}
+.hs-e{position:relative;font-size:clamp(3.6rem,9vw,5.4rem);filter:drop-shadow(0 12px 16px rgba(0,0,0,.35));transform:scale(.4) rotate(-20deg);opacity:0;transition:transform .8s cubic-bezier(.3,1.6,.5,1) .15s,opacity .4s .15s}
+.hs-s.on .hs-e{transform:none;opacity:1;animation:hsFl 4.5s ease-in-out 1s infinite}
+.hs-o{position:absolute;border-radius:50%;border:2px dashed color-mix(in srgb,var(--bc) 70%,transparent);opacity:.6}
+.hs-o.o1{width:82%;aspect-ratio:1;animation:hsRot 30s linear infinite}.hs-o.o2{width:100%;aspect-ratio:1;border-style:dotted;opacity:.35;animation:hsRot 46s linear infinite reverse}
+.hs-p{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--sun)}
+.hs-p.p1{top:14%;left:18%;animation:hsFl 5s ease-in-out infinite}.hs-p.p2{bottom:16%;right:16%;width:7px;height:7px;background:#fff;animation:hsFl 6s ease-in-out .8s infinite}.hs-p.p3{top:24%;right:22%;width:6px;height:6px;background:var(--bc);animation:hsFl 4s ease-in-out .4s infinite}
+@keyframes hsBlob{0%,100%{border-radius:42% 58% 55% 45%/48% 42% 58% 52%;transform:rotate(0)}50%{border-radius:58% 42% 45% 55%/42% 58% 42% 58%;transform:rotate(12deg)}}
+@keyframes hsFl{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes hsRot{to{transform:rotate(360deg)}}
+.hs-n{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px}
+.hs-a{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:1.2rem;line-height:1;cursor:pointer;transition:background .2s}
+.hs-a:hover{background:rgba(255,255,255,.2)}
+.hs-d{display:flex;gap:6px}
+.hs-d button{position:relative;width:8px;height:8px;padding:0;border:0;border-radius:4px;background:rgba(255,255,255,.3);cursor:pointer;overflow:hidden;transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.hs-d button[aria-current="true"]{width:34px}
+.hs-d button i{position:absolute;inset:0;width:0;background:var(--sun)}
+.hs-d button[aria-current="true"] i{width:100%}
+.hs-d button.run i{width:0;animation:hsBar 6.5s linear forwards}
+@keyframes hsBar{to{width:100%}}
+@media(max-width:639px){.hs-a{display:none}.hs-art{max-width:210px;order:-1}.hs-h{font-size:clamp(1.7rem,7vw,2.3rem)}}
+@media(prefers-reduced-motion:reduce){.hs-s>.htop,.hs-s .htxt>*,.hs-e{transition:none}.hs-blob,.hs-o,.hs-p,.hs-s.on .hs-e{animation:none}.hs-d button.run i{animation:none;width:100%}}
 .bnr{position:relative;margin-top:14px}
 .bnrb{width:100%;display:flex;align-items:center;gap:12px;text-align:left;font:inherit;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-left:4px solid var(--bc,#ffc93c);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:64px;transition:opacity .35s,transform .35s,background .15s}
 .bnrb:hover{background:rgba(255,255,255,.16)}
@@ -514,7 +551,11 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
   </div>
 
   <section class="hero" aria-label="Tanıtım">
-    <div class="htop">
+    <div class="hs" id="hs" aria-roledescription="slayt gösterisi" aria-label="Öne çıkanlar">
+      <span class="hs-bg" aria-hidden="true"></span>
+      <div class="hs-t" id="hsT" tabindex="0">
+        <div class="hs-s on" style="--bc:#ffc93c" aria-label="1 / 7">
+          <div class="htop">
       <div class="htxt">
         <p class="kick">Schengen · İngiltere · ABD · Kanada</p>
         <h1>Vize başvurunda takıldığın yer <em>neresi?</em></h1>
@@ -555,37 +596,48 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
       <circle cx="232" cy="40" r="2" fill="#ffffff" opacity=".7"/><circle cx="200" cy="66" r="1.5" fill="#ffffff" opacity=".5"/><circle cx="330" cy="118" r="2" fill="#ffc93c" opacity=".8"/>
     </svg>
     </div>
-    <div class="bnr" id="bnr" aria-roledescription="kayan duyuru" aria-label="Öne çıkanlar">
-      <button type="button" class="bnrb" id="bnrB"></button>
-      <div class="bnrd" id="bnrD"></div>
+        </div>
+      </div>
+      <div class="hs-n"><button type="button" class="hs-a" id="hsP" aria-label="Önceki">‹</button><div class="hs-d" id="hsD"></div><button type="button" class="hs-a" id="hsN" aria-label="Sonraki">›</button></div>
     </div>
 <script>
 (function(){
   var S=[
-   ['🛡️','#0891b2','Sigortan hazır mı?','Schengen için en az 30.000 € teminat şart. Neye bakacağını gör.','Kontrol et','sigorta',''],
-   ['✍️','#9333ea','Niyet mektubunu birlikte hazırlayalım','Bilgilerini gir, Türkçe ve İngilizce mektubun hazır olsun.','Başla','basvuru','nmk'],
-   ['🧭','#db2777','Kişisel vize planını çıkar','Ülkeni ve tarihini seç, adım adım planın hazır olsun.','Planımı çıkar','home','kvp'],
-   ['🍁','#dc2626','Kanada vizesi için ücret ve adımlar','Vize CAN$100, biyometri CAN$85. Bilgiler resmî kaynaktan.','Gör','ukusa','kanada'],
-   ['🧮','#16a34a','Bu seyahat sana kaça mal olur?','Vize, merkez bedeli, sigorta, bilet ve konaklama tek toplamda.','Hesapla','butce','tmh'],
-   ['📅','#6a35c9','Ne zaman başvurmalısın?','Seyahat ayını seç, başvuru penceresini takvimde gör.','Takvim','plan','tkv']
+   ['🛡️','#22d3ee','Sigorta','Sigortan hazır mı?','Schengen için en az 30.000 € teminat şart. Poliçende neye bakacağını adım adım gör.','Kontrol et','sigorta',''],
+   ['✍️','#c084fc','Niyet mektubu','Niyet mektubunu birlikte yazalım','Bilgilerini gir, Türkçe ve İngilizce mektubun dakikalar içinde hazır olsun.','Başla','basvuru','nmk'],
+   ['🧭','#f472b6','Kişisel plan','Vize planını adım adım çıkar','Ülkeni ve tarihini seç; randevudan evraka kadar ne zaman ne yapacağını gör.','Planımı çıkar','home','kvp'],
+   ['🍁','#f87171','Kanada','Kanada vizesi: ücret ve adımlar','Vize CAN$100, biyometri CAN$85. Bilgiler resmî kaynaktan, tarihiyle.','Gör','ukusa','kanada'],
+   ['🧮','#4ade80','Bütçe','Bu seyahat sana kaça mal olur?','Vize, merkez bedeli, sigorta, bilet ve konaklama tek toplamda; ucuz uçuş günleri takvimde.','Hesapla','butce','tmh'],
+   ['📅','#a78bfa','Takvim','Ne zaman başvurmalısın?','Seyahat ayını seç, başvuru penceresini ve randevu açılışlarını takvimde gör.','Takvime bak','plan','tkv']
   ];
-  var b=document.getElementById('bnrB'), d=document.getElementById('bnrD'), i=0, t=null, rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  d.innerHTML=S.map(function(s,k){return '<button type="button" aria-label="'+(k+1)+'. duyuru" data-k="'+k+'"></button>';}).join('');
-  function draw(){var s=S[i]; b.style.setProperty('--bc',s[1]); b.innerHTML='<span class="bi" aria-hidden="true">'+s[0]+'</span><span class="bt"><b>'+s[2]+'</b><small>'+s[3]+'</small></span><span class="ba">'+s[4]+' →</span>'; d.querySelectorAll('button').forEach(function(x,k){x.setAttribute('aria-current',String(k===i));});}
-  function to(n){ if(rm){i=n;draw();return;} b.classList.add('out'); setTimeout(function(){i=n;draw();b.classList.remove('out');},300); }
-  function start(){ if(rm) return; stop(); t=setInterval(function(){to((i+1)%S.length);},4500); }
-  function stop(){ if(t){clearInterval(t);t=null;} }
-  var tx=0, ty=0, kay=false, bx=document.getElementById('bnr');
-  bx.style.touchAction='pan-y';
-  bx.addEventListener('touchstart',function(e){ var p=e.touches[0]; tx=p.clientX; ty=p.clientY; kay=false; stop(); },{passive:true});
-  bx.addEventListener('touchend',function(e){ var p=e.changedTouches[0], dx=p.clientX-tx, dy=p.clientY-ty;
-    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){ kay=true; to(dx<0?(i+1)%S.length:(i-1+S.length)%S.length); }
-    start(); },{passive:true});
-  b.addEventListener('click',function(e){ if(kay){ kay=false; e.preventDefault(); return; } var s=S[i]; location.hash='#'+s[5]; setTimeout(function(){ var el=document.getElementById(s[6]||('p-'+s[5])); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },80); });
-  d.addEventListener('click',function(e){var k=e.target.getAttribute('data-k'); if(k!==null){to(+k);start();}});
-  ['mouseenter','focusin'].forEach(function(ev){document.getElementById('bnr').addEventListener(ev,stop);});
-  ['mouseleave','focusout'].forEach(function(ev){document.getElementById('bnr').addEventListener(ev,start);});
-  draw(); start();
+  var hs=document.getElementById('hs'), T=document.getElementById('hsT'), D=document.getElementById('hsD'), H=hs.closest('.hero');
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  S.forEach(function(x,k){ var d=document.createElement('div'); d.className='hs-s'; d.style.setProperty('--bc',x[1]); d.setAttribute('aria-label',(k+2)+' / '+(S.length+1));
+    d.innerHTML='<div class="htop"><div class="htxt"><p class="kick">'+x[2]+'</p><h2 class="hs-h">'+x[3]+'</h2><p class="hsub">'+x[4]+'</p><button type="button" class="hs-c" data-k="'+k+'">'+x[5]+' <span aria-hidden="true">→</span></button></div>'+
+      '<div class="hs-art" aria-hidden="true"><span class="hs-o o1"></span><span class="hs-o o2"></span><span class="hs-blob"></span><span class="hs-e">'+x[0]+'</span><i class="hs-p p1"></i><i class="hs-p p2"></i><i class="hs-p p3"></i></div></div>';
+    T.appendChild(d); });
+  var SL=[].slice.call(T.children), N=SL.length, cur=0, tm=null, SURE=6500;
+  D.innerHTML=SL.map(function(_,k){ return '<button type="button" aria-label="'+(k+1)+'. slayt"><i></i></button>'; }).join('');
+  var DB=[].slice.call(D.children);
+  function isaret(n){ if(n===cur&&SL[n].classList.contains('on')) return; cur=n;
+    SL.forEach(function(x,k){ x.classList.toggle('on',k===n); x.setAttribute('aria-hidden',String(k!==n)); x.querySelectorAll('button').forEach(function(b){ b.tabIndex=k===n?0:-1; }); });
+    DB.forEach(function(x,k){ x.setAttribute('aria-current',String(k===n)); x.classList.remove('run'); });
+    H.style.setProperty('--hbc',getComputedStyle(SL[n]).getPropertyValue('--bc')); calis(); }
+  function git(n,yumusak){ n=(n+N)%N; T.scrollTo({left:n*T.clientWidth,behavior:yumusak&&!rm?'smooth':'auto'}); isaret(n); }
+  function calis(){ dur(); if(rm||bekle) return; var b=DB[cur]; void b.offsetWidth; b.classList.add('run'); tm=setTimeout(function(){ git(cur+1,true); },SURE); }
+  function dur(){ if(tm){ clearTimeout(tm); tm=null; } DB.forEach(function(x){ x.classList.remove('run'); }); }
+  var bekle=false; function durdur(v){ bekle=v; v?dur():calis(); }
+  var rf=0; T.addEventListener('scroll',function(){ cancelAnimationFrame(rf); rf=requestAnimationFrame(function(){ var n=Math.round(T.scrollLeft/T.clientWidth); if(n!==cur) isaret(n); }); },{passive:true});
+  D.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) git(DB.indexOf(b),true); });
+  document.getElementById('hsP').addEventListener('click',function(){ git(cur-1,true); });
+  document.getElementById('hsN').addEventListener('click',function(){ git(cur+1,true); });
+  T.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){ e.preventDefault(); git(cur+1,true); } if(e.key==='ArrowLeft'){ e.preventDefault(); git(cur-1,true); } });
+  hs.addEventListener('mouseenter',function(){ durdur(true); }); hs.addEventListener('mouseleave',function(){ durdur(false); });
+  T.addEventListener('touchstart',function(){ durdur(true); },{passive:true}); T.addEventListener('touchend',function(){ setTimeout(function(){ durdur(false); },1500); },{passive:true});
+  document.addEventListener('visibilitychange',function(){ durdur(document.hidden); });
+  T.addEventListener('click',function(e){ var b=e.target.closest('.hs-c'); if(!b) return; var x=S[+b.getAttribute('data-k')]; location.hash='#'+x[6]; setTimeout(function(){ var el=document.getElementById(x[7]||('p-'+x[6])); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },80); });
+  addEventListener('resize',function(){ T.scrollTo({left:cur*T.clientWidth}); });
+  cur=-1; isaret(0);
   var lg=document.querySelector('a.brand'); if(lg) lg.addEventListener('click',function(ev){ ev.preventDefault(); var hb=document.getElementById('homeBtn'); if(hb&&!hb.hidden) hb.click(); setTimeout(function(){ window.scrollTo({top:0,behavior:'smooth'}); },60); });
 })();
 </script>
