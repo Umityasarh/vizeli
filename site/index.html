@@ -326,6 +326,19 @@ summary .sm{display:block;font-weight:400;font-size:.8rem;color:var(--muted);mar
 .rdbars em{font:700 .68rem var(--f-body);font-style:normal;color:var(--ink)}
 .rdbars .on{color:var(--brand);font-weight:700}
 .rdbars .on i{box-shadow:0 0 0 2px var(--brand)}
+.vzbar{display:none}
+body.vz-sf .wrap>*:not(.panel):not(.vzbar):not(footer):not(script){display:none!important}
+body.vz-sf .vzbar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:30;margin:0 -16px;padding:10px 16px;background:color-mix(in srgb,var(--bg,#f6f4fb) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.vzbar b{flex:1;text-align:center;font:700 1.05rem var(--f-display,var(--f-body));color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vzbar-g{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:transform .15s}
+.vzbar-g:active{transform:scale(.9)}
+.vzbar-s{width:40px;flex:none}
+.vz-in{animation:vzIn .38s cubic-bezier(.2,.8,.2,1)}
+.vz-geri{animation:vzGeri .3s ease}
+@keyframes vzIn{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes vzGeri{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.vz-in,.vz-geri{animation:none}}
+.tab .lb{overflow-wrap:normal;hyphens:none}
 .homebtn{align-self:flex-start;font:600 .85rem var(--f-body);color:var(--brand);background:var(--brand-soft);border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
 .tab .ic{background:color-mix(in srgb,var(--c) 12%,var(--surface))}
 .tab{border-width:1px}
@@ -609,7 +622,7 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
    ['🧭','#f472b6','Kişisel plan','Vize planını adım adım çıkar','Ülkeni ve tarihini seç; randevudan evraka kadar ne zaman ne yapacağını gör.','Planımı çıkar','home','kvp'],
    ['🍁','#f87171','Kanada','Kanada vizesi: ücret ve adımlar','Vize CAN$100, biyometri CAN$85. Bilgiler resmî kaynaktan, tarihiyle.','Gör','ukusa','kanada'],
    ['🧮','#4ade80','Bütçe','Bu seyahat sana kaça mal olur?','Vize, merkez bedeli, sigorta, bilet ve konaklama tek toplamda; ucuz uçuş günleri takvimde.','Hesapla','butce','tmh'],
-   ['📅','#a78bfa','Takvim','Ne zaman başvurmalısın?','Seyahat ayını seç, başvuru penceresini ve randevu açılışlarını takvimde gör.','Takvime bak','plan','tkv']
+   ['📡','#a78bfa','Randevu Radarı','Randevular ne zaman açılıyor?','Ülkeni seç; herkese açık duyurulardan derlenen açılışları ve başvuru zamanını gör.','Radara bak','plan','']
   ];
   var hs=document.getElementById('hs'), T=document.getElementById('hsT'), D=document.getElementById('hsD'), H=hs.closest('.hero');
   var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -666,11 +679,11 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
     <button type="button" class="vzm-b" role="tab" id="mVizeli" data-mode="vizeli" aria-selected="false"><span class="vzm-i">😎</span><span><b>Vizeli oldum</b><small>Rota, eSIM, transfer, şehir planı</small></span></button>
   </div>
   <nav class="tabs" role="tablist" aria-label="Bölümler">
-    <button class="tab" role="tab" id="t-plan" aria-controls="p-plan" data-tab="plan" style="--c:#6a35c9"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span><span class="lb">Takvim</span></button>
-    <button class="tab" role="tab" id="t-merkez" aria-controls="p-merkez" data-tab="merkez" style="--c:#6d4aff"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span class="lb">Merkezler</span></button>
+    <button class="tab" role="tab" id="t-plan" aria-controls="p-plan" data-tab="plan" style="--c:#6a35c9"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span><span class="lb">Randevu Radarı</span></button>
+    <button class="tab" role="tab" id="t-merkez" aria-controls="p-merkez" data-tab="merkez" style="--c:#6d4aff"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span class="lb">Randevu Merkezleri</span></button>
     <button class="tab" role="tab" id="t-atama" aria-controls="p-atama" data-tab="atama" style="--c:#e8821a"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="lb">Bekleme listesi</span></button>
     <button class="tab" role="tab" id="t-basvuru" aria-controls="p-basvuru" data-tab="basvuru" style="--c:#9333ea"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="lb">Başvuru &amp; Dilekçe</span></button>
-    <button class="tab" role="tab" id="t-evrak" aria-controls="p-evrak" data-tab="evrak" style="--c:#db2777"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/></svg></span><span class="lb">Evrak</span></button>
+    <button class="tab" role="tab" id="t-evrak" aria-controls="p-evrak" data-tab="evrak" style="--c:#db2777"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/></svg></span><span class="lb">Vize Evrakları</span></button>
     <button class="tab" role="tab" id="t-sigorta" aria-controls="p-sigorta" data-tab="sigorta" style="--c:#0891b2"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="lb">Sigorta</span></button>
     <button class="tab" role="tab" id="t-butce" aria-controls="p-butce" data-tab="butce" style="--c:#16a34a"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/></svg></span><span class="lb">Bütçe</span></button>
     <button class="tab" role="tab" id="t-cascade" aria-controls="p-cascade" data-tab="cascade" style="--c:#0ea5e9"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4v-5h4v-5h4V5h4"/></svg></span><span class="lb">Cascade</span></button>
@@ -680,6 +693,7 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
     <button class="tab" role="tab" id="t-rehber" aria-controls="p-rehber" data-tab="rehber" style="--c:#475569"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6"/></svg></span><span class="lb">Rehber</span></button>
   </nav>
   <button type="button" class="homebtn" id="homeBtn" hidden>← Ana sayfa</button>
+  <div class="vzbar" id="vzBar"><button type="button" class="vzbar-g" id="vzGeri" aria-label="Geri"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b id="vzBarT"></b><span class="vzbar-s" aria-hidden="true"></span></div>
   <section class="panel" id="p-home" aria-label="Ana sayfa">
   <section class="vzt vzt-vize" aria-label="Vize yolculuğu">
     <div class="vzt-h"><p class="kick2">Vize yolculuğu</p><h2>Vizeye giden yol <em>8 adım</em></h2><p>Bir adıma dokun, ne yapacağını gör. Aşağı kaydırdıkça yol ilerler.</p></div>
@@ -1633,21 +1647,38 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
 <script>
 (function(){
   var TABS=['plan', 'merkez', 'atama', 'basvuru', 'evrak', 'sigorta', 'butce', 'cascade', 'arac', 'kapida', 'ukusa', 'rehber'];
+  var vzB=document.body, vzBr=document.getElementById('vzBar'), vzHomeY=0, vzCur='';
   function show(name){
     var home=TABS.indexOf(name)<0;
+    if(!home && vzCur==='') vzHomeY=window.scrollY;
     TABS.forEach(function(t){
       document.getElementById('p-'+t).hidden = home || t!==name;
       document.getElementById('t-'+t).setAttribute('aria-selected', String(!home && t===name));
     });
     document.getElementById('p-home').hidden=!home;
-    document.getElementById('homeBtn').hidden=home;
+    vzB.classList.toggle('vz-sf',!home);
+    if(!home){ var lb=document.querySelector('#t-'+name+' .lb'); document.getElementById('vzBarT').textContent=lb?lb.textContent:''; }
+    var el=home?null:document.getElementById('p-'+name), was=vzCur; vzCur=home?'':name;
+    if(el && was!==name){ el.classList.remove('vz-in'); void el.offsetWidth; el.classList.add('vz-in'); vzBr.classList.remove('vz-in'); void vzBr.offsetWidth; vzBr.classList.add('vz-in'); window.scrollTo(0,0); }
+    if(home && was){ var h=document.getElementById('p-home'); window.scrollTo(0,vzHomeY); h.classList.remove('vz-geri'); void h.offsetWidth; h.classList.add('vz-geri'); }
   }
-  document.getElementById('homeBtn').addEventListener('click',function(){ show(''); try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){ location.hash=''; } document.querySelector('nav.tabs').scrollIntoView({behavior:'smooth',block:'start'}); });
-  function go(n){ show(n); try{ history.replaceState(null,'','#'+n); }catch(e){ location.hash=n; } }
-  document.querySelectorAll('.tab').forEach(function(b){ b.addEventListener('click',function(){ var t=b.getAttribute('data-tab'); go(t); setTimeout(function(){ document.getElementById('homeBtn').scrollIntoView({behavior:'smooth',block:'start'}); },30); }); });
-  document.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click',function(){ var t=b.getAttribute('data-go'); go(t); var el=document.getElementById(b.getAttribute('data-to')||('p-'+t)); if(el) setTimeout(function(){ if(el.tagName==='DETAILS') el.open=true; el.scrollIntoView({behavior:'smooth',block:'start'}); },30); }); });
+  function vzGeriF(){ if(history.state&&history.state.vz) history.back(); else { try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} show(''); } }
+  document.getElementById('vzGeri').addEventListener('click',vzGeriF);
+  document.getElementById('homeBtn').addEventListener('click',vzGeriF);
+  function vzGo(n){ if(TABS.indexOf(n)<0){ if(vzCur) vzGeriF(); return; } if(n===vzCur) return; try{ history[vzCur?'replaceState':'pushState']({vz:n},'','#'+n); }catch(e){ location.hash=n; return; } show(n); }
+  VZ.sayfa=vzGo;
+  document.querySelectorAll('.tab').forEach(function(b){ b.addEventListener('click',function(){ vzGo(b.getAttribute('data-tab')); }); });
+  document.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click',function(){ var t=b.getAttribute('data-go'); vzGo(t); var el=document.getElementById(b.getAttribute('data-to')||('p-'+t)); if(el) setTimeout(function(){ if(el.tagName==='DETAILS') el.open=true; el.scrollIntoView({behavior:'smooth',block:'start'}); },vzCur?60:420); }); });
   window.addEventListener('hashchange',function(){ show(location.hash.slice(1)); });
+  window.addEventListener('popstate',function(){ show(location.hash.slice(1)); });
   show(location.hash.slice(1));
+  /* Sol kenardan sağa çekince geri (iPhone Safari bunu zaten kendisi yapıyor) */
+  (function(){ var ios=/iP(hone|ad|od)/.test(navigator.userAgent)&&!navigator.standalone; if(ios) return;
+    var x0=null,y0=0,dx=0,el=null;
+    document.addEventListener('touchstart',function(e){ if(!vzCur||e.touches.length>1) return; var t=e.touches[0]; if(t.clientX>28) return; x0=t.clientX; y0=t.clientY; dx=0; el=document.getElementById('p-'+vzCur); },{passive:true});
+    document.addEventListener('touchmove',function(e){ if(x0===null) return; var t=e.touches[0]; dx=t.clientX-x0; if(Math.abs(t.clientY-y0)>Math.abs(dx)&&dx<30){ x0=null; el.style.transform=vzBr.style.transform=''; return; } if(dx>0){ el.style.transition=vzBr.style.transition='none'; el.style.transform=vzBr.style.transform='translateX('+dx+'px)'; } },{passive:true});
+    document.addEventListener('touchend',function(){ if(x0===null) return; x0=null; var e2=el; e2.style.transition=vzBr.style.transition='transform .25s ease'; if(dx>90){ e2.style.transform=vzBr.style.transform='translateX(100vw)'; setTimeout(function(){ e2.style.transition=e2.style.transform=vzBr.style.transition=vzBr.style.transform=''; vzGeriF(); },220); } else { e2.style.transform=vzBr.style.transform=''; } });
+  })();
   var now=new Date(); now.setHours(0,0,0,0);
   function iso(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
   function med(a){ if(!a.length) return null; a=a.slice().sort(function(x,y){return x-y;}); var m=a.length>>1; return a.length%2?a[m]:Math.round((a[m-1]+a[m])/2); }
@@ -2172,15 +2203,17 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
   NAMES=NAMES.filter(function(x,i){return NAMES.indexOf(x)===i;}).sort(function(a,b){return a.localeCompare(b,'tr');});
   $('pickList').innerHTML=NAMES.map(function(n){return '<option value="'+e(n)+'">';}).join('');
   var POP=['İtalya','Almanya','Fransa','Yunanistan','İspanya','Hollanda','İngiltere','ABD','Kanada','Endonezya (Bali)','Tayland','Gürcistan','Japonya'];
-  $('pop').innerHTML='<span class="qh" style="margin:0;align-self:center">Popüler:</span>'+POP.map(function(n){return '<button type="button" data-p="'+e(n)+'">'+e(n.replace('Endonezya (Bali)','Bali'))+'</button>';}).join('');
+  function popCiz(L){ $('pop').innerHTML='<span class="qh" style="margin:0;align-self:center">Popüler:</span>'+L.map(function(n){return '<button type="button" data-p="'+e(n)+'">'+e(n.replace('Endonezya (Bali)','Bali'))+'</button>';}).join(''); }
+  popCiz(POP);
+  /* Üyelerin en çok takip ettiği ülkeler (yalnızca toplam sayılar). Yeterli veri yoksa sabit liste kalır. */
+  try{ fetch('/api/populer.php').then(function(r){return r.ok?r.json():null;}).then(function(j){ var u=(j&&j.ulkeler||[]).filter(function(n){return NAMES.indexOf(n)>=0;}); if(u.length<6) return; POP.forEach(function(n){ if(u.length<13&&u.indexOf(n)<0) u.push(n); }); popCiz(u); VZ.popYenile&&VZ.popYenile(); }).catch(function(){}); }catch(x){}
   (function(){ // mobilde tek satır, ülkeler üçerli grup hâlinde sırayla değişir
     var box=$('pop'), mq=matchMedia('(max-width:639px)'), rm=matchMedia('(prefers-reduced-motion: reduce)').matches, g=0, N=3, tm=null;
-    var bs=[].slice.call(box.querySelectorAll('button'));
-    function goster(){ var n=Math.ceil(bs.length/N); bs.forEach(function(b,i){ b.classList.toggle('pop-g',mq.matches&&Math.floor(i/N)!==g%n); }); }
+    function goster(){ var bs=[].slice.call(box.querySelectorAll('button')), n=Math.ceil(bs.length/N); bs.forEach(function(b,i){ b.classList.toggle('pop-g',mq.matches&&Math.floor(i/N)!==g%n); }); }
     function dongu(){ clearInterval(tm); goster(); if(!mq.matches||rm) return;
       tm=setInterval(function(){ if(document.hidden||box.matches(':hover,:focus-within')) return; box.classList.add('pop-out');
         setTimeout(function(){ g++; goster(); box.classList.remove('pop-out'); },350); },3200); }
-    box.classList.add('pop-m'); (mq.addEventListener?mq.addEventListener('change',dongu):mq.addListener(dongu)); dongu();
+    VZ.popYenile=function(){ g=0; dongu(); }; box.classList.add('pop-m'); (mq.addEventListener?mq.addEventListener('change',dongu):mq.addListener(dongu)); dongu();
   })();
   function find(q){ var k=sl(q); if(!k) return null; if(AL[k]) return AL[k];
     var hit=NAMES.filter(function(n){return sl(n)===k;})[0]||NAMES.filter(function(n){return sl(n).indexOf(k)===0;})[0]||NAMES.filter(function(n){return sl(n).indexOf(k)>=0;})[0];
@@ -2241,7 +2274,7 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
    ['Resmî veri','#16a34a','2025\'te Türkiye\'de en az ret: Portekiz %3,5, Slovakya %6,5, İspanya ve Romanya %7,4.','home','krn'],
    ['Resmî veri','#475569','2025\'te Türkiye\'de verilen Schengen vizelerinin %68,7\'si çok girişliydi; dünya geneli %51,7.','cascade',''],
    ['E-vize','#0d9488','Tayvan e-vizesi Türkiye vatandaşlarına ücretsiz.','kapida','ev-tayvan'],
-   ['Takvim','#6a35c9','Schengen vizesine seyahatten 6 ay önce başvurabilirsin.','plan',''],
+   ['Randevu Radarı','#6a35c9','Schengen vizesine seyahatten 6 ay önce başvurabilirsin.','plan',''],
    ['Ödeme','#6d4aff','Litvanya başvurusunda vize ve VFS ücreti yalnızca nakit Euro ile ödeniyor.','merkez',''],
    ['Cascade','#0ea5e9','İkinci Schengen vizen 90 gün / 6 ay çok girişli olabilir.','cascade',''],
    ['E-vize','#0d9488','Sri Lanka ETA 25 Mayıs 2026\'dan beri ücretsiz ve 30 gün geçerli.','kapida','ev-sri-lanka'],
