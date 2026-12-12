@@ -72,8 +72,9 @@ body.mode-vizeli .vzm-b[aria-selected="true"]{color:#3b2300}body.mode-vizeli .vz
 .vzt-go:hover{background:var(--brand)}
 .vzt-yk{display:inline-block;padding:6px 12px;border-radius:999px;background:var(--brand-soft);color:var(--muted);font-size:.8rem;font-weight:700;margin:0 2px 4px}
 .vzt-vizeli .vzt-dot{background:#f59e0b}.vzt-vizeli .vzt-c{background:linear-gradient(160deg,var(--surface),rgba(251,191,36,.18))}
+.vzw{margin-bottom:14px}body:has(#p-home[hidden]) .vzw{display:none}
 body:not(.mode-vizeli) .vzt-vizeli,body:not(.mode-vizeli) #rota{display:none}
-body.mode-vizeli .vzt-vize,body.mode-vizeli nav.tabs,body.mode-vizeli #p-home>*:not(#rota):not(.vzt-vizeli){display:none}
+body.mode-vizeli .vzt-vize,body.mode-vizeli nav.tabs,body.mode-vizeli #p-home>*:not(#rota){display:none}
 .vzm-out{animation:vzmOut .28s ease forwards}
 .vzm-in{animation:vzmIn .6s cubic-bezier(.2,.8,.2,1)}
 @keyframes vzmOut{to{opacity:0;transform:translateX(var(--vzx,-40px)) scale(.98);filter:blur(4px)}}
@@ -2649,8 +2650,10 @@ document.addEventListener('change',guncelle,true); document.addEventListener('in
 (function(){
   var B=document.querySelectorAll('.vzm-b'), H=document.getElementById('p-home'); if(!B.length||!H) return;
   var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* zaman çizelgelerini ana sayfanın en üstüne al */
-  [].slice.call(document.querySelectorAll('.vzt')).reverse().forEach(function(x){ H.insertBefore(x,H.firstChild); });
+  /* zaman çizelgeleri anahtarın hemen altında, kategorilerin üstünde */
+  var W=document.createElement('div'); W.className='vzw'; var N=document.querySelector('nav.tabs');
+  N.parentNode.insertBefore(W,N); document.querySelectorAll('.vzt').forEach(function(x){ W.appendChild(x); });
+  var A=[W,H];
   var e=document.getElementById('vzsEsim'), P=(window.VZ&&VZ.PART)||{};
   if(e){ if(P.esim) e.href=P.esim; else e.outerHTML='<span class="vzt-yk">Yakında</span>'; }
   /* adım kartı: tıklayınca açılır */
@@ -2668,10 +2671,9 @@ document.addEventListener('change',guncelle,true); document.addEventListener('in
     B.forEach(function(b){ b.setAttribute('aria-selected',String(b.getAttribute('data-mode')===m)); });
     try{ localStorage.setItem('vzMode',m); }catch(x){} cur=m; reveal(); fill(); }
   function set(m,anim){ if(m===cur) return; if(!anim||RM){ apply(m); return; }
-    H.style.setProperty('--vzx',m==='vizeli'?'-40px':'40px');
-    H.classList.remove('vzm-in'); H.classList.add('vzm-out');
-    setTimeout(function(){ apply(m); H.classList.remove('vzm-out'); void H.offsetWidth; H.classList.add('vzm-in'); },260); }
-  H.addEventListener('animationend',function(ev){ if(ev.target===H) H.classList.remove('vzm-in'); });
+    A.forEach(function(x){ x.style.setProperty('--vzx',m==='vizeli'?'-40px':'40px'); x.classList.remove('vzm-in'); x.classList.add('vzm-out'); });
+    setTimeout(function(){ apply(m); A.forEach(function(x){ x.classList.remove('vzm-out'); void x.offsetWidth; x.classList.add('vzm-in'); }); },260); }
+  A.forEach(function(x){ x.addEventListener('animationend',function(ev){ if(ev.target===x) x.classList.remove('vzm-in'); }); });
   B.forEach(function(b){ b.addEventListener('click',function(){ var m=b.getAttribute('data-mode'); if(location.hash&&location.hash!=='#'){ var hb=document.getElementById('homeBtn'); if(hb) hb.click(); } set(m,true); }); });
   document.addEventListener('click',function(ev){ var t=ev.target.closest('[data-kto="rota"],[data-to="rota"]'); if(t) set('vizeli',false); },true);
   var s0='vize'; try{ s0=localStorage.getItem('vzMode')||'vize'; }catch(x){}
