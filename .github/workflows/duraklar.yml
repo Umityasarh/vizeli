@@ -1,0 +1,46 @@
+name: Rota duraklarını hazırla
+
+# Her ülkenin en kalabalık 15 şehri için gezi noktalarını OpenStreetMap'ten çeker,
+# site/veri/duraklar/ altına yazar ve siteyi yeniden yükler. Ayda bir ve elle çalışır.
+
+on:
+  schedule:
+    - cron: "40 3 2 * *"
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - "scripts/duraklar.py"
+      - ".github/workflows/duraklar.yml"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: duraklar
+
+jobs:
+  duraklar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Durakları çek
+        run: python -m scripts.duraklar
+      - name: Kaydet ve siteyi yükle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "vizeli-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/veri/duraklar
+          if git diff --cached --quiet; then echo "değişiklik yok"; exit 0; fi
+          git commit -q -m "Rota durakları güncellendi"
+          for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && break; sleep 10; done
+          gh workflow run yayinla.yml --ref main

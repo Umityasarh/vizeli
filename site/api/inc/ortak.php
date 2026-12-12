@@ -35,6 +35,7 @@ function sema(PDO $p): void {
     "ulke (uye_id INT NOT NULL, ulke VARCHAR(40) NOT NULL, PRIMARY KEY (uye_id, ulke))",
     "plan (id $id, uye_id INT NOT NULL, tur VARCHAR(10) NOT NULL, baslik VARCHAR(120) NOT NULL, veri TEXT NOT NULL, olusma INT NOT NULL)",
     "hiz (anahtar CHAR(64) NOT NULL, zaman INT NOT NULL)",
+    "rbildir (id $id, uye_id INT NULL, ulke VARCHAR(40) NOT NULL, sehir VARCHAR(40) NOT NULL, gorulme INT NOT NULL, notu VARCHAR(200) NULL, durum VARCHAR(10) NOT NULL DEFAULT 'bekliyor', olusma INT NOT NULL)",
   ];
   foreach ($t as $s) $p->exec("CREATE TABLE IF NOT EXISTS $s$son");
 }
@@ -108,6 +109,8 @@ function uye(): ?array {
   $s->execute([karma($k), time()]);
   return $s->fetch() ?: null;
 }
+/* Yönetici: e-postası ayar dosyasındaki listede olan üye (GitHub Secret YONETICI_EPOSTA) */
+function yonetici(?array $u): bool { global $A; return $u && in_array(mb_strtolower($u['eposta']), array_map('mb_strtolower', $A['yoneticiler'] ?? []), true); }
 function uye_sart(): array { $u = uye(); if (!$u) hata('Giriş yapman gerekiyor.', 401); return $u; }
 
 function site_adresi(): string { global $A; return rtrim($A['site'], '/'); }

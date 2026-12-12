@@ -3,3 +3,4 @@ __pycache__/
 .pytest_cache/
 site/api/inc/ayar.php
 site/api/inc/populer.json
+site/api/inc/bildirimler.json
