@@ -376,7 +376,10 @@ h3{font-family:var(--f-display);font-size:1rem;margin:14px 0 6px;font-weight:600
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
 .card h2.s{font-size:1.1rem;margin-bottom:8px}
 .note{font-size:.84rem;color:var(--muted);margin:0}
-.src{font-size:.76rem;color:var(--muted);margin:10px 0 0;padding-top:8px;border-top:1px dashed var(--line)}
+.src{display:block;font-size:.7rem;line-height:1.5;color:var(--muted);margin:10px 0 0;padding-top:6px;border-top:1px dashed var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;opacity:.85}
+.src::before{content:'ⓘ ';font-style:normal}
+.src.ac{white-space:normal;opacity:1}
+.src b{font-weight:600}
 .src b{color:var(--ink);font-weight:600}
 .warn{background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:11px 13px;font-size:.86rem;margin:0}
 .okb{background:var(--ok-bg);color:var(--ok);border-radius:12px;padding:11px 13px;font-size:.86rem;margin:0}
@@ -851,12 +854,12 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
   function link(n){ return O[n]||(K[n]?V+K[n]+'/':''); }
   function first(s){ return String(s).split('. ')[0]; }
   function cap(s){ return s.charAt(0).toLocaleUpperCase('tr')+s.slice(1); }
-  VZ.fmtNotes=function(n){ var ss=String(n).split(/\.\s+(?=[A-ZÇĞİÖŞÜ0-9"])/).map(function(s){return s.replace(/\.$/,'').trim();}).filter(Boolean), out=[], ex='';
+  VZ.fmtNotes=function(n){ var kq=[], ss=String(n).split(/\.\s+(?=[A-ZÇĞİÖŞÜ0-9"])/).map(function(s){return s.replace(/\.$/,'').trim();}).filter(Boolean), out=[], ex='';
     ss.forEach(function(s){ var m=s.match(/^(.*?ek hizmetler[^:]*):\s*(.+)$/i);
       if(m){ var it=m[2].split(/,\s+/).map(function(x){ var k=x.match(/^(.*?)\s+((?:sayfa başı\s+)?[\d.,]+\s*(?:TL|€|USD|CAD)(?:\s.*)?)$/); return k?[k[1],k[2]]:[x,'']; });
         ex+='<p class="note" style="margin:10px 0 4px;font-weight:600;color:var(--ink)">'+e(cap(m[1]))+'</p><div class="eh">'+it.map(function(p){return '<span>'+e(cap(p[0]))+'</span><span>'+e(p[1])+'</span>';}).join('')+'</div>'; }
-      else out.push(s); });
-    return (out.length?'<ul class="plain nl">'+out.map(function(s){return '<li>'+e(s)+'.</li>';}).join('')+'</ul>':'')+ex; };
+      else if(/^Kaynak/i.test(s)) kq.push(s); else out.push(s); });
+    return (out.length?'<ul class="plain nl">'+out.map(function(s){return '<li>'+e(s)+'.</li>';}).join('')+'</ul>':'')+ex+(kq.length?'<span class="src" title="Dokun, tamamını gör">'+e(kq.join('. '))+'.</span>':''); };
   VZ.showMerkez=function(n){ var C=(VZ.C||{})[n], s=$('mSelU'); if(!C) return; s.value=n;
     $('mSelH').textContent=n+' için ödeyeceğin ücretler';
     var l=link(n);
@@ -908,10 +911,6 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
         <li>Vizenin verilmesi, reddi ve süresi tamamen konsolosluğa aittir.</li>
       </ul>
       <p class="src"><b>Kaynak:</b> VFS Global Türkiye basın bülteni (16 Şubat 2026).</p>
-    </div>
-    <div class="card">
-      <h2 class="s">"Randevu açıldı" bildirimi <span class="eg">yakında</span></h2>
-      <p class="note">Kullanıcılar bir ülkede randevu gördüğünde tek dokunuşla haber verecek, aynı ülkeyi takip edenlere bildirim gidecek. Bunun için kayıt altyapısı gerekiyor, ilk kullanıcılarla açacağız.</p>
     </div>
   </section>
 
@@ -2214,10 +2213,10 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
       if(k==='turizm') return CZ(evS.value); }
     else if(k==='turizm'&&RL[evU.value]){ var R1=RL[evU.value], ue1=ulkeEk(evU.value), ek=[];
       if(ue1){ var lt=R1.L.join(' '); var lu=lt.indexOf('data-ev="ucret"')>=0; ek=ue1.L.filter(function(x){ return x.indexOf('data-ev="foto"')<0&&!(lu&&(x.indexOf('data-ev="ucret"')>=0||x.indexOf('<b>Ödeme:')===0)); }); }
-      evN.innerHTML='<b>Kaynak:</b> '+esc2(R1.src)+(ek.length&&ue1.src?'<br><b>Ücret ve ödeme kaynağı:</b> '+esc2(ue1.src.replace(/^Kaynak:\s*/,'')):'')+'<br>Konsolosluk ek belge isteyebilir ve mülakata çağırabilir.'; evN.hidden=false;
+      evN.innerHTML='Konsolosluk ek belge isteyebilir.<br><b>Kaynak:</b> '+esc2(R1.src)+(ek.length&&ue1.src?' · Ücret ve ödeme: '+esc2(ue1.src.replace(/^Kaynak:\s*/,'')):''); evN.hidden=false;
       return R1.L.concat(ek); }
     else { var ue=evU.value&&ulkeEk(evU.value);
-      if(ue){ evN.innerHTML=esc2(evU.value)+' için ülkeye özel resmî evrak listesi henüz eklenmedi; AB Vize Kodu\'ndaki ortak liste ve bu ülkenin resmî ücret ve ödeme bilgisi gösteriliyor. Başvurmadan önce merkezin resmî kontrol listesine bak.'+(ue.src?'<br><b>'+esc2(ue.src)+'</b>':'')+'<br>'+KVK; evN.hidden=false; var et=ue.L.join(' '); return ue.L.concat(common.filter(function(x){ var m=x.match(/data-ev="(\w+)"/); return !m||et.indexOf('data-ev="'+m[1]+'"')<0; }),extra[k]); }
+      if(ue){ evN.innerHTML='Ülkeye özel resmî liste henüz yok; ortak AB listesi ve ülkenin resmî ücret bilgisi gösteriliyor.'+(ue.src?'<br><b>Kaynak:</b> '+esc2(ue.src.replace(/^Kaynak:\s*/,''))+' · '+KVK.replace('<b>Kaynak:</b> ',''):'<br>'+KVK); evN.hidden=false; var et=ue.L.join(' '); return ue.L.concat(common.filter(function(x){ var m=x.match(/data-ev="(\w+)"/); return !m||et.indexOf('data-ev="'+m[1]+'"')<0; }),extra[k]); }
       evN.innerHTML=KVK; evN.hidden=false; }
     return common.concat(extra[k]); }
   evU.addEventListener('change',function(){ drawList(); }); evS.addEventListener('change',function(){ drawList(); });
@@ -2228,6 +2227,7 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
   function li(t,i,c){ return '<li data-i="'+i+'"><label><input type="checkbox" data-i="'+i+'"'+(c?' checked':'')+'><span>'+t+'</span></label></li>'; }
   function drawList(){
     var k=key(), items=getItems(), done=load(k);
+    if(!evN.hidden) evN.innerHTML=evN.innerHTML.replace(/(?:<br>)?\s*<b>Kaynak:<\/b>\s*([^]*)$/,'<span class="src" title="Dokun, tamamını gör">Kaynak: $1</span>');
     listEl.innerHTML=items.map(function(t,i){ return done.indexOf(i)<0?li(t,i,0):''; }).join('');
     okEl.innerHTML=items.map(function(t,i){ return done.indexOf(i)>=0?li(t,i,1):''; }).join('');
     updateProg(items.length);
@@ -3252,4 +3252,5 @@ document.addEventListener('change',guncelle,true); document.addEventListener('in
   function uyeOl(go,m){ VZ.uyelik.bekleyen=go; goster('kayit',msj(m,1)); }
 })();
 </script>
+<script>document.addEventListener('click',function(e){ var x=e.target.closest&&e.target.closest('.src'); if(!x||e.target.closest('a')) return; x.classList.toggle('ac'); });</script>
 </body></html>
