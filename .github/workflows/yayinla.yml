@@ -61,8 +61,8 @@ jobs:
           MAIL_PASS: ${{ secrets.MAIL_PASS }}
         run: |
           # Şifreler yalnızca sunucudaki site/api/inc/ayar.php'ye yazılır; repoda ve kayıtlarda görünmez.
-          if [ -z "$DB_HOST" ] || [ -z "$DB_NAME" ] || [ -z "$DB_USER" ] || [ -z "$DB_PASS" ] || [ -z "$MAIL_PASS" ]; then
-            echo "Üyelik sırları henüz eklenmemiş; üyelik kapalı kalır."; exit 0; fi
+          EKSIK=""; for v in DB_HOST DB_NAME DB_USER DB_PASS MAIL_PASS; do [ -n "${!v}" ] || EKSIK="$EKSIK $v"; done
+          if [ -n "$EKSIK" ]; then echo "Üyelik kapalı kalır. Eksik sır(lar):$EKSIK"; exit 0; fi
           php -r '
             $t = getenv("DB_PASS");
             $a = ["dsn" => "mysql:host=" . getenv("DB_HOST") . ";dbname=" . getenv("DB_NAME") . ";charset=utf8mb4",
