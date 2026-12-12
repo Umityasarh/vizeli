@@ -3193,7 +3193,7 @@ document.addEventListener('change',guncelle,true); document.addEventListener('in
     gordum:function(m){ var u=document.getElementById('rdU'), ul=u?[].map.call(u.options,function(o){return o.text.trim();}):[], cu=u&&u.options[u.selectedIndex]?u.options[u.selectedIndex].text.trim():'';
       var n=new Date(), loc=new Date(n.getTime()-n.getTimezoneOffset()*6e4).toISOString().slice(0,16), en=new Date(n.getTime()-3*864e5-n.getTimezoneOffset()*6e4).toISOString().slice(0,16);
       return '<h2 id="vzgH">👀 Randevu gördüm</h2><p class="note">Resmî randevu sitesinde boş randevu gördüysen bildir; onaylanınca radarda <b>kullanıcı bildirimi</b> olarak görünür ve o ülkeyi takip edenlerin işine yarar.</p>'+(m||'')+
-      '<form data-f="gordum"><label class="f">Ülke<select name="rulke" required>'+ul.map(function(x){ return '<option'+(x===cu?' selected':'')+'>'+e(x)+'</option>'; }).join('')+'</select></label>'+
+      (BEN?'':'<p class="note" style="margin:0 0 8px">Üye olmadan da bildirebilirsin.</p>')+'<form data-f="gordum"><input type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><label class="f">Ülke<select name="rulke" required>'+ul.map(function(x){ return '<option'+(x===cu?' selected':'')+'>'+e(x)+'</option>'; }).join('')+'</select></label>'+
       '<label class="f">Hangi şehirdeki merkez?<select name="sehir" required>'+['İstanbul','Ankara','İzmir','Antalya','Bursa','Gaziantep','Edirne','Trabzon','Diğer'].map(function(x){ return '<option>'+x+'</option>'; }).join('')+'</select></label>'+
       '<label class="f">Ne zaman gördün?<input type="datetime-local" name="zaman" value="'+loc+'" min="'+en+'" max="'+loc+'" required></label>'+
       '<label class="f">Not (isteğe bağlı)<input type="text" name="notu" maxlength="200" placeholder="ör. Ocak ortası için 3 boş gün vardı"></label>'+
@@ -3237,7 +3237,7 @@ document.addEventListener('change',guncelle,true); document.addEventListener('in
     else if(q.get('hesap')==='sifre'){ KOD=q.get('k')||''; goster('yenile'); }
     else goster('bilgi',msj('Bağlantının süresi dolmuş ya da daha önce kullanılmış. Giriş yapmayı dene ya da yeniden üye ol.'));
   } else yenile();
-  var RG=document.getElementById('rdGordum'); if(RG){ RG.hidden=false; RG.addEventListener('click',function(){ if(BEN) goster('gordum'); else uyeOl(function(){ goster('gordum'); },'Randevu bildirmek için ücretsiz üye ol. Zaten üyeysen aşağıdan giriş yap.'); }); }
+  var RG=document.getElementById('rdGordum'); if(RG){ RG.hidden=false; RG.addEventListener('click',function(){ goster('gordum'); }); }
   function rhGuncel(){ var R=document.getElementById('rdHaber'), u=document.getElementById('rdU'); if(!R||!u||!u.options[u.selectedIndex]) return; var n=u.options[u.selectedIndex].text.trim(), v=BEN&&(BEN.ulkeler||[]).indexOf(n)>=0; R.textContent=v?'🔕 Bildirimi kapat':'🔔 Açılınca haber ver'; R.title=v?n+' için bildirimleri kapat':''; }
   var RU=document.getElementById('rdU'); if(RU) RU.addEventListener('change',rhGuncel);
   var RH=document.getElementById('rdHaber'); if(RH){ RH.hidden=false; RH.addEventListener('click',function(){ var u=document.getElementById('rdU'); VZ.uyelik.haberVer(u.options[u.selectedIndex].text.trim()); }); }

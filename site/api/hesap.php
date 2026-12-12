@@ -144,23 +144,25 @@ case 'sil': {
 
 /* "Randevu gördüm" bildirimi: üye gönderir, yönetici onaylayınca radarda "kullanıcı bildirimi" olarak görünür */
 case 'randevu_bildir': {
-  $u = uye_sart();
-  hiz_sinir('rbildir', 10, 86400);
+  // Üyelik gerekmez: misafir bildirimleri daha sıkı sınırlanır ve her zaman yönetici onayına düşer
+  $u = uye();
+  if (!empty($G['web'])) cevap(['tamam' => true, 'onay' => false]); // bot tuzağı
+  if ($u) hiz_sinir('rbildir', 10, 86400); else hiz_sinir('rbildir_m', 4, 86400);
   $temiz = fn($x, $n) => trim(mb_substr(strip_tags((string)$x), 0, $n));
   $ulke = $temiz($G['ulke'] ?? '', 40); $sehir = $temiz($G['sehir'] ?? '', 40); $not = $temiz($G['notu'] ?? '', 200);
   $t = (int)($G['gorulme'] ?? 0);
   if ($ulke === '' || $sehir === '') hata('Ülke ve şehri seç.');
   if ($t < time() - 3 * 86400 || $t > time() + 600) hata('Görme zamanı son 3 gün içinde olmalı.');
-  $oto = yonetici($u);
-  $p->prepare('INSERT INTO rbildir (uye_id, ulke, sehir, gorulme, notu, durum, olusma) VALUES (?, ?, ?, ?, ?, ?, ?)')->execute([$u['id'], $ulke, $sehir, $t, $not ?: null, $oto ? 'onay' : 'bekliyor', time()]);
-  if (!$oto) foreach ($GLOBALS['A']['yoneticiler'] ?? [] as $y) eposta_gonder($y, "Vizeli: yeni randevu bildirimi ($ulke, $sehir)", "Onay bekleyen yeni bir randevu bildirimi var.
+  $oto = $u ? yonetici($u) : false; $kim = $u ? 'üye' : 'misafir';
+  $p->prepare('INSERT INTO rbildir (uye_id, ulke, sehir, gorulme, notu, durum, olusma) VALUES (?, ?, ?, ?, ?, ?, ?)')->execute([$u ? $u['id'] : null, $ulke, $sehir, $t, $not ?: null, $oto ? 'onay' : 'bekliyor', time()]);
+  if (!$oto) foreach ($GLOBALS['A']['yoneticiler'] ?? [] as $y) eposta_gonder($y, "Vizeli: yeni randevu bildirimi ($ulke, $sehir)", "Onay bekleyen yeni bir randevu bildirimi var ($kim).
 
 $ulke · $sehir · " . date('d.m.Y H:i', $t) . ($not ? "
 Not: $not" : '') . "
 
 Onaylamak için sitede Hesabım > Bekleyen bildirimler.
 " . site_adresi());
-  if (!$oto) telefon_bildir("Yeni randevu bildirimi: $ulke", "$sehir · " . date('d.m.Y H:i', $t) . ($not ? "\nNot: $not" : '') . "\nOnay bekliyor: Hesabım > Bekleyen bildirimler", site_adresi());
+  if (!$oto) telefon_bildir("Yeni randevu bildirimi ($kim): $ulke", "$sehir · " . date('d.m.Y H:i', $t) . ($not ? "\nNot: $not" : '') . "\nOnay bekliyor: Hesabım > Bekleyen bildirimler", site_adresi());
   cevap(['tamam' => true, 'onay' => $oto]);
 }
 
