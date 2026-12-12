@@ -35,9 +35,11 @@ function sema(PDO $p): void {
     "ulke (uye_id INT NOT NULL, ulke VARCHAR(40) NOT NULL, PRIMARY KEY (uye_id, ulke))",
     "plan (id $id, uye_id INT NOT NULL, tur VARCHAR(10) NOT NULL, baslik VARCHAR(120) NOT NULL, veri TEXT NOT NULL, olusma INT NOT NULL)",
     "hiz (anahtar CHAR(64) NOT NULL, zaman INT NOT NULL)",
-    "rbildir (id $id, uye_id INT NULL, ulke VARCHAR(40) NOT NULL, sehir VARCHAR(40) NOT NULL, gorulme INT NOT NULL, notu VARCHAR(200) NULL, durum VARCHAR(10) NOT NULL DEFAULT 'bekliyor', olusma INT NOT NULL)",
+    "rbildir (id $id, uye_id INT NULL, ulke VARCHAR(40) NOT NULL, sehir VARCHAR(40) NOT NULL, gorulme INT NOT NULL, notu VARCHAR(200) NULL, durum VARCHAR(10) NOT NULL DEFAULT 'bekliyor', olusma INT NOT NULL, gonderen CHAR(64) NULL)",
   ];
   foreach ($t as $s) $p->exec("CREATE TABLE IF NOT EXISTS $s$son");
+  // Eski kurulumlara sonradan eklenen sütun
+  try { $p->query('SELECT gonderen FROM rbildir LIMIT 0'); } catch (Throwable $e) { $p->exec('ALTER TABLE rbildir ADD COLUMN gonderen CHAR(64) NULL'); }
 }
 
 function girdi(): array {

@@ -144,30 +144,43 @@ case 'sil': {
 
 /* "Randevu gördüm" bildirimi: üye gönderir, yönetici onaylayınca radarda "kullanıcı bildirimi" olarak görünür */
 case 'randevu_bildir': {
-  $u = uye_sart();
-  hiz_sinir('rbildir', 10, 86400);
+  // Üyelik gerekmez: misafir bildirimleri daha sıkı sınırlanır ve her zaman yönetici onayına düşer
+  $u = uye();
+  if (!empty($G['web'])) cevap(['tamam' => true, 'onay' => false]); // bot tuzağı
+  if ($u) hiz_sinir('rbildir', 10, 86400); else hiz_sinir('rbildir_m', 4, 86400);
   $temiz = fn($x, $n) => trim(mb_substr(strip_tags((string)$x), 0, $n));
   $ulke = $temiz($G['ulke'] ?? '', 40); $sehir = $temiz($G['sehir'] ?? '', 40); $not = $temiz($G['notu'] ?? '', 200);
   $t = (int)($G['gorulme'] ?? 0);
   if ($ulke === '' || $sehir === '') hata('Ülke ve şehri seç.');
   if ($t < time() - 3 * 86400 || $t > time() + 600) hata('Görme zamanı son 3 gün içinde olmalı.');
-  $oto = yonetici($u);
-  $p->prepare('INSERT INTO rbildir (uye_id, ulke, sehir, gorulme, notu, durum, olusma) VALUES (?, ?, ?, ?, ?, ?, ?)')->execute([$u['id'], $ulke, $sehir, $t, $not ?: null, $oto ? 'onay' : 'bekliyor', time()]);
-  if (!$oto) foreach ($GLOBALS['A']['yoneticiler'] ?? [] as $y) eposta_gonder($y, "Vizeli: yeni randevu bildirimi ($ulke, $sehir)", "Onay bekleyen yeni bir randevu bildirimi var.
+  $oto = $u ? yonetici($u) : false; $kim = $u ? 'üye' : 'misafir';
+  // Aynı gönderen: üyede hesap, misafirde IP'nin tuzlu özeti (geri çevrilemez)
+  $gon = hash('sha256', $GLOBALS['A']['tuz'] . '|gonderen|' . ($u ? 'u' . $u['id'] : ($_SERVER['REMOTE_ADDR'] ?? '')));
+  $q = $p->prepare('SELECT COUNT(*) AS n, SUM(CASE WHEN ulke = ? AND sehir = ? AND olusma > ? THEN 1 ELSE 0 END) AS ayni FROM rbildir WHERE gonderen = ? AND olusma > ?');
+  $q->execute([$ulke, $sehir, time() - 86400, $gon, time() - 7 * 86400]); $r = $q->fetch();
+  $uyari = ''; if ((int)$r['ayni'] > 0) $uyari = '⚠️ Aynı kişi son 24 saatte ' . $ulke . ' · ' . $sehir . ' için ' . (int)$r['ayni'] . ' bildirim daha gönderdi.'; elseif ((int)$r['n'] >= 2) $uyari = '⚠️ Aynı kişiden son 7 günde ' . (int)$r['n'] . ' bildirim daha var.';
+  $p->prepare('INSERT INTO rbildir (uye_id, ulke, sehir, gorulme, notu, durum, olusma, gonderen) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')->execute([$u ? $u['id'] : null, $ulke, $sehir, $t, $not ?: null, $oto ? 'onay' : 'bekliyor', time(), $gon]);
+  if (!$oto) foreach ($GLOBALS['A']['yoneticiler'] ?? [] as $y) eposta_gonder($y, "Vizeli: yeni randevu bildirimi ($ulke, $sehir)", "Onay bekleyen yeni bir randevu bildirimi var ($kim)." . ($uyari ? "\n$uyari" : '') . "
 
 $ulke · $sehir · " . date('d.m.Y H:i', $t) . ($not ? "
 Not: $not" : '') . "
 
 Onaylamak için sitede Hesabım > Bekleyen bildirimler.
 " . site_adresi());
-  if (!$oto) telefon_bildir("Yeni randevu bildirimi: $ulke", "$sehir · " . date('d.m.Y H:i', $t) . ($not ? "\nNot: $not" : '') . "\nOnay bekliyor: Hesabım > Bekleyen bildirimler", site_adresi());
+  if (!$oto) telefon_bildir(($uyari ? '⚠️ ' : '') . "Yeni randevu bildirimi ($kim): $ulke", "$sehir · " . date('d.m.Y H:i', $t) . ($not ? "\nNot: $not" : '') . ($uyari ? "\n$uyari" : '') . "\nOnay bekliyor: Hesabım > Bekleyen bildirimler", site_adresi());
   cevap(['tamam' => true, 'onay' => $oto]);
 }
 
 case 'yonetim_liste': {
   $u = uye_sart(); if (!yonetici($u)) hata('Yetkin yok.', 403);
-  $s = $p->query("SELECT id, ulke, sehir, gorulme, notu, durum, olusma FROM rbildir ORDER BY (durum = 'bekliyor') DESC, olusma DESC LIMIT 60");
-  cevap(['liste' => array_map(fn($r) => ['id' => (int)$r['id'], 'ulke' => $r['ulke'], 'sehir' => $r['sehir'], 'gorulme' => (int)$r['gorulme'], 'notu' => $r['notu'], 'durum' => $r['durum']], $s->fetchAll())]);
+  $s = $p->query("SELECT id, ulke, sehir, gorulme, notu, durum, olusma, gonderen FROM rbildir ORDER BY (durum = 'bekliyor') DESC, olusma DESC LIMIT 60");
+  $L = $s->fetchAll(); $say = [];
+  foreach ($L as $r) if ($r['gonderen']) $say[$r['gonderen']][] = $r;
+  cevap(['liste' => array_map(function ($r) use ($say) {
+    $ayni = 0; $top = 0;
+    foreach ($say[$r['gonderen']] ?? [] as $o) { if ($o['id'] == $r['id'] || abs($o['olusma'] - $r['olusma']) > 7 * 86400) continue; $top++; if ($o['ulke'] === $r['ulke'] && $o['sehir'] === $r['sehir'] && abs($o['olusma'] - $r['olusma']) <= 86400) $ayni++; }
+    return ['id' => (int)$r['id'], 'ulke' => $r['ulke'], 'sehir' => $r['sehir'], 'gorulme' => (int)$r['gorulme'], 'notu' => $r['notu'], 'durum' => $r['durum'], 'ayni' => $ayni, 'top' => $top];
+  }, $L)]);
 }
 
 case 'yonetim_karar': {
