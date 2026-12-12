@@ -60,6 +60,7 @@ jobs:
           DB_PASS: ${{ secrets.DB_PASS }}
           MAIL_PASS: ${{ secrets.MAIL_PASS }}
           YONETICI_EPOSTA: ${{ secrets.YONETICI_EPOSTA }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
           # Şifreler yalnızca sunucudaki site/api/inc/ayar.php'ye yazılır; repoda ve kayıtlarda görünmez.
           EKSIK=""; for v in DB_HOST DB_NAME DB_USER DB_PASS MAIL_PASS; do [ -n "${!v}" ] || EKSIK="$EKSIK $v"; done
@@ -71,7 +72,8 @@ jobs:
                   "site" => "https://vizeli.online", "kokenler" => ["https://vizeli.online", "https://www.vizeli.online"],
                   "tuz" => hash("sha256", $t . "|tuz"), "tetik_anahtar" => hash("sha256", $t . "|tetik"),
                   "smtp" => ["sunucu" => "smtp.hostinger.com", "port" => 465, "kullanici" => "info@vizeli.online", "sifre" => getenv("MAIL_PASS"), "kimden" => "info@vizeli.online"],
-                  "yoneticiler" => array_values(array_filter(array_map("trim", explode(",", (string)getenv("YONETICI_EPOSTA")))))];
+                  "yoneticiler" => array_values(array_filter(array_map("trim", explode(",", (string)getenv("YONETICI_EPOSTA"))))),
+                  "ntfy" => (string)getenv("NTFY_TOPIC")];
             file_put_contents("site/api/inc/ayar.php", "<?php\nreturn " . var_export($a, true) . ";\n");'
           php -l site/api/inc/ayar.php >/dev/null && echo "Üyelik ayarı hazır."
       - name: Yükle

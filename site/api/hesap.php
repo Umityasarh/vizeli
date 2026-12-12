@@ -160,6 +160,7 @@ Not: $not" : '') . "
 
 Onaylamak için sitede Hesabım > Bekleyen bildirimler.
 " . site_adresi());
+  if (!$oto) telefon_bildir("Yeni randevu bildirimi: $ulke", "$sehir · " . date('d.m.Y H:i', $t) . ($not ? "\nNot: $not" : '') . "\nOnay bekliyor: Hesabım > Bekleyen bildirimler", site_adresi());
   cevap(['tamam' => true, 'onay' => $oto]);
 }
 
