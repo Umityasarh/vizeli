@@ -27,13 +27,17 @@ jobs:
           for x in tur[:15]: print({k:x.get(k) for k in list(x.keys())[:12]})
           P
       - name: Telegram önizleme
+        if: always()
         run: |
+          set +e
           for c in iDataanlikrandevu schengenradar; do
-            n=$(curl -s --max-time 30 "https://t.me/s/$c" | grep -c 'tgme_widget_message_text')
-            echo "$c mesaj=$n"
+            curl -s --max-time 30 -o p.html -w "$c http=%{http_code} " "https://t.me/s/$c"; echo "mesaj=$(grep -c tgme_widget_message_text p.html) baslik=$(grep -o '<title>[^<]*' p.html)"
           done
           curl -s --max-time 30 https://t.me/s/iDataanlikrandevu | grep -o 'tgme_channel_info_description[^>]*>[^<]\{0,300\}' | head -2
           curl -s --max-time 30 https://t.me/s/iDataanlikrandevu | grep -o 'tgme_widget_message_text[^>]*>[^<]\{0,200\}' | tail -8
       - name: visasbot şartlar
+        if: always()
         run: |
+          set +e
+          curl -s --max-time 30 -o /dev/null -w 'api tekrar: %{http_code}\n' https://api.visasbot.com/api/visa/list
           for u in https://visasbot.com https://visasbot.com/terms https://visasbot.com/tos; do echo "== $u"; curl -sL --max-time 30 "$u" | sed 's/<[^>]*>/ /g' | tr -s ' \n' ' ' | grep -o -i '.\{0,160\}\(terms\|scrap\|api\|commercial\|free\).\{0,160\}' | head -4; done
