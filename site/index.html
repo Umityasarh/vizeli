@@ -2731,7 +2731,7 @@ document.addEventListener('change',guncelle,true); document.addEventListener('in
 <script>
 /* ---------- Üyelik (giriş, kayıt, hesabım). Sen "aç" diyene kadar gizli; test için adrese ?uyelik=1 ekle. ---------- */
 (function(){
-  var UYELIK_ACIK=false;
+  var UYELIK_ACIK=true;
   try{ if(/[?&]uyelik=1/.test(location.search)) localStorage.setItem('vzUyelik','1'); if(/[?&]uyelik=0/.test(location.search)) localStorage.removeItem('vzUyelik'); }catch(x){}
   var acik=UYELIK_ACIK; try{ acik=acik||localStorage.getItem('vzUyelik')==='1'; }catch(x){}
   var API='/api/hesap.php', D=document.getElementById('vzHesap'), I=document.getElementById('vzgIc'), B=document.getElementById('vzGiris'), BEN=null;
