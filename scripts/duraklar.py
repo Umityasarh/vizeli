@@ -100,7 +100,9 @@ def isle(j: dict, lat: float, lon: float) -> dict:
             continue
         gor.add(n)
         k, h, b = tur(t)
-        w = (1 if t.get("wikipedia") else 0) + (1 if t.get("name:tr") else 0) + (0.5 if t.get("tourism") == "museum" or t.get("historic") == "castle" else 0)
+        # Ünlülük: kaç dilde adı olduğu (name:xx etiketi sayısı) iyi bir göstergedir; Eyfel gibi yerlerin 100'den fazla dilde adı vardır.
+        dil = sum(1 for a in t if a.startswith("name:") and len(a) <= 8)
+        w = round(min(dil, 60) / 6 + (1 if t.get("wikipedia") else 0) + (1 if t.get("name:tr") else 0) + (0.5 if t.get("tourism") == "museum" or t.get("historic") == "castle" else 0), 2)
         site = t.get("website") or t.get("contact:website")
         wp = t.get("wikipedia", "")
         u = site or ("https://tr.wikipedia.org/wiki/" + urllib.parse.quote(wp[3:].replace(" ", "_")) if wp.startswith("tr:") else f"https://www.openstreetmap.org/{x['type']}/{x['id']}")

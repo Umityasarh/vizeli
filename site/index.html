@@ -21,6 +21,7 @@
 .vzr-d h3{margin:0 0 2px;font:700 1rem var(--f-display)}
 .vzr-d ol{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
 .vzr-d li{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:start}
+.vzr-d .ymk{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px;font-size:.88rem}.vzr-d .ymk summary{cursor:pointer;font-weight:600;color:var(--brand)}.vzr-d .ymk ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:8px}.vzr-d .ymk li{display:block;line-height:1.45}.vzr-d .ymk li b{margin-right:4px}
 .vzr-d .sl{font:600 .7rem var(--f-mono);text-transform:uppercase;color:var(--brand);padding-top:3px}
 .vzr-d .tg{display:inline-block;font-size:.7rem;padding:1px 7px;border-radius:999px;background:var(--brand-soft);color:var(--brand);margin-left:6px;vertical-align:middle}
 .vzr-d a{color:var(--brand)}
@@ -1256,11 +1257,15 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
 <style>
 .vzsw{display:flex;align-items:center;gap:10px;min-width:0;max-width:100%}
 .vzsw>select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235d6480' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 12px center!important;background-size:12px 8px!important;flex:0 1 240px;width:auto!important;min-width:0;max-width:240px;display:block;height:44px;min-height:44px;box-sizing:border-box}
-.vzfl{flex:none;width:44px;height:31px;border-radius:8px;position:relative;overflow:hidden;box-shadow:0 0 0 1px rgba(15,23,42,.12),0 3px 8px -3px rgba(15,23,42,.35);transition:opacity .25s}
+.vzfk{flex:none;position:relative;width:44px;height:31px}
+.vzfl{position:absolute;inset:0;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px rgba(15,23,42,.12),0 3px 8px -3px rgba(15,23,42,.35);transition:opacity .25s}
 .vzfl::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.28) 0,rgba(255,255,255,0) 50%)}
 .vzfl[hidden]{display:block;opacity:0}
-.vzfl.pop{animation:vzflPop .4s cubic-bezier(.3,1.6,.5,1)}
-@keyframes vzflPop{from{transform:scale(.6)}to{transform:none}}
+.vzfl.cik{animation:vzflCik .5s cubic-bezier(.55,0,.75,.3) forwards;pointer-events:none}
+.vzfl.gir{animation:vzflGir .6s cubic-bezier(.2,.8,.25,1) both}
+@keyframes vzflCik{0%{transform:none;opacity:1}100%{transform:translate(46px,-22px) rotate(24deg) scale(.55);opacity:0}}
+@keyframes vzflGir{0%{transform:translate(-40px,14px) rotate(-22deg) scale(.6);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.vzfl.cik,.vzfl.gir{animation-duration:.01s}}
 </style>
 <script>(function(){
   function F(){ return window.VZ&&VZ.FLAG; }
@@ -1269,10 +1274,12 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
   function ulkeMi(s){ var c=0; for(var i=0;i<s.options.length&&c<3;i++) if(nm(s.options[i].textContent)) c++; return c>=3; }
   function paint(){ if(!F()) return; var S=document.querySelectorAll('select'); for(var i=0;i<S.length;i++){ var s=S[i];
       if(!s._vz){ if(!ulkeMi(s)) continue; var w=document.createElement('span'); w.className='vzsw'; s.parentNode.insertBefore(w,s); w.appendChild(s);
-        var fl=document.createElement('span'); fl.className='vzfl'; fl.setAttribute('aria-hidden','true'); fl.hidden=true; w.appendChild(fl); s._vz=fl; }
-      var n=name(s); if(s._fl===n) continue; var fl=s._vz;
+        var kp=document.createElement('span'); kp.className='vzfk'; kp.setAttribute('aria-hidden','true'); w.appendChild(kp);
+        var fl=document.createElement('span'); fl.className='vzfl'; fl.hidden=true; kp.appendChild(fl); s._vz=fl; }
+      var n=name(s); if(s._fl===n) continue; var fl=s._vz, kp=fl.parentNode;
+      if(s._fl&&!fl.hidden){ var g=fl.cloneNode(false); g.className='vzfl cik'; g.removeAttribute('title'); kp.appendChild(g); setTimeout(function(g){ return function(){ g.remove(); }; }(g),520); }
       if(!n){ fl.hidden=true; } else { var L=F()[n]; fl.style.backgroundImage=L.join(','); fl.style.backgroundSize=L.map(function(){return '100% 100%';}).join(','); fl.style.backgroundRepeat='no-repeat'; fl.hidden=false; fl.title=n;
-        if(s._fl!==undefined){ fl.classList.remove('pop'); void fl.offsetWidth; fl.classList.add('pop'); setTimeout(function(){ fl.classList.remove('pop'); },450); } }
+        if(s._fl!==undefined){ fl.classList.remove('gir'); void fl.offsetWidth; fl.classList.add('gir'); setTimeout(function(f){ return function(){ f.classList.remove('gir'); }; }(fl),650); } }
       s._fl=n; } }
   document.addEventListener('change',paint,true); window.addEventListener('load',paint); setInterval(paint,800); paint();
 })();</script>
@@ -2893,7 +2900,7 @@ document.addEventListener('change',guncelle,true); document.addEventListener('in
       (j.elements||[]).forEach(function(x){ var t=x.tags||{}, la=x.lat||(x.center&&x.center.lat), lo=x.lon||(x.center&&x.center.lon); if(!la) return;
         if(t.aeroway==='aerodrome'){ if(t.aerodrome==='private') return; ap.push({i:t.iata,d:Math.hypot(la-c.lat,lo-c.lon),s:/international|uluslararası/i.test((t.name||'')+' '+(t['aerodrome:type']||'')+' '+(t.aerodrome||''))?0:1}); return; }
         var n=t['name:tr']||t.name; if(!n||gor[n]) return; gor[n]=1; var y=tur(t);
-        st.push({n:n,en:t['name:en']||t.name,la:la,lo:lo,k:y.k,h:y.h,b:y.b||0,m:(t.wikipedia&&t['name:tr'])?1:0,w:(t.wikipedia?1:0)+(t['name:tr']?1:0)+(t.tourism==='museum'||t.historic==='castle'?0.5:0),u:t.website||t['contact:website']||(t.wikipedia&&/^tr:/.test(t.wikipedia)?'https://tr.wikipedia.org/wiki/'+encodeURIComponent(t.wikipedia.slice(3)):'https://www.openstreetmap.org/'+x.type+'/'+x.id),r:!!(t.website||t['contact:website'])}); });
+        st.push({n:n,en:t['name:en']||t.name,la:la,lo:lo,k:y.k,h:y.h,b:y.b||0,m:(t.wikipedia&&t['name:tr'])?1:0,w:Math.round((Math.min(Object.keys(t).filter(function(a){return /^name:.{2,3}$/.test(a);}).length,60)/6+(t.wikipedia?1:0)+(t['name:tr']?1:0)+(t.tourism==='museum'||t.historic==='castle'?0.5:0))*100)/100,u:t.website||t['contact:website']||(t.wikipedia&&/^tr:/.test(t.wikipedia)?'https://tr.wikipedia.org/wiki/'+encodeURIComponent(t.wikipedia.slice(3)):'https://www.openstreetmap.org/'+x.type+'/'+x.id),r:!!(t.website||t['contact:website'])}); });
       st.sort(function(a,b){return b.w-a.w;}); st=st.slice(0,45);
       ap.sort(function(a,b){return a.s-b.s||a.d-b.d;});
       var v={ulke:ulke,iata:ap.length?ap[0].i:'',t:'OpenStreetMap',osm:1,lat:c.lat,lon:c.lon,s:st}; if(st.length>=3) sw(k,v); return v; }); }
@@ -2911,26 +2918,60 @@ document.addEventListener('change',guncelle,true); document.addEventListener('in
   var GUN=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'], AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
   function tarih(iso,n){ var x=new Date(iso+'T12:00:00'); x.setDate(x.getDate()+n); return x; }
   function iso(x){ return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2); }
+  /* Öğün önerileri: ülkenin bilinen yemek kültüründen genel fikirler + o günün duraklarına yakın yerleri haritada arama bağlantısı */
+  var YM={
+    'İtalya':['Barda ayakta cornetto ve cappuccino','Pizza al taglio ya da bir trattoriada makarna','Öğleden sonra espresso ve gelato','Akşam aperitivo, ardından osteria'],
+    'Fransa':['Boulangerie\'den kruvasan ve café crème','Bistroda günün menüsü (formule)','Pastanede macaron ya da éclair ile kahve','Brasseriede akşam yemeği, yanında peynir tabağı'],
+    'İspanya':['Pan con tomate ve café con leche','Menú del día (öğle menüsü)','Churros con chocolate','Geç akşam tapas turu'],
+    'Almanya':['Fırından Brezel ve kahve','Wurst ya da günün yemeği (Mittagstisch)','Kaffee und Kuchen saati','Biergarten ya da yöresel lokanta'],
+    'Hollanda':['Hagelslag\'lı tost ve kahve','Broodje ya da kroket','Appeltaart ile kahve','Eetcafé\'de akşam yemeği'],
+    'Yunanistan':['Bougatsa ya da koulouri ile kahve','Souvlaki / gyros','Freddo espresso','Tavernada meze ve ızgara balık'],
+    'Portekiz':['Pastel de nata ve bica','Prato do dia (günün yemeği)','Pastanede kahve molası','Tasca\'da bacalhau ya da ızgara sardalya'],
+    'Avusturya':['Kahvehanede kahvaltı (Frühstück)','Wiener Schnitzel','Melange ile Sachertorte ya da strudel','Heuriger ya da Beisl\'de akşam yemeği'],
+    'Çekya':['Fırından koláč ve kahve','Günün menüsü (denní menu)','Kavárna\'da kahve ve pasta','Hospoda\'da svíčková ya da gulaş'],
+    'Macaristan':['Kakaós csiga ve kahve','Gulyás çorbası ya da lángos','Tarihi kahvehanede kahve','Étterem\'de paprikás yemekler'],
+    'İngiltere':['Café\'de full breakfast','Pub\'da günün yemeği ya da sandviç','Scone eşliğinde çay','Akşam pub ya da semt restoranı'],
+    'Belçika':['Fırından kahvaltı ve kahve','Frites ya da günün menüsü','Waffle ile kahve molası','Brasseriede moules-frites'],
+    'İsviçre':['Fırından Gipfeli ve kahve','Günün menüsü (Tagesmenü)','Çikolatacıda sıcak çikolata','Fondü ya da rösti'],
+    'Japonya':['Konbini ya da kafede kahvaltı seti','Ramen, soba ya da bento','Kissaten\'de kahve','Izakaya\'da akşam yemeği'],
+    'ABD':['Diner\'da pancake ya da bagel','Food truck ya da deli sandviç','Yerel kahve dükkânı','Semtin sevilen restoranında akşam yemeği']
+  };
+  function ymk(L,z){ var P=L.filter(function(x){return x.la!=null;}), sh=s.value; if(!P.length) P=L.map(function(x){return {n:x.n,q:1};}); if(!P.length) return '';
+    var ul=($('rtU')&&$('rtU').value)||'', Y=YM[ul]||['Yerel bir fırın ya da kafede kahvaltı','Günün menüsü sunan bir lokanta','Yakındaki bir kafede kahve molası','Yöresel mutfak sunan bir restoranda akşam yemeği'];
+    var nk=function(x){ return x.la.toFixed(5)+','+x.lo.toFixed(5); }, a=P[0], o=P[Math.min(1,P.length-1)], k=P[Math.floor(P.length/2)], s2=P[P.length-1];
+    var lnk=function(q,x){ return x.q?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+' near '+x.n+', '+sh):'https://www.google.com/maps/search/'+encodeURIComponent(q)+'/@'+nk(x)+',16z'; };
+    var R2=[['☕ Kahvaltı',Y[0],'breakfast',a,a.n],['🍽️ Öğle',Y[1],'lunch restaurant',o,o.n],['🧁 Kahve',Y[2],'cafe',k,k.n],['🌙 Akşam',Y[3],'dinner restaurant',s2,s2.n]];
+    return '<details class="ymk"><summary>🍴 Bu gün için yemek önerileri</summary><ul>'+R2.map(function(r){ return '<li><b>'+r[0]+'</b> '+e(r[1])+' · <a href="'+lnk(r[2],r[3])+'" target="_blank" rel="noopener">'+e(r[4])+' yakınındakiler ↗</a></li>'; }).join('')+'</ul><p class="note" style="margin:4px 0 0">Öneriler genel fikirdir; yerleri harita uygulamasındaki güncel yorumlara bakarak seç.</p></details>'; }
   function plan(){
     var city=s.value, C=R[city], G=+$('rtG').value, cap=+$('rtT').value, D0=$('rtD').value, K=+$('rtK').value||1;
     var I=[].slice.call(document.querySelectorAll('#rtI input:checked')).map(function(x){return x.value;}); if(!I.length) I=DEF;
-    var L=C.s.map(function(x,i){ var sc=x.k.filter(function(k){return I.indexOf(k)>=0;}).length; return {x:x,i:i,sc:sc+(x.m?1.5:0)}; })
-      .filter(function(o){return o.sc>=1;}).sort(function(a,b){return b.sc-a.sc||a.i-b.i;});
+    var L=C.s.map(function(x,i){ var sc=x.k.filter(function(k){return I.indexOf(k)>=0;}).length; return {x:x,i:i,ok:sc,sc:(x.w||0)+(x.m?1.5:0)+sc*0.6+(C.osm?0:(C.s.length-i)*0.2)}; })
+      .filter(function(o){return o.ok>=1;}).sort(function(a,b){return b.sc-a.sc||a.i-b.i;});
     var D=[]; for(var i=0;i<G;i++) D.push({st:[],h:0,z:{}});
     var trip=null, nd=G; if(G>=4){ trip=L.filter(function(o){return o.x.d;})[0]; if(trip) nd=G-1; }
-    var budget=nd*cap, sel=[], used=0; L.forEach(function(o){ if(o.x.d) return; if(used+o.x.h<=budget){ sel.push(o.x); used+=o.x.h; } });
-    var zi=function(z){ var k=(C.zo||[]).indexOf(z); return k<0?99:k; };
+    var budget=nd*cap*0.9, sel=[], used=0; L.forEach(function(o){ if(o.x.d) return; if(used+o.x.h<=budget){ sel.push(o.x); used+=o.x.h; } });
+    var km=function(a,b){ return Math.hypot(a.la-b.la,(a.lo-b.lo)*Math.cos(a.la*Math.PI/180))*111; };
+    var ZM={}; sel.forEach(function(x){ var z=x.z||'?', m=ZM[z]||(ZM[z]={la:0,lo:0,n:0}); m.la+=x.la||0; m.lo+=x.lo||0; m.n++; });
+    var ZS=Object.keys(ZM); ZS.forEach(function(z){ ZM[z].la/=ZM[z].n; ZM[z].lo/=ZM[z].n; });
+    var zsira=[], kal=ZS.slice(), cz=sel.length?(sel[0].z||'?'):null; while(cz!==null){ zsira.push(cz); kal.splice(kal.indexOf(cz),1); if(!kal.length) break; var nx=kal[0]; kal.forEach(function(z){ if(km(ZM[cz],ZM[z])<km(ZM[cz],ZM[nx])) nx=z; }); cz=nx; }
+    if(sel.some(function(x){return x.la==null;})) zsira=(C.zo||[]).slice();
+    var zi=function(z){ var k=zsira.indexOf(z||'?'); return k<0?99:k; };
     sel.sort(function(a,b){ return zi(a.z)-zi(b.z); });
-    var di=0; sel.forEach(function(x){ while(di<nd-1&&D[di].h+x.h>cap) di++; var d=D[di]; d.st.push(x); d.h+=x.h; d.z[x.z]=1; });
+    var hedef=used/nd, di=0; sel.forEach(function(x){ while(di<nd-1&&(D[di].h+x.h>cap||D[di].h+x.h/2>hedef)) di++; var d=D[di]; if(d.h+x.h>cap+0.5&&d.st.length) return; d.st.push(x); d.h+=x.h; d.z[x.z]=1; });
     if(trip){ var td=D[G-1]; td.st.push(trip.x); td.h=trip.x.h; td.trip=1; td.z[trip.x.z]=1; }
     var ord=function(x){ return x.k.indexOf('gece')>=0?3:(x.k.indexOf('yemek')>=0?1.5:(x.k.indexOf('muze')>=0||x.k.indexOf('tarih')>=0?0:1)); };
     var h='', mp=function(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+', '+city);};
-    D.forEach(function(d,j){ if(!d.st.length) return; d.st.sort(function(a,b){return ord(a)-ord(b);}); var t=0;
+    var yolla=function(L,bas){ if(L.length<3||L.some(function(x){return x.la==null;})) return L.sort(function(a,b){return ord(a)-ord(b);});
+      var gece=L.filter(function(x){return x.k.indexOf('gece')>=0;}), gun=L.filter(function(x){return x.k.indexOf('gece')<0;}), o=[], c=bas||gun[0];
+      if(bas){ var b0=gun[0]; gun.forEach(function(x){ if(km(bas,x)<km(bas,b0)) b0=x; }); c=b0; }
+      while(gun.length){ var i=gun.indexOf(c); o.push(gun.splice(i,1)[0]); if(!gun.length) break; var nx=gun[0]; gun.forEach(function(x){ if(km(c,x)<km(c,nx)) nx=x; }); c=nx; }
+      return o.concat(gece); };
+    var son=null;
+    D.forEach(function(d,j){ if(!d.st.length) return; d.st=yolla(d.st,son); son=d.st[d.st.length-1]; var t=0;
       var zs=Object.keys(d.z); var dt=D0?tarih(D0,j):null; h+='<div class="vzr-d"><h3>'+(j+1)+'. gün'+(dt?' · '+dt.getDate()+' '+AY[dt.getMonth()]+' '+GUN[dt.getDay()]:'')+(d.trip?' · günübirlik gezi':(zs.length?' · '+e(zs.slice(0,2).join(', ')):''))+'</h3><span class="note">Yaklaşık '+String(Math.round(d.h*2)/2).replace('.',',')+' saat gezi (yol ve mola hariç)</span><ol>';
       d.st.forEach(function(x){ var sl=x.k.indexOf('gece')>=0?'Akşam':(t<3?'Sabah':(t<6?'Öğlen':'Akşam')); t+=x.h;
         h+='<li><span class="sl">'+sl+'</span><div><b>'+e(x.n)+'</b>'+(x.b?'<span class="tg">bilet/rezervasyon</span>':'')+'<div class="note">'+x.k.map(function(k){return IL[k];}).join(' · ')+' · tahmini '+String(x.h).replace('.',',')+' sa'+(x.t?' · '+e(x.t):'')+'</div><div class="note"><a href="'+x.u+'" target="_blank" rel="noopener">'+(C.osm&&!x.r?'Bilgi ↗':'Resmî site ↗')+'</a> · <a href="'+mp(x.n)+'" target="_blank" rel="noopener">Haritada aç ↗</a></div></div></li>'; });
-      if(I.indexOf('yemek')>=0&&!d.st.some(function(x){return x.k.indexOf('yemek')>=0;})&&!d.trip) h+='<li><span class="sl">Öğle</span><div class="note">Yemeği '+e(zs[0]||'bulunduğun bölge')+' civarında yerel bir yerde ye.</div></li>';
-      h+='</ol></div>'; });
+      h+='</ol>'+(d.trip?'':ymk(d.st,zs[0]))+'</div>'; });
     var P=(window.VZ&&VZ.PART)||{}, aid=VZ.AID?VZ.AID():'', uU='', bU='', uT='Önce gidiş tarihini seç', bT=uT;
     if(D0){ var gd=D0, dn=iso(tarih(D0,G)), dm=function(x){ return x.slice(8,10)+x.slice(5,7); }, kt=function(x){ return tarih(x,0).getDate()+' '+AY[tarih(x,0).getMonth()]; };
       uU=C.iata?'https://www.aviasales.com/search/IST'+dm(gd)+C.iata+dm(dn)+K+'?marker=820708':'https://www.aviasales.com/?marker=820708'; uT='İstanbul → '+city+', '+kt(gd)+' – '+kt(dn)+', '+K+' kişi';
