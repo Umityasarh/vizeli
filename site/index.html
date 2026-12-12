@@ -347,6 +347,13 @@ body.vz-sf .vzbar{display:flex;align-items:center;gap:10px;position:sticky;top:0
 .evx-l button::before{content:"";flex:none;width:16px;height:16px;margin-top:2px;border-radius:5px;border:2px solid #db2777}
 .evx-l button:hover{background:color-mix(in srgb,#db2777 12%,var(--surface))}
 .evx-ok{margin:0;font-weight:600;color:#16a34a}
+.rdkb{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;background:color-mix(in srgb,#f59e0b 7%,var(--surface))}
+.rdkb h3{margin:0 0 6px;font-size:.92rem}
+.rdkb ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:.88rem}
+.rdkb .tg{font:600 .68rem var(--f-body);background:#fde68a;color:#78350f;border-radius:999px;padding:1px 7px;margin-right:6px}
+.vzg .yl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.vzg .yl li{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.88rem}
+.vzg .yl .k{display:flex;gap:8px;margin-top:6px}
 .homebtn{align-self:flex-start;font:600 .85rem var(--f-body);color:var(--brand);background:var(--brand-soft);border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
 .tab .ic{background:color-mix(in srgb,var(--c) 12%,var(--surface))}
 .tab{border-width:1px}
@@ -861,7 +868,7 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
   <section class="panel" id="p-plan" role="tabpanel" aria-labelledby="t-plan">
     <div class="card rdr" id="radar">
       <div class="tkh"><div><p class="kick2">Randevu radarı · beta</p><h2 class="s" style="margin:0">Tahmini randevu açılma dönemi</h2></div>
-        <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap"><label class="tksel">Ülke<select id="rdU"></select></label><button type="button" class="mini" id="rdHaber" hidden>🔔 Açılınca haber ver</button></div></div>
+        <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap"><label class="tksel">Ülke<select id="rdU"></select></label><button type="button" class="mini" id="rdHaber" hidden>🔔 Açılınca haber ver</button><button type="button" class="mini" id="rdGordum" hidden>👀 Randevu gördüm</button></div></div>
       <div class="tkst" id="rdSt"></div>
       <p id="rdTxt" style="margin:0;font-size:.9rem;line-height:1.5"></p>
       <div class="rdb">
@@ -876,6 +883,7 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
           <div class="rdch"><h3>Haftanın hangi günü?</h3><div class="rdbars" id="rdGun"></div></div>
         </div>
       </div>
+      <div class="rdkb" id="rdKb" hidden></div>
       <p class="note" id="rdSez" style="margin:0"></p>
       <p class="note" style="margin:0">Vizeli randevu satmaz. Tarihler tespit anını gösterir, şu an dolmuş olabilir; randevuyu yalnızca resmî siteden al.</p>
       <p class="src" id="rdSrc"></p>
@@ -2477,7 +2485,14 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
     $('rdSrc').innerHTML='<b>Kaynak:</b> herkese açık Telegram duyuruları, yaklaşık 10 dakika gecikmeli; satış ve aracı ilanları ayıklanır, aynı saat içindeki tekrar eden duyurular tek açılış sayılır. Veri: '+g.getDate()+' '+AY[g.getMonth()]+' '+g.getFullYear()+', '+('0'+g.getHours()).slice(-2)+':'+('0'+g.getMinutes()).slice(-2)+(D.live?' (canlı; sayfa açıkken 10 dakikada bir yenilenir)':' (sayfaya gömülü son kopya)')+'. Tahmin, geçmiş açılış günleri arasındaki ortalama aralığa dayanır, garanti değildir.';
     drawCal();
   }
-  $('rdU').onchange=function(){ cur=L[+this.value]; VZ.rdSel=cur.n; vm=new Date(MN); draw(); };
+  $('rdU').onchange=function(){ cur=L[+this.value]; VZ.rdSel=cur.n; vm=new Date(MN); draw(); kbCiz(); };
+  /* Onaylı "Randevu gördüm" kullanıcı bildirimleri (kim bildirdiği gösterilmez) */
+  var KB=null;
+  function kbCiz(){ var el=$('rdKb'); if(!el) return; var l=(KB||[]).filter(function(x){return x.ulke===cur.n;}).slice(0,5);
+    if(!l.length){ el.hidden=true; return; } el.hidden=false;
+    el.innerHTML='<h3>👀 Kullanıcıların gördükleri</h3><ul>'+l.map(function(x){ var d=new Date(x.zaman*1e3); return '<li><span class="tg">kullanıcı bildirimi</span><b>'+e(x.sehir)+'</b> · '+d.getDate()+' '+AY[d.getMonth()]+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+' · '+ago(d)+(x.not?'<div class="note" style="margin:2px 0 0">'+e(x.not)+'</div>':'')+'</li>'; }).join('')+'</ul><p class="note" style="margin:6px 0 0">Üyelerin bildirdiği, kontrol edilip onaylanan görülmeler; resmî kaynak değildir. Randevu o sırada dolmuş olabilir.</p>'; }
+  VZ.rdKb=function(yeni){ fetch('/api/bildirimler.php'+(yeni?'?t='+Date.now():''),{cache:yeni?'no-store':'default'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){ if(j){ KB=j.bildirimler||[]; kbCiz(); } }).catch(function(){}); };
+  VZ.rdKb();
   $('rdP').onclick=function(){ vm.setMonth(vm.getMonth()-1); drawCal(); };
   $('rdN').onclick=function(){ vm.setMonth(vm.getMonth()+1); drawCal(); };
   $('rdAylar').onclick=function(ev){ var b=ev.target.closest('[data-m]'); if(!b) return; var p=b.getAttribute('data-m').split('-'); vm=new Date(+p[0],+p[1],1); drawCal(); };
@@ -2813,7 +2828,7 @@ document.addEventListener('change',guncelle,true); document.addEventListener('in
   /* Ülke → şehir. Hazır rotası olan şehirler elle derlendi; diğer tüm şehirler ve duraklar OpenStreetMap'ten (ODbL) anlık gelir. */
   var UL={'Almanya':'DE','Avusturya':'AT','Belçika':'BE','Bulgaristan':'BG','Çekya':'CZ','Danimarka':'DK','Estonya':'EE','Finlandiya':'FI','Fransa':'FR','Hırvatistan':'HR','Hollanda':'NL','İspanya':'ES','İsveç':'SE','İsviçre':'CH','İtalya':'IT','İzlanda':'IS','Letonya':'LV','Litvanya':'LT','Lüksemburg':'LU','Macaristan':'HU','Malta':'MT','Norveç':'NO','Polonya':'PL','Portekiz':'PT','Romanya':'RO','Slovakya':'SK','Slovenya':'SI','Yunanistan':'GR','İngiltere':'GB','ABD':'US','Kanada':'CA','Japonya':'JP','Güney Kore':'KR','Tayland':'TH','Endonezya':'ID','Vietnam':'VN','Singapur':'SG','Gürcistan':'GE','Birleşik Arap Emirlikleri':'AE','Mısır':'EG','Fas':'MA'};
   var OP=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
-  function op(q,i){ i=i||0; return fetch(OP[i],{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'}}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).catch(function(x){ if(i+1<OP.length) return op(q,i+1); throw x; }); }
+  function op(q,i){ i=i||0; return fetch(OP[i],{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'}}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(j){ if(j.remark&&!(j.elements||[]).length) throw new Error('zaman aşımı'); return j; }).catch(function(x){ if(i+1<OP.length) return op(q,i+1); throw x; }); }
   function sk(k){ try{ return JSON.parse(sessionStorage.getItem(k)||'null'); }catch(x){ return null; } }
   function sw(k,v){ try{ sessionStorage.setItem(k,JSON.stringify(v)); }catch(x){} }
   var u=$('rtU'), SEH={};
@@ -2848,9 +2863,13 @@ document.addEventListener('change',guncelle,true); document.addEventListener('in
     if(t.shop) return {k:['alis'],h:1.5};
     if(t.place==='square') return {k:['sokak'],h:0.5};
     return {k:['sokak','tarih'],h:1}; }
-  function duraklar(c,ulke){ var k='vzDur-'+c.lat.toFixed(3)+','+c.lon.toFixed(3), v=sk(k); if(v) return Promise.resolve(v);
-    var a='(around:'+(c.p>500000?9000:c.p>100000?6000:3500)+','+c.lat+','+c.lon+')';
-    var q='[out:json][timeout:25];(nwr'+a+'[tourism~"^(museum|gallery|attraction|viewpoint|zoo|aquarium|theme_park)$"][wikidata];nwr'+a+'[historic][wikidata][name];nwr'+a+'[leisure~"^(park|garden)$"][wikidata];nwr'+a+'[amenity=marketplace][name];nwr'+a+'[place=square][wikidata];nwr'+a+'[building~"^(cathedral|basilica)$"][wikidata];nwr'+a+'[shop~"^(mall|department_store)$"][wikidata];);out center tags 120;'
+  /* Önce önceden hazırlanmış dosya (site/veri/duraklar/<ÜLKE>.json, ayda bir GitHub'da üretilir); yoksa canlı sorgu */
+  var DS={};
+  function hazirDosya(iso){ if(DS[iso]) return Promise.resolve(DS[iso]); return fetch('veri/duraklar/'+iso+'.json').then(function(r){ return r.ok?r.json():{}; }).catch(function(){ return {}; }).then(function(j){ DS[iso]=j||{}; return DS[iso]; }); }
+  function duraklar(c,ulke){ return hazirDosya(UL[ulke]).then(function(H){ var h=H[c.n]; if(h&&h.s&&h.s.length>=3) return {ulke:ulke,iata:h.iata||'',t:'OpenStreetMap',osm:1,lat:c.lat,lon:c.lon,s:JSON.parse(JSON.stringify(h.s))}; return canli(c,ulke); }); }
+  function canli(c,ulke){ var k='vzDur-'+c.lat.toFixed(3)+','+c.lon.toFixed(3), v=sk(k); if(v) return Promise.resolve(v);
+    var a='(around:'+(c.p>500000?6000:c.p>100000?4000:2500)+','+c.lat+','+c.lon+')';
+    var q='[out:json][timeout:60];(nwr'+a+'[tourism~"^(museum|gallery|attraction|viewpoint|zoo|aquarium|theme_park)$"][wikidata];nwr'+a+'[historic][wikidata][name];nwr'+a+'[leisure~"^(park|garden)$"][wikidata];nwr'+a+'[amenity=marketplace][name];nwr'+a+'[place=square][wikidata];nwr'+a+'[building~"^(cathedral|basilica)$"][wikidata];nwr'+a+'[shop~"^(mall|department_store)$"][wikidata];);out center tags 120;'
       +'nwr(around:45000,'+c.lat+','+c.lon+')[aeroway=aerodrome][iata];out center tags 10;';
     return op(q).then(function(j){ var st=[], ap=[], gor={};
       (j.elements||[]).forEach(function(x){ var t=x.tags||{}, la=x.lat||(x.center&&x.center.lat), lo=x.lon||(x.center&&x.center.lon); if(!la) return;
@@ -2859,7 +2878,7 @@ document.addEventListener('change',guncelle,true); document.addEventListener('in
         st.push({n:n,en:t['name:en']||t.name,la:la,lo:lo,k:y.k,h:y.h,b:y.b||0,m:(t.wikipedia&&t['name:tr'])?1:0,w:(t.wikipedia?1:0)+(t['name:tr']?1:0)+(t.tourism==='museum'||t.historic==='castle'?0.5:0),u:t.website||t['contact:website']||(t.wikipedia&&/^tr:/.test(t.wikipedia)?'https://tr.wikipedia.org/wiki/'+encodeURIComponent(t.wikipedia.slice(3)):'https://www.openstreetmap.org/'+x.type+'/'+x.id),r:!!(t.website||t['contact:website'])}); });
       st.sort(function(a,b){return b.w-a.w;}); st=st.slice(0,45);
       ap.sort(function(a,b){return a.s-b.s||a.d-b.d;});
-      var v={ulke:ulke,iata:ap.length?ap[0].i:'',t:'OpenStreetMap',osm:1,lat:c.lat,lon:c.lon,s:st}; sw(k,v); return v; }); }
+      var v={ulke:ulke,iata:ap.length?ap[0].i:'',t:'OpenStreetMap',osm:1,lat:c.lat,lon:c.lon,s:st}; if(st.length>=3) sw(k,v); return v; }); }
   /* Durakları yakınlığa göre bölgelere ayır (basit k-ortalama), bölgeye en bilinen durağın adı verilir */
   function bolgele(C,G){ var S=C.s, kk=Math.max(2,Math.min(G+1,6,S.length)); if(!S.length) return;
     var M=S.slice(0,kk).map(function(x){return [x.la,x.lo];});
@@ -2912,8 +2931,8 @@ document.addEventListener('change',guncelle,true); document.addEventListener('in
   $('rtGo').addEventListener('click',function(){ var city=s.value, o=$('rtOut'); if(!city){ o.hidden=false; o.innerHTML='<p class="note">Önce ülkeni ve şehrini seç.</p>'; return; }
     function bitti(){ plan(); o.scrollIntoView({behavior:'smooth',block:'start'}); }
     if(R[city]&&!R[city].osm){ bitti(); return; }
-    var c=SEH[city]; if(!c) return; o.hidden=false; o.innerHTML='<p class="note">'+e(city)+' için duraklar hazırlanıyor…</p>'; o.scrollIntoView({behavior:'smooth',block:'start'});
-    duraklar(c,u.value).then(function(C){ if(C.s.length<3){ o.innerHTML='<p class="note">'+e(city)+' için yeterli gezi noktası bulunamadı. Daha büyük bir şehir seçmeyi dene.</p>'; return; }
+    var c=SEH[city]; if(!c) return; o.hidden=false; o.innerHTML='<p class="note">'+e(city)+' için duraklar hazırlanıyor… Bu ilk seferde 20–30 saniye sürebilir.</p>'; o.scrollIntoView({behavior:'smooth',block:'start'});
+    duraklar(c,u.value).then(function(C){ if(C.s.length<3){ o.innerHTML='<p class="note">'+e(city)+' için harita servisinden yeterli gezi noktası alınamadı (servis yoğun olabilir). Biraz sonra tekrar dene ya da yakındaki büyük bir şehri seç.</p>'; return; }
       C.en=c.en; bolgele(C,+$('rtG').value); R[city]=C; bitti(); })
       .catch(function(){ o.innerHTML='<p class="note">Şehir verisine şu an ulaşılamadı. Biraz sonra tekrar dene.</p>'; }); });
   $('rtOut').addEventListener('click',function(ev){ if(ev.target.id==='rtKaydet'&&VZ.uyelik){ var c=s.value; VZ.uyelik.kaydet('rota',c+', '+$('rtG').value+' gün'+($('rtD').value?' · '+$('rtD').value:''),{sehir:c,gun:+$('rtG').value,tarih:$('rtD').value,kisi:+$('rtK').value,tempo:+$('rtT').value,ilgi:[].slice.call(document.querySelectorAll('#rtI input:checked')).map(function(x){return x.value;})}); return; } var a=ev.target.closest('a[href="#butce"]'); if(!a) return; var u=R[s.value].ulke, x=$('tmU'); if(x){ for(var i=0;i<x.options.length;i++){ if(x.options[i].text===u){ x.value=u; x.dispatchEvent(new Event('change')); } } } });
@@ -2996,16 +3015,33 @@ document.addEventListener('change',guncelle,true); document.addEventListener('in
       (UL.length?'<div class="f" style="font-size:.82rem;font-weight:600;color:var(--muted)">Randevu radarı bildirimi istediğin ülkeler (en fazla 5)<div class="ul" style="margin-top:6px">'+UL.map(function(k){ return '<label><input type="checkbox" name="ulke" value="'+e(k)+'"'+(sec.indexOf(k)>=0?' checked':'')+'>'+e(k)+'</label>'; }).join('')+'</div><span class="note" style="font-weight:400;margin:6px 0 0">Bildirimler herkese açık duyurulardan gecikmeli derlenir; randevu o sırada dolmuş olabilir.</span></div>':'')+
       '<label class="c"><input type="checkbox" name="bulten"'+(u.bulten?' checked':'')+'> Vizeli bülteni gelsin</label><button class="ana">Kaydet</button></form><hr>'+
       '<b style="font-size:.95rem">Kayıtlı planlarım</b>'+((u.planlar||[]).length?'<ul class="pl" style="margin-top:8px">'+u.planlar.map(function(p){ return '<li><span>'+(p.tur==='rota'?'🧭 ':'🗺️ ')+e(p.baslik)+'</span><button type="button" class="lnk" data-plansil="'+p.id+'">Sil</button></li>'; }).join('')+'</ul>':'<p class="note" style="margin:6px 0 0">Henüz kayıtlı planın yok. Rota çıkarınca “Bu rotayı kaydet” de.</p>')+'<hr>'+
+      (u.yonetici?'<button type="button" class="mini" data-yonetim="1" style="margin-bottom:10px">🛡️ Bekleyen bildirimler</button><hr>':'')+
       '<div class="alt" style="margin:0"><a class="lnk" href="'+API+'?is=indir">Verilerimi indir</a><button type="button" class="lnk" data-is="cikis">Çıkış yap</button><button type="button" class="lnk tehlike" data-v="sil">Hesabımı sil</button></div>'; },
     sil:function(m){ return '<h2 id="vzgH">Hesabımı sil</h2><p class="note">Hesabın, kayıtlı planların ve bildirim tercihlerin hemen silinir. Geri alınamaz.</p>'+(m||'')+
       '<form data-f="sil"><label class="f">Onaylamak için e-posta adresini yaz<input type="email" name="onay" required></label><button class="ana" style="background:#dc2626">Hesabımı kalıcı olarak sil</button></form><div class="alt"><button type="button" class="lnk" data-v="hesap">Vazgeç</button></div>'; },
+    gordum:function(m){ var u=document.getElementById('rdU'), ul=u?[].map.call(u.options,function(o){return o.text.trim();}):[], cu=u&&u.options[u.selectedIndex]?u.options[u.selectedIndex].text.trim():'';
+      var n=new Date(), loc=new Date(n.getTime()-n.getTimezoneOffset()*6e4).toISOString().slice(0,16), en=new Date(n.getTime()-3*864e5-n.getTimezoneOffset()*6e4).toISOString().slice(0,16);
+      return '<h2 id="vzgH">👀 Randevu gördüm</h2><p class="note">Resmî randevu sitesinde boş randevu gördüysen bildir; onaylanınca radarda <b>kullanıcı bildirimi</b> olarak görünür ve o ülkeyi takip edenlerin işine yarar.</p>'+(m||'')+
+      '<form data-f="gordum"><label class="f">Ülke<select name="rulke" required>'+ul.map(function(x){ return '<option'+(x===cu?' selected':'')+'>'+e(x)+'</option>'; }).join('')+'</select></label>'+
+      '<label class="f">Hangi şehirdeki merkez?<select name="sehir" required>'+['İstanbul','Ankara','İzmir','Antalya','Bursa','Gaziantep','Edirne','Trabzon','Diğer'].map(function(x){ return '<option>'+x+'</option>'; }).join('')+'</select></label>'+
+      '<label class="f">Ne zaman gördün?<input type="datetime-local" name="zaman" value="'+loc+'" min="'+en+'" max="'+loc+'" required></label>'+
+      '<label class="f">Not (isteğe bağlı)<input type="text" name="notu" maxlength="200" placeholder="ör. Ocak ortası için 3 boş gün vardı"></label>'+
+      '<p class="note" style="margin:0">Ad, telefon, pasaport ya da randevu numarası yazma. Satış ve aracı ilanları onaylanmaz.</p><button class="ana">Bildir</button></form>'; },
+    yonetim:function(m){ var L=VZ.uyelik._yl||[];
+      return '<h2 id="vzgH">Bekleyen bildirimler</h2>'+(m||'')+(L.length?'<ul class="yl">'+L.map(function(r){ var d=new Date(r.gorulme*1e3);
+        return '<li><b>'+e(r.ulke)+' · '+e(r.sehir)+'</b> <span class="note">'+d.toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' · '+({bekliyor:'⏳ bekliyor',onay:'✅ onaylı',red:'❌ reddedildi'}[r.durum]||r.durum)+'</span>'+(r.notu?'<div class="note">'+e(r.notu)+'</div>':'')+
+          (r.durum==='bekliyor'?'<div class="k"><button type="button" class="mini" data-karar="onay" data-id="'+r.id+'">Onayla</button><button type="button" class="mini" data-karar="red" data-id="'+r.id+'">Reddet</button></div>':'')+'</li>'; }).join('')+'</ul>':'<p class="note">Bildirim yok.</p>')+
+        '<div class="alt"><button type="button" class="lnk" data-v="hesap">Hesabıma dön</button></div>'; },
     bilgi:function(m){ return '<h2 id="vzgH">Vizeli</h2>'+m+'<div class="alt"><button type="button" class="lnk" data-v="giris">Giriş yap</button></div>'; }
   };
   var KOD='';
   function goster(v,m){ I.innerHTML=V[v](m); ac(); var f=I.querySelector('input'); if(f&&v!=='hesap') setTimeout(function(){ f.focus(); },50); }
   function yenile(cb){ return api({is:'ben'}).then(function(j){ BEN=j.uye||null; B.textContent=BEN?(BEN.ad?BEN.ad:'Hesabım'):'Giriş'; if(cb) cb(); return BEN; }); }
   B.addEventListener('click',function(){ BEN?goster('hesap'):goster('giris'); });
-  I.addEventListener('click',function(ev){ var t=ev.target.closest('[data-v],[data-is],[data-plansil]'); if(!t) return;
+  function yonetimAc(m){ api({is:'yonetim_liste'}).then(function(j){ if(j.hata) return goster('hesap',msj(j.hata)); VZ.uyelik._yl=j.liste||[]; goster('yonetim',m); }); }
+  I.addEventListener('click',function(ev){ var y=ev.target.closest('[data-yonetim],[data-karar]'); if(y){ if(y.hasAttribute('data-yonetim')) return yonetimAc();
+      y.disabled=true; return api({is:'yonetim_karar',id:+y.getAttribute('data-id'),karar:y.getAttribute('data-karar')}).then(function(j){ yonetimAc(j.hata?msj(j.hata):msj(y.getAttribute('data-karar')==='onay'?'Onaylandı, radarda görünür.':'Reddedildi.',1)); VZ.rdKb&&VZ.rdKb(1); }); }
+    var t=ev.target.closest('[data-v],[data-is],[data-plansil]'); if(!t) return;
     if(t.hasAttribute('data-v')) goster(t.getAttribute('data-v'));
     else if(t.getAttribute('data-is')==='cikis') api({is:'cikis'}).then(function(){ BEN=null; B.textContent='Giriş'; kapat(); });
     else api({is:'plan_sil',id:+t.getAttribute('data-plansil')}).then(function(){ yenile(function(){ goster('hesap'); }); }); });
@@ -3013,13 +3049,15 @@ document.addEventListener('change',guncelle,true); document.addEventListener('in
     [].forEach.call(f.elements,function(x){ if(!x.name||x.name==='ulke') return; d[x.name]=x.type==='checkbox'?x.checked:x.value; });
     if(t==='tercih') d.ulkeler=[].slice.call(f.querySelectorAll('input[name=ulke]:checked')).map(function(x){ return x.value; });
     if(t==='yenile') d.k=KOD;
-    d.is={giris:'giris',kayit:'kayit',unuttum:'sifre_unuttum',yenile:'sifre_yenile',tercih:'tercih',sil:'sil'}[t];
+    if(t==='gordum'){ d.gorulme=Math.round(new Date(d.zaman).getTime()/1e3); delete d.zaman; d.ulke=d.rulke; delete d.rulke; }
+    d.is={giris:'giris',kayit:'kayit',unuttum:'sifre_unuttum',yenile:'sifre_yenile',tercih:'tercih',sil:'sil',gordum:'randevu_bildir'}[t];
     b.disabled=true;
     api(d).then(function(j){ b.disabled=false; if(j.hata) return goster(t==='tercih'?'hesap':t,msj(j.hata));
       if(t==='giris'||t==='yenile') yenile(function(){ goster('hesap',msj('Hoş geldin! Giriş yaptın.',1)); if(VZ.uyelik.bekleyen){ var c=VZ.uyelik.bekleyen; VZ.uyelik.bekleyen=null; c(); } });
       else if(t==='kayit') goster('bilgi',msj('Neredeyse tamam! '+d.eposta+' adresine bir onay bağlantısı gönderdik. Bağlantıya tıklayınca üyeliğin açılır. Gelen kutunda yoksa istenmeyen klasörüne bak.',1));
       else if(t==='unuttum') goster('bilgi',msj('Bu adresle bir hesap varsa şifre yenileme bağlantısı gönderdik. Bağlantı 1 saat geçerli.',1));
       else if(t==='tercih') yenile(function(){ kapat(); bildir('Tercihlerin kaydedildi.'); });
+      else if(t==='gordum'){ kapat(); bildir(j.onay?'Bildirimin radara eklendi. Teşekkürler!':'Teşekkürler! Bildirimin kontrol edilince radarda görünecek.'); if(j.onay&&VZ.rdKb) VZ.rdKb(1); }
       else if(t==='sil'){ BEN=null; B.textContent='Giriş'; goster('bilgi',msj('Hesabın ve tüm verilerin silindi.',1)); } }); });
   /* e-postadaki bağlantılardan dönüş */
   var h=location.hash;
@@ -3028,6 +3066,7 @@ document.addEventListener('change',guncelle,true); document.addEventListener('in
     else if(q.get('hesap')==='sifre'){ KOD=q.get('k')||''; goster('yenile'); }
     else goster('bilgi',msj('Bağlantının süresi dolmuş ya da daha önce kullanılmış. Giriş yapmayı dene ya da yeniden üye ol.'));
   } else yenile();
+  var RG=document.getElementById('rdGordum'); if(RG){ RG.hidden=false; RG.addEventListener('click',function(){ if(BEN) goster('gordum'); else uyeOl(function(){ goster('gordum'); },'Randevu bildirmek için ücretsiz üye ol. Zaten üyeysen aşağıdan giriş yap.'); }); }
   var RH=document.getElementById('rdHaber'); if(RH){ RH.hidden=false; RH.addEventListener('click',function(){ var u=document.getElementById('rdU'); VZ.uyelik.haberVer(u.options[u.selectedIndex].text.trim()); }); }
   VZ.uyelik={ ben:function(){ return BEN; }, ac:function(v){ goster(v||(BEN?'hesap':'giris')); }, bekleyen:null,
     kaydet:function(tur,baslik,veri){ var go=function(){ api({is:'plan_kaydet',tur:tur,baslik:baslik,veri:veri}).then(function(j){ if(j.hata) return goster('hesap',msj(j.hata)); yenile(function(){ kapat(); bildir('“'+baslik+'” kaydedildi. Hesabım’dan ulaşabilirsin.'); }); }); };

@@ -63,7 +63,7 @@ case 'ben': {
   $u = uye(); if (!$u) cevap(['uye' => null]);
   $s = $p->prepare('SELECT ulke FROM ulke WHERE uye_id = ? ORDER BY ulke'); $s->execute([$u['id']]);
   $pl = $p->prepare('SELECT id, tur, baslik, veri, olusma FROM plan WHERE uye_id = ? ORDER BY olusma DESC'); $pl->execute([$u['id']]);
-  cevap(['uye' => ['eposta' => $u['eposta'], 'ad' => $u['ad'], 'bulten' => (bool)$u['bulten'], 'ulkeler' => array_column($s->fetchAll(), 'ulke'),
+  cevap(['uye' => ['eposta' => $u['eposta'], 'ad' => $u['ad'], 'bulten' => (bool)$u['bulten'], 'yonetici' => yonetici($u), 'ulkeler' => array_column($s->fetchAll(), 'ulke'),
     'planlar' => array_map(fn($r) => ['id' => (int)$r['id'], 'tur' => $r['tur'], 'baslik' => $r['baslik'], 'veri' => json_decode($r['veri'], true), 'tarih' => (int)$r['olusma']], $pl->fetchAll())]]);
 }
 
@@ -126,7 +126,7 @@ case 'plan_sil': {
 
 case 'indir': {
   $u = uye_sart(); $o = ['uye' => array_diff_key($u, ['sifre_hash' => 1, 'id' => 1])];
-  foreach (['ulke' => 'ulke', 'plan' => 'id, tur, baslik, veri, olusma'] as $t => $c) { $s = $p->prepare("SELECT $c FROM $t WHERE uye_id = ?"); $s->execute([$u['id']]); $o[$t] = $s->fetchAll(); }
+  foreach (['ulke' => 'ulke', 'plan' => 'id, tur, baslik, veri, olusma', 'rbildir' => 'ulke, sehir, gorulme, notu, durum, olusma'] as $t => $c) { $s = $p->prepare("SELECT $c FROM $t WHERE uye_id = ?"); $s->execute([$u['id']]); $o[$t] = $s->fetchAll(); }
   header('Content-Disposition: attachment; filename="vizeli-verilerim.json"');
   cevap($o);
 }
@@ -135,8 +135,45 @@ case 'sil': {
   $u = uye_sart();
   if (mb_strtolower(trim((string)($G['onay'] ?? ''))) !== mb_strtolower($u['eposta'])) hata('Silmek için e-posta adresini aynen yaz.');
   foreach (['oturum', 'kod', 'ulke', 'plan'] as $t) $p->prepare("DELETE FROM $t WHERE uye_id = ?")->execute([$u['id']]);
+  $p->prepare("DELETE FROM rbildir WHERE uye_id = ? AND durum <> 'onay'")->execute([$u['id']]);
+  $p->prepare('UPDATE rbildir SET uye_id = NULL WHERE uye_id = ?')->execute([$u['id']]);
   $p->prepare('DELETE FROM uye WHERE id = ?')->execute([$u['id']]);
   setcookie('vz_oturum', '', ['expires' => 1, 'path' => '/', 'secure' => !empty($_SERVER['HTTPS']), 'httponly' => true, 'samesite' => 'Lax']);
+  cevap(['tamam' => true]);
+}
+
+/* "Randevu gördüm" bildirimi: üye gönderir, yönetici onaylayınca radarda "kullanıcı bildirimi" olarak görünür */
+case 'randevu_bildir': {
+  $u = uye_sart();
+  hiz_sinir('rbildir', 10, 86400);
+  $temiz = fn($x, $n) => trim(mb_substr(strip_tags((string)$x), 0, $n));
+  $ulke = $temiz($G['ulke'] ?? '', 40); $sehir = $temiz($G['sehir'] ?? '', 40); $not = $temiz($G['notu'] ?? '', 200);
+  $t = (int)($G['gorulme'] ?? 0);
+  if ($ulke === '' || $sehir === '') hata('Ülke ve şehri seç.');
+  if ($t < time() - 3 * 86400 || $t > time() + 600) hata('Görme zamanı son 3 gün içinde olmalı.');
+  $oto = yonetici($u);
+  $p->prepare('INSERT INTO rbildir (uye_id, ulke, sehir, gorulme, notu, durum, olusma) VALUES (?, ?, ?, ?, ?, ?, ?)')->execute([$u['id'], $ulke, $sehir, $t, $not ?: null, $oto ? 'onay' : 'bekliyor', time()]);
+  if (!$oto) foreach ($GLOBALS['A']['yoneticiler'] ?? [] as $y) eposta_gonder($y, "Vizeli: yeni randevu bildirimi ($ulke, $sehir)", "Onay bekleyen yeni bir randevu bildirimi var.
+
+$ulke · $sehir · " . date('d.m.Y H:i', $t) . ($not ? "
+Not: $not" : '') . "
+
+Onaylamak için sitede Hesabım > Bekleyen bildirimler.
+" . site_adresi());
+  cevap(['tamam' => true, 'onay' => $oto]);
+}
+
+case 'yonetim_liste': {
+  $u = uye_sart(); if (!yonetici($u)) hata('Yetkin yok.', 403);
+  $s = $p->query("SELECT id, ulke, sehir, gorulme, notu, durum, olusma FROM rbildir ORDER BY (durum = 'bekliyor') DESC, olusma DESC LIMIT 60");
+  cevap(['liste' => array_map(fn($r) => ['id' => (int)$r['id'], 'ulke' => $r['ulke'], 'sehir' => $r['sehir'], 'gorulme' => (int)$r['gorulme'], 'notu' => $r['notu'], 'durum' => $r['durum']], $s->fetchAll())]);
+}
+
+case 'yonetim_karar': {
+  $u = uye_sart(); if (!yonetici($u)) hata('Yetkin yok.', 403);
+  $k = in_array($G['karar'] ?? '', ['onay', 'red'], true) ? $G['karar'] : hata('Geçersiz karar.');
+  $p->prepare('UPDATE rbildir SET durum = ? WHERE id = ?')->execute([$k, (int)($G['id'] ?? 0)]);
+  @unlink(__DIR__ . '/inc/bildirimler.json');
   cevap(['tamam' => true]);
 }
 
