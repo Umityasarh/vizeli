@@ -52,6 +52,26 @@ jobs:
           fi
           echo "Seçilen klasör: $D"
           echo "dir=$D" >> "$GITHUB_OUTPUT"
+      - name: Üyelik ayar dosyasını üret (sırlar varsa)
+        env:
+          DB_HOST: ${{ secrets.DB_HOST }}
+          DB_NAME: ${{ secrets.DB_NAME }}
+          DB_USER: ${{ secrets.DB_USER }}
+          DB_PASS: ${{ secrets.DB_PASS }}
+          MAIL_PASS: ${{ secrets.MAIL_PASS }}
+        run: |
+          # Şifreler yalnızca sunucudaki site/api/inc/ayar.php'ye yazılır; repoda ve kayıtlarda görünmez.
+          if [ -z "$DB_HOST" ] || [ -z "$DB_NAME" ] || [ -z "$DB_USER" ] || [ -z "$DB_PASS" ] || [ -z "$MAIL_PASS" ]; then
+            echo "Üyelik sırları henüz eklenmemiş; üyelik kapalı kalır."; exit 0; fi
+          php -r '
+            $t = getenv("DB_PASS");
+            $a = ["dsn" => "mysql:host=" . getenv("DB_HOST") . ";dbname=" . getenv("DB_NAME") . ";charset=utf8mb4",
+                  "db_kullanici" => getenv("DB_USER"), "db_sifre" => $t,
+                  "site" => "https://vizeli.online", "kokenler" => ["https://vizeli.online", "https://www.vizeli.online"],
+                  "tuz" => hash("sha256", $t . "|tuz"), "tetik_anahtar" => hash("sha256", $t . "|tetik"),
+                  "smtp" => ["sunucu" => "smtp.hostinger.com", "port" => 465, "kullanici" => "info@vizeli.online", "sifre" => getenv("MAIL_PASS"), "kimden" => "info@vizeli.online"]];
+            file_put_contents("site/api/inc/ayar.php", "<?php\nreturn " . var_export($a, true) . ";\n");'
+          php -l site/api/inc/ayar.php >/dev/null && echo "Üyelik ayarı hazır."
       - name: Yükle
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:

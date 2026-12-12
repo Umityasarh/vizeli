@@ -1,0 +1,113 @@
+<?php
+/* Vizeli üyelik: ortak yardımcılar. Ayarlar inc/ayar.php'den gelir (yükleme sırasında GitHub Secrets'tan üretilir, repoda yoktur). */
+declare(strict_types=1);
+$AYAR_DOSYA = __DIR__ . '/ayar.php';
+if (!is_file($AYAR_DOSYA)) { http_response_code(503); header('Content-Type: application/json; charset=utf-8'); echo '{"hata":"Üyelik henüz açık değil."}'; exit; }
+$A = require $AYAR_DOSYA;
+const METIN_SURUM = '1.0';
+const ULKE_SINIR = 5;
+
+function cevap(array $v, int $kod = 200): never {
+  http_response_code($kod);
+  header('Content-Type: application/json; charset=utf-8');
+  header('Cache-Control: no-store');
+  echo json_encode($v, JSON_UNESCAPED_UNICODE);
+  exit;
+}
+function hata(string $m, int $kod = 400): never { cevap(['hata' => $m], $kod); }
+
+function db(): PDO {
+  static $p = null; global $A;
+  if ($p) return $p;
+  $p = new PDO($A['dsn'], $A['db_kullanici'] ?? null, $A['db_sifre'] ?? null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
+  sema($p);
+  return $p;
+}
+
+function sema(PDO $p): void {
+  $my = $p->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql';
+  $id = $my ? 'INT UNSIGNED AUTO_INCREMENT PRIMARY KEY' : 'INTEGER PRIMARY KEY AUTOINCREMENT';
+  $son = $my ? ' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci' : '';
+  $t = [
+    "uye (id $id, eposta VARCHAR(254) NOT NULL UNIQUE, ad VARCHAR(60) NULL, sifre_hash VARCHAR(255) NULL, google_id VARCHAR(64) NULL, onay_at INT NULL, olusma INT NOT NULL, son_giris INT NULL, bulten TINYINT NOT NULL DEFAULT 0, bulten_at INT NULL, metin_surum VARCHAR(10) NOT NULL)",
+    "kod (id $id, uye_id INT NOT NULL, tur VARCHAR(10) NOT NULL, kod_hash CHAR(64) NOT NULL, bitis INT NOT NULL)",
+    "oturum (id $id, uye_id INT NOT NULL, kod_hash CHAR(64) NOT NULL UNIQUE, bitis INT NOT NULL, olusma INT NOT NULL)",
+    "ulke (uye_id INT NOT NULL, ulke VARCHAR(40) NOT NULL, PRIMARY KEY (uye_id, ulke))",
+    "plan (id $id, uye_id INT NOT NULL, tur VARCHAR(10) NOT NULL, baslik VARCHAR(120) NOT NULL, veri TEXT NOT NULL, olusma INT NOT NULL)",
+    "hiz (anahtar CHAR(64) NOT NULL, zaman INT NOT NULL)",
+  ];
+  foreach ($t as $s) $p->exec("CREATE TABLE IF NOT EXISTS $s$son");
+}
+
+function girdi(): array {
+  if ($_SERVER['REQUEST_METHOD'] !== 'POST') return $_GET;
+  $j = json_decode(file_get_contents('php://input') ?: '', true);
+  return is_array($j) ? $j : [];
+}
+
+/* Başka sitelerden gelen isteklere kapalı */
+function koken_kontrol(): void {
+  global $A;
+  if ($_SERVER['REQUEST_METHOD'] !== 'POST') return;
+  $o = $_SERVER['HTTP_ORIGIN'] ?? '';
+  if ($o !== '' && !in_array($o, $A['kokenler'], true)) hata('İzin verilmeyen kaynak.', 403);
+  if (stripos($_SERVER['CONTENT_TYPE'] ?? '', 'application/json') !== 0) hata('Geçersiz istek.', 415);
+}
+
+/* Hız sınırı: IP yalnızca karma halinde ve 24 saat tutulur */
+function hiz_sinir(string $is, int $adet, int $saniye): void {
+  global $A;
+  $ip = $_SERVER['REMOTE_ADDR'] ?? '';
+  $k = hash('sha256', $A['tuz'] . '|' . $is . '|' . $ip);
+  $p = db(); $simdi = time();
+  $p->prepare('DELETE FROM hiz WHERE zaman < ?')->execute([$simdi - 86400]);
+  $s = $p->prepare('SELECT COUNT(*) FROM hiz WHERE anahtar = ? AND zaman > ?'); $s->execute([$k, $simdi - $saniye]);
+  if ((int)$s->fetchColumn() >= $adet) hata('Çok fazla deneme. Biraz sonra tekrar dene.', 429);
+  $p->prepare('INSERT INTO hiz (anahtar, zaman) VALUES (?, ?)')->execute([$k, $simdi]);
+}
+
+function rastgele(): string { return rtrim(strtr(base64_encode(random_bytes(32)), '+/', '-_'), '='); }
+function karma(string $s): string { return hash('sha256', $s); }
+
+function eposta_temiz(string $e): string {
+  $e = mb_strtolower(trim($e));
+  if (strlen($e) > 254 || !filter_var($e, FILTER_VALIDATE_EMAIL)) hata('Geçerli bir e-posta adresi yaz.');
+  return $e;
+}
+
+function kod_uret(int $uye, string $tur, int $sure): string {
+  $k = rastgele(); $p = db();
+  $p->prepare('DELETE FROM kod WHERE uye_id = ? AND tur = ?')->execute([$uye, $tur]);
+  $p->prepare('INSERT INTO kod (uye_id, tur, kod_hash, bitis) VALUES (?, ?, ?, ?)')->execute([$uye, $tur, karma($k), time() + $sure]);
+  return $k;
+}
+function kod_kullan(string $k, string $tur): ?int {
+  $p = db();
+  $s = $p->prepare('SELECT id, uye_id FROM kod WHERE kod_hash = ? AND tur = ? AND bitis > ?'); $s->execute([karma($k), $tur, time()]);
+  $r = $s->fetch(); if (!$r) return null;
+  $p->prepare('DELETE FROM kod WHERE id = ?')->execute([$r['id']]);
+  return (int)$r['uye_id'];
+}
+
+/* Oturum: tarayıcıda HttpOnly çerez, uygulamada "Authorization: Bearer" */
+function oturum_ac(int $uye, bool $hatirla): string {
+  $k = rastgele(); $sure = $hatirla ? 90 * 86400 : 86400; $p = db();
+  $p->prepare('INSERT INTO oturum (uye_id, kod_hash, bitis, olusma) VALUES (?, ?, ?, ?)')->execute([$uye, karma($k), time() + $sure, time()]);
+  $p->prepare('UPDATE uye SET son_giris = ? WHERE id = ?')->execute([time(), $uye]);
+  setcookie('vz_oturum', $k, ['expires' => $hatirla ? time() + $sure : 0, 'path' => '/', 'secure' => !empty($_SERVER['HTTPS']), 'httponly' => true, 'samesite' => 'Lax']);
+  return $k;
+}
+function oturum_kodu(): string {
+  $h = $_SERVER['HTTP_AUTHORIZATION'] ?? '';
+  if (stripos($h, 'Bearer ') === 0) return trim(substr($h, 7));
+  return (string)($_COOKIE['vz_oturum'] ?? '');
+}
+function uye(): ?array {
+  $k = oturum_kodu(); if ($k === '') return null;
+  $s = db()->prepare('SELECT u.* FROM oturum o JOIN uye u ON u.id = o.uye_id WHERE o.kod_hash = ? AND o.bitis > ? AND u.onay_at IS NOT NULL');
+  $s->execute([karma($k), time()]);
+  return $s->fetch() ?: null;
+}
+function uye_sart(): array { $u = uye(); if (!$u) hata('Giriş yapman gerekiyor.', 401); return $u; }
+
+function site_adresi(): string { global $A; return rtrim($A['site'], '/'); }

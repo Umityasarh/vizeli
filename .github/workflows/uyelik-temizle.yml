@@ -1,0 +1,25 @@
+name: Üyelik temizliği (günlük)
+
+# Onaylanmamış kayıtları (48 saat), süresi dolan giriş kodlarını ve oturumları siler.
+# Üyelik sırları (DB_PASS) yoksa hiçbir şey yapmaz.
+
+on:
+  schedule:
+    - cron: "20 2 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  temizle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Temizlik isteği gönder
+        env:
+          DB_PASS: ${{ secrets.DB_PASS }}
+        run: |
+          if [ -z "$DB_PASS" ]; then echo "Üyelik henüz kurulmamış."; exit 0; fi
+          K=$(printf '%s' "$DB_PASS|tetik" | sha256sum | cut -d' ' -f1)
+          curl -fsS -X POST -H "X-Vizeli-Anahtar: $K" https://vizeli.online/api/temizle.php

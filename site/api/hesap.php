@@ -1,0 +1,144 @@
+<?php
+/* Vizeli üyelik API'si. Site ve ileride mobil uygulamalar aynı uç noktayı kullanır.
+   POST /api/hesap.php  {"is":"kayit"|"giris"|"cikis"|"ben"|"sifre_unuttum"|"sifre_yenile"|"tercih"|"plan_kaydet"|"plan_sil"|"sifre_degistir"|"sil", ...}
+   GET  /api/hesap.php?is=onay&k=...   (e-postadaki onay bağlantısı)
+   GET  /api/hesap.php?is=indir         (verilerimi indir) */
+declare(strict_types=1);
+require __DIR__ . '/inc/ortak.php';
+require __DIR__ . '/inc/eposta.php';
+koken_kontrol();
+$G = girdi();
+$is = (string)($G['is'] ?? '');
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' && !in_array($is, ['onay', 'indir'], true)) hata('Geçersiz istek.', 405);
+$p = db();
+
+switch ($is) {
+
+case 'kayit': {
+  hiz_sinir('kayit', 5, 3600);
+  $e = eposta_temiz((string)($G['eposta'] ?? ''));
+  $sf = (string)($G['sifre'] ?? '');
+  $ad = trim(mb_substr(strip_tags((string)($G['ad'] ?? '')), 0, 60));
+  if (mb_strlen($sf) < 8 || strlen($sf) > 200) hata('Şifre en az 8 karakter olmalı.');
+  if (empty($G['aydinlatma'])) hata('Devam etmek için aydınlatma metnini okuduğunu işaretle.');
+  $bulten = !empty($G['bulten']) ? 1 : 0;
+  $s = $p->prepare('SELECT id, onay_at FROM uye WHERE eposta = ?'); $s->execute([$e]); $v = $s->fetch();
+  if ($v && $v['onay_at']) {
+    /* Hesabın var olup olmadığını açık etmemek için aynı cevabı veririz; sahibine bilgi gider. */
+    eposta_gonder($e, 'Vizeli: bu adresle zaten bir hesabın var', "Merhaba,\n\nBu e-posta adresiyle yeniden üye olunmak istendi. Hesabın zaten var; giriş yapabilirsin. Şifreni hatırlamıyorsan giriş ekranında \"Şifremi unuttum\"u kullan.\n\nBu isteği sen yapmadıysan bu e-postayı yok sayabilirsin.");
+    cevap(['tamam' => true]);
+  }
+  $h = password_hash($sf, PASSWORD_DEFAULT);
+  if ($v) { $p->prepare('UPDATE uye SET sifre_hash = ?, ad = ?, bulten = ?, bulten_at = ?, metin_surum = ?, olusma = ? WHERE id = ?')->execute([$h, $ad ?: null, $bulten, $bulten ? time() : null, METIN_SURUM, time(), $v['id']]); $id = (int)$v['id']; }
+  else { $p->prepare('INSERT INTO uye (eposta, ad, sifre_hash, olusma, bulten, bulten_at, metin_surum) VALUES (?, ?, ?, ?, ?, ?, ?)')->execute([$e, $ad ?: null, $h, time(), $bulten, $bulten ? time() : null, METIN_SURUM]); $id = (int)$p->lastInsertId(); }
+  $k = kod_uret($id, 'onay', 48 * 3600);
+  eposta_gonder($e, 'Vizeli üyeliğini onayla', "Merhaba" . ($ad ? " $ad" : '') . ",\n\nVizeli üyeliğini etkinleştirmek için bu bağlantıya tıkla (48 saat geçerli):\n" . site_adresi() . "/api/hesap.php?is=onay&k=$k\n\nÜye olmak istemediysen bu e-postayı yok say; kayıt 48 saat sonra kendiliğinden silinir.");
+  cevap(['tamam' => true]);
+}
+
+case 'onay': {
+  $id = kod_kullan((string)($G['k'] ?? ''), 'onay');
+  if ($id) { $p->prepare('UPDATE uye SET onay_at = ? WHERE id = ? AND onay_at IS NULL')->execute([time(), $id]); oturum_ac($id, true); }
+  header('Location: ' . site_adresi() . '/#hesap=' . ($id ? 'onaylandi' : 'gecersiz'), true, 302); exit;
+}
+
+case 'giris': {
+  hiz_sinir('giris', 10, 900);
+  $e = eposta_temiz((string)($G['eposta'] ?? ''));
+  $s = $p->prepare('SELECT id, sifre_hash, onay_at FROM uye WHERE eposta = ?'); $s->execute([$e]); $v = $s->fetch();
+  if (!$v || !$v['sifre_hash'] || !password_verify((string)($G['sifre'] ?? ''), $v['sifre_hash'])) hata('E-posta ya da şifre hatalı.', 401);
+  if (!$v['onay_at']) hata('Önce e-postandaki onay bağlantısına tıkla.', 403);
+  if (password_needs_rehash($v['sifre_hash'], PASSWORD_DEFAULT)) $p->prepare('UPDATE uye SET sifre_hash = ? WHERE id = ?')->execute([password_hash((string)$G['sifre'], PASSWORD_DEFAULT), $v['id']]);
+  $k = oturum_ac((int)$v['id'], !empty($G['hatirla']));
+  cevap(['tamam' => true] + (!empty($G['uygulama']) ? ['oturum' => $k] : []));
+}
+
+case 'cikis': {
+  $k = oturum_kodu(); if ($k !== '') $p->prepare('DELETE FROM oturum WHERE kod_hash = ?')->execute([karma($k)]);
+  setcookie('vz_oturum', '', ['expires' => 1, 'path' => '/', 'secure' => !empty($_SERVER['HTTPS']), 'httponly' => true, 'samesite' => 'Lax']);
+  cevap(['tamam' => true]);
+}
+
+case 'ben': {
+  $u = uye(); if (!$u) cevap(['uye' => null]);
+  $s = $p->prepare('SELECT ulke FROM ulke WHERE uye_id = ? ORDER BY ulke'); $s->execute([$u['id']]);
+  $pl = $p->prepare('SELECT id, tur, baslik, veri, olusma FROM plan WHERE uye_id = ? ORDER BY olusma DESC'); $pl->execute([$u['id']]);
+  cevap(['uye' => ['eposta' => $u['eposta'], 'ad' => $u['ad'], 'bulten' => (bool)$u['bulten'], 'ulkeler' => array_column($s->fetchAll(), 'ulke'),
+    'planlar' => array_map(fn($r) => ['id' => (int)$r['id'], 'tur' => $r['tur'], 'baslik' => $r['baslik'], 'veri' => json_decode($r['veri'], true), 'tarih' => (int)$r['olusma']], $pl->fetchAll())]]);
+}
+
+case 'sifre_unuttum': {
+  hiz_sinir('unuttum', 5, 3600);
+  $e = eposta_temiz((string)($G['eposta'] ?? ''));
+  $s = $p->prepare('SELECT id FROM uye WHERE eposta = ? AND onay_at IS NOT NULL'); $s->execute([$e]); $id = $s->fetchColumn();
+  if ($id) { $k = kod_uret((int)$id, 'sifre', 3600); eposta_gonder($e, 'Vizeli şifre yenileme', "Merhaba,\n\nŞifreni yenilemek için bu bağlantıya tıkla (1 saat geçerli):\n" . site_adresi() . "/#hesap=sifre&k=$k\n\nBu isteği sen yapmadıysan bu e-postayı yok say; şifren değişmez."); }
+  cevap(['tamam' => true]);
+}
+
+case 'sifre_yenile': {
+  hiz_sinir('yenile', 10, 3600);
+  $sf = (string)($G['sifre'] ?? ''); if (mb_strlen($sf) < 8 || strlen($sf) > 200) hata('Şifre en az 8 karakter olmalı.');
+  $id = kod_kullan((string)($G['k'] ?? ''), 'sifre'); if (!$id) hata('Bağlantının süresi dolmuş. Yeniden "Şifremi unuttum" de.');
+  $p->prepare('UPDATE uye SET sifre_hash = ? WHERE id = ?')->execute([password_hash($sf, PASSWORD_DEFAULT), $id]);
+  $p->prepare('DELETE FROM oturum WHERE uye_id = ?')->execute([$id]);
+  oturum_ac($id, false);
+  cevap(['tamam' => true]);
+}
+
+case 'sifre_degistir': {
+  $u = uye_sart();
+  if (!$u['sifre_hash'] || !password_verify((string)($G['eski'] ?? ''), $u['sifre_hash'])) hata('Mevcut şifre hatalı.', 401);
+  $sf = (string)($G['sifre'] ?? ''); if (mb_strlen($sf) < 8 || strlen($sf) > 200) hata('Yeni şifre en az 8 karakter olmalı.');
+  $p->prepare('UPDATE uye SET sifre_hash = ? WHERE id = ?')->execute([password_hash($sf, PASSWORD_DEFAULT), $u['id']]);
+  $p->prepare('DELETE FROM oturum WHERE uye_id = ? AND kod_hash <> ?')->execute([$u['id'], karma(oturum_kodu())]);
+  cevap(['tamam' => true]);
+}
+
+case 'tercih': {
+  $u = uye_sart();
+  if (isset($G['ad'])) $p->prepare('UPDATE uye SET ad = ? WHERE id = ?')->execute([trim(mb_substr(strip_tags((string)$G['ad']), 0, 60)) ?: null, $u['id']]);
+  if (isset($G['bulten'])) { $b = !empty($G['bulten']) ? 1 : 0; $p->prepare('UPDATE uye SET bulten = ?, bulten_at = ? WHERE id = ?')->execute([$b, $b ? time() : null, $u['id']]); }
+  if (isset($G['ulkeler']) && is_array($G['ulkeler'])) {
+    $l = array_values(array_unique(array_filter(array_map(fn($x) => trim(mb_substr((string)$x, 0, 40)), $G['ulkeler']))));
+    if (count($l) > ULKE_SINIR) hata('En fazla ' . ULKE_SINIR . ' ülke seçebilirsin.');
+    $p->prepare('DELETE FROM ulke WHERE uye_id = ?')->execute([$u['id']]);
+    $i = $p->prepare('INSERT INTO ulke (uye_id, ulke) VALUES (?, ?)'); foreach ($l as $x) $i->execute([$u['id'], $x]);
+  }
+  cevap(['tamam' => true]);
+}
+
+case 'plan_kaydet': {
+  $u = uye_sart();
+  $tur = in_array($G['tur'] ?? '', ['plan', 'rota'], true) ? $G['tur'] : hata('Geçersiz plan türü.');
+  $baslik = trim(mb_substr(strip_tags((string)($G['baslik'] ?? '')), 0, 120)) ?: 'Planım';
+  $veri = json_encode($G['veri'] ?? null, JSON_UNESCAPED_UNICODE);
+  if ($veri === false || strlen($veri) > 20000) hata('Plan çok büyük.');
+  $s = $p->prepare('SELECT COUNT(*) FROM plan WHERE uye_id = ?'); $s->execute([$u['id']]); if ((int)$s->fetchColumn() >= 30) hata('En fazla 30 plan kaydedebilirsin.');
+  $p->prepare('INSERT INTO plan (uye_id, tur, baslik, veri, olusma) VALUES (?, ?, ?, ?, ?)')->execute([$u['id'], $tur, $baslik, $veri, time()]);
+  cevap(['tamam' => true, 'id' => (int)$p->lastInsertId()]);
+}
+
+case 'plan_sil': {
+  $u = uye_sart();
+  $p->prepare('DELETE FROM plan WHERE id = ? AND uye_id = ?')->execute([(int)($G['id'] ?? 0), $u['id']]);
+  cevap(['tamam' => true]);
+}
+
+case 'indir': {
+  $u = uye_sart(); $o = ['uye' => array_diff_key($u, ['sifre_hash' => 1, 'id' => 1])];
+  foreach (['ulke' => 'ulke', 'plan' => 'id, tur, baslik, veri, olusma'] as $t => $c) { $s = $p->prepare("SELECT $c FROM $t WHERE uye_id = ?"); $s->execute([$u['id']]); $o[$t] = $s->fetchAll(); }
+  header('Content-Disposition: attachment; filename="vizeli-verilerim.json"');
+  cevap($o);
+}
+
+case 'sil': {
+  $u = uye_sart();
+  if (mb_strtolower(trim((string)($G['onay'] ?? ''))) !== mb_strtolower($u['eposta'])) hata('Silmek için e-posta adresini aynen yaz.');
+  foreach (['oturum', 'kod', 'ulke', 'plan'] as $t) $p->prepare("DELETE FROM $t WHERE uye_id = ?")->execute([$u['id']]);
+  $p->prepare('DELETE FROM uye WHERE id = ?')->execute([$u['id']]);
+  setcookie('vz_oturum', '', ['expires' => 1, 'path' => '/', 'secure' => !empty($_SERVER['HTTPS']), 'httponly' => true, 'samesite' => 'Lax']);
+  cevap(['tamam' => true]);
+}
+
+default: hata('Bilinmeyen işlem.', 404);
+}

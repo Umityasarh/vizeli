@@ -80,6 +80,28 @@ body.mode-vizeli .vzm-b[aria-selected="true"]{color:#3b2300}body.mode-vizeli .vz
 .vzt-go:hover{background:var(--brand)}
 .vzt-yk{display:inline-block;padding:6px 12px;border-radius:999px;background:var(--brand-soft);color:var(--muted);font-size:.8rem;font-weight:700;margin:0 2px 4px}
 .vzt-vizeli .vzt-dot{background:#f59e0b}.vzt-vizeli .vzt-c{background:linear-gradient(160deg,var(--surface),rgba(251,191,36,.18))}
+.vzg-b{font:700 .85rem var(--f-body,inherit);padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.vzg-b:hover{border-color:var(--brand)}
+dialog.vzg{border:0;padding:0;border-radius:22px;width:min(440px,calc(100vw - 24px));background:var(--surface);color:var(--ink);box-shadow:0 30px 80px -20px rgba(30,20,60,.55)}
+dialog.vzg::backdrop{background:rgba(25,15,50,.55);backdrop-filter:blur(3px)}
+.vzg-i{padding:24px 22px 20px;position:relative}
+.vzg-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:0;background:var(--brand-soft);color:var(--ink);font-size:1.1rem;cursor:pointer}
+.vzg h2{margin:0 0 4px;font:800 1.35rem var(--f-display)}.vzg .note{margin:0 0 14px}
+.vzg form{display:grid;gap:10px}
+.vzg label.f{display:grid;gap:4px;font-size:.82rem;font-weight:600;color:var(--muted)}
+.vzg input[type=email],.vzg input[type=password],.vzg input[type=text],.vzg select{font:500 .95rem var(--f-body,inherit);padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
+.vzg label.c{display:flex;gap:8px;align-items:flex-start;font-size:.82rem;line-height:1.4}
+.vzg .ana{padding:11px 16px;border:0;border-radius:999px;background:var(--brand);color:var(--surface);font:700 .95rem var(--f-body,inherit);cursor:pointer}
+.vzg .ana:disabled{opacity:.6}
+.vzg .lnk{background:none;border:0;padding:0;color:var(--brand);font:600 .85rem var(--f-body,inherit);cursor:pointer;text-decoration:underline}
+.vzg .alt{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:.85rem}
+.vzg .msj{padding:10px 12px;border-radius:12px;font-size:.88rem;margin:0}
+.vzg .msj.h{background:rgba(220,38,38,.12);color:var(--ink)}.vzg .msj.ok{background:rgba(22,163,74,.14);color:var(--ink)}
+.vzg .pl{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.vzg .pl li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:.88rem}
+.vzg .ul{display:flex;flex-wrap:wrap;gap:6px}.vzg .ul label{display:flex;gap:4px;align-items:center;padding:5px 9px;border:1px solid var(--line);border-radius:999px;font-size:.8rem;cursor:pointer}
+.vzg hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.vzg .tehlike{color:#dc2626}
 .vzw{margin-bottom:14px}body:has(#p-home[hidden]) .vzw{display:none}
 body:not(.mode-vizeli) .vzt-vizeli,body:not(.mode-vizeli) #rota{display:none}
 body.mode-vizeli .vzt-vize,body.mode-vizeli nav.tabs,body.mode-vizeli #p-home>*:not(#rota){display:none}
@@ -486,7 +508,7 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
       <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#ffc93c" stroke-width="2" stroke-dasharray="2 4"/><circle cx="24" cy="24" r="16" fill="#ffc93c"/><circle cx="18.5" cy="21" r="2.2" fill="#2a1850"/><circle cx="29.5" cy="21" r="2.2" fill="#2a1850"/><path d="M17 27.5q7 7.5 14 0" stroke="#2a1850" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
       Vizeli
     </a>
-    <span style="display:flex;align-items:center;gap:8px"><span class="beta">Beta</span><button type="button" class="themebtn" id="themeBtn" aria-label="Açık veya koyu tema"><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button></span>
+    <span style="display:flex;align-items:center;gap:8px"><span class="beta">Beta</span><button type="button" class="vzg-b" id="vzGiris" hidden>Giriş</button><button type="button" class="themebtn" id="themeBtn" aria-label="Açık veya koyu tema"><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button></span>
   </div>
 
   <section class="hero" aria-label="Tanıtım">
@@ -2656,11 +2678,12 @@ document.addEventListener('change',guncelle,true); document.addEventListener('in
       card('📶 eSIM','Varınca internetin hazır',P.esim,1)+card('🚕 Havalimanı transferi','Otele doğrudan git',P.transfer,1)+
       card('🎟️ Şehir kartı ve müze biletleri','Toplu giriş, sıra beklemeden','')+card('🎶 Konser ve etkinlik','Gittiğin tarihlerde neler var?','')+'</div>';
     h+='<p class="note" style="margin:8px 0 0">Bilet ve otel bağlantıları Aviasales ve Booking.com\'da senin tarihlerinle açılır; fiyatı ve son kararı orada görürsün. En ucuz uçuş günlerini karşılaştırmak istersen <a href="#butce" style="color:var(--brand)">Bütçe takvimine</a> bak.</p>';
+    if(window.VZ&&VZ.uyelik) h+='<p style="margin:12px 0 0"><button type="button" class="mini" id="rtKaydet">💾 Bu rotayı kaydet</button></p>';
     h+='<p class="src">Duraklar şehrin resmî turizm sitesi ('+e(C.t)+') ve mekanların kendi resmî sitelerine bağlanır. Açılış saatleri ve bilet fiyatlarını burada yazmıyoruz, sık değişir; gitmeden önce resmî siteden bak. Süreler tahminidir. Son kontrol: 12 Aralık 2026.</p>';
     var o=$('rtOut'); o.innerHTML=h; o.hidden=false;
   }
   $('rtGo').addEventListener('click',function(){ plan(); $('rtOut').scrollIntoView({behavior:'smooth',block:'start'}); });
-  $('rtOut').addEventListener('click',function(ev){ var a=ev.target.closest('a[href="#butce"]'); if(!a) return; var u=R[s.value].ulke, x=$('tmU'); if(x){ for(var i=0;i<x.options.length;i++){ if(x.options[i].text===u){ x.value=u; x.dispatchEvent(new Event('change')); } } } });
+  $('rtOut').addEventListener('click',function(ev){ if(ev.target.id==='rtKaydet'&&VZ.uyelik){ var c=s.value; VZ.uyelik.kaydet('rota',c+', '+$('rtG').value+' gün'+($('rtD').value?' · '+$('rtD').value:''),{sehir:c,gun:+$('rtG').value,tarih:$('rtD').value,kisi:+$('rtK').value,tempo:+$('rtT').value,ilgi:[].slice.call(document.querySelectorAll('#rtI input:checked')).map(function(x){return x.value;})}); return; } var a=ev.target.closest('a[href="#butce"]'); if(!a) return; var u=R[s.value].ulke, x=$('tmU'); if(x){ for(var i=0;i<x.options.length;i++){ if(x.options[i].text===u){ x.value=u; x.dispatchEvent(new Event('change')); } } } });
   window.VZ=window.VZ||{}; VZ.ROTA=R;
 })();
 </script>
@@ -2702,6 +2725,78 @@ document.addEventListener('change',guncelle,true); document.addEventListener('in
   var s0='vize'; try{ s0=localStorage.getItem('vzMode')||'vize'; }catch(x){}
   apply(s0);
   window.VZ=window.VZ||{}; VZ.setMode=function(m){ set(m,true); };
+})();
+</script>
+<dialog class="vzg" id="vzHesap" aria-labelledby="vzgH"><div class="vzg-i"><button type="button" class="vzg-x" aria-label="Kapat" data-vzg-kapat>×</button><div id="vzgIc"></div></div></dialog>
+<script>
+/* ---------- Üyelik (giriş, kayıt, hesabım). Sen "aç" diyene kadar gizli; test için adrese ?uyelik=1 ekle. ---------- */
+(function(){
+  var UYELIK_ACIK=false;
+  try{ if(/[?&]uyelik=1/.test(location.search)) localStorage.setItem('vzUyelik','1'); if(/[?&]uyelik=0/.test(location.search)) localStorage.removeItem('vzUyelik'); }catch(x){}
+  var acik=UYELIK_ACIK; try{ acik=acik||localStorage.getItem('vzUyelik')==='1'; }catch(x){}
+  var API='/api/hesap.php', D=document.getElementById('vzHesap'), I=document.getElementById('vzgIc'), B=document.getElementById('vzGiris'), BEN=null;
+  window.VZ=window.VZ||{};
+  if(!acik||!D||!B){ VZ.uyelik=null; return; }
+  B.hidden=false;
+  function e(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function api(o){ return fetch(API,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(function(r){ return r.json().catch(function(){ return {hata:'Sunucuya ulaşılamadı.'}; }).then(function(j){ if(!r.ok&&!j.hata) j.hata='Bir sorun oldu, tekrar dene.'; return j; }); },function(){ return {hata:'Sunucuya ulaşılamadı. İnternetini kontrol et.'}; }); }
+  function ac(){ if(!D.open) D.showModal(); }
+  function kapat(){ if(D.open) D.close(); }
+  D.addEventListener('click',function(ev){ if(ev.target===D||ev.target.hasAttribute('data-vzg-kapat')) kapat(); });
+  function msj(t,ok){ return '<p class="msj '+(ok?'ok':'h')+'" role="status">'+e(t)+'</p>'; }
+  var AYD='<label class="c"><input type="checkbox" name="aydinlatma" required> <span><a href="gizlilik.html" target="_blank" rel="noopener">Aydınlatma metnini</a> okudum.</span></label>';
+  var V={
+    giris:function(m){ return '<h2 id="vzgH">Giriş yap</h2><p class="note">Planların ve bildirimlerin hesabında dursun.</p>'+(m||'')+
+      '<form data-f="giris"><label class="f">E-posta<input type="email" name="eposta" autocomplete="email" required></label><label class="f">Şifre<input type="password" name="sifre" autocomplete="current-password" required minlength="8"></label><label class="c"><input type="checkbox" name="hatirla" checked> Beni hatırla (90 gün)</label><button class="ana">Giriş yap</button></form>'+
+      '<div class="alt"><button type="button" class="lnk" data-v="kayit">Hesabın yok mu? Üye ol</button><button type="button" class="lnk" data-v="unuttum">Şifremi unuttum</button></div>'; },
+    kayit:function(m){ return '<h2 id="vzgH">Üye ol</h2><p class="note">Ücretsiz. Yalnızca e-posta zorunlu; telefon, kimlik ya da pasaport bilgisi istemiyoruz.</p>'+(m||'')+
+      '<form data-f="kayit"><label class="f">Adın (isteğe bağlı)<input type="text" name="ad" maxlength="60" autocomplete="given-name"></label><label class="f">E-posta<input type="email" name="eposta" autocomplete="email" required></label><label class="f">Şifre (en az 8 karakter)<input type="password" name="sifre" autocomplete="new-password" required minlength="8"></label>'+AYD+
+      '<label class="c"><input type="checkbox" name="bulten"> <span>Vizeli bülteni de gelsin (ayda bir ipuçları ve fırsatlar; istediğin an kapatırsın).</span></label><button class="ana">Üye ol</button></form>'+
+      '<div class="alt"><button type="button" class="lnk" data-v="giris">Zaten üye misin? Giriş yap</button></div>'; },
+    unuttum:function(m){ return '<h2 id="vzgH">Şifremi unuttum</h2><p class="note">E-postana şifre yenileme bağlantısı gönderelim.</p>'+(m||'')+
+      '<form data-f="unuttum"><label class="f">E-posta<input type="email" name="eposta" autocomplete="email" required></label><button class="ana">Bağlantı gönder</button></form><div class="alt"><button type="button" class="lnk" data-v="giris">Girişe dön</button></div>'; },
+    yenile:function(m){ return '<h2 id="vzgH">Yeni şifre belirle</h2>'+(m||'')+'<form data-f="yenile"><label class="f">Yeni şifre (en az 8 karakter)<input type="password" name="sifre" autocomplete="new-password" required minlength="8"></label><button class="ana">Kaydet</button></form>'; },
+    hesap:function(m){ var u=BEN||{}, UL=Object.keys(VZ.C||{}).sort(function(a,b){ return a.localeCompare(b,'tr'); }), sec=u.ulkeler||[];
+      return '<h2 id="vzgH">Hesabım</h2><p class="note">'+e(u.eposta)+'</p>'+(m||'')+
+      '<form data-f="tercih"><label class="f">Adın<input type="text" name="ad" maxlength="60" value="'+e(u.ad||'')+'"></label>'+
+      (UL.length?'<div class="f" style="font-size:.82rem;font-weight:600;color:var(--muted)">Randevu radarı bildirimi istediğin ülkeler (en fazla 5)<div class="ul" style="margin-top:6px">'+UL.map(function(k){ return '<label><input type="checkbox" name="ulke" value="'+e(k)+'"'+(sec.indexOf(k)>=0?' checked':'')+'>'+e(k)+'</label>'; }).join('')+'</div><span class="note" style="font-weight:400;margin:6px 0 0">Bildirimler herkese açık duyurulardan gecikmeli derlenir; randevu o sırada dolmuş olabilir.</span></div>':'')+
+      '<label class="c"><input type="checkbox" name="bulten"'+(u.bulten?' checked':'')+'> Vizeli bülteni gelsin</label><button class="ana">Kaydet</button></form><hr>'+
+      '<b style="font-size:.95rem">Kayıtlı planlarım</b>'+((u.planlar||[]).length?'<ul class="pl" style="margin-top:8px">'+u.planlar.map(function(p){ return '<li><span>'+(p.tur==='rota'?'🧭 ':'🗺️ ')+e(p.baslik)+'</span><button type="button" class="lnk" data-plansil="'+p.id+'">Sil</button></li>'; }).join('')+'</ul>':'<p class="note" style="margin:6px 0 0">Henüz kayıtlı planın yok. Rota çıkarınca “Bu rotayı kaydet” de.</p>')+'<hr>'+
+      '<div class="alt" style="margin:0"><a class="lnk" href="'+API+'?is=indir">Verilerimi indir</a><button type="button" class="lnk" data-is="cikis">Çıkış yap</button><button type="button" class="lnk tehlike" data-v="sil">Hesabımı sil</button></div>'; },
+    sil:function(m){ return '<h2 id="vzgH">Hesabımı sil</h2><p class="note">Hesabın, kayıtlı planların ve bildirim tercihlerin hemen silinir. Geri alınamaz.</p>'+(m||'')+
+      '<form data-f="sil"><label class="f">Onaylamak için e-posta adresini yaz<input type="email" name="onay" required></label><button class="ana" style="background:#dc2626">Hesabımı kalıcı olarak sil</button></form><div class="alt"><button type="button" class="lnk" data-v="hesap">Vazgeç</button></div>'; },
+    bilgi:function(m){ return '<h2 id="vzgH">Vizeli</h2>'+m+'<div class="alt"><button type="button" class="lnk" data-v="giris">Giriş yap</button></div>'; }
+  };
+  var KOD='';
+  function goster(v,m){ I.innerHTML=V[v](m); ac(); var f=I.querySelector('input'); if(f&&v!=='hesap') setTimeout(function(){ f.focus(); },50); }
+  function yenile(cb){ return api({is:'ben'}).then(function(j){ BEN=j.uye||null; B.textContent=BEN?(BEN.ad?BEN.ad:'Hesabım'):'Giriş'; if(cb) cb(); return BEN; }); }
+  B.addEventListener('click',function(){ BEN?goster('hesap'):goster('giris'); });
+  I.addEventListener('click',function(ev){ var t=ev.target.closest('[data-v],[data-is],[data-plansil]'); if(!t) return;
+    if(t.hasAttribute('data-v')) goster(t.getAttribute('data-v'));
+    else if(t.getAttribute('data-is')==='cikis') api({is:'cikis'}).then(function(){ BEN=null; B.textContent='Giriş'; kapat(); });
+    else api({is:'plan_sil',id:+t.getAttribute('data-plansil')}).then(function(){ yenile(function(){ goster('hesap'); }); }); });
+  I.addEventListener('submit',function(ev){ ev.preventDefault(); var f=ev.target, t=f.getAttribute('data-f'), b=f.querySelector('.ana'), d={};
+    [].forEach.call(f.elements,function(x){ if(!x.name||x.name==='ulke') return; d[x.name]=x.type==='checkbox'?x.checked:x.value; });
+    if(t==='tercih') d.ulkeler=[].slice.call(f.querySelectorAll('input[name=ulke]:checked')).map(function(x){ return x.value; });
+    if(t==='yenile') d.k=KOD;
+    d.is={giris:'giris',kayit:'kayit',unuttum:'sifre_unuttum',yenile:'sifre_yenile',tercih:'tercih',sil:'sil'}[t];
+    b.disabled=true;
+    api(d).then(function(j){ b.disabled=false; if(j.hata) return goster(t==='tercih'?'hesap':t,msj(j.hata));
+      if(t==='giris'||t==='yenile') yenile(function(){ goster('hesap',msj('Hoş geldin! Giriş yaptın.',1)); if(VZ.uyelik.bekleyen){ var c=VZ.uyelik.bekleyen; VZ.uyelik.bekleyen=null; c(); } });
+      else if(t==='kayit') goster('bilgi',msj('Neredeyse tamam! '+d.eposta+' adresine bir onay bağlantısı gönderdik. Bağlantıya tıklayınca üyeliğin açılır. Gelen kutunda yoksa istenmeyen klasörüne bak.',1));
+      else if(t==='unuttum') goster('bilgi',msj('Bu adresle bir hesap varsa şifre yenileme bağlantısı gönderdik. Bağlantı 1 saat geçerli.',1));
+      else if(t==='tercih') yenile(function(){ goster('hesap',msj('Kaydedildi.',1)); });
+      else if(t==='sil'){ BEN=null; B.textContent='Giriş'; goster('bilgi',msj('Hesabın ve tüm verilerin silindi.',1)); } }); });
+  /* e-postadaki bağlantılardan dönüş */
+  var h=location.hash;
+  if(/^#hesap=/.test(h)){ var q=new URLSearchParams(h.slice(1)); try{ history.replaceState(null,'',location.pathname+location.search); }catch(x){}
+    if(q.get('hesap')==='onaylandi') yenile(function(){ goster('hesap',msj('Üyeliğin onaylandı, hoş geldin!',1)); });
+    else if(q.get('hesap')==='sifre'){ KOD=q.get('k')||''; goster('yenile'); }
+    else goster('bilgi',msj('Bağlantının süresi dolmuş ya da daha önce kullanılmış. Giriş yapmayı dene ya da yeniden üye ol.'));
+  } else yenile();
+  VZ.uyelik={ ben:function(){ return BEN; }, ac:function(v){ goster(v||(BEN?'hesap':'giris')); }, bekleyen:null,
+    kaydet:function(tur,baslik,veri){ var go=function(){ api({is:'plan_kaydet',tur:tur,baslik:baslik,veri:veri}).then(function(j){ if(j.hata) return goster('hesap',msj(j.hata)); yenile(function(){ goster('hesap',msj('“'+baslik+'” kaydedildi.',1)); }); }); };
+      if(BEN) go(); else { VZ.uyelik.bekleyen=go; goster('giris',msj('Planını kaydetmek için giriş yap ya da ücretsiz üye ol.',1)); } } };
 })();
 </script>
 </body></html>
