@@ -2826,12 +2826,11 @@ document.addEventListener('change',guncelle,true); document.addEventListener('in
     if(!L) h+='<option disabled>Şehirler yükleniyor…</option>';
     else if(!dg.length&&!hz.length) h+='<option disabled>Şehir listesi şu an alınamadı</option>';
     s.innerHTML=h; if(cur){ for(var i=0;i<s.options.length;i++) if(s.options[i].text===cur&&!s.options[i].disabled){ s.selectedIndex=i; break; } } }
-  function sehirler(ulke){ var iso=UL[ulke], k='vzSeh-'+iso, c=sk(k); sehirCiz(ulke,c); if(c) return;
-    op('[out:json][timeout:25];area["ISO3166-1"="'+iso+'"][admin_level=2]->.a;(node(area.a)[place=city];node(area.a)[place=town][population~"^[0-9]{5,}$"];);out 400;')
-      .then(function(j){ var L=(j.elements||[]).filter(function(x){return x.tags&&x.tags.name;}).map(function(x){ var t=x.tags; return {n:t['name:tr']||t['name:en']||t.name,en:t['name:en']||t.name,lat:x.lat,lon:x.lon,p:parseInt(String(t.population||'0').replace(/\D/g,''),10)||0}; })
-        .sort(function(a,b){return b.p-a.p;}).filter(function(x,i,a){ return a.findIndex(function(y){return y.n===x.n;})===i; }).slice(0,150);
-        sw(k,L); if(u.value===ulke) sehirCiz(ulke,L); })
-      .catch(function(){ if(u.value===ulke) sehirCiz(ulke,[]); }); }
+  /* Şehir listesi: GeoNames (CC BY 4.0) nüfus verisinden, ülke başına en kalabalık 120 şehir; site/veri/sehirler.json */
+  var SV=null;
+  function sehirler(ulke){ var iso=UL[ulke]; function ciz(){ if(u.value!==ulke) return; sehirCiz(ulke,(SV[iso]||[]).map(function(x){ return {n:x[0],en:x[1],lat:x[2],lon:x[3],p:x[4]}; })); }
+    if(SV){ ciz(); return; } sehirCiz(ulke,null);
+    fetch('veri/sehirler.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){ SV=j; ciz(); }).catch(function(){ if(u.value===ulke) sehirCiz(ulke,[]); }); }
   u.addEventListener('change',function(){ s.value=''; sehirler(u.value); });
   sehirler(u.value);
   /* OSM'den durak listesi: ünlü (wikidata etiketli) yerler; tür → ilgi alanı ve tahmini süre */
@@ -2907,7 +2906,7 @@ document.addEventListener('change',guncelle,true); document.addEventListener('in
       card('🎟️ Şehir kartı ve müze biletleri','Toplu giriş, sıra beklemeden','')+card('🎶 Konser ve etkinlik','Gittiğin tarihlerde neler var?','')+'</div>';
     h+='<p class="note" style="margin:8px 0 0">Bilet ve otel bağlantıları Aviasales ve Booking.com\'da senin tarihlerinle açılır; fiyatı ve son kararı orada görürsün. En ucuz uçuş günlerini karşılaştırmak istersen <a href="#butce" style="color:var(--brand)">Bütçe takvimine</a> bak.</p>';
     if(window.VZ&&VZ.uyelik) h+='<p style="margin:12px 0 0"><button type="button" class="mini" id="rtKaydet">💾 Bu rotayı kaydet</button></p>';
-    h+=C.osm?'<p class="src">Duraklar OpenStreetMap katkıcılarının verisinden (ODbL lisansı) otomatik seçildi; tür ve süre tahminidir. Bağlantı varsa mekanın kendi sitesine, yoksa bilgi sayfasına gider. Açılış saatleri ve bilet fiyatlarını yazmıyoruz; gitmeden önce resmî siteden bak.</p>':'<p class="src">Duraklar şehrin resmî turizm sitesi ('+e(C.t)+') ve mekanların kendi resmî sitelerine bağlanır. Açılış saatleri ve bilet fiyatlarını burada yazmıyoruz, sık değişir; gitmeden önce resmî siteden bak. Süreler tahminidir. Son kontrol: 12 Aralık 2026.</p>';
+    h+=C.osm?'<p class="src">Duraklar OpenStreetMap katkıcılarının verisinden (ODbL lisansı), şehir listesi GeoNames verisinden (CC BY 4.0) otomatik seçildi; tür ve süre tahminidir. Bağlantı varsa mekanın kendi sitesine, yoksa bilgi sayfasına gider. Açılış saatleri ve bilet fiyatlarını yazmıyoruz; gitmeden önce resmî siteden bak.</p>':'<p class="src">Duraklar şehrin resmî turizm sitesi ('+e(C.t)+') ve mekanların kendi resmî sitelerine bağlanır. Açılış saatleri ve bilet fiyatlarını burada yazmıyoruz, sık değişir; gitmeden önce resmî siteden bak. Süreler tahminidir. Son kontrol: 12 Aralık 2026.</p>';
     var o=$('rtOut'); o.innerHTML=h; o.hidden=false;
   }
   $('rtGo').addEventListener('click',function(){ var city=s.value, o=$('rtOut'); if(!city){ o.hidden=false; o.innerHTML='<p class="note">Önce ülkeni ve şehrini seç.</p>'; return; }
