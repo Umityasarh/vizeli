@@ -102,6 +102,8 @@ dialog.vzg::backdrop{background:rgba(25,15,50,.55);backdrop-filter:blur(3px)}
 .vzg .ul{display:flex;flex-wrap:wrap;gap:6px}.vzg .ul label{display:flex;gap:4px;align-items:center;padding:5px 9px;border:1px solid var(--line);border-radius:999px;font-size:.8rem;cursor:pointer}
 .vzg hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 .vzg .tehlike{color:#dc2626}
+.vzg-t{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;z-index:999;max-width:min(520px,calc(100vw - 32px));padding:12px 18px;border-radius:14px;background:#1e1530;color:#fff;font:600 .9rem var(--f-body,inherit);box-shadow:0 14px 40px -12px rgba(0,0,0,.5);transition:opacity .3s,transform .3s;pointer-events:none}
+.vzg-t.on{opacity:1;transform:translate(-50%,0)}
 .vzw{margin-bottom:14px}body:has(#p-home[hidden]) .vzw{display:none}
 body:not(.mode-vizeli) .vzt-vizeli,body:not(.mode-vizeli) #rota{display:none}
 body.mode-vizeli .vzt-vize,body.mode-vizeli nav.tabs,body.mode-vizeli #p-home>*:not(#rota){display:none}
@@ -2743,6 +2745,7 @@ document.addEventListener('change',guncelle,true); document.addEventListener('in
   function ac(){ if(!D.open) D.showModal(); }
   function kapat(){ if(D.open) D.close(); }
   D.addEventListener('click',function(ev){ if(ev.target===D||ev.target.hasAttribute('data-vzg-kapat')) kapat(); });
+  var TO=null; function bildir(t){ var x=document.getElementById('vzgT'); if(!x){ x=document.createElement('div'); x.id='vzgT'; x.className='vzg-t'; x.setAttribute('role','status'); document.body.appendChild(x); } x.textContent='✓ '+t; x.classList.add('on'); clearTimeout(TO); TO=setTimeout(function(){ x.classList.remove('on'); },3800); }
   function msj(t,ok){ return '<p class="msj '+(ok?'ok':'h')+'" role="status">'+e(t)+'</p>'; }
   var AYD='<label class="c"><input type="checkbox" name="aydinlatma" required> <span><a href="gizlilik.html" target="_blank" rel="noopener">Aydınlatma metnini</a> okudum.</span></label>';
   var V={
@@ -2785,7 +2788,7 @@ document.addEventListener('change',guncelle,true); document.addEventListener('in
       if(t==='giris'||t==='yenile') yenile(function(){ goster('hesap',msj('Hoş geldin! Giriş yaptın.',1)); if(VZ.uyelik.bekleyen){ var c=VZ.uyelik.bekleyen; VZ.uyelik.bekleyen=null; c(); } });
       else if(t==='kayit') goster('bilgi',msj('Neredeyse tamam! '+d.eposta+' adresine bir onay bağlantısı gönderdik. Bağlantıya tıklayınca üyeliğin açılır. Gelen kutunda yoksa istenmeyen klasörüne bak.',1));
       else if(t==='unuttum') goster('bilgi',msj('Bu adresle bir hesap varsa şifre yenileme bağlantısı gönderdik. Bağlantı 1 saat geçerli.',1));
-      else if(t==='tercih') yenile(function(){ goster('hesap',msj('Kaydedildi.',1)); });
+      else if(t==='tercih') yenile(function(){ kapat(); bildir('Tercihlerin kaydedildi.'); });
       else if(t==='sil'){ BEN=null; B.textContent='Giriş'; goster('bilgi',msj('Hesabın ve tüm verilerin silindi.',1)); } }); });
   /* e-postadaki bağlantılardan dönüş */
   var h=location.hash;
@@ -2796,10 +2799,10 @@ document.addEventListener('change',guncelle,true); document.addEventListener('in
   } else yenile();
   var RH=document.getElementById('rdHaber'); if(RH){ RH.hidden=false; RH.addEventListener('click',function(){ var u=document.getElementById('rdU'); VZ.uyelik.haberVer(u.options[u.selectedIndex].text.trim()); }); }
   VZ.uyelik={ ben:function(){ return BEN; }, ac:function(v){ goster(v||(BEN?'hesap':'giris')); }, bekleyen:null,
-    kaydet:function(tur,baslik,veri){ var go=function(){ api({is:'plan_kaydet',tur:tur,baslik:baslik,veri:veri}).then(function(j){ if(j.hata) return goster('hesap',msj(j.hata)); yenile(function(){ goster('hesap',msj('“'+baslik+'” kaydedildi.',1)); }); }); };
+    kaydet:function(tur,baslik,veri){ var go=function(){ api({is:'plan_kaydet',tur:tur,baslik:baslik,veri:veri}).then(function(j){ if(j.hata) return goster('hesap',msj(j.hata)); yenile(function(){ kapat(); bildir('“'+baslik+'” kaydedildi. Hesabım’dan ulaşabilirsin.'); }); }); };
       if(BEN) go(); else uyeOl(go,'Planını kaydetmek için ücretsiz üye ol. Zaten üyeysen aşağıdan giriş yap.'); },
     haberVer:function(ulke){ var go=function(){ var l=(BEN.ulkeler||[]).slice(); if(l.indexOf(ulke)<0) l.push(ulke); if(l.length>5) return goster('hesap',msj('En fazla 5 ülke seçebilirsin. Önce birini çıkar.'));
-        api({is:'tercih',ulkeler:l}).then(function(j){ if(j.hata) return goster('hesap',msj(j.hata)); yenile(function(){ goster('hesap',msj(ulke+' listene eklendi. Randevu e-postaları çok yakında başlıyor; başladığında yeni açılış görülünce sana yazacağız. Bildirimler gecikmeli olabilir.',1)); }); }); };
+        api({is:'tercih',ulkeler:l}).then(function(j){ if(j.hata) return goster('hesap',msj(j.hata)); yenile(function(){ kapat(); bildir(ulke+' bildirim listene eklendi. Randevu e-postaları çok yakında başlıyor.'); }); }); };
       if(BEN) go(); else uyeOl(go,ulke+' için randevu açılınca haber almak için ücretsiz üye ol. Zaten üyeysen aşağıdan giriş yap.'); } };
   function uyeOl(go,m){ VZ.uyelik.bekleyen=go; goster('kayit',msj(m,1)); }
 })();
