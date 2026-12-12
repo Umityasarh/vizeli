@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "\.(sqlite|log)$">
+  Require all denied
+</FilesMatch>
