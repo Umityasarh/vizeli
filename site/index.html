@@ -118,7 +118,7 @@ body.mode-vizeli .vzt-vize,body.mode-vizeli nav.tabs,body.mode-vizeli #p-home>*{
 </style><style>:root{--fo0:#fff;--fo1:rgba(255,255,255,.93);--fo2:rgba(255,255,255,.64)}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--fo0:#221a3a;--fo1:rgba(34,26,58,.93);--fo2:rgba(34,26,58,.62)}}:root[data-theme="dark"]{--fo0:#221a3a;--fo1:rgba(34,26,58,.93);--fo2:rgba(34,26,58,.62)}</style><style id="vz-sade">
 /* Sade görünüm: kartsız adımlar, çizgi ikonlar, seyrek etiketler */
 .vzt-h em{background:none;color:#6e48c4;-webkit-text-fill-color:#6e48c4}
-.vzt-h .kick2,#tkv .kick2,#krn .kick2{display:none}
+.vzt-h .kick2{display:none}
 .vzt-c{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 2px}
 .vzt-c:hover{transform:none;box-shadow:none;border-color:var(--line)}
 .vzt-c:hover b{color:#6e48c4}
@@ -142,6 +142,11 @@ body.mode-vizeli .vzt-vize,body.mode-vizeli nav.tabs,body.mode-vizeli #p-home>*{
 select,input[type=text],input[type=date],input[type=number],input[type=search],input[type=email],textarea,.tksel select,.fld input,.fld select{background-color:var(--surface)!important}
 select:focus,input:focus,textarea:focus{outline:none;border-color:#6e48c4!important;box-shadow:0 0 0 3px color-mix(in srgb,#6e48c4 18%,transparent)}
 .vzt-btn,.vzt-nav,.vzt-ft button,.chip{background:var(--surface)!important}
+.kick2.urun{display:flex!important;align-items:center;gap:8px;font:800 clamp(1.3rem,2.6vw,1.6rem)/1.15 var(--f-display)!important;color:#6e48c4!important;margin:0 0 4px!important}
+.kick2.urun+h2{font:600 1rem/1.35 var(--f-body)!important;color:var(--muted)!important;margin:0!important}
+.betab{font:700 .68rem var(--f-body);color:#6e48c4;border:1px solid color-mix(in srgb,#6e48c4 40%,transparent);border-radius:999px;padding:2px 8px;letter-spacing:.02em}
+.betab.ok{color:#13794b;border-color:color-mix(in srgb,#13794b 40%,transparent)}
+@media (max-width:640px){.krn .tkh{align-items:stretch!important}}
 .tkst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .tkst>div{background:none!important;border:0!important;border-radius:0!important;padding:14px 16px!important;display:block!important;position:relative}
 .tkst>div+div{border-left:1px solid var(--line)!important}
@@ -795,7 +800,7 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
     </ol>
   </section>
   <section class="card tkv" id="tkv" aria-labelledby="tkvH">
-    <div class="tkh"><div><p class="kick2">Randevu takvimi · beta</p><h2 id="tkvH">Ne zaman randevu aramalısın?</h2></div>
+    <div class="tkh"><div><p class="kick2 urun">Randevu Takvimi <span class="betab">Beta</span></p><h2 id="tkvH">Ne zaman randevu aramalısın?</h2></div>
       <label class="tksel">Seyahat ayın<select id="tkAy"></select></label></div>
     <p class="note" id="tkSum" aria-live="polite"></p>
     <div class="cal tkcal" id="tkCal"></div>
@@ -810,7 +815,7 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
   </section>
 
   <section class="card krn" id="krn" aria-labelledby="krnH">
-    <div class="tkh"><div><p class="kick2">Vizeli Karnesi · resmî veri</p><h2 id="krnH">Türkiye'de hangi ülke ne kadar ret verdi?</h2></div>
+    <div class="tkh"><div><p class="kick2 urun">Vizeli Karnesi <span class="betab ok">Resmî veri</span></p><h2 id="krnH">Türkiye'de hangi ülke ne kadar ret verdi?</h2></div>
       <label class="tksel">Konsolosluk şehri<select id="krCity"><option value="">Tüm Türkiye</option><option>İstanbul</option><option>Ankara</option><option>İzmir</option><option>Edirne</option><option>Bursa</option></select></label></div>
     <div class="seg" role="radiogroup" aria-label="Sıralama ölçütü" id="krMet"><label><input type="radio" name="krm" value="r" checked><span>Ret oranı</span></label><label><input type="radio" name="krm" value="m"><span>Çok girişli vize payı</span></label><label><input type="radio" name="krm" value="a"><span>Başvuru sayısı</span></label></div>
     <p id="krDef" style="margin:0;font-size:.9rem;line-height:1.45"></p>
@@ -834,7 +839,7 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
   <!-- TAKVİM / ZAMANLAMA -->
   <section class="panel" id="p-plan" role="tabpanel" aria-labelledby="t-plan">
     <div class="card rdr" id="radar">
-      <div class="tkh"><div><p class="kick2">Randevu radarı · beta</p><h2 class="s" style="margin:0">Tahmini randevu açılma dönemi</h2></div>
+      <div class="tkh"><div><p class="kick2 urun">Randevu Radarı <span class="betab">Beta</span></p><h2 class="s" style="margin:0">Tahmini randevu açılma dönemi</h2></div>
         <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap"><label class="tksel">Ülke<select id="rdU"></select></label><button type="button" class="mini" id="rdHaber" hidden>🔔 Açılınca haber ver</button><button type="button" class="mini" id="rdGordum" hidden>👀 Randevu gördüm</button></div></div>
       <div class="tkst" id="rdSt"></div>
       <p id="rdTxt" style="margin:0;font-size:.9rem;line-height:1.5"></p>
