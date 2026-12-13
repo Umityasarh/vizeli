@@ -81,7 +81,29 @@ def cek(c: httpx.Client, q: str) -> dict:
     return {"elements": []}
 
 
-def isle(j: dict, lat: float, lon: float) -> dict:
+def unluluk(c: httpx.Client, qids: list[str]) -> dict[str, int]:
+    """Wikidata'dan her yerin kaç Wikipedia dilinde maddesi olduğunu (sitelinks) okur.
+    Sagrada Família gibi gerçekten ünlü yerlerin 100'e yakın dilde maddesi varken
+    küçük, ilginç müzelerin birkaç dilde maddesi olur; sıralama buna göre yapılır."""
+    sonuc: dict[str, int] = {}
+    for i in range(0, len(qids), 50):
+        parca = qids[i:i + 50]
+        for deneme in range(3):
+            try:
+                r = c.get("https://www.wikidata.org/w/api.php", params={
+                    "action": "wbgetentities", "ids": "|".join(parca), "props": "sitelinks", "format": "json"})
+                r.raise_for_status()
+                for q, e in (r.json().get("entities") or {}).items():
+                    sl = e.get("sitelinks") or {}
+                    sonuc[q] = sum(1 for k in sl if k.endswith("wiki") and k not in ("commonswiki", "specieswiki"))
+                break
+            except (httpx.HTTPError, ValueError):
+                time.sleep(5 * (deneme + 1))
+        time.sleep(0.5)
+    return sonuc
+
+
+def isle(j: dict, lat: float, lon: float, c: httpx.Client | None = None) -> dict:
     st, ap, gor = [], [], set()
     for x in j.get("elements", []):
         t = x.get("tags") or {}
@@ -106,9 +128,24 @@ def isle(j: dict, lat: float, lon: float) -> dict:
         site = t.get("website") or t.get("contact:website")
         wp = t.get("wikipedia", "")
         u = site or ("https://tr.wikipedia.org/wiki/" + urllib.parse.quote(wp[3:].replace(" ", "_")) if wp.startswith("tr:") else f"https://www.openstreetmap.org/{x['type']}/{x['id']}")
-        st.append({"n": n, "en": t.get("name:en") or t.get("name"), "la": round(la, 5), "lo": round(lo, 5), "k": k, "h": h, "b": b,
+        q = t.get("wikidata", "")
+        st.append({"q": q if re.fullmatch(r"Q\d+", q) else "", "n": n, "en": t.get("name:en") or t.get("name"), "la": round(la, 5), "lo": round(lo, 5), "k": k, "h": h, "b": b,
                    "m": 1 if (t.get("wikipedia") and t.get("name:tr")) else 0, "w": w, "u": u, "r": 1 if site else 0})
     st.sort(key=lambda s: -s["w"])
+    # Ünlülüğü Wikidata'dan doğrula: ilk 200 aday için kaç dilde Wikipedia maddesi olduğuna bak.
+    aday = st[:200]
+    sl = unluluk(c, [s["q"] for s in aday if s["q"]]) if c else {}
+    if sl:
+        for s in aday:
+            n = sl.get(s["q"])
+            if n is not None:
+                s["w"] = round(min(n, 120) / 8 + (1 if s["m"] else 0), 2)
+            else:
+                s["w"] = round(s["w"] / 3, 2)  # Wikidata'da bulunamayan yer arkaya
+        aday.sort(key=lambda s: -s["w"])
+        st = aday
+    for s in st:
+        s.pop("q", None)
     ap.sort()
     return {"iata": ap[0][2] if ap else "", "s": st[:45]}
 
@@ -125,7 +162,7 @@ def main():
             eski = json.loads(dosya.read_text(encoding="utf-8")) if dosya.exists() else {}
             out = {}
             for ad, en, lat, lon, nufus in liste[:SEHIR_SAYISI]:
-                v = isle(cek(c, sorgu(lat, lon, nufus)), lat, lon)
+                v = isle(cek(c, sorgu(lat, lon, nufus)), lat, lon, c)
                 if len(v["s"]) < 3 and ad in eski:
                     v = eski[ad]  # bu sefer okunamadıysa eski veriyi koru
                 out[ad] = v
