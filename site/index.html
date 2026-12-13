@@ -128,6 +128,17 @@ body.mode-vizeli .vzt-vize,body.mode-vizeli nav.tabs,body.mode-vizeli #p-home>*{
 .ozet{position:relative;max-height:150px;overflow:hidden}
 .ozet::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,var(--surface));pointer-events:none}
 .ozet-ac{align-self:flex-start;margin-top:-6px}
+.tkst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tkst>div{background:none!important;border:0!important;border-radius:0!important;padding:14px 16px!important;display:block!important;position:relative}
+.tkst>div+div{border-left:1px solid var(--line)!important}
+.tkst i{display:flex;align-items:center;gap:6px;font:600 .72rem var(--f-body);color:var(--muted);font-style:normal;letter-spacing:.02em}
+.tkst i::before{content:"";width:7px;height:7px;border-radius:50%;background:#16a34a}
+.tkst .thv i::before{background:none;border:1.5px dashed #6e48c4;width:6px;height:6px}
+.tkst>div:nth-child(2) i::before{background:#6e48c4}
+.tkst b{display:block!important;font:800 1.45rem/1.15 var(--f-display)!important;color:var(--ink);margin-top:4px;min-width:0!important;white-space:nowrap}
+.tkst .thv b{color:#6e48c4}
+.tkst span{display:block;font-size:.78rem!important;color:var(--muted);line-height:1.35;margin-top:3px}
+@media (max-width:640px){.tkst{grid-template-columns:1fr}.tkst>div+div{border-left:0!important;border-top:1px solid var(--line)!important}.tkst>div{display:grid!important;grid-template-columns:auto 1fr;column-gap:14px;row-gap:2px!important;align-items:center;padding:11px 14px!important}.tkst i{grid-column:1/-1}.tkst b{font-size:1.2rem!important}.tkst span{margin-top:0}}
 </style>
 </head><body>
 <title>Vizeli</title>
@@ -2608,12 +2619,12 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
   }
   function draw(){
     var c=cur, n=c.A.length, lo=c.last, x=est(c), tw=n>=5?top(c.w):-1, th=n>=5?top(c.h):-1;
-    var st='<div><b>'+fd(lo.t)+'</b><span>Son: '+e(KIND[lo.k]||'duyuru')+(lo.c.length?', '+e(lo.c.join(', ')):'')+' · '+ago(lo.t)+'</span></div>';
-    st+='<div><b>'+c.c30+' açılış</b><span>Son 30 günde</span></div>';
-    var TT=thAl(c.n); if(TT) st+='<div class="thv"><b>🔮 Bu hafta</b><span>Vizeli tahmini: '+e(TT.m)+'</span></div>';
+    var st='<div><i>Son hareket</i><b>'+fd(lo.t)+'</b><span>'+e(KIND[lo.k]||'duyuru').replace(/^./,function(a){return a.toLocaleUpperCase('tr');})+(lo.c.length?', '+e(lo.c.join(', ')):'')+' · '+ago(lo.t)+'</span></div>';
+    st+='<div><i>Son 30 gün</i><b>'+c.c30+' açılış</b><span>'+(c.c30?'Kayıtlı duyurulara göre':'Bu sürede açılış görülmedi')+'</span></div>';
+    var TT=thAl(c.n); if(TT){ var tg=(TT.g||[]).map(function(q){return new Date(q+'T12:00:00');}), tb=tg.length?(tg.length>1?tg[0].getDate()+'–'+fd(tg[tg.length-1]):fd(tg[0])):'Bu hafta'; st+='<div class="thv"><i>Vizeli tahmini · bu hafta</i><b>'+tb+'</b><span>'+e(TT.m)+'</span></div>'; }
     if(x&&!TT){ var k=Math.round((today-day(lo.t))/864e5);
-      st+=x<today?'<div><b>Her an</b><span>'+gtxt(c.gap).charAt(0).toUpperCase()+gtxt(c.gap).slice(1)+' açılıyor; son açılıştan beri '+k+' gün geçti</span></div>':'<div><b>≈ '+fd(x)+'</b><span>Tahmini sonraki açılış · '+gtxt(c.gap)+' açılıyor</span></div>'; }
-    else if(!TT) st+='<div><b>Veri az</b><span>Tahmin için en az 5 farklı günde açılış gerekiyor ('+c.days.length+' var)</span></div>';
+      st+=x<today?'<div class="thv"><i>Sonraki açılış</i><b>Her an</b><span>'+gtxt(c.gap).charAt(0).toUpperCase()+gtxt(c.gap).slice(1)+' açılıyor; son açılıştan beri '+k+' gün geçti</span></div>':'<div class="thv"><i>Sonraki açılış</i><b>≈ '+fd(x)+'</b><span>Tahmini sonraki açılış · '+gtxt(c.gap)+' açılıyor</span></div>'; }
+    else if(!TT) st+='<div class="thv"><i>Sonraki açılış</i><b>Veri az</b><span>Tahmin için en az 5 farklı günde açılış gerekiyor ('+c.days.length+' var)</span></div>';
     $('rdSt').innerHTML=st;
     var t='<b>'+e(c.n)+'</b> ('+e(c.op)+') için Şubat 2026\'dan beri <b>'+n+' açılış</b> kaydı var.';
     if(tw>=0) t+=' En sık <b>'+GUNL[tw]+'</b> günleri'+(th>=0?', duyurular çoğunlukla <b>'+('0'+th).slice(-2)+':00</b> civarında':'')+'.';
