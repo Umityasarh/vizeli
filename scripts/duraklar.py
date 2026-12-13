@@ -57,7 +57,7 @@ def sorgu(lat: float, lon: float, nufus: int) -> str:
     a = f"(around:{r},{lat},{lon})"
     return (f'[out:json][timeout:90];(nwr{a}[tourism~"^(museum|gallery|attraction|viewpoint|zoo|aquarium|theme_park)$"][wikidata];'
             f"nwr{a}[historic][wikidata][name];nwr{a}[leisure~\"^(park|garden)$\"][wikidata];nwr{a}[amenity=marketplace][name];"
-            f'nwr{a}[place=square][wikidata];nwr{a}[building~"^(cathedral|basilica)$"][wikidata];);out center tags 150;'
+            f'nwr{a}[place=square][wikidata];nwr{a}[building~"^(cathedral|basilica)$"][wikidata];);out center tags;'
             f"nwr(around:45000,{lat},{lon})[aeroway=aerodrome][iata];out center tags 10;")
 
 
