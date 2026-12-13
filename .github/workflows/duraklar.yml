@@ -2,6 +2,7 @@ name: Rota duraklarını hazırla
 
 # Her ülkenin en kalabalık 15 şehri için gezi noktalarını OpenStreetMap'ten çeker,
 # site/veri/duraklar/ altına yazar ve siteyi yeniden yükler. Ayda bir ve elle çalışır.
+# Her ülke ayrı işte çalışır; biri yavaşlasa ya da düşse bile diğerleri kaydedilir.
 
 on:
   schedule:
@@ -21,9 +22,24 @@ concurrency:
   group: duraklar
 
 jobs:
-  duraklar:
+  liste:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    outputs:
+      ulkeler: ${{ steps.u.outputs.ulkeler }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: u
+        run: echo "ulkeler=$(python3 -c 'import json;print(json.dumps(list(json.load(open("site/veri/sehirler.json")))))')" >> "$GITHUB_OUTPUT"
+
+  cek:
+    needs: liste
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        ulke: ${{ fromJson(needs.liste.outputs.ulkeler) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,11 +48,35 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: Durakları çek
+        timeout-minutes: 40
+        continue-on-error: true
+        env:
+          ULKE: ${{ matrix.ulke }}
         run: python -m scripts.duraklar
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: durak-${{ matrix.ulke }}
+          path: site/veri/duraklar/${{ matrix.ulke }}.json
+          if-no-files-found: ignore
+          retention-days: 3
+
+  kaydet:
+    needs: cek
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: durak-*
+          path: site/veri/duraklar
+          merge-multiple: true
       - name: Kaydet ve siteyi yükle
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          ls site/veri/duraklar || exit 0
           git config user.name "vizeli-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site/veri/duraklar

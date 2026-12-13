@@ -117,7 +117,10 @@ def main():
     sehirler = json.loads((VERI / "sehirler.json").read_text(encoding="utf-8"))
     CIKIS.mkdir(parents=True, exist_ok=True)
     with httpx.Client(timeout=120, headers={"User-Agent": "vizeli-rota/1.0 (+https://vizeli.online)"}) as c:
+        secili = [u.strip() for u in os.getenv("ULKE", "").split(",") if u.strip()]
         for iso, liste in sehirler.items():
+            if secili and iso not in secili:
+                continue
             dosya = CIKIS / f"{iso}.json"
             eski = json.loads(dosya.read_text(encoding="utf-8")) if dosya.exists() else {}
             out = {}
@@ -127,6 +130,8 @@ def main():
                     v = eski[ad]  # bu sefer okunamadıysa eski veriyi koru
                 out[ad] = v
                 print(f"{iso} {ad}: {len(v['s'])} durak, havalimanı {v['iata'] or '-'}", flush=True)
+                # Her şehirden sonra kaydet: iş zaman aşımına uğrasa bile o ana kadar çekilenler kalır.
+                dosya.write_text(json.dumps({**eski, **out}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
                 time.sleep(2)
             dosya.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
