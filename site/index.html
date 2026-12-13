@@ -3059,7 +3059,7 @@ document.addEventListener('change',guncelle,true); document.addEventListener('in
   function duraklar(c,ulke){ return hazirDosya(UL[ulke]).then(function(H){ var h=H[c.n]; if(h&&h.s&&h.s.length>=3) return {ulke:ulke,iata:h.iata||'',t:'OpenStreetMap',osm:1,lat:c.lat,lon:c.lon,s:JSON.parse(JSON.stringify(h.s))}; return canli(c,ulke); }); }
   function canli(c,ulke){ var k='vzDur-'+c.lat.toFixed(3)+','+c.lon.toFixed(3), v=sk(k); if(v) return Promise.resolve(v);
     var a='(around:'+(c.p>500000?6000:c.p>100000?4000:2500)+','+c.lat+','+c.lon+')';
-    var q='[out:json][timeout:60];(nwr'+a+'[tourism~"^(museum|gallery|attraction|viewpoint|zoo|aquarium|theme_park)$"][wikidata];nwr'+a+'[historic][wikidata][name];nwr'+a+'[leisure~"^(park|garden)$"][wikidata];nwr'+a+'[amenity=marketplace][name];nwr'+a+'[place=square][wikidata];nwr'+a+'[building~"^(cathedral|basilica)$"][wikidata];nwr'+a+'[shop~"^(mall|department_store)$"][wikidata];);out center tags 120;'
+    var q='[out:json][timeout:60];(nwr'+a+'[tourism~"^(museum|gallery|attraction|viewpoint|zoo|aquarium|theme_park)$"][wikidata];nwr'+a+'[historic][wikidata][name];nwr'+a+'[leisure~"^(park|garden)$"][wikidata];nwr'+a+'[amenity=marketplace][name];nwr'+a+'[place=square][wikidata];nwr'+a+'[building~"^(cathedral|basilica)$"][wikidata];nwr'+a+'[shop~"^(mall|department_store)$"][wikidata];);out center tags;'
       +'nwr(around:45000,'+c.lat+','+c.lon+')[aeroway=aerodrome][iata];out center tags 10;';
     return op(q).then(function(j){ var st=[], ap=[], gor={};
       (j.elements||[]).forEach(function(x){ var t=x.tags||{}, la=x.lat||(x.center&&x.center.lat), lo=x.lon||(x.center&&x.center.lon); if(!la) return;
