@@ -3400,7 +3400,8 @@ nav.tabs .tab{transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .
     display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-radius:28px 28px 0 0!important;
     padding:10px 14px calc(18px + env(safe-area-inset-bottom,0px))!important;transition:transform .55s cubic-bezier(.32,1.25,.6,1)!important}
   nav.tabs.open{transform:none;width:auto!important}
-  nav.tabs::before{content:"";grid-column:1/-1;justify-self:center;width:42px;height:5px;border-radius:5px;background:var(--line,#e8e3f0);margin:0 0 6px}
+  body nav.tabs.tabs.tabs.tabs{display:flex!important;flex-direction:column;gap:10px}
+  nav.tabs::before{content:"";flex:0 0 auto;align-self:center;grid-column:1/-1;justify-self:center;width:42px;height:5px;border-radius:5px;background:var(--line,#e8e3f0);margin:0 0 6px}
   nav.tabs .vz-tog,nav.tabs .vz-sep,nav.tabs .vz-md,nav.tabs .vz-tongue{display:none!important}
   nav.tabs .tab{flex-direction:column!important;justify-content:center;align-items:center;gap:7px;min-height:88px;margin:0!important;padding:10px 4px!important;
     background:var(--bg,#f7f5fb)!important;border:1px solid var(--line,#e8e3f0)!important;border-radius:18px!important;white-space:normal;text-align:center;font-size:.76rem;line-height:1.2;
@@ -3512,4 +3513,16 @@ nav.tabs .tab{transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .
   window.addEventListener('resize',sync); setTimeout(sync,60);
 })();
 </script>
+<style id="vz-fix2">
+/* Banner görselleri: halkalar kutuya tam sığsın */
+.hs-art .hs-o.o1{width:auto!important;height:86%!important;aspect-ratio:1}
+.hs-art .hs-o.o2{width:auto!important;height:100%!important;aspect-ratio:1}
+.hs-art .hs-blob{width:auto!important;height:62%!important;aspect-ratio:1}
+@media (max-width:640px){
+  /* Vize yolculuğu / Vizeli oldum: ilk ekranda alt çubuğun üstünde tam görünsün */
+  .vzm-b{flex-direction:row!important;align-items:center!important;gap:10px!important;padding:10px 12px!important}
+  .vzm-b small{display:none!important}
+  .vzm-i{width:36px!important;height:36px!important;font-size:1.2rem!important}
+}
+</style>
 </body></html>
