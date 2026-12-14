@@ -32,14 +32,27 @@ case 'kayit': {
   if ($v) { $p->prepare('UPDATE uye SET sifre_hash = ?, ad = ?, bulten = ?, bulten_at = ?, metin_surum = ?, olusma = ? WHERE id = ?')->execute([$h, $ad ?: null, $bulten, $bulten ? time() : null, METIN_SURUM, time(), $v['id']]); $id = (int)$v['id']; }
   else { $p->prepare('INSERT INTO uye (eposta, ad, sifre_hash, olusma, bulten, bulten_at, metin_surum) VALUES (?, ?, ?, ?, ?, ?, ?)')->execute([$e, $ad ?: null, $h, time(), $bulten, $bulten ? time() : null, METIN_SURUM]); $id = (int)$p->lastInsertId(); }
   $k = kod_uret($id, 'onay', 48 * 3600);
+  /* Kaydı yapan tarayıcıyı işaretle: onay bağlantısı başka bir tarayıcıda açılırsa şifre, e-postanın sahibine yeniden belirletilir. */
+  $tk = kod_uret($id, 'tarayici', 48 * 3600);
+  setcookie('vz_kayit', $tk, ['expires' => time() + 48 * 3600, 'path' => '/api/', 'secure' => !empty($_SERVER['HTTPS']), 'httponly' => true, 'samesite' => 'Lax']);
   eposta_gonder($e, 'Vizeli üyeliğini onayla', "Merhaba" . ($ad ? " $ad" : '') . ",\n\nVizeli üyeliğini etkinleştirmek için bu bağlantıya tıkla (48 saat geçerli):\n" . site_adresi() . "/api/hesap.php?is=onay&k=$k\n\nÜye olmak istemediysen bu e-postayı yok say; kayıt 48 saat sonra kendiliğinden silinir.");
   cevap(['tamam' => true]);
 }
 
 case 'onay': {
   $id = kod_kullan((string)($G['k'] ?? ''), 'onay');
-  if ($id) { $p->prepare('UPDATE uye SET onay_at = ? WHERE id = ? AND onay_at IS NULL')->execute([time(), $id]); oturum_ac($id, true); }
-  header('Location: ' . site_adresi() . '/#hesap=' . ($id ? 'onaylandi' : 'gecersiz'), true, 302); exit;
+  if (!$id) { header('Location: ' . site_adresi() . '/#hesap=gecersiz', true, 302); exit; }
+  $ayni = ($tk = (string)($_COOKIE['vz_kayit'] ?? '')) !== '' && kod_kullan($tk, 'tarayici') === $id;
+  setcookie('vz_kayit', '', ['expires' => 1, 'path' => '/api/', 'secure' => !empty($_SERVER['HTTPS']), 'httponly' => true, 'samesite' => 'Lax']);
+  $p->prepare('UPDATE uye SET onay_at = ? WHERE id = ? AND onay_at IS NULL')->execute([time(), $id]);
+  if ($ayni) { oturum_ac($id, true); header('Location: ' . site_adresi() . '/#hesap=onaylandi', true, 302); exit; }
+  /* Bağlantı, kaydı yapan tarayıcıdan farklı bir yerde açıldı: kayıtta girilen şifreye güvenmeyiz.
+     E-postanın sahibi yeni şifresini kendisi belirler; o zamana kadar hesaba şifreyle girilemez. */
+  $p->prepare('DELETE FROM kod WHERE uye_id = ? AND tur = ?')->execute([$id, 'tarayici']);
+  $p->prepare('UPDATE uye SET sifre_hash = NULL WHERE id = ?')->execute([$id]);
+  $p->prepare('DELETE FROM oturum WHERE uye_id = ?')->execute([$id]);
+  $sk = kod_uret($id, 'sifre', 3600);
+  header('Location: ' . site_adresi() . '/#hesap=sifre&ilk=1&k=' . $sk, true, 302); exit;
 }
 
 case 'giris': {

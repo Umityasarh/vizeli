@@ -1,0 +1,29 @@
+# Vizeli güvenlik ayarları (Hostinger / LiteSpeed)
+Options -Indexes
+
+# Noktayla başlayan dosyalar (ör. yükleme aracının .ftp-deploy-sync-state.json kaydı) dışarıdan açılamaz
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
+# Her zaman HTTPS
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Tarayıcı dosya türünü tahmin etmesin
+  Header always set X-Content-Type-Options "nosniff"
+  # Site başka sitelerin içine gömülemesin (tıklama tuzağına karşı)
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Content-Security-Policy "frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+  # Dış sitelere tam adres değil yalnızca alan adı gitsin
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # Kullanılmayan cihaz izinleri kapalı
+  Header always set Permissions-Policy "camera=(), microphone=(), payment=(), usb=()"
+  # Tarayıcı siteye 6 ay boyunca yalnızca HTTPS ile bağlansın
+  Header always set Strict-Transport-Security "max-age=15552000"
+</IfModule>
