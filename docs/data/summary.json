@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T20:55:56+00:00",
+ "generated_at": "2026-12-14T21:05:58+00:00",
  "countries": [
   {
    "slug": "cekya",
@@ -1246,7 +1246,7 @@
     "2026-11-14"
    ],
    "open_count": 1,
-   "last_30_days": 1,
+   "last_30_days": 0,
    "mean_gap_days": null,
    "next_estimate": null,
    "by_weekday": [
