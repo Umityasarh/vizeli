@@ -45,7 +45,9 @@ jobs:
           if [ -n "$ELLE" ]; then echo "dir=$ELLE" >> "$GITHUB_OUTPUT"; echo "Elle verilen klasör: $ELLE"; exit 0; fi
           H="${S#ftp://}"; H="${H%/}"
           # FTP girişte hesabın kendi public_html'ine düşer; site ise /domains/vizeli.online/public_html'de.
-          if curl -s --list-only --user "$U:$P" "ftp://$H/%2Fdomains/" | tr -d '\r' | grep -qx "vizeli.online"; then
+          # Şifreli bağlantı (FTPS). Bağlantı kurulamazsa yanlış klasöre yüklememek için iş durur.
+          L=$(curl -sS --ssl-reqd -k --list-only --user "$U:$P" "ftp://$H/%2Fdomains/") || { echo "FTPS bağlantısı kurulamadı."; exit 1; }
+          if printf '%s\n' "$L" | tr -d '\r' | grep -qx "vizeli.online"; then
             D="/domains/vizeli.online/public_html/"
           else
             D="./"
@@ -82,5 +84,6 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
           local-dir: ./site/
           server-dir: ${{ steps.hedef.outputs.dir }}
