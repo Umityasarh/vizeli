@@ -204,5 +204,36 @@ case 'yonetim_karar': {
   cevap(['tamam' => true]);
 }
 
+/* Yönetici girişi: resmî randevu sitesinde kendi gördüğü açılışı radara doğrudan işler.
+   Birden çok şehir ve açık ay seçilebilir. Radarda takvimi ve ay grafiğini renklendirir; "kullanıcı bildirimi" kutusunda görünmez. */
+case 'vizeli_ekle': {
+  $u = uye_sart(); if (!yonetici($u)) hata('Yetkin yok.', 403);
+  $temiz = fn($x, $n) => trim(mb_substr(strip_tags((string)$x), 0, $n));
+  $ulke = $temiz($G['ulke'] ?? '', 40); if ($ulke === '') hata('Ülkeyi seç.');
+  $sh = array_values(array_unique(array_filter(array_map(fn($x) => $temiz($x, 30), (array)($G['sehirler'] ?? [])), fn($x) => $x !== '' && !str_contains($x, '|'))));
+  if (!$sh) hata('En az bir şehir seç.'); if (count($sh) > 12) hata('En fazla 12 şehir.');
+  $ay = array_values(array_unique(array_filter((array)($G['aylar'] ?? []), fn($x) => is_string($x) && preg_match('/^20\d\d-(0[1-9]|1[0-2])$/', $x)))); sort($ay);
+  if (count($ay) > 12) hata('En fazla 12 ay.');
+  $tur = in_array($G['tur'] ?? '', ['o', 'w', 's'], true) ? $G['tur'] : 'o';
+  $t = (int)($G['gorulme'] ?? 0); if ($t < time() - 30 * 86400 || $t > time() + 600) hata('Görme zamanı son 30 gün içinde olmalı.');
+  $not = $temiz($G['notu'] ?? '', 200);
+  $p->prepare('INSERT INTO vgiris (ulke, sehirler, aylar, tur, gorulme, notu, olusma) VALUES (?, ?, ?, ?, ?, ?, ?)')->execute([$ulke, implode('|', $sh), implode('|', $ay), $tur, $t, $not ?: null, time()]);
+  @unlink(__DIR__ . '/inc/bildirimler.json');
+  cevap(['tamam' => true]);
+}
+
+case 'vizeli_liste': {
+  $u = uye_sart(); if (!yonetici($u)) hata('Yetkin yok.', 403);
+  $s = $p->query('SELECT id, ulke, sehirler, aylar, tur, gorulme, notu FROM vgiris ORDER BY gorulme DESC LIMIT 40');
+  cevap(['liste' => array_map(fn($r) => ['id' => (int)$r['id'], 'ulke' => $r['ulke'], 'sehirler' => explode('|', $r['sehirler']), 'aylar' => $r['aylar'] === '' ? [] : explode('|', $r['aylar']), 'tur' => $r['tur'], 'zaman' => (int)$r['gorulme'], 'not' => $r['notu']], $s->fetchAll())]);
+}
+
+case 'vizeli_sil': {
+  $u = uye_sart(); if (!yonetici($u)) hata('Yetkin yok.', 403);
+  $p->prepare('DELETE FROM vgiris WHERE id = ?')->execute([(int)($G['id'] ?? 0)]);
+  @unlink(__DIR__ . '/inc/bildirimler.json');
+  cevap(['tamam' => true]);
+}
+
 default: hata('Bilinmeyen işlem.', 404);
 }

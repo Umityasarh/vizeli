@@ -36,6 +36,8 @@ function sema(PDO $p): void {
     "plan (id $id, uye_id INT NOT NULL, tur VARCHAR(10) NOT NULL, baslik VARCHAR(120) NOT NULL, veri TEXT NOT NULL, olusma INT NOT NULL)",
     "hiz (anahtar CHAR(64) NOT NULL, zaman INT NOT NULL)",
     "rbildir (id $id, uye_id INT NULL, ulke VARCHAR(40) NOT NULL, sehir VARCHAR(40) NOT NULL, gorulme INT NOT NULL, notu VARCHAR(200) NULL, durum VARCHAR(10) NOT NULL DEFAULT 'bekliyor', olusma INT NOT NULL, gonderen CHAR(64) NULL)",
+    // Yöneticinin resmî randevu sitesinde kendi gördüğü açılışlar (radarda "Vizeli ekibi" olarak, kullanıcı bildirimi değil)
+    "vgiris (id $id, ulke VARCHAR(40) NOT NULL, sehirler VARCHAR(255) NOT NULL, aylar VARCHAR(120) NOT NULL, tur CHAR(1) NOT NULL, gorulme INT NOT NULL, notu VARCHAR(200) NULL, olusma INT NOT NULL)",
   ];
   foreach ($t as $s) $p->exec("CREATE TABLE IF NOT EXISTS $s$son");
   // Eski kurulumlara sonradan eklenen sütun
