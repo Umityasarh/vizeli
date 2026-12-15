@@ -2601,7 +2601,7 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
   // Vizeli ekibinin (yönetici) resmî sitede gördüğü açılışlar: duyurularla aynı takvime işlenir, 5. alan 'v' ile ayrılır
   (function(){ function lt(z){ var d=new Date(z*1e3), p=function(x){return ('0'+x).slice(-2);}; return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes()); }
     D.c.forEach(function(c){ c.e=c.e.filter(function(x){ return !x[4]; }); });
-    (VZ.VG||[]).forEach(function(g){ var c=D.c.filter(function(q){ return q.n===g.ulke; })[0]; if(!c){ c={n:g.ulke,op:'',e:[]}; D.c.push(c); }
+    (VZ.VG||[]).forEach(function(g){ if(g.tur==='t') return; var c=D.c.filter(function(q){ return q.n===g.ulke; })[0]; if(!c){ c={n:g.ulke,op:'',e:[]}; D.c.push(c); }
       c.e.push([lt(g.zaman),g.tur,(g.sehirler||[]).join('|'),(g.aylar||[]).join('|'),'v']); });
     D.c.forEach(function(c){ c.e.sort(function(a,b){ return a[0]<b[0]?-1:(a[0]>b[0]?1:0); }); }); })();
   var AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],AYK=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
@@ -2634,7 +2634,12 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
   function est(c){ if(c.gap==null) return null; var x=day(c.last.t); x.setDate(x.getDate()+Math.round(c.gap)); return x; }
   function seg(arr){ var n={o:0,w:0,s:0}; arr.forEach(function(o){ n[{1:'s',2:'w',3:'o'}[o.r]]++; }); var t=arr.length||1; return ['o','w','s'].filter(function(k){return n[k];}).map(function(k){ return '<u class="'+k+'" style="height:'+(n[k]/t*100)+'%"></u>'; }).join(''); }
   function gtxt(g){ var r=Math.round(g); return r<=1?'neredeyse her gün':'ortalama '+r+' günde bir'; }
-  function thAl(n){ var T=VZ.TH, t=T&&T.ulkeler&&T.ulkeler[n]; if(!t||new Date(T.bit+'T23:59:59')<today) return null; return t; }
+  function thAl(n){
+    // Yöneticinin girdiği tahmin (en yenisi, bugün ya da sonrasına gün içeren) haftalık dosyadaki tahminden önce gelir
+    var vt=(VZ.VG||[]).filter(function(g){ return g.tur==='t'&&g.ulke===n&&(g.aylar||[]).some(function(q){ return q.length===10&&new Date(q+'T23:59:59')>=today; }); }).sort(function(a,b){ return b.zaman-a.zaman; })[0];
+    if(vt){ var gd=vt.aylar.filter(function(q){ return q.length===10; }).sort(), a=pt(gd[0]), z=pt(gd[gd.length-1]);
+      return {g:gd,lbl:'Vizeli tahmini',m:(gd.length>1?a.getDate()+(a.getMonth()!==z.getMonth()?' '+AY[a.getMonth()]:'')+'–'+z.getDate()+' '+AY[z.getMonth()]:a.getDate()+' '+AY[a.getMonth()])+((vt.sehirler||[]).length?'; '+vt.sehirler.join(', '):'')}; }
+    var T=VZ.TH, t=T&&T.ulkeler&&T.ulkeler[n]; if(!t||new Date(T.bit+'T23:59:59')<today) return null; return t; }
   if(!VZ.thYuk){ VZ.thYuk=1; fetch('veri/tahmin.json',{cache:'no-cache'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){ if(j){ VZ.TH=j; try{ VZ.rdCiz&&VZ.rdCiz(); }catch(x){} } }).catch(function(){}); }
   VZ.rdCiz=function(){ draw(); };
   function drawCal(){
@@ -2660,7 +2665,7 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
     var c=cur, n=c.A.length, lo=c.last, x=est(c), tw=n>=5?top(c.w):-1, th=n>=5?top(c.h):-1;
     var st='<div><i>Son hareket</i><b>'+fd(lo.t)+'</b><span>'+e(KIND[lo.k]||'duyuru').replace(/^./,function(a){return a.toLocaleUpperCase('tr');})+(lo.c.length?', '+e(lo.c.join(', ')):'')+' · '+ago(lo.t)+'</span></div>';
     st+='<div><i>Son 30 gün</i><b>'+c.c30+' açılış</b><span>'+(c.c30?'Kayıtlı duyurulara göre':'Bu sürede açılış görülmedi')+'</span></div>';
-    var TT=thAl(c.n); if(TT){ var tg=(TT.g||[]).map(function(q){return new Date(q+'T12:00:00');}), tb=tg.length?(tg.length>1?tg[0].getDate()+'–'+fd(tg[tg.length-1]):fd(tg[0])):'Bu hafta'; st+='<div class="thv"><i>Vizeli tahmini · bu hafta</i><b>'+tb+'</b><span>'+e(TT.m)+'</span></div>'; }
+    var TT=thAl(c.n); if(TT){ var tg=(TT.g||[]).map(function(q){return new Date(q+'T12:00:00');}), tb=tg.length?(tg.length>1?tg[0].getDate()+'–'+fd(tg[tg.length-1]):fd(tg[0])):'Bu hafta'; st+='<div class="thv"><i>'+e(TT.lbl||'Vizeli tahmini · bu hafta')+'</i><b>'+tb+'</b><span>'+e(TT.m)+'</span></div>'; }
     if(x&&!TT){ var k=Math.round((today-day(lo.t))/864e5);
       st+=x<today?'<div class="thv"><i>Sonraki açılış</i><b>Her an</b><span>'+gtxt(c.gap).charAt(0).toUpperCase()+gtxt(c.gap).slice(1)+' açılıyor; son açılıştan beri '+k+' gün geçti</span></div>':'<div class="thv"><i>Sonraki açılış</i><b>≈ '+fd(x)+'</b><span>Tahmini sonraki açılış · '+gtxt(c.gap)+' açılıyor</span></div>'; }
     else if(!TT) st+='<div class="thv"><i>Sonraki açılış</i><b>Veri az</b><span>Tahmin için en az 5 farklı günde açılış gerekiyor ('+c.days.length+' var)</span></div>';
@@ -2693,8 +2698,8 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
     if(!l.length){ el.hidden=true; return; } el.hidden=false;
     el.innerHTML='<h3>👀 Kullanıcıların gördükleri</h3><ul>'+l.map(function(x){ var d=new Date(x.zaman*1e3); return '<li><span class="tg">kullanıcı bildirimi</span><b>'+e(x.sehir)+'</b> · '+d.getDate()+' '+AY[d.getMonth()]+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+' · '+ago(d)+(x.not?'<div class="note" style="margin:2px 0 0">'+e(x.not)+'</div>':'')+'</li>'; }).join('')+'</ul><p class="note" style="margin:6px 0 0">Üyelerin bildirdiği, kontrol edilip onaylanan görülmeler; resmî kaynak değildir. Randevu o sırada dolmuş olabilir.</p>'; }
   // Son alınan cevap VZ.KBJ'de tutulur; radar yeniden çizilince eski (önbellekteki) cevap yeni girişleri ezmesin diye yeniden istenmez.
-  function kbUygula(j){ KB=j.bildirimler||[]; var vg=j.vizeli||[], sv=JSON.stringify(vg); if(sv!==(VZ.VGs||'[]')){ VZ.VG=vg; VZ.VGs=sv; VZ.radarRun(VZ.RADAR); return; } kbCiz(); }
-  VZ.rdKb=function(yeni){ fetch('/api/bildirimler.php'+(yeni?'?t='+Date.now():''),{cache:yeni?'no-store':'default'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){ if(j){ VZ.KBJ=j; kbUygula(j); } }).catch(function(){}); };
+  function kbUygula(j){ KB=j.bildirimler||[]; VZ.MRK=(j.merkezler&&!Array.isArray(j.merkezler))?j.merkezler:{}; var vg=j.vizeli||[], sv=JSON.stringify(vg); if(sv!==(VZ.VGs||'[]')){ VZ.VG=vg; VZ.VGs=sv; VZ.radarRun(VZ.RADAR); return; } kbCiz(); }
+  VZ.rdKb=function(yeni){ fetch('/api/bildirimler.php'+(yeni?'?t='+Date.now():''),{cache:yeni?'no-store':'no-cache'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){ if(j){ VZ.KBJ=j; kbUygula(j); } }).catch(function(){}); };
   if(VZ.KBJ) kbUygula(VZ.KBJ); else VZ.rdKb();
   $('rdP').onclick=function(){ vm.setMonth(vm.getMonth()-1); drawCal(); };
   $('rdN').onclick=function(){ vm.setMonth(vm.getMonth()+1); drawCal(); };
@@ -3276,21 +3281,21 @@ document.addEventListener('change',guncelle,true); document.addEventListener('in
       '<label class="f">Ne zaman gördün?<input type="datetime-local" name="zaman" value="'+loc+'" min="'+en+'" max="'+loc+'" required></label>'+
       '<label class="f">Not (isteğe bağlı)<input type="text" name="notu" maxlength="200" placeholder="ör. Ocak ortası için 3 boş gün vardı"></label>'+
       '<p class="note" style="margin:0">Ad, telefon, pasaport ya da randevu numarası yazma. Satış ve aracı ilanları onaylanmaz.</p><button class="ana">Bildir</button></form>'; },
-    vgir:function(m){ var u=document.getElementById('rdU'), cu=u&&u.options[u.selectedIndex]?u.options[u.selectedIndex].text.trim():'', ul={};
+    vgir:function(m){ var u=document.getElementById('rdU'), cu=(VZ.uyelik&&VZ.uyelik._vu)||(u&&u.options[u.selectedIndex]?u.options[u.selectedIndex].text.trim():''), ul={};
       (u?[].map.call(u.options,function(o){ return o.text.trim(); }):[]).concat((VZ.EC||[]).map(function(k){ return k[0]; })).forEach(function(x){ ul[x]=1; });
       ul=Object.keys(ul).sort(function(a,b){ return a.localeCompare(b,'tr'); });
       var n=new Date(), loc=new Date(n.getTime()-n.getTimezoneOffset()*6e4).toISOString().slice(0,16), en=new Date(n.getTime()-30*864e5-n.getTimezoneOffset()*6e4).toISOString().slice(0,16);
       var AYA=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'], ay=[]; for(var i=0;i<8;i++){ var d=new Date(n.getFullYear(),n.getMonth()+i,1); ay.push([d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2),AYA[d.getMonth()]+(d.getFullYear()!==n.getFullYear()?' '+d.getFullYear():'')]); }
-      var TUR={o:'Randevu açıldı',w:'Bekleme listesi',s:'Açık görüldü'}, L=VZ.uyelik._vl||[];
+      var TUR={o:'Randevu açıldı',w:'Bekleme listesi',s:'Açık görüldü',t:'Tahmini açılış'}, L=VZ.uyelik._vl||[];
       return '<h2 id="vzgH">📍 Radara işaret koy</h2><p class="note">Yalnızca yönetici görür. Resmî randevu sitesinde kendi gördüğün açılışı gir; radarda o ülkenin takvimine ve ay grafiğine hemen işlenir, “kullanıcı bildirimi” olarak görünmez.</p>'+(m||'')+
       '<form data-f="vgir"><label class="f">Ülke<select name="vulke" required>'+ul.map(function(x){ return '<option'+(x===cu?' selected':'')+'>'+e(x)+'</option>'; }).join('')+'</select></label>'+
-      '<div class="f" style="font-size:.82rem;font-weight:600;color:var(--muted)">Hangi şehirlerdeki merkezler? (birden çok seçebilirsin)<div class="ul" style="margin-top:6px">'+['İstanbul','Ankara','İzmir','Antalya','Bursa','Gaziantep','Adana','Edirne','Trabzon'].map(function(x){ return '<label><input type="checkbox" name="vsehir" value="'+x+'">'+x+'</label>'; }).join('')+'</div></div>'+
-      '<div class="f" style="font-size:.82rem;font-weight:600;color:var(--muted)">Hangi aylar açık? (isteğe bağlı, birden çok)<div class="ul" style="margin-top:6px">'+ay.map(function(a){ return '<label><input type="checkbox" name="vay" value="'+a[0]+'">'+a[1]+'</label>'; }).join('')+'</div></div>'+
-      '<div class="f" style="font-size:.82rem;font-weight:600;color:var(--muted)">Ne gördün?<div class="ul" style="margin-top:6px">'+['o','w','s'].map(function(k,i){ return '<label><input type="radio" name="vtur" value="'+k+'"'+(i?'':' checked')+'>'+TUR[k]+'</label>'; }).join('')+'</div></div>'+
+      '<div class="f" style="font-size:.82rem;font-weight:600;color:var(--muted)">Hangi şehirlerdeki merkezler? (birden çok seçebilirsin)<div class="ul" id="vgSh" style="margin-top:6px">'+vgSehirHtml(cu&&ul.indexOf(cu)>=0?cu:ul[0],false)+'</div></div>'+
+      '<div class="f" style="font-size:.82rem;font-weight:600;color:var(--muted)">Hangi aylar açık? (isteğe bağlı, birden çok)<div class="ul" style="margin-top:6px">'+ay.map(function(a){ return '<label><input type="checkbox" name="vay" value="'+a[0]+'">'+a[1]+'</label>'; }).join('')+'</div><div id="vgGun"></div></div>'+
+      '<div class="f" style="font-size:.82rem;font-weight:600;color:var(--muted)">Ne gördün / ne bekleniyor?<div class="ul" style="margin-top:6px">'+['o','w','s','t'].map(function(k,i){ return '<label><input type="radio" name="vtur" value="'+k+'"'+(i?'':' checked')+'>'+TUR[k]+'</label>'; }).join('')+'</div><span class="note" style="font-weight:400;margin:6px 0 0">Tahmini açılış: bir merkezin ya da sayfanın duyurusunda gördüğün beklenen açılış. Yukarıdan ayı, sonra günleri seç; takvimde kesik çizgili “Vizeli tahmini” olarak görünür, açılış sayılmaz, e-posta gitmez.</span></div>'+
       '<label class="f">Ne zaman gördün?<input type="datetime-local" name="zaman" value="'+loc+'" min="'+en+'" max="'+loc+'" required></label>'+
       '<label class="f">Not (isteğe bağlı, sitede görünmez)<input type="text" name="notu" maxlength="200"></label><button class="ana">Radara işle</button></form>'+
       (L.length?'<hr><b style="font-size:.95rem">Son işaretlerin</b><ul class="yl">'+L.map(function(r){ var d=new Date(r.zaman*1e3);
-        return '<li><b>'+e(r.ulke)+' · '+e(r.sehirler.join(', '))+'</b> <span class="note">'+d.toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' · '+(TUR[r.tur]||'')+(r.aylar.length?' · açık: '+r.aylar.map(function(q){ return AYA[+q.slice(5)-1]; }).join(', '):'')+'</span><div class="k"><button type="button" class="mini" data-vsil="'+r.id+'">Sil</button></div></li>'; }).join('')+'</ul>':'')+
+        return '<li><b>'+e(r.ulke)+' · '+e(r.sehirler.join(', '))+'</b> <span class="note">'+d.toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' · '+(TUR[r.tur]||'')+(r.aylar.length?' · açık: '+r.aylar.map(function(q){ return q.length===10?(+q.slice(8))+' '+AYA[+q.slice(5,7)-1].slice(0,3):AYA[+q.slice(5)-1]; }).join(', '):'')+'</span><div class="k"><button type="button" class="mini" data-vsil="'+r.id+'">Sil</button></div></li>'; }).join('')+'</ul>':'')+
       '<div class="alt"><button type="button" class="lnk" data-v="hesap">Hesabıma dön</button></div>'; },
     yonetim:function(m){ var L=VZ.uyelik._yl||[];
       return '<h2 id="vzgH">Bekleyen bildirimler</h2>'+(m||'')+(L.length?'<ul class="yl">'+L.map(function(r){ var d=new Date(r.gorulme*1e3);
@@ -3306,11 +3311,43 @@ document.addEventListener('change',guncelle,true); document.addEventListener('in
   function yenile(cb){ return api({is:'ben'}).then(function(j){ BEN=j.uye||null; B.textContent=BEN?(BEN.ad?BEN.ad:'Hesabım'):'Giriş'; rhGuncel(); if(cb) cb(); return BEN; }); }
   B.addEventListener('click',function(){ BEN?goster('hesap'):goster('giris'); });
   function yonetimAc(m){ api({is:'yonetim_liste'}).then(function(j){ if(j.hata) return goster('hesap',msj(j.hata)); VZ.uyelik._yl=j.liste||[]; goster('yonetim',m); }); }
+  /* İşaret formu: seçilen ülkenin yalnızca bilinen merkez şehirleri (geçmiş duyurular ve AB konsolosluk istatistiği), seçilen ayların günleri */
+  var VGS=['İstanbul','Ankara','İzmir','Antalya','Bursa','Gaziantep','Adana','Edirne','Trabzon','Muğla','Konya','Kayseri','Mersin','Samsun','Eskişehir','Diyarbakır'];
+  function vgSehirler(n){ var R=VZ.MRK&&VZ.MRK[n]; if(R&&R.sehirler&&R.sehirler.length) return R.sehirler.slice();
+    return vgGecmis(n); }
+  function vgGecmis(n){ var o={}, c=((VZ.RADAR&&VZ.RADAR.c)||[]).filter(function(q){ return q.n===n; })[0];
+    (c?c.e:[]).forEach(function(x){ if(x[4]) return; String(x[2]||'').split('|').forEach(function(q){ if(q) o[q]=(o[q]||0)+1; }); });
+    (VZ.EC||[]).forEach(function(k){ if(k[0]===n) o[k[1]]=(o[k[1]]||0)+1; });
+    return Object.keys(o).sort(function(a,b){ return o[b]-o[a]||a.localeCompare(b,'tr'); }); }
+  function vgSehirHtml(n,tum){ var L=vgSehirler(n), ek=tum?VGS.filter(function(x){ return L.indexOf(x)<0; }):[];
+    return L.concat(ek).map(function(x){ return '<label'+(L.indexOf(x)<0?' style="border-style:dashed"':'')+'><input type="checkbox" name="vsehir" value="'+e(x)+'">'+e(x)+'</label>'; }).join('')+
+      (!L.length?'<span class="note" style="font-weight:400;margin:0">'+e(n)+' için kayıtlı merkez yok.</span>':'')+
+      (tum?'':'<button type="button" class="lnk" data-vgtum="1" style="font-size:.78rem">Listede yok mu? Diğer şehirler</button>')+
+      '<span class="note" style="font-weight:400;margin:4px 0 0;width:100%">'+(VZ.MRK&&VZ.MRK[n]?'Merkez listesi: senin resmî siteden girdiğin liste ('+new Date(VZ.MRK[n].guncel*1e3).toLocaleDateString('tr-TR')+').':'Resmî merkez listesi henüz girilmedi; şimdilik geçmiş duyurulardaki şehirler.')+' <button type="button" class="lnk" data-vgmrk="1" style="font-size:.78rem">✏️ Merkezleri düzenle</button></span>'+
+      (tum&&ek.length?'<span class="note" style="font-weight:400;margin:4px 0 0;width:100%">Kesik çizgililer bu ülke için daha önce görülmedi; yalnızca resmî sitede gördüysen seç.</span>':''); }
+  function vgMrkHtml(n){ var L=vgSehirler(n), H=vgGecmis(n), hep=L.concat(H.filter(function(x){ return L.indexOf(x)<0; }), VGS.filter(function(x){ return L.indexOf(x)<0&&H.indexOf(x)<0; }));
+    return '<span class="note" style="font-weight:400;margin:0 0 4px;width:100%">Resmî randevu sitesinde '+e(n)+' için gördüğün merkezleri işaretle; işaret formunda yalnızca bunlar çıkar.</span>'+
+      hep.map(function(x){ return '<label><input type="checkbox" name="mrk" value="'+e(x)+'"'+(L.indexOf(x)>=0?' checked':'')+'>'+e(x)+'</label>'; }).join('')+
+      '<input type="text" name="mrkek" maxlength="200" placeholder="Başka şehir ekle (virgülle ayır)" style="flex:1 1 100%;margin-top:4px">'+
+      '<div style="display:flex;gap:8px;width:100%;margin-top:4px"><button type="button" class="mini" data-mrkkaydet="1">Merkezleri kaydet</button><button type="button" class="lnk" data-mrkvaz="1">Vazgeç</button></div>'; }
+  function vgGunCiz(){ var g=document.getElementById('vgGun'); if(!g) return; var once={}; [].forEach.call(g.querySelectorAll('input[name=vgun]:checked'),function(x){ once[x.value]=1; });
+    var AYA=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'], bug=new Date(); bug.setHours(0,0,0,0);
+    g.innerHTML=[].map.call(I.querySelectorAll('input[name=vay]:checked'),function(x){ var y=+x.value.slice(0,4), m=+x.value.slice(5)-1, n=new Date(y,m+1,0).getDate(), h='';
+      for(var d=1;d<=n;d++){ var v=x.value+'-'+('0'+d).slice(-2), gec=new Date(y,m,d)<bug; h+='<label style="padding:4px 7px;min-width:2.2em;justify-content:center"'+(gec?' hidden':'')+'><input type="checkbox" name="vgun" value="'+v+'"'+(once[v]?' checked':'')+'>'+d+'</label>'; }
+      return '<div style="margin-top:8px">'+AYA[m]+' '+y+' · açık günler (isteğe bağlı)<div class="ul" style="margin-top:4px">'+h+'</div></div>'; }).join(''); }
+  I.addEventListener('change',function(ev){ var t=ev.target; if(t.name==='vulke'){ var b=document.getElementById('vgSh'); if(b) b.innerHTML=vgSehirHtml(t.value,false); } else if(t.name==='vay') vgGunCiz(); });
   function vgirAc(m){ api({is:'vizeli_liste'}).then(function(j){ if(j.hata) return goster('hesap',msj(j.hata)); VZ.uyelik._vl=j.liste||[]; goster('vgir',m); }); }
-  I.addEventListener('click',function(ev){ var vg=ev.target.closest('[data-vgir],[data-vsil]'); if(vg){ if(vg.hasAttribute('data-vgir')) return vgirAc();
+  I.addEventListener('click',function(ev){ var mk=ev.target.closest('[data-vgmrk],[data-mrkkaydet],[data-mrkvaz]'); if(mk){ var bx=document.getElementById('vgSh'), n=I.querySelector('select[name=vulke]').value;
+      if(mk.hasAttribute('data-vgmrk')){ bx.innerHTML=vgMrkHtml(n); return; }
+      if(mk.hasAttribute('data-mrkvaz')){ bx.innerHTML=vgSehirHtml(n,false); return; }
+      var sl=[].slice.call(bx.querySelectorAll('input[name=mrk]:checked')).map(function(x){ return x.value; }).concat(String((bx.querySelector('input[name=mrkek]')||{}).value||'').split(',').map(function(x){ return x.trim(); }).filter(Boolean));
+      mk.disabled=true; api({is:'merkez_kaydet',ulke:n,sehirler:sl}).then(function(j){ mk.disabled=false; if(j.hata){ bildir(j.hata); return; }
+        VZ.MRK=VZ.MRK||{}; if(sl.length) VZ.MRK[n]={sehirler:sl,guncel:Math.round(Date.now()/1e3)}; else delete VZ.MRK[n]; bx.innerHTML=vgSehirHtml(n,false); bildir(n+' merkezleri kaydedildi.'); VZ.rdKb&&VZ.rdKb(1); }); return; }
+    var tm=ev.target.closest('[data-vgtum]'); if(tm){ var b=document.getElementById('vgSh'), f=I.querySelector('select[name=vulke]'), sec={}; [].forEach.call(b.querySelectorAll('input:checked'),function(x){ sec[x.value]=1; }); b.innerHTML=vgSehirHtml(f.value,true); [].forEach.call(b.querySelectorAll('input'),function(x){ if(sec[x.value]) x.checked=true; }); return; }
+    var vg=ev.target.closest('[data-vgir],[data-vsil]'); if(vg){ if(vg.hasAttribute('data-vgir')) return vgirAc();
       vg.disabled=true; return api({is:'vizeli_sil',id:+vg.getAttribute('data-vsil')}).then(function(j){ vgirAc(msj(j.hata||'İşaret silindi.',!j.hata)); VZ.rdKb&&VZ.rdKb(1); }); }
     var y=ev.target.closest('[data-yonetim],[data-karar]'); if(y){ if(y.hasAttribute('data-yonetim')) return yonetimAc();
-      y.disabled=true; return api({is:'yonetim_karar',id:+y.getAttribute('data-id'),karar:y.getAttribute('data-karar')}).then(function(j){ yonetimAc(j.hata?msj(j.hata):msj(y.getAttribute('data-karar')==='onay'?'Onaylandı, radarda görünür.':'Reddedildi.',1)); VZ.rdKb&&VZ.rdKb(1); }); }
+      y.disabled=true; return api({is:'yonetim_karar',id:+y.getAttribute('data-id'),karar:y.getAttribute('data-karar')}).then(function(j){ yonetimAc(j.hata?msj(j.hata):msj(y.getAttribute('data-karar')==='onay'?'Onaylandı, radarda görünür.'+(j.gonderilen?' '+j.gonderilen+' takipçiye e-posta gitti.':''):'Reddedildi.',1)); VZ.rdKb&&VZ.rdKb(1); }); }
     var t=ev.target.closest('[data-v],[data-is],[data-plansil]'); if(!t) return;
     if(t.hasAttribute('data-v')) goster(t.getAttribute('data-v'));
     else if(t.getAttribute('data-is')==='cikis') api({is:'cikis'}).then(function(){ BEN=null; B.textContent='Giriş'; rhGuncel(); kapat(); });
@@ -3323,10 +3360,10 @@ document.addEventListener('change',guncelle,true); document.addEventListener('in
     d.is={giris:'giris',kayit:'kayit',unuttum:'sifre_unuttum',yenile:'sifre_yenile',tercih:'tercih',sil:'sil',gordum:'randevu_bildir'}[t];
     if(t==='vgir'){ var sc=function(nm){ return [].slice.call(f.querySelectorAll('input[name='+nm+']:checked')).map(function(x){ return x.value; }); };
       if(!sc('vsehir').length) return goster('vgir',msj('En az bir şehir seç.'));
-      d={is:'vizeli_ekle',ulke:f.elements.vulke.value,sehirler:sc('vsehir'),aylar:sc('vay'),tur:(sc('vtur')[0]||'o'),gorulme:Math.round(new Date(f.elements.zaman.value).getTime()/1e3),notu:f.elements.notu.value}; }
+      d={is:'vizeli_ekle',ulke:f.elements.vulke.value,sehirler:sc('vsehir'),aylar:sc('vay'),gunler:sc('vgun'),tur:(sc('vtur')[0]||'o'),gorulme:Math.round(new Date(f.elements.zaman.value).getTime()/1e3),notu:f.elements.notu.value}; }
     b.disabled=true;
     api(d).then(function(j){ b.disabled=false; if(j.hata) return t==='vgir'?vgirAc(msj(j.hata)):goster(t==='tercih'?'hesap':t,msj(j.hata));
-      if(t==='vgir'){ VZ.rdKb&&VZ.rdKb(1); return vgirAc(msj('Radara işlendi: '+d.ulke+' · '+d.sehirler.join(', '),1)); }
+      if(t==='vgir'){ VZ.uyelik._vu=d.ulke; VZ.rdKb&&VZ.rdKb(1); return vgirAc(msj(d.tur==='t'?'Tahmin takvime işlendi: '+d.ulke+' · '+d.gunler.length+' gün.':'Radara işlendi: '+d.ulke+' · '+d.sehirler.join(', ')+'. '+(j.gonderilen?j.gonderilen+' üyeye e-posta gitti.':'E-posta gitmedi: bu ülkeyi takip eden (ya da son 3 saatte haber almamış) üye yok.'),1)); }
       if(t==='giris'||t==='yenile') yenile(function(){ goster('hesap',msj('Hoş geldin! Giriş yaptın.',1)); if(VZ.uyelik.bekleyen){ var c=VZ.uyelik.bekleyen; VZ.uyelik.bekleyen=null; c(); } });
       else if(t==='kayit') goster('bilgi',msj('Neredeyse tamam! '+d.eposta+' adresine bir onay bağlantısı gönderdik. Bağlantıya tıklayınca üyeliğin açılır. Gelen kutunda yoksa istenmeyen klasörüne bak.',1));
       else if(t==='unuttum') goster('bilgi',msj('Bu adresle bir hesap varsa şifre yenileme bağlantısı gönderdik. Bağlantı 1 saat geçerli.',1));

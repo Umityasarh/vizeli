@@ -226,7 +226,28 @@ def send_ntfy(client: httpx.Client, payload: dict):
         print(f"ntfy bildirimi gönderilemedi ({type(ex).__name__})")
 
 
+def site_payload(events: list[dict]) -> dict:
+    """vizeli.online'daki "Açılınca haber ver" üyelerine gidecek olaylar (açık görüldü özetleri hariç)."""
+    return {"olaylar": [{"ulke": country_name(e["country"]), "tur": "w" if e["kind"] == "waitlist" else "o",
+                         "sehirler": e["cities"], "tarihler": e["dates"]}
+                        for e in events if e["kind"] in ("open", "waitlist")]}
+
+
+def notify_site(client: httpx.Client, events: list[dict]):
+    key, url = os.getenv("VIZELI_TETIK"), os.getenv("VIZELI_HABER_URL", "https://vizeli.online/api/haber.php")
+    p = site_payload(events)
+    if not key or not p["olaylar"]:
+        return
+    try:
+        r = client.post(url, json=p, headers={"X-Vizeli-Anahtar": key})
+        r.raise_for_status()
+        print(f"Üye e-postası: {r.json().get('gonderilen', 0)}")
+    except (httpx.HTTPError, ValueError) as ex:
+        print(f"Üyelere haber verilemedi ({type(ex).__name__})")
+
+
 def notify(client: httpx.Client, events: list[dict]):
+    notify_site(client, events)
     token, chat = os.getenv("TELEGRAM_BOT_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
     topic = os.getenv("NTFY_TOPIC")
     site = os.getenv("SITE_URL", "")
