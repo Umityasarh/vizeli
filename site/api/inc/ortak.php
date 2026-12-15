@@ -41,6 +41,8 @@ function sema(PDO $p): void {
     "vgiris (id $id, ulke VARCHAR(40) NOT NULL, sehirler VARCHAR(255) NOT NULL, aylar VARCHAR(120) NOT NULL, tur CHAR(1) NOT NULL, gorulme INT NOT NULL, notu VARCHAR(200) NULL, olusma INT NOT NULL)",
   ];
   foreach ($t as $s) $p->exec("CREATE TABLE IF NOT EXISTS $s$son");
+  // Yöneticinin resmî sitelerden girdiği merkez şehirleri (ülke başına)
+  $p->exec("CREATE TABLE IF NOT EXISTS merkez (ulke VARCHAR(40) NOT NULL PRIMARY KEY, sehirler VARCHAR(600) NOT NULL, guncel INT NOT NULL)$son");
   $p->exec("CREATE TABLE IF NOT EXISTS hgonder (uye_id INT NOT NULL, ulke VARCHAR(40) NOT NULL, zaman INT NOT NULL)$son");
   // Eski kurulumlara sonradan eklenen sütunlar
   try { $p->query('SELECT gunler FROM vgiris LIMIT 0'); } catch (Throwable $e) { $p->exec('ALTER TABLE vgiris ADD COLUMN gunler TEXT NULL'); }

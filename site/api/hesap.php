@@ -219,15 +219,29 @@ case 'vizeli_ekle': {
   if (count($ay) > 12) hata('En fazla 12 ay.');
   $gn = array_values(array_unique(array_filter((array)($G['gunler'] ?? []), fn($x) => is_string($x) && preg_match('/^20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/', $x) && checkdate((int)substr($x, 5, 2), (int)substr($x, 8, 2), (int)substr($x, 0, 4))))); sort($gn);
   if (count($gn) > 93) hata('En fazla 93 gün.');
-  $tur = in_array($G['tur'] ?? '', ['o', 'w', 's'], true) ? $G['tur'] : 'o';
+  if ($tur === 't' && !$gn) hata('Tahmini açılış için en az bir gün seç.');
+  // t: tahmini açılış (Vizeli tahmini). Takvimde tahmin olarak görünür, açılış sayılmaz, e-posta gitmez.
+  $tur = in_array($G['tur'] ?? '', ['o', 'w', 's', 't'], true) ? $G['tur'] : 'o';
   $t = (int)($G['gorulme'] ?? 0); if ($t < time() - 30 * 86400 || $t > time() + 600) hata('Görme zamanı son 30 gün içinde olmalı.');
   $not = $temiz($G['notu'] ?? '', 200);
   $p->prepare('INSERT INTO vgiris (ulke, sehirler, aylar, gunler, tur, gorulme, notu, olusma) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')->execute([$ulke, implode('|', $sh), implode('|', $ay), $gn ? implode('|', $gn) : null, $tur, $t, $not ?: null, time()]);
   @unlink(__DIR__ . '/inc/bildirimler.json');
   // Gün seçilen aylar tek tek günlerle, gün seçilmeyenler ay olarak yazılır
   $tar = vg_tarihler(['aylar' => implode('|', $ay), 'gunler' => implode('|', $gn)]);
-  $n = $t > time() - 86400 ? uyelere_haber($p, $ulke, ['tur' => $tur, 'sehirler' => $sh, 'tarihler' => $tar, 'kaynak' => 'Vizeli ekibi resmî randevu sitesinde gördü']) : 0;
+  $n = ($tur !== 't' && $t > time() - 86400) ? uyelere_haber($p, $ulke, ['tur' => $tur, 'sehirler' => $sh, 'tarihler' => $tar, 'kaynak' => 'Vizeli ekibi resmî randevu sitesinde gördü']) : 0;
   cevap(['tamam' => true, 'gonderilen' => $n]);
+}
+
+/* Ülkenin merkez şehirleri: yönetici resmî randevu sitesinde gördüğü listeyi girer; işaret formunda yalnızca bunlar çıkar */
+case 'merkez_kaydet': {
+  $u = uye_sart(); if (!yonetici($u)) hata('Yetkin yok.', 403);
+  $ulke = trim(mb_substr(strip_tags((string)($G['ulke'] ?? '')), 0, 40)); if ($ulke === '') hata('Ülkeyi seç.');
+  $sh = array_values(array_unique(array_filter(array_map(fn($x) => trim(mb_substr(strip_tags((string)$x), 0, 30)), (array)($G['sehirler'] ?? [])), fn($x) => $x !== '' && !str_contains($x, '|'))));
+  if (count($sh) > 20) hata('En fazla 20 şehir.');
+  if (!$sh) $p->prepare('DELETE FROM merkez WHERE ulke = ?')->execute([$ulke]);
+  else { $p->prepare('DELETE FROM merkez WHERE ulke = ?')->execute([$ulke]); $p->prepare('INSERT INTO merkez (ulke, sehirler, guncel) VALUES (?, ?, ?)')->execute([$ulke, implode('|', $sh), time()]); }
+  @unlink(__DIR__ . '/inc/bildirimler.json');
+  cevap(['tamam' => true]);
 }
 
 case 'vizeli_liste': {

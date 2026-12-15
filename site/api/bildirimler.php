@@ -13,6 +13,8 @@ else {
   // Yöneticinin (Vizeli ekibi) resmî sitede kendi gördüğü açılışlar: radar takvimine işlenir
   $g = db()->prepare('SELECT ulke, sehirler, aylar, gunler, tur, gorulme, notu FROM vgiris WHERE gorulme > ? ORDER BY gorulme LIMIT 1000');
   $g->execute([time() - 400 * 86400]);
+  $v['merkezler'] = [];
+  foreach (db()->query('SELECT ulke, sehirler, guncel FROM merkez')->fetchAll() as $r) $v['merkezler'][$r['ulke']] = ['sehirler' => explode('|', $r['sehirler']), 'guncel' => (int)$r['guncel']];
   $v['vizeli'] = array_map(fn($r) => ['ulke' => $r['ulke'], 'sehirler' => explode('|', $r['sehirler']), 'aylar' => vg_tarihler($r), 'tur' => $r['tur'], 'zaman' => (int)$r['gorulme'], 'not' => $r['notu']], $g->fetchAll());
   @file_put_contents($on, json_encode($v, JSON_UNESCAPED_UNICODE));
 }
