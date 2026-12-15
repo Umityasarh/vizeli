@@ -7,7 +7,12 @@ name: Rota duraklarını hazırla
 on:
   schedule:
     - cron: "40 3 2 * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      ulke:
+        description: "Yalnızca bu ülkeler (virgülle, ör. ES,FR). Boş = hepsi"
+        required: false
+        default: ""
   push:
     branches: [main]
     paths:
@@ -29,7 +34,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: u
-        run: echo "ulkeler=$(python3 -c 'import json;print(json.dumps(list(json.load(open("site/veri/sehirler.json")))))')" >> "$GITHUB_OUTPUT"
+        env:
+          SECILI: ${{ github.event.inputs.ulke }}
+        run: echo "ulkeler=$(python3 -c 'import json,os;s=[x.strip() for x in os.getenv("SECILI","").split(",") if x.strip()];a=list(json.load(open("site/veri/sehirler.json")));print(json.dumps([x for x in a if not s or x in s]))')" >> "$GITHUB_OUTPUT"
 
   cek:
     needs: liste

@@ -87,19 +87,35 @@ def unluluk(c: httpx.Client, qids: list[str]) -> dict[str, int]:
     küçük, ilginç müzelerin birkaç dilde maddesi olur; sıralama buna göre yapılır."""
     sonuc: dict[str, int] = {}
     for i in range(0, len(qids), 50):
-        parca = qids[i:i + 50]
-        for deneme in range(3):
+        parca = list(qids[i:i + 50])
+        deneme = 0
+        while parca and deneme < 6:
             try:
                 r = c.get("https://www.wikidata.org/w/api.php", params={
                     "action": "wbgetentities", "ids": "|".join(parca), "props": "sitelinks", "format": "json"})
+                if r.status_code == 429:
+                    raise httpx.HTTPError("429")
                 r.raise_for_status()
-                for q, e in (r.json().get("entities") or {}).items():
+                j = r.json()
+                hata = j.get("error")
+                if hata:
+                    # Silinmiş/birleştirilmiş tek bir kimlik bile tüm isteği düşürür: onu çıkarıp tekrar dene.
+                    m = re.search(r"Q\d+", str(hata.get("id") or hata.get("info") or ""))
+                    if m and m.group(0) in parca:
+                        parca.remove(m.group(0))
+                        continue
+                    print(f"  wikidata hatası: {hata.get('code')}", flush=True)
+                    break
+                for q, e in (j.get("entities") or {}).items():
                     sl = e.get("sitelinks") or {}
                     sonuc[q] = sum(1 for k in sl if k.endswith("wiki") and k not in ("commonswiki", "specieswiki"))
                 break
-            except (httpx.HTTPError, ValueError):
-                time.sleep(5 * (deneme + 1))
+            except (httpx.HTTPError, ValueError) as ex:
+                deneme += 1
+                print(f"  wikidata tekrar ({ex})", flush=True)
+                time.sleep(5 * deneme)
         time.sleep(0.5)
+    print(f"  wikidata: {len(sonuc)}/{len(qids)} yer okundu", flush=True)
     return sonuc
 
 
