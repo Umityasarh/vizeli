@@ -4,6 +4,7 @@ declare(strict_types=1);
 $AYAR_DOSYA = __DIR__ . '/ayar.php';
 if (!is_file($AYAR_DOSYA)) { http_response_code(503); header('Content-Type: application/json; charset=utf-8'); echo '{"hata":"Üyelik henüz açık değil."}'; exit; }
 $A = require $AYAR_DOSYA;
+date_default_timezone_set('Europe/Istanbul');
 const METIN_SURUM = '1.1';
 const ULKE_SINIR = 5;
 
@@ -40,7 +41,9 @@ function sema(PDO $p): void {
     "vgiris (id $id, ulke VARCHAR(40) NOT NULL, sehirler VARCHAR(255) NOT NULL, aylar VARCHAR(120) NOT NULL, tur CHAR(1) NOT NULL, gorulme INT NOT NULL, notu VARCHAR(200) NULL, olusma INT NOT NULL)",
   ];
   foreach ($t as $s) $p->exec("CREATE TABLE IF NOT EXISTS $s$son");
-  // Eski kurulumlara sonradan eklenen sütun
+  $p->exec("CREATE TABLE IF NOT EXISTS hgonder (uye_id INT NOT NULL, ulke VARCHAR(40) NOT NULL, zaman INT NOT NULL)$son");
+  // Eski kurulumlara sonradan eklenen sütunlar
+  try { $p->query('SELECT gunler FROM vgiris LIMIT 0'); } catch (Throwable $e) { $p->exec('ALTER TABLE vgiris ADD COLUMN gunler TEXT NULL'); }
   try { $p->query('SELECT gonderen FROM rbildir LIMIT 0'); } catch (Throwable $e) { $p->exec('ALTER TABLE rbildir ADD COLUMN gonderen CHAR(64) NULL'); }
 }
 
@@ -118,6 +121,33 @@ function yonetici(?array $u): bool { global $A; return $u && in_array(mb_strtolo
 function uye_sart(): array { $u = uye(); if (!$u) hata('Giriş yapman gerekiyor.', 401); return $u; }
 
 function site_adresi(): string { global $A; return rtrim($A['site'], '/'); }
+
+// Yönetici girişinin açık tarihleri: gün seçilen aylar günlerle, gün seçilmeyen aylar "YYYY-AA" olarak
+function vg_tarihler(array $r): array {
+  $ay = (string)$r['aylar'] === '' ? [] : explode('|', (string)$r['aylar']); $gn = (string)($r['gunler'] ?? '') === '' ? [] : explode('|', (string)$r['gunler']);
+  $t = array_merge(array_values(array_filter($ay, fn($a) => !array_filter($gn, fn($g) => str_starts_with($g, $a)))), $gn); sort($t);
+  return $t;
+}
+
+/* "Açılınca haber ver" diyen üyelere e-posta. Aynı üyeye aynı ülke için 3 saatte en fazla bir e-posta gider.
+   $olay: ['tur' => 'o'|'w'|'s', 'sehirler' => [...], 'tarihler' => ['2027-01', '2027-01-05', ...], 'kaynak' => metin]. Gönderilen e-posta sayısını döner. */
+function uyelere_haber(PDO $p, string $ulke, array $olay): int {
+  require_once __DIR__ . '/eposta.php';
+  $AYA = ['', 'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+  $s = $p->prepare('SELECT u.id, u.eposta, u.ad FROM ulke k JOIN uye u ON u.id = k.uye_id WHERE k.ulke = ? AND u.onay_at IS NOT NULL AND NOT EXISTS (SELECT 1 FROM hgonder h WHERE h.uye_id = u.id AND h.ulke = k.ulke AND h.zaman > ?)');
+  $s->execute([$ulke, time() - 3 * 3600]); $L = $s->fetchAll(); if (!$L) return 0;
+  $tur = ['o' => 'randevu açıldı', 'w' => 'bekleme listesi açıldı', 's' => 'boş randevu görüldü'][$olay['tur'] ?? 'o'] ?? 'randevu açıldı';
+  $sh = implode(', ', array_filter((array)($olay['sehirler'] ?? [])));
+  $tr = array_map(function ($t) use ($AYA) { $b = explode('-', (string)$t); return count($b) === 3 ? (int)$b[2] . ' ' . $AYA[(int)$b[1]] : ($AYA[(int)($b[1] ?? 0)] ?? '') . ' ' . $b[0]; }, (array)($olay['tarihler'] ?? []));
+  $metin = "$ulke için $tur." . ($sh ? "\nŞehir: $sh" : '') . ($tr ? "\nAçık tarihler: " . implode(', ', $tr) : '')
+    . "\nKaynak: " . ($olay['kaynak'] ?? 'Vizeli radarı') . ', ' . date('d.m.Y H:i')
+    . "\n\nRandevu kısa sürede dolabilir. Randevuyu yalnızca resmî siteden al; Vizeli randevu satmaz.\nRadar: " . site_adresi() . "/"
+    . "\n\nBu e-postayı $ulke için “Açılınca haber ver” dediğin için aldın. Kapatmak için sitede Hesabım > ülke seçimlerinden $ulke işaretini kaldır.";
+  $n = 0; $k = $p->prepare('INSERT INTO hgonder (uye_id, ulke, zaman) VALUES (?, ?, ?)');
+  foreach ($L as $u) { if (eposta_gonder($u['eposta'], "Vizeli: $ulke $tur", 'Merhaba' . ($u['ad'] ? ' ' . $u['ad'] : '') . ",\n\n" . $metin)) { $k->execute([$u['id'], $ulke, time()]); $n++; } }
+  $p->prepare('DELETE FROM hgonder WHERE zaman < ?')->execute([time() - 2 * 86400]);
+  return $n;
+}
 
 // Yöneticinin telefonuna (ntfy uygulaması) kısa bildirim. Konu yoksa ya da servis yanıt vermezse sessizce geçer.
 function telefon_bildir(string $baslik, string $metin, string $tik = ''): void {

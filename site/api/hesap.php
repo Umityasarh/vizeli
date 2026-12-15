@@ -199,9 +199,12 @@ case 'yonetim_liste': {
 case 'yonetim_karar': {
   $u = uye_sart(); if (!yonetici($u)) hata('Yetkin yok.', 403);
   $k = in_array($G['karar'] ?? '', ['onay', 'red'], true) ? $G['karar'] : hata('Geçersiz karar.');
+  $s = $p->prepare('SELECT ulke, sehir, gorulme, durum FROM rbildir WHERE id = ?'); $s->execute([(int)($G['id'] ?? 0)]); $r = $s->fetch();
   $p->prepare('UPDATE rbildir SET durum = ? WHERE id = ?')->execute([$k, (int)($G['id'] ?? 0)]);
   @unlink(__DIR__ . '/inc/bildirimler.json');
-  cevap(['tamam' => true]);
+  // Onaylanan ve son 24 saatte görülen kullanıcı bildirimi, o ülkeyi takip eden üyelere de gider
+  $n = ($r && $k === 'onay' && $r['durum'] !== 'onay' && (int)$r['gorulme'] > time() - 86400) ? uyelere_haber($p, $r['ulke'], ['tur' => 's', 'sehirler' => [$r['sehir']], 'kaynak' => 'Vizeli üyesinin bildirimi (kullanıcı bildirimi), Vizeli ekibi onayladı']) : 0;
+  cevap(['tamam' => true, 'gonderilen' => $n]);
 }
 
 /* Yönetici girişi: resmî randevu sitesinde kendi gördüğü açılışı radara doğrudan işler.
@@ -214,18 +217,23 @@ case 'vizeli_ekle': {
   if (!$sh) hata('En az bir şehir seç.'); if (count($sh) > 12) hata('En fazla 12 şehir.');
   $ay = array_values(array_unique(array_filter((array)($G['aylar'] ?? []), fn($x) => is_string($x) && preg_match('/^20\d\d-(0[1-9]|1[0-2])$/', $x)))); sort($ay);
   if (count($ay) > 12) hata('En fazla 12 ay.');
+  $gn = array_values(array_unique(array_filter((array)($G['gunler'] ?? []), fn($x) => is_string($x) && preg_match('/^20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/', $x) && checkdate((int)substr($x, 5, 2), (int)substr($x, 8, 2), (int)substr($x, 0, 4))))); sort($gn);
+  if (count($gn) > 93) hata('En fazla 93 gün.');
   $tur = in_array($G['tur'] ?? '', ['o', 'w', 's'], true) ? $G['tur'] : 'o';
   $t = (int)($G['gorulme'] ?? 0); if ($t < time() - 30 * 86400 || $t > time() + 600) hata('Görme zamanı son 30 gün içinde olmalı.');
   $not = $temiz($G['notu'] ?? '', 200);
-  $p->prepare('INSERT INTO vgiris (ulke, sehirler, aylar, tur, gorulme, notu, olusma) VALUES (?, ?, ?, ?, ?, ?, ?)')->execute([$ulke, implode('|', $sh), implode('|', $ay), $tur, $t, $not ?: null, time()]);
+  $p->prepare('INSERT INTO vgiris (ulke, sehirler, aylar, gunler, tur, gorulme, notu, olusma) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')->execute([$ulke, implode('|', $sh), implode('|', $ay), $gn ? implode('|', $gn) : null, $tur, $t, $not ?: null, time()]);
   @unlink(__DIR__ . '/inc/bildirimler.json');
-  cevap(['tamam' => true]);
+  // Gün seçilen aylar tek tek günlerle, gün seçilmeyenler ay olarak yazılır
+  $tar = vg_tarihler(['aylar' => implode('|', $ay), 'gunler' => implode('|', $gn)]);
+  $n = $t > time() - 86400 ? uyelere_haber($p, $ulke, ['tur' => $tur, 'sehirler' => $sh, 'tarihler' => $tar, 'kaynak' => 'Vizeli ekibi resmî randevu sitesinde gördü']) : 0;
+  cevap(['tamam' => true, 'gonderilen' => $n]);
 }
 
 case 'vizeli_liste': {
   $u = uye_sart(); if (!yonetici($u)) hata('Yetkin yok.', 403);
-  $s = $p->query('SELECT id, ulke, sehirler, aylar, tur, gorulme, notu FROM vgiris ORDER BY gorulme DESC LIMIT 40');
-  cevap(['liste' => array_map(fn($r) => ['id' => (int)$r['id'], 'ulke' => $r['ulke'], 'sehirler' => explode('|', $r['sehirler']), 'aylar' => $r['aylar'] === '' ? [] : explode('|', $r['aylar']), 'tur' => $r['tur'], 'zaman' => (int)$r['gorulme'], 'not' => $r['notu']], $s->fetchAll())]);
+  $s = $p->query('SELECT id, ulke, sehirler, aylar, gunler, tur, gorulme, notu FROM vgiris ORDER BY gorulme DESC LIMIT 40');
+  cevap(['liste' => array_map(fn($r) => ['id' => (int)$r['id'], 'ulke' => $r['ulke'], 'sehirler' => explode('|', $r['sehirler']), 'aylar' => vg_tarihler($r), 'tur' => $r['tur'], 'zaman' => (int)$r['gorulme'], 'not' => $r['notu']], $s->fetchAll())]);
 }
 
 case 'vizeli_sil': {

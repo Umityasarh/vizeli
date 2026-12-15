@@ -87,3 +87,11 @@ def test_notify_skips_seen_and_sends_ntfy(monkeypatch):
     collect.notify(C(), [{**base, "country": "cekya", "kind": "seen"},
                          {**base, "country": "almanya", "kind": "open"}])
     assert len(sent) == 1 and "Randevu açıldı" in sent[0]["title"]
+
+
+def test_site_payload_skips_seen():
+    base = {"cities": ["İstanbul"], "dates": ["2027-01"], "posted_at": "2026-12-09T05:04:00+00:00"}
+    p = collect.site_payload([{**base, "country": "cekya", "kind": "seen"},
+                              {**base, "country": "cekya", "kind": "waitlist"}])
+    assert p == {"olaylar": [{"ulke": collect.country_name("cekya"), "tur": "w",
+                              "sehirler": ["İstanbul"], "tarihler": ["2027-01"]}]}

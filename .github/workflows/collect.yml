@@ -41,7 +41,11 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           SITE_URL: ${{ vars.SITE_URL }}
+          DB_PASS: ${{ secrets.DB_PASS }}
         run: |
+          # "Açılınca haber ver" üyeleri için vizeli.online'a giden tetik anahtarı (DB şifresinden türetilir, kendisi gönderilmez)
+          if [ -n "$DB_PASS" ]; then export VIZELI_TETIK=$(printf '%s' "$DB_PASS|tetik" | sha256sum | cut -d' ' -f1); fi
+          unset DB_PASS
           git config user.name "vizeli-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           end=$(( $(date +%s) + 330*60 ))
