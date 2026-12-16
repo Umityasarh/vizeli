@@ -1413,15 +1413,14 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
     <div><h2>Nereden başvuracağım?</h2>
     <p class="lead">Başvuru merkezlerinin resmî sayfaları ve formu doldururken dikkat edilecekler.</p></div>
     <div class="card" id="dlk"><h2 class="s">Dilekçe hazırla <span class="tag">Yeni</span></h2>
-      <p class="note">Bilgilerini doldur, Schengen başvuru dilekçen (cover letter) hazır olsun. Bilgilerin cihazından çıkmaz ve kaydedilmez.</p>
-      <div class="grid2" style="margin-top:10px">
+      <p class="note">3 adımda bilgilerini doldur, Schengen başvuru dilekçen (cover letter) hazır olsun. Telefonda ekranı sağa sola kaydırarak da adım değiştirebilirsin.</p>
+      <div class="adimlar" role="tablist" aria-label="Adımlar"><button type="button" role="tab" data-adim="1">1 Seyahat</button><button type="button" role="tab" data-adim="2">2 Kişisel bilgiler</button><button type="button" role="tab" data-adim="3">3 İş ve masraf</button></div>
+      <fieldset class="adm" data-adim="1"><legend class="sr">1. adım: Seyahat</legend>
+      <div class="grid2">
         <div class="fld"><label for="dTur">Seyahat amacı</label><select id="dTur"><option value="t">Turizm</option><option value="b">İş (ticari)</option><option value="v">Aile / arkadaş ziyareti</option></select></div>
-        <div class="fld"><label for="dDil">Dil</label><select id="dDil"><option value="en">İngilizce</option><option value="tr">Türkçe</option></select></div>
         <div class="fld"><label for="dUlke">Başvurulan ülke</label><select id="dUlke"></select></div>
         <div class="fld"><label for="dSehir">Başvuru şehri</label><select id="dSehir"><option>İstanbul</option><option>Ankara</option><option>İzmir</option><option>Antalya</option><option>Gaziantep</option><option>Bursa</option></select></div>
-        <div class="fld"><label for="dAd">Ad soyad</label><input id="dAd" autocomplete="name" placeholder="Pasaporttaki gibi"></div>
-        <div class="fld"><label for="dDogT">Doğum tarihi <span class="note">(GG.AA.YYYY)</span></label><input id="dDogT" type="text" inputmode="numeric" autocomplete="bday" placeholder="ör. 14.05.1968" maxlength="10" aria-describedby="dDogH"><input id="dDog" type="hidden"><p class="note" id="dDogH" style="margin:4px 0 0" aria-live="polite">Rakamları yazman yeterli, noktalar kendiliğinden gelir.</p></div>
-        <div class="fld"><label for="dPas">Pasaport no</label><input id="dPas" placeholder="U12345678"></div>
+        <div class="fld"><label for="dDil">Dil</label><select id="dDil"><option value="en">İngilizce</option><option value="tr">Türkçe</option></select></div>
         <div class="fld"><label for="dGir">Giriş</label><select id="dGir"><option value="s">Tek giriş</option><option value="m">Çok giriş</option></select></div>
         <div class="fld"><label for="dBas">Gidiş</label><input id="dBas" type="date"></div>
         <div class="fld"><label for="dBit">Dönüş</label><input id="dBit" type="date"></div>
@@ -1429,15 +1428,28 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
         <div class="fld"><label for="dKon">Konaklama</label><input id="dKon" placeholder="Otel adı veya ev sahibinin adresi"></div>
         <div class="fld" data-for="b v"><label for="dDav" id="dDavL">Davet eden</label><input id="dDav" placeholder="Firma veya kişi adı"></div>
         <div class="fld" data-for="b v"><label for="dDet" id="dDetL">Ayrıntı</label><input id="dDet" placeholder="Toplantı konusu / yakınlık derecesi"></div>
+      </div>
+      </fieldset>
+      <fieldset class="adm" data-adim="2" hidden><legend class="sr">2. adım: Kişisel bilgiler</legend>
+      <div class="grid2">
+        <div class="fld"><label for="dAd">Ad soyad</label><input id="dAd" autocomplete="name" placeholder="Pasaporttaki gibi"></div>
+        <div class="fld"><label for="dDogT">Doğum tarihi <span class="note">(GG.AA.YYYY)</span></label><input id="dDogT" type="text" inputmode="numeric" autocomplete="bday" placeholder="ör. 14.05.1968" maxlength="10" aria-describedby="dDogH"><input id="dDog" type="hidden"><p class="note" id="dDogH" style="margin:4px 0 0" aria-live="polite">Rakamları yazman yeterli, noktalar kendiliğinden gelir.</p></div>
+        <div class="fld"><label for="dPas">Pasaport no</label><input id="dPas" placeholder="U12345678" autocapitalize="characters" autocomplete="off" spellcheck="false"></div>
+        <div class="fld"><label for="dTel">Telefon</label><input id="dTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+90 5xx xxx xx xx"></div>
+        <div class="fld"><label for="dEpo">E-posta</label><input id="dEpo" type="email" inputmode="email" autocomplete="email" placeholder="ad@ornek.com"></div>
+        <div class="fld"><label for="dAdr">Adres</label><input id="dAdr" autocomplete="street-address"></div>
+      </div>
+      </fieldset>
+      <fieldset class="adm" data-adim="3" hidden><legend class="sr">3. adım: İş ve masraf</legend>
+      <div class="grid2">
         <div class="fld"><label for="dDur">Durumun</label><select id="dDur"><option value="w">Çalışan</option><option value="o">Şirket sahibi</option><option value="s">Öğrenci</option><option value="r">Emekli</option></select></div>
         <div class="fld" data-dur="w o s"><label for="dIs" id="dIsL">Unvan / bölüm</label><input id="dIs" placeholder="Muhasebe uzmanı"></div>
         <div class="fld" data-dur="w o s"><label for="dFir" id="dFirL">Şirket / okul</label><input id="dFir" placeholder="ABC A.Ş."></div>
         <div class="fld"><label for="dMas">Masrafları kim karşılıyor?</label><select id="dMas"><option value="me">Kendim</option><option value="sp">Sponsor</option></select></div>
         <div class="fld" data-mas="sp"><label for="dSp">Sponsorun adı ve yakınlığı</label><input id="dSp" placeholder="Ayşe Yılmaz, annem"></div>
-        <div class="fld"><label for="dAdr">Adres</label><input id="dAdr" autocomplete="street-address"></div>
-        <div class="fld"><label for="dTel">Telefon / e-posta</label><input id="dTel" placeholder="+90 5xx · ad@ornek.com"></div>
       </div>
       <div class="chk"><input type="checkbox" id="dOnc"><label for="dOnc">Daha önce Schengen vizesi aldım ve kurallara uygun kullandım</label></div>
+      </fieldset>
       <button type="button" class="mini p" id="dYap" style="width:100%;margin-top:8px">Dilekçemi oluştur</button>
       <div id="dOutW" hidden>
         <textarea id="dOut" rows="18" style="width:100%;margin-top:12px;font:14px/1.5 var(--f-body);padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);box-sizing:border-box" aria-label="Dilekçe metni"></textarea>
@@ -1446,23 +1458,22 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
       <p class="src">Dilekçe resmî bir form değildir; çoğu merkez başvuru dosyasında ister. Tarihler uçuş ve konaklama rezervasyonunla, unvan ve şirket adı çalışma belgenle birebir aynı olmalı. Başvurduğun ülkenin istediği dili merkezin evrak listesinden kontrol et.</p>
     </div>
     <div class="card" id="nmk"><h2 class="s">Niyet mektubu hazırla <span class="tag">Yeni</span></h2>
-      <p class="note">Bilgilerini gir, Türkçe ve İngilizce niyet mektubun (letter of intent) birlikte hazırlansın. Mektup bu sayfada şablonla oluşturulur; bilgilerin hiçbir yere gönderilmez ve kaydedilmez.</p>
-      <div class="grid2" style="margin-top:10px">
-        <div class="fld"><label for="nmAd">Ad soyad</label><input id="nmAd" autocomplete="name" placeholder="Pasaporttaki gibi"></div>
-        <div class="fld"><label for="nmUlke">Gidilecek ülke</label><input id="nmUlke" placeholder="Kanada, İtalya, İngiltere…"></div>
+      <p class="note">3 adımda bilgilerini gir, Türkçe ve İngilizce niyet mektubun (letter of intent) birlikte hazırlansın. Mektup bu sayfada şablonla oluşturulur; bilgilerin hiçbir yere gönderilmez.</p>
+      <div class="adimlar" role="tablist" aria-label="Adımlar"><button type="button" role="tab" data-adim="1">1 Seyahat</button><button type="button" role="tab" data-adim="2">2 Sen ve bağların</button><button type="button" role="tab" data-adim="3">3 İş ve masraf</button></div>
+      <fieldset class="adm" data-adim="1"><legend class="sr">1. adım: Seyahat</legend>
+      <div class="grid2">
+        <div class="fld"><label for="nmUlke">Gidilecek ülke</label><input id="nmUlke" list="nmUlkeL" autocomplete="off" placeholder="Yazmaya başla: İtalya, Kanada…"><datalist id="nmUlkeL"></datalist></div>
         <div class="fld"><label for="nmAmac">Seyahat amacı</label><select id="nmAmac"><option value="t">Turizm</option><option value="v">Aile / arkadaş ziyareti</option><option value="b">İş görüşmesi / fuar</option><option value="e">Kısa süreli kurs / etkinlik</option></select></div>
         <div class="fld"><label for="nmDet">Amaç ayrıntısı (isteğe bağlı)</label><input id="nmDet" placeholder="Örn. kuzenim Ayşe Yılmaz / Toronto fuarı"></div>
         <div class="fld"><label for="nmBas">Gidiş</label><input id="nmBas" type="date"></div>
         <div class="fld"><label for="nmBit">Dönüş</label><input id="nmBit" type="date"></div>
         <div class="fld"><label for="nmSeh">Gezilecek şehirler</label><input id="nmSeh" placeholder="Toronto, Montreal"></div>
         <div class="fld"><label for="nmKon">Konaklama</label><input id="nmKon" placeholder="Otel adı veya ev sahibi"></div>
-        <div class="fld"><label for="nmDur">Durumun</label><select id="nmDur"><option value="w">Çalışan</option><option value="o">Şirket sahibi</option><option value="f">Serbest meslek</option><option value="s">Öğrenci</option><option value="r">Emekli</option></select></div>
-        <div class="fld" data-nm="w o f s"><label for="nmIs">Unvan / bölüm</label><input id="nmIs" placeholder="Muhasebe uzmanı"></div>
-        <div class="fld" data-nm="w o s"><label for="nmFir">Şirket / okul</label><input id="nmFir" placeholder="ABC A.Ş."></div>
-        <div class="fld" data-nm="w o f"><label for="nmYil">Kaç yıldır?</label><input id="nmYil" type="number" min="0" max="60" placeholder="5"></div>
-        <div class="fld"><label for="nmGel">Aylık gelir (isteğe bağlı)</label><input id="nmGel" placeholder="60.000 TL"></div>
-        <div class="fld"><label for="nmMas">Masrafları kim karşılıyor?</label><select id="nmMas"><option value="me">Kendim</option><option value="sp">Sponsor</option></select></div>
-        <div class="fld" data-nmm="sp"><label for="nmSp">Sponsorun adı ve yakınlığı</label><input id="nmSp" placeholder="Ayşe Yılmaz, annem"></div>
+      </div>
+      </fieldset>
+      <fieldset class="adm" data-adim="2" hidden><legend class="sr">2. adım: Sen ve bağların</legend>
+      <div class="grid2">
+        <div class="fld"><label for="nmAd">Ad soyad</label><input id="nmAd" autocomplete="name" placeholder="Pasaporttaki gibi"></div>
         <div class="fld"><label for="nmGec">Önceki yurt dışı seyahatler (isteğe bağlı)</label><input id="nmGec" placeholder="Schengen 2024, İngiltere 2025"></div>
       </div>
       <p class="note" style="margin:12px 0 2px;font-weight:600;color:var(--ink)">Türkiye'ye dönüş bağların</p>
@@ -1471,6 +1482,18 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
       <div class="chk"><input type="checkbox" id="nmB3"><label for="nmB3">İşime / okuluma dönmem gerekiyor (izin yazım var)</label></div>
       <div class="chk"><input type="checkbox" id="nmB4"><label for="nmB4">Bakmakla yükümlü olduğum aile bireyleri var</label></div>
       <div class="fld" style="margin-top:8px"><label for="nmEk">Eklemek istediğin cümle (isteğe bağlı, iki mektuba da olduğu gibi eklenir)</label><input id="nmEk" placeholder="Örn. Dönüş biletim 20 Haziran tarihlidir."></div>
+      </fieldset>
+      <fieldset class="adm" data-adim="3" hidden><legend class="sr">3. adım: İş ve masraf</legend>
+      <div class="grid2">
+        <div class="fld"><label for="nmDur">Durumun</label><select id="nmDur"><option value="w">Çalışan</option><option value="o">Şirket sahibi</option><option value="f">Serbest meslek</option><option value="s">Öğrenci</option><option value="r">Emekli</option></select></div>
+        <div class="fld" data-nm="w o f s"><label for="nmIs">Unvan / bölüm</label><input id="nmIs" placeholder="Muhasebe uzmanı"></div>
+        <div class="fld" data-nm="w o s"><label for="nmFir">Şirket / okul</label><input id="nmFir" placeholder="ABC A.Ş."></div>
+        <div class="fld" data-nm="w o f"><label for="nmYil">Kaç yıldır?</label><input id="nmYil" type="number" min="0" max="60" placeholder="5"></div>
+        <div class="fld"><label for="nmGel">Aylık gelir (isteğe bağlı)</label><input id="nmGel" placeholder="60.000 TL"></div>
+        <div class="fld"><label for="nmMas">Masrafları kim karşılıyor?</label><select id="nmMas"><option value="me">Kendim</option><option value="sp">Sponsor</option></select></div>
+        <div class="fld" data-nmm="sp"><label for="nmSp">Sponsorun adı ve yakınlığı</label><input id="nmSp" placeholder="Ayşe Yılmaz, annem"></div>
+      </div>
+      </fieldset>
       <button type="button" class="mini p" id="nmYap" style="width:100%;margin-top:10px">Niyet mektubumu oluştur</button>
       <div id="nmOutW" hidden>
         <p class="note" id="nmUy" style="margin-top:10px"></p>
@@ -1501,7 +1524,7 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
   $('nmDur').addEventListener('change',sync); $('nmMas').addEventListener('change',sync); sync();
   var AT={t:'turistik bir gezi',v:'aile ve arkadaş ziyareti',b:'iş görüşmeleri',e:'kısa süreli bir kurs / etkinlik'};
   var AE={t:'tourism',v:'visiting family and friends',b:'business meetings',e:'a short-term course / event'};
-  $('nmYap').addEventListener('click',function(){
+  $('nmYap').addEventListener('click',function nmOlustur(){ if(window.VZ&&VZ.belgeKontrol&&!VZ.belgeKontrol('nmk',nmOlustur)) return;
     var ad=v('nmAd')||'[Ad Soyad]', ul=v('nmUlke')||'[Ülke]', a=$('nmAmac').value, det=v('nmDet'), sh=v('nmSeh'), kon=v('nmKon');
     var b=v('nmBas'), e=v('nmBit'), miss=[];
     if(!v('nmAd')) miss.push('ad soyad'); if(!v('nmUlke')) miss.push('ülke'); if(!b||!e) miss.push('tarihler');
@@ -2941,7 +2964,7 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
   function days(){ var a=v('dBas'),b=v('dBit'); if(!a||!b) return 0; return Math.round((new Date(b)-new Date(a))/864e5)+1; }
   function build(){
     var L=v('dDil'),tur=v('dTur'),dur=v('dDur'),u=v('dUlke'),c=v('dSehir'),ad=v('dAd')||'[Ad Soyad]',pas=v('dPas')||'[Pasaport no]',dog=dt('dDog')||'[Doğum tarihi]',bas=dt('dBas')||'[Gidiş]',bit=dt('dBit')||'[Dönüş]',n=days(),
-        seh=v('dSeh'),kon=v('dKon'),dav=v('dDav'),det=v('dDet'),is=v('dIs'),fir=v('dFir').replace(/\.+$/,''),sp=v('dSp'),adr=v('dAdr'),tel=v('dTel'),gir=v('dGir'),onc=$('dOnc').checked,mas=v('dMas'),today=fmt(new Date());
+        seh=v('dSeh'),kon=v('dKon'),dav=v('dDav'),det=v('dDet'),is=v('dIs'),fir=v('dFir').replace(/\.+$/,''),sp=v('dSp'),adr=v('dAdr'),tel=[v('dTel'),v('dEpo')].filter(Boolean).join(' · '),gir=v('dGir'),onc=$('dOnc').checked,mas=v('dMas'),today=fmt(new Date());
     var x=[];
     if(L==='en'){
       var to=c==='Ankara'?'Embassy of '+EN[u]+' in Ankara':'Consulate General of '+EN[u]+' in '+(CEN[c]||c);
@@ -2998,7 +3021,7 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
     }
     $('dOut').value=x.join('\n'); $('dOutW').hidden=false; $('dOut').scrollIntoView({behavior:'smooth',block:'nearest'});
   }
-  $('dYap').addEventListener('click',build);
+  $('dYap').addEventListener('click',function dOlustur(){ if(window.VZ&&VZ.belgeKontrol&&!VZ.belgeKontrol('dlk',dOlustur)) return; build(); });
   $('dKop').addEventListener('click',function(){
     var t=$('dOut').value;
     function sel(){ $('dOut').focus(); $('dOut').select(); $('dMsg').textContent='Metin seçildi; kopyalamak için Ctrl+C / Kopyala.'; }
@@ -3877,6 +3900,93 @@ function iso(x){return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+
     if(!b.value||b.value<b.min){ var v=new Date(a.value+'T12:00:00'); v.setDate(v.getDate()+5); b.value=iso(v); b.dispatchEvent(new Event('input',{bubbles:true})); } }
   a.addEventListener('change',uy); a.addEventListener('input',uy); });
 })();</script>
+<script>(function(){
+/* Dilekçe ve niyet mektubu: 3 adım, kaydırarak geçiş, isteğe bağlı hatırlama, aktarma, eksik alan uyarısı, yazdır ve paylaş.
+   Kişisel veriler (KVKK): hiçbir bilgi sunucuya gönderilmez. "Hatırla" varsayılan kapalıdır; açılırsa yalnızca bu tarayıcıda (localStorage) tutulur ve tek dokunuşla silinir. */
+function $(i){return document.getElementById(i);}
+var ANAH='vz_belge', ACIK='vz_belge_hatirla';
+var ALAN={dlk:['dTur','dDil','dUlke','dSehir','dGir','dBas','dBit','dSeh','dKon','dDav','dDet','dAd','dDogT','dPas','dTel','dEpo','dAdr','dDur','dIs','dFir','dMas','dSp','dOnc'],
+  nmk:['nmUlke','nmAmac','nmDet','nmBas','nmBit','nmSeh','nmKon','nmAd','nmGec','nmB1','nmB2','nmB3','nmB4','nmEk','nmDur','nmIs','nmFir','nmYil','nmGel','nmMas','nmSp']};
+/* Zorunlu alanlar: [id, ad, koşul] */
+var ZOR={dlk:[['dUlke','Başvurulan ülke'],['dBas','Gidiş tarihi'],['dBit','Dönüş tarihi'],['dKon','Konaklama'],['dDav','Davet eden',function(){return $('dTur').value!=='t';}],
+    ['dAd','Ad soyad'],['dDog','Doğum tarihi',null,'dDogT'],['dPas','Pasaport no'],['dAdr','Adres'],['dFir','Şirket / okul',function(){return $('dDur').value!=='r';}],['dSp','Sponsorun adı',function(){return $('dMas').value==='sp';}]],
+  nmk:[['nmUlke','Gidilecek ülke'],['nmBas','Gidiş tarihi'],['nmBit','Dönüş tarihi'],['nmAd','Ad soyad'],['nmFir','Şirket / okul',function(){var d=$('nmDur').value;return d==='w'||d==='o'||d==='s';}],['nmSp','Sponsorun adı',function(){return $('nmMas').value==='sp';}]]};
+function deg(el){return el.type==='checkbox'?el.checked:el.value;}
+function yaz(el,v){ if(el.type==='checkbox') el.checked=!!v; else el.value=v; el.dispatchEvent(new Event('input',{bubbles:true})); el.dispatchEvent(new Event('change',{bubbles:true})); }
+/* --- Adımlar --- */
+function kur(id){ var k=$(id); if(!k) return; var F=[].slice.call(k.querySelectorAll('fieldset.adm')), T=[].slice.call(k.querySelectorAll('.adimlar [data-adim]')), yap=$(id==='dlk'?'dYap':'nmYap'), n=1;
+  var nav=document.createElement('div'); nav.className='admnav'; nav.innerHTML='<button type="button" class="mini" data-git="-1">‹ Geri</button><button type="button" class="mini p" data-git="1">Devam ›</button>';
+  yap.parentNode.insertBefore(nav,yap);
+  function git(i,odak){ n=Math.max(1,Math.min(F.length,i)); F.forEach(function(f,j){f.hidden=j!==n-1;});
+    T.forEach(function(t,j){t.className=j<n-1?'ok':(j===n-1?'on':''); t.setAttribute('aria-selected',j===n-1?'true':'false');});
+    nav.firstChild.style.visibility=n>1?'visible':'hidden'; nav.lastChild.hidden=n===F.length; yap.hidden=n!==F.length;
+    if(odak){ var u=k.querySelector('.adimlar'); var r=u.getBoundingClientRect(); if(r.top<60||r.top>innerHeight*.6) window.scrollTo({top:scrollY+r.top-80,behavior:'smooth'}); } }
+  k._git=git; k._adim=function(){return n;};
+  nav.addEventListener('click',function(e){ var b=e.target.closest('[data-git]'); if(b) git(n+(+b.getAttribute('data-git')),true); });
+  T.forEach(function(t){ t.addEventListener('click',function(){ git(+t.getAttribute('data-adim'),true); }); });
+  /* Telefonda sağa-sola kaydırma: sola kaydır = sonraki adım, sağa kaydır = önceki adım. Yazı alanlarında devre dışı. */
+  var x0=null,y0=0;
+  k.addEventListener('touchstart',function(e){ var t=e.target; if(t.closest('input,select,textarea,.vzt-pop')||e.touches.length>1){x0=null;return;} x0=e.touches[0].clientX; y0=e.touches[0].clientY; },{passive:true});
+  k.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; x0=null;
+    if(Math.abs(dx)>60&&Math.abs(dy)<Math.abs(dx)*.6){ if(!k.querySelector('#'+(id==='dlk'?'dOutW':'nmOutW')).contains(e.target)) git(n+(dx<0?1:-1),true); } },{passive:true});
+  git(1,false); }
+/* --- Hatırla (varsayılan kapalı) --- */
+function acikMi(){ try{return localStorage.getItem(ACIK)==='1';}catch(_){return false;} }
+function kaydet(){ if(!acikMi()) return; var o={}; Object.keys(ALAN).forEach(function(f){ ALAN[f].forEach(function(i){ var el=$(i); if(el) o[i]=deg(el); }); }); try{localStorage.setItem(ANAH,JSON.stringify(o));}catch(_){} }
+function sil(){ try{localStorage.removeItem(ANAH);}catch(_){} }
+function hatirlaKutu(id){ var k=$(id); var d=document.createElement('div'); d.className='hatirla';
+  d.innerHTML='<label class="hsw"><input type="checkbox" class="hchk"><span><b>Bilgilerimi bu cihazda hatırla</b><small>Kapalıyken hiçbir bilgi saklanmaz. Açarsan yalnızca bu tarayıcıda tutulur; Vizeli\'ye ya da başka bir yere gönderilmez. Ortak kullanılan bilgisayarda açma.</small></span></label><button type="button" class="lnkb hsil" hidden>Kayıtlı bilgilerimi sil</button>';
+  var ad=k.querySelector('.adimlar'); k.insertBefore(d,ad); }
+function hatirlaGuncelle(){ var a=acikMi(); document.querySelectorAll('.hchk').forEach(function(c){c.checked=a;}); var var_=false; try{var_=!!localStorage.getItem(ANAH);}catch(_){} document.querySelectorAll('.hsil').forEach(function(b){b.hidden=!var_;}); }
+document.addEventListener('change',function(e){ if(e.target.classList&&e.target.classList.contains('hchk')){ try{ if(e.target.checked) localStorage.setItem(ACIK,'1'); else { localStorage.removeItem(ACIK); sil(); } }catch(_){} kaydet(); hatirlaGuncelle(); } });
+document.addEventListener('click',function(e){ if(e.target.classList&&e.target.classList.contains('hsil')){ if(!confirm('Bu cihazda kayıtlı dilekçe ve niyet mektubu bilgilerin silinsin mi?')) return; sil(); try{localStorage.removeItem(ACIK);}catch(_){} hatirlaGuncelle(); e.target.insertAdjacentHTML('afterend','<span class="note hsm"> Silindi.</span>'); setTimeout(function(){var m=document.querySelector('.hsm');if(m)m.remove();},2500); } });
+var zz; ['input','change'].forEach(function(t){ document.addEventListener(t,function(e){ if(e.target.closest&&e.target.closest('#dlk,#nmk')&&!e.target.classList.contains('hchk')){ clearTimeout(zz); zz=setTimeout(function(){kaydet();hatirlaGuncelle();},400); } }); });
+function geriYukle(){ if(!acikMi()) return; var o={}; try{o=JSON.parse(localStorage.getItem(ANAH)||'{}');}catch(_){} Object.keys(o).forEach(function(i){ var el=$(i); if(el&&o[i]!==''&&o[i]!==false) yaz(el,o[i]); }); }
+/* --- Dilekçeden niyet mektubuna aktar --- */
+var AK=[['dAd','nmAd'],['dUlke','nmUlke'],['dTur','nmAmac'],['dBas','nmBas'],['dBit','nmBit'],['dSeh','nmSeh'],['dKon','nmKon'],['dDur','nmDur'],['dIs','nmIs'],['dFir','nmFir'],['dMas','nmMas'],['dSp','nmSp']];
+function aktarKutu(){ var k=$('nmk'); var d=document.createElement('div'); d.className='aktar'; d.hidden=true;
+  d.innerHTML='<span><b>Dilekçe bilgilerin hazır</b><small>Ad, ülke, tarihler, konaklama ve iş bilgilerin niyet mektubuna aktarılsın mı?</small></span><button type="button" class="mini p">Aktar</button>';
+  k.insertBefore(d,k.querySelector('.adimlar'));
+  d.querySelector('button').addEventListener('click',function(){ var n=0; AK.forEach(function(x){ var a=$(x[0]),b=$(x[1]); if(!a||!b||!a.value) return; if(b.tagName==='SELECT'&&![].some.call(b.options,function(o){return o.value===a.value;})) return; yaz(b,a.value); n++; });
+    var dv=[$('dDav').value,$('dDet').value].filter(Boolean).join(', '); if(dv&&!$('nmDet').value){ yaz($('nmDet'),dv); n++; }
+    d.innerHTML='<span><b>'+n+' bilgi aktarıldı.</b><small>Kontrol et, gerekirse değiştir.</small></span>'; });
+  function bak(){ if(d.querySelector('button')) d.hidden=!($('dAd').value||$('dBas').value)||!!$('nmAd').value; }
+  document.addEventListener('input',bak); document.addEventListener('change',bak); setTimeout(bak,600); }
+/* --- Eksik alan uyarısı --- */
+VZ.belgeKontrol=function(id,devam){ var k=$(id); if(k._zorla){ k._zorla=false; return true; }
+  k.querySelectorAll('.er').forEach(function(x){x.classList.remove('er');});
+  var eks=ZOR[id].filter(function(z){ if(z[2]&&!z[2]()) return false; var el=$(z[0]); return el&&!String(el.value||'').trim(); });
+  var u=k.querySelector('.eksik'); if(u) u.remove();
+  if(!eks.length) return true;
+  eks.forEach(function(z){ var el=$(z[3]||z[0]); var hedef=el&&(el._vzBtn||el); if(hedef) hedef.classList.add('er'); });
+  u=document.createElement('div'); u.className='eksik'; u.setAttribute('role','alert');
+  u.innerHTML='<b>'+eks.length+' bilgi eksik</b><ul>'+eks.map(function(z){ var el=$(z[3]||z[0]), f=el&&el.closest('fieldset.adm'); return '<li>'+z[1]+(f?' ('+f.getAttribute('data-adim')+'. adım)':'')+'</li>'; }).join('')+'</ul><div class="admnav"><button type="button" class="mini p" data-e="doldur">Eksikleri doldur</button><button type="button" class="mini" data-e="yine">Yine de oluştur</button></div><p class="note" style="margin:6px 0 0">Yine de oluşturursan metinde [Pasaport no] gibi boşluklar kalır; yazdırmadan önce doldur.</p>';
+  var yap=$(id==='dlk'?'dYap':'nmYap'); yap.parentNode.insertBefore(u,yap.nextSibling);
+  u.addEventListener('click',function(e){ var b=e.target.closest('[data-e]'); if(!b) return; u.remove();
+    if(b.getAttribute('data-e')==='yine'){ k._zorla=true; devam(); return; }
+    var z=eks[0], el=$(z[3]||z[0]), f=el.closest('fieldset.adm'); k._git(+f.getAttribute('data-adim'),true); setTimeout(function(){ (el._vzBtn||el).focus(); (el._vzBtn||el).scrollIntoView({block:'center',behavior:'smooth'}); },250); });
+  u.scrollIntoView({block:'nearest',behavior:'smooth'}); return false; };
+document.addEventListener('input',function(e){ if(e.target.classList&&e.target.classList.contains('er')&&String(e.target.value||'').trim()) e.target.classList.remove('er'); });
+/* --- Yazdır / PDF ve paylaş --- */
+var BS=[['dOut','Dilekçe'],['nmTr','Niyet mektubu'],['nmEn','Letter of intent']];
+function ciktiDugmeleri(){ BS.forEach(function(x){ var t=$(x[0]); if(!t) return; var kop=document.querySelector('#dKop')&&x[0]==='dOut'?$('dKop'):document.querySelector('[data-nmc="'+x[0]+'"]'); if(!kop) return;
+  kop.insertAdjacentHTML('beforebegin','<button type="button" class="mini p" data-bs="'+x[0]+'">🖨️ Yazdır / PDF</button><button type="button" class="mini" data-pay="'+x[0]+'">💬 WhatsApp / paylaş</button>');
+  kop.classList.remove('p'); kop.textContent='📋 Kopyala'; }); }
+document.addEventListener('click',function(e){ var b=e.target.closest('[data-bs],[data-pay]'); if(!b) return; var id=b.getAttribute('data-bs')||b.getAttribute('data-pay'), metin=($(id).value||'').trim(); if(!metin) return;
+  if(b.hasAttribute('data-bs')){ var d=$('vzBaski'); if(!d){ d=document.createElement('div'); d.id='vzBaski'; document.body.appendChild(d); }
+    d.innerHTML=metin.split(/\n/).map(function(l){ var p=document.createElement('p'); p.textContent=l||'\u00a0'; return p.outerHTML; }).join('')+'<p class="imza">İmza: ______________________</p>';
+    document.body.classList.add('vz-baski'); setTimeout(function(){ window.print(); },50); return; }
+  /* Paylaş: telefonda sistemin paylaş menüsü açılır (WhatsApp, e-posta…); yoksa WhatsApp'ın kendi wa.me bağlantısı metinle açılır. Metin kişinin kendi cihazından gider; Vizeli'nin sunucusundan geçmez. */
+  if(navigator.share){ navigator.share({text:metin}).catch(function(){}); }
+  else window.open('https://wa.me/?text='+encodeURIComponent(metin),'_blank','noopener'); });
+window.addEventListener('afterprint',function(){ document.body.classList.remove('vz-baski'); });
+/* --- Pasaport no büyük harf; niyet mektubu ülke listesi --- */
+var pas=$('dPas'); if(pas) pas.addEventListener('input',function(){ var s=pas.selectionStart, u=pas.value.toLocaleUpperCase('tr-TR').replace(/\s+/g,''); if(u!==pas.value){ pas.value=u; try{pas.setSelectionRange(s,s);}catch(_){} } });
+var dl=$('nmUlkeL'), du=$('dUlke'); if(dl){ var L=['Almanya','Avusturya','Belçika','Bulgaristan','Çekya','Danimarka','Estonya','Finlandiya','Fransa','Hırvatistan','Hollanda','İspanya','İsveç','İsviçre','İtalya','İzlanda','Letonya','Lihtenştayn','Litvanya','Lüksemburg','Macaristan','Malta','Norveç','Polonya','Portekiz','Romanya','Slovakya','Slovenya','Yunanistan','İngiltere','ABD','Kanada','Avustralya','Yeni Zelanda','Japonya','Güney Kore','Çin'];
+  dl.innerHTML=L.map(function(x){return '<option value="'+x+'">';}).join(''); }
+function basla(){ if(!$('dlk')||$('dlk')._kuruldu) return; $('dlk')._kuruldu=1; hatirlaKutu('dlk'); hatirlaKutu('nmk'); aktarKutu(); kur('dlk'); kur('nmk'); ciktiDugmeleri(); geriYukle(); hatirlaGuncelle(); }
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',basla); else setTimeout(basla,0);
+})();</script>
 <style id="vz-kimlik">
 /* Vizeli kimliği: tek satır seçimler, eşit köşeler, bilet, damga, fiş, kalkış tablosu */
 .card{border-radius:12px}
@@ -4001,6 +4111,23 @@ input[type=text],input[type=date],input[type=number],input[type=search],input[ty
 #tmT,#tmM{flex-wrap:wrap!important;overflow:visible!important}
 /* Takvimdeki Tamam düğmesi: genel beyaz zemin kuralı yazıyı görünmez yapıyordu */
 .vzt-ft .ok{background:var(--brand)!important;border-color:var(--brand)!important;color:var(--brand-ink)!important}
+/* Dilekçe ve niyet mektubu: adımlar, hatırla, aktar, eksik uyarısı, baskı */
+.adimlar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 4px}
+.adimlar button{background:none;border:0;border-top:4px solid var(--line);padding:8px 2px 4px;font:600 .8rem/1.25 var(--f-body);color:var(--muted);cursor:pointer;min-height:44px;text-align:center}
+.adimlar button.on{color:var(--ink);border-color:var(--brand)}.adimlar button.ok{color:var(--brand);border-color:var(--brand)}.adimlar button.ok::after{content:" ✓"}
+fieldset.adm{border:0;margin:0;padding:0;min-width:0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#dlk .fld label,#nmk .fld label{font-weight:700;font-size:.92rem;color:var(--ink)}
+.admnav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.admnav .mini{min-height:50px;font-size:1rem}
+.hatirla{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.hsw{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.hsw input{flex:none;width:22px;height:22px;margin-top:2px;accent-color:var(--brand)}
+.hsw small{display:block;color:var(--muted);font-size:.8rem;line-height:1.4;margin-top:2px}
+.aktar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--brand-soft);border:1px solid color-mix(in srgb,var(--brand) 30%,transparent)}
+.aktar small{display:block;color:var(--muted);font-size:.82rem}.aktar .mini{flex:none;min-height:44px}
+.eksik{margin-top:10px;border:2px solid #c2410c;border-radius:12px;background:color-mix(in srgb,#c2410c 8%,var(--surface));padding:12px 14px}
+.eksik b{color:#c2410c}.eksik ul{margin:6px 0 0;padding-left:18px}
+#dlk .er,#nmk .er{border:2px solid #c2410c!important;background:color-mix(in srgb,#c2410c 6%,var(--surface))!important}
+#vzBaski{display:none}
+@media print{body.vz-baski>*:not(#vzBaski){display:none!important}body.vz-baski{padding:0!important;background:#fff!important}body.vz-baski #vzBaski{display:block;color:#000;font:12pt/1.5 Georgia,'Times New Roman',serif;padding:0}#vzBaski p{margin:0}#vzBaski .imza{margin-top:36pt}@page{size:A4;margin:22mm}}
 @media (prefers-reduced-motion:reduce){#vList .lnk,#stays .lnk,.eg,.tg,.pill{transform:none!important}}
 </style>
 <script>
