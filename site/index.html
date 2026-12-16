@@ -1566,10 +1566,32 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
 
   <!-- ARAÇLAR -->
   <section class="panel" id="p-arac" role="tabpanel" aria-labelledby="t-arac" hidden>
-    <div><h2>Vize Karnem</h2><p class="lead">Kalışlarını ekle, vizende kaç gün hakkın kaldığını gör. Giriş ve çıkış günü dahil sayılır.</p></div>
+    <div><h2>Vize Karnem</h2><p class="lead">Schengen'de son 180 günde en fazla 90 gün kalabilirsin. Gittiğin tarihleri ekle, gerisini biz sayalım.</p></div>
 
-    <div class="card"><h2 class="s">Hangi kurala göre hesaplayalım?</h2>
-      <div class="seg" role="radiogroup" aria-label="Hesap kuralı" style="margin-top:6px">
+    <section class="kzb" id="kAns" aria-live="polite" aria-label="Kalan gün hakkın">
+      <div><span class="note" id="kAnsT">Bugün girersen</span><div class="kzn"><b id="kAnsN">90</b><span id="kAnsS">gün kalabilirsin</span></div></div>
+      <div class="kzr"><span id="kAnsCT">En geç çıkış</span><b id="kAnsC">–</b></div>
+      <div><span class="note" id="kStripT">Son 180 gün · her kare 5 gün</span><div class="kzs" id="kStrip" aria-hidden="true"></div><div class="kza"><span id="kAx0"></span><span id="kAx1"></span><span>bugün</span></div></div>
+    </section>
+
+    <div class="card"><p class="adim"><b>1</b>Nerede, ne zaman bulundun?</p>
+      <div id="stays"></div>
+      <div class="grid2" style="margin-top:8px">
+        <div class="fld"><label for="sIn">Giriş</label><input type="date" id="sIn"></div>
+        <div class="fld"><label for="sOut">Çıkış</label><input type="date" id="sOut"></div>
+      </div>
+      <p class="note" style="margin:8px 0 0">Takvimde önce giriş, sonra çıkış gününe dokun; kalış kendiliğinden eklenir. Pasaportundaki damgalardan bakabilirsin.</p>
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="mini p" id="sAdd" hidden>Kalış ekle</button><button class="mini" id="sClr">Tüm kalışları sil</button></div>
+      <div class="out" id="sOutBox" aria-live="polite" style="margin-top:10px">Kalış ekleyince burada görünür.</div>
+    </div>
+
+    <div class="card"><p class="adim"><b>2</b>Yeni bir seyahat mi planlıyorsun?</p>
+      <div class="fld"><label for="sPlan">Giriş tarihi</label><input type="date" id="sPlan"></div>
+      <div class="kzb kzp" id="kPlanOut" aria-live="polite" hidden></div>
+    </div>
+
+    <details class="card kzk" id="kKuralC"><summary><span><b>Vizende farklı bir gün hakkı mı yazıyor?</b><span class="note">Ör. "Kalış süresi: 15 gün", tek giriş ya da başka bir kural</span></span></summary>
+      <div class="seg" role="radiogroup" aria-label="Hesap kuralı" style="margin-top:10px">
         <label><input type="radio" name="kKural" value="s" checked><span>Schengen 90/180</span></label>
         <label><input type="radio" name="kKural" value="v"><span>Vizemdeki gün hakkı</span></label>
         <label><input type="radio" name="kKural" value="o"><span>Başka kural</span></label>
@@ -1589,31 +1611,29 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
           <div class="fld"><label for="kOm">Kaç günlük dönemde</label><input type="number" id="kOm" min="1" max="3650" value="180"></div>
         </div>
       </div>
-    </div>
-
-    <div class="card"><h2 class="s">Kalışlarım</h2>
-      <div id="stays"></div>
-      <div class="grid2" style="margin-top:8px">
-        <div class="fld"><label for="sIn">Giriş</label><input type="date" id="sIn"></div>
-        <div class="fld"><label for="sOut">Çıkış</label><input type="date" id="sOut"></div>
-      </div>
-      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="mini p" id="sAdd">Kalış ekle</button><button class="mini" id="sClr">Temizle</button></div>
-      <div class="grid2" style="margin-top:12px">
-        <div class="fld"><label for="sRef">Hesap tarihi</label><input type="date" id="sRef"></div>
-        <div class="fld"><label for="sPlan">Planlanan giriş (isteğe bağlı)</label><input type="date" id="sPlan"></div>
-      </div>
-      <div class="out" id="sOutBox" aria-live="polite">Kalış ekleyince burada görünür.</div>
-      <p class="src">Kural: Schengen Sınırlar Kanunu 90/180; vizedeki "kalış süresi" ve "giriş sayısı" alanları bu kuralın içinde ayrıca uygulanır. Kalışlar bu tarayıcıda saklanır, sunucuya gitmez. Resmî hesaplayıcı: AB Komisyonu short-stay calculator.</p>
-    </div>
+      <div class="fld" style="margin-top:10px"><label for="sRef">Hangi güne göre hesaplansın</label><input type="date" id="sRef"></div>
+    </details>
+    <p class="src">Kural: Schengen Sınırlar Kanunu 90/180; vizedeki "kalış süresi" ve "giriş sayısı" alanları bu kuralın içinde ayrıca uygulanır. Giriş ve çıkış günü dahil sayılır. Kalışlar bu tarayıcıda saklanır, sunucuya gitmez. Resmî hesaplayıcı: AB Komisyonu short-stay calculator.</p>
 
   </section>
 
 
   <!-- CASCADE -->
   <section class="panel" id="p-cascade" role="tabpanel" aria-labelledby="t-cascade" hidden>
-    <div><h2>Cascade hesaplayıcı</h2><p class="lead">Türkiye vatandaşları için AB'nin kademeli çok girişli vize kuralı: sıradaki vizen hangisi olabilir?</p></div>
-    <div class="card"><h2 class="s">Geçmiş vizelerini ekle</h2>
-      <p class="note">Aldığın Schengen vizelerini tek tek ekle, sonra "Hesapla"ya bas. Son vizeni ve son 3 yıldaki vize sayını esas alıp sıradaki kademeyi gösteririz.</p>
+    <div><h2>Sıradaki vizen kaç yıllık olabilir?</h2><p class="lead">AB, Türk vatandaşlarına vizeyi kademe kademe uzatıyor (Cascade). 3 soruyu cevapla, rotandaki yerini gör.</p></div>
+
+    <div id="cqHizli">
+      <div class="card"><p class="adim"><b>1</b>Son 3 yılda kaç Schengen vizesi aldın?</p>
+        <div class="seg kbig k4" role="radiogroup" aria-label="Son 3 yıldaki vize sayısı"><label><input type="radio" name="cq1" value="0"><span>Hiç</span></label><label><input type="radio" name="cq1" value="1"><span>1</span></label><label><input type="radio" name="cq1" value="2"><span>2</span></label><label><input type="radio" name="cq1" value="3"><span>3+</span></label></div></div>
+      <div class="card" id="cq2C"><p class="adim"><b>2</b>En son aldığın vize ne kadar geçerliydi?</p>
+        <div class="seg kbig k2" role="radiogroup" aria-label="Son vizenin geçerliliği"><label><input type="radio" name="cq2" value="1"><span>Tek seyahatlik</span></label><label><input type="radio" name="cq2" value="2"><span>6 ay, çok girişli</span></label><label><input type="radio" name="cq2" value="3"><span>1 yıl</span></label><label><input type="radio" name="cq2" value="4"><span>3 yıl</span></label><label><input type="radio" name="cq2" value="5"><span>5 yıl</span></label></div></div>
+      <div class="card" id="cq3C"><p class="adim"><b>3</b>Vizelerini kurallara uygun kullandın mı?</p>
+        <div class="seg kbig k2" role="radiogroup" aria-label="Uygun kullanım"><label><input type="radio" name="cq3" value="1"><span>Evet</span></label><label><input type="radio" name="cq3" value="0"><span>Hayır / emin değilim</span></label></div>
+        <p class="note" style="margin:8px 0 0">Uygun kullanım: vizede yazan süreyi aşmadın, amaca uygun gittin, ilk girişi vizeyi veren ülkeden yaptın.</p></div>
+    </div>
+
+    <div class="card" id="cqDetay" hidden><h2 class="s">Geçmiş vizelerini ekle</h2>
+      <p class="note">Aldığın Schengen vizelerini tek tek ekle. Son vizeni ve son 3 yıldaki vize sayını esas alıp sıradaki kademeyi gösteririz.</p>
       <div class="grid2" style="margin-top:10px">
         <div class="fld"><label for="vS">Başlangıç</label><input type="date" id="vS"></div>
         <div class="fld"><label for="vE">Bitiş</label><input type="date" id="vE"></div>
@@ -1622,14 +1642,21 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
       </div>
       <div class="chk"><input type="checkbox" id="vU" checked><label for="vU">Bu vizeyi süresine ve amacına uygun kullandım</label></div>
       <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="mini p" id="vAdd" style="flex:1">Vize ekle</button><button class="mini" id="vClr">Temizle</button></div>
+      <p class="note" id="vMsg" style="margin:8px 0 0" aria-live="polite"></p>
       <div id="vList" style="margin-top:12px"></div>
-      <button class="mini p" id="vCalc" style="width:100%;margin-top:6px">Hesapla</button>
-      <div class="chk"><input type="checkbox" id="cPass"><label for="cPass">Pasaportumun kalan geçerliliği yeterli</label></div>
-      <div class="chk"><input type="checkbox" id="cRes"><label for="cRes">Türkiye'de ikamet ediyorum ve burada başvuruyorum</label></div>
-      <div class="ladder" id="lad"></div>
-      <div class="out" id="cOut" aria-live="polite" style="font-size:1.02rem">Vize ekleyip Hesapla'ya bas.</div>
-      <p class="src">Kaynak: AB Komisyonu, "New rules for Turkish citizens applying for Schengen visas" (29.07.2025). Kademeler: ilk vize, 90 gün/6 ay çok girişli ikinci vize, iki vize sonrası 1 yıllık, sonra 3 yıllık, sonra 5 yıllık. Sayfa 3 ve 5 yıllık için kaç önceki vize gerektiğini yazmıyor; biz sadece "bir önceki kademeyi uygun kullandın" şartına bakıyoruz. Vize türünü süresinden tahmin ediyoruz. Karar her zaman konsolosluğundur.</p>
+      <button class="mini p" id="vCalc" hidden>Hesapla</button>
     </div>
+
+    <div class="card"><p class="adim" style="margin-bottom:4px">Vize rotan</p>
+      <div class="rota" id="lad"></div></div>
+    <div class="kzb" id="cOut" aria-live="polite"></div>
+
+    <div class="card"><p class="adim" style="margin-bottom:2px">Başvurudan önce kontrol et</p>
+      <div class="chk"><input type="checkbox" id="cPass"><label for="cPass">Pasaportumun kalan geçerliliği yeterli</label></div>
+      <div class="chk"><input type="checkbox" id="cRes"><label for="cRes">Türkiye'de yaşıyorum ve başvuruyu buradan yapıyorum</label></div>
+    </div>
+    <p class="note" style="margin:0;text-align:center"><button type="button" class="lnkb" id="cqMod">Vizelerimi tarihleriyle tek tek eklemek istiyorum</button></p>
+    <p class="src">Kaynak: AB Komisyonu, "New rules for Turkish citizens applying for Schengen visas" (29.07.2025). Kademeler: ilk vize, 90 gün/6 ay çok girişli ikinci vize, iki vize sonrası 1 yıllık, sonra 3 yıllık, sonra 5 yıllık. Sayfa 3 ve 5 yıllık için kaç önceki vize gerektiğini yazmıyor; biz sadece "bir önceki kademeyi uygun kullandın" şartına bakıyoruz. Tarihleriyle eklediğinde vize türünü süresinden tahmin ediyoruz. Karar her zaman konsolosluğundur.</p>
   </section>
 
   <!-- SİGORTA -->
@@ -2412,45 +2439,67 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
       :'Kendi kuralını gir: ör. 180 günde 90 gün, 30 günde 15 gün. Kural ülkeye göre değişir; resmî kaynaktan kontrol et.';
     try{localStorage.setItem('vz_kural',JSON.stringify({k:k,va:$('kVa').value,vb:$('kVb').value,vg:$('kVg').value,ve:$('kVe').value,on:$('kOn').value,om:$('kOm').value}));}catch(_){}}
   function drawStays(){
-    $('stays').innerHTML=stays.map(function(s,i){return '<div class="lnk"><div><b>'+fmt(d0(s[0]))+' – '+fmt(d0(s[1]))+'</b><small>'+(Math.round((d0(s[1])-d0(s[0]))/864e5)+1)+' gün</small></div><button class="mini" data-d="'+i+'">Sil</button></div>';}).join('');
+    $('stays').innerHTML=stays.map(function(s,i){return '<div class="lnk"><div><b>'+fmt(d0(s[0]))+' → '+fmt(d0(s[1]))+'</b><small>'+(Math.round((d0(s[1])-d0(s[0]))/864e5)+1)+' gün · giriş ve çıkış günü dahil</small></div><button class="mini" data-d="'+i+'" aria-label="'+fmt(d0(s[0]))+' kalışını sil">Sil</button></div>';}).join('');
     $('stays').querySelectorAll('[data-d]').forEach(function(b){b.addEventListener('click',function(){stays.splice(+b.getAttribute('data-d'),1);sv();drawStays();calc();});});
   }
   function calc(){
     kGoster();
     var box=$('sOutBox'),ref=$('sRef').value?d0($('sRef').value):new Date();ref.setHours(0,0,0,0);
     var k=kural(),L=lim(),v=k==='v'?vz():null,h='';
-    if(k==='o'&&(!L.n||!L.m||L.n>L.m)){box.textContent='Kuralı doğru gir: en fazla kalış, dönem uzunluğundan büyük olamaz.';return;}
-    if(k==='v'&&!v){box.textContent='Vizendeki geçerlilik tarihlerini ve kalış süresini gir.';return;}
-    if(!stays.length&&k!=='v'){box.textContent='Kalış ekleyince burada görünür.';return;}
-    var u=used(ref,stays,L.m),rem=L.n-u;
+    if(k==='o'&&(!L.n||!L.m||L.n>L.m)){box.textContent='Kuralı doğru gir: en fazla kalış, dönem uzunluğundan büyük olamaz.';$('kPlanOut').hidden=true;cevap(ref,k,L,v);return;}
+    if(k==='v'&&!v){box.textContent='Vizendeki geçerlilik tarihlerini ve kalış süresini gir.';$('kPlanOut').hidden=true;cevap(ref,k,L,v);return;}
+        var u=used(ref,stays,L.m),rem=L.n-u;
     if(k==='v'){
       var vu=vUsed(stays,v),vr=v.g-vu,gir=vGiris(stays,v),son=Math.round((v.b-ref)/864e5)+1,top=Math.min(vr,rem,Math.max(son,0));
       var girBitti=v.e>0&&gir>=v.e;
-      h='<b class="big">'+Math.max(girBitti?0:top,0)+' gün kaldı</b>';
+      h='<b>Vizene göre '+Math.max(girBitti?0:top,0)+' gün hakkın kaldı.</b>';
       h+='<p class="note">Vizende '+v.g+' gün hakkın var, geçerlilik süresi içinde '+vu+' günü kullanılmış. ';
       h+='Geçerlilik: '+fmt(v.a)+' – '+fmt(v.b)+(son<=0?' (süresi dolmuş).':'.')+'</p>';
       if(v.e>0)h+='<p>Giriş hakkı: '+v.e+', kullanılan: <b>'+gir+'</b>.'+(girBitti?' Giriş hakkın bitmiş; içerideysen çıkınca yeniden giremezsin.':'')+'</p>';
       if(rem<vr)h+='<p>90/180 kuralı daha önce doluyor: son 180 günde '+u+' gün kullanılmış.</p>';
       if(son>0&&son<Math.min(vr,rem))h+='<p>Vizenin süresi bitiyor: en geç <b>'+fmt(v.b)+'</b> günü çıkmalısın.</p>';
     } else {
-      h='<b class="big">'+Math.max(rem,0)+' gün kaldı</b><p class="note">'+fmt(ref)+' tarihinde son '+L.m+' günde '+u+' gün kullanılmış.'+(rem<0?' '+L.n+' günü aşmış görünüyorsun.':'')+'</p>';
+      h=(stays.length?'':'<p>Henüz kalış eklemedin; hesap, bu dönemde hiç bulunmadığını varsayar.</p>')+'<b>Toplam '+Math.max(rem,0)+' gün hakkın kaldı.</b><p class="note">'+fmt(ref)+' tarihinde son '+L.m+' günde '+u+' gün kullanılmış.'+(rem<0?' '+L.n+' günü aşmış görünüyorsun.':'')+'</p>';
       if(rem<=0){for(var q=1;q<=L.m;q++){if(used(add(ref,q),stays,L.m)<L.n){h+='<p>Bir gün hakkın açılacağı ilk tarih: <b>'+fmt(add(ref,q))+'</b></p>';break;}}}
     }
+    var po=$('kPlanOut'); po.hidden=!$('sPlan').value; po.innerHTML='';
     if($('sPlan').value){
       var pe=d0($('sPlan').value),n=0;
-      if(k==='v'&&v.e>0&&vGiris(stays,v)>=v.e) h+='<p>'+fmt(pe)+' tarihinde giriş yapamazsın: giriş hakkın dolmuş.</p>';
+      if(k==='v'&&v.e>0&&vGiris(stays,v)>=v.e) po.innerHTML='<div>'+uz(pe)+' tarihinde giriş yapamazsın: vizendeki giriş hakkın dolmuş.</div>';
       else { for(var t=0;t<Math.max(L.m,400);t++){var day=add(pe,t),tmp=stays.concat([[iso(pe),iso(day)]]);if(!uygun(day,tmp))break;n++;}
-        h+='<p>'+fmt(pe)+' tarihinde girersen en fazla <b>'+n+' gün</b> kalabilirsin'+(n?' (son gün '+fmt(add(pe,n-1))+')':'')+'.</p>'; }
+        po.innerHTML=n?'<div>'+uz(pe)+' tarihinde girersen en fazla <b class="kzm">'+n+' gün</b> kalabilirsin.</div><div class="kzr"><span>En geç çıkış</span><b>'+uz(add(pe,n-1))+'</b></div>'+(u>0?'<div class="note">Önceki kalışların sen kaldıkça '+L.m+' günlük dönemin dışına çıkar; hesap bunu gün gün izler.</div>':'')
+          :'<div>'+uz(pe)+' tarihinde giriş hakkın yok.</div>'; }
     }
-    box.innerHTML=h;
+    box.innerHTML=h; cevap(ref,k,L,v);
   }
+  function uz(d){return d.getDate()+' '+['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'][d.getMonth()]+' '+d.getFullYear();}
+  /* Üstteki bilet: bugün girersen kaç gün, en geç çıkış, son dönemin şeridi */
+  function cevap(ref,k,L,v){
+    var gecersiz=(k==='o'&&(!L.n||!L.m||L.n>L.m))||(k==='v'&&!v);
+    var icerde=inStay(ref,stays), n=0;
+    if(!gecersiz&&!(k==='v'&&v.e>0&&vGiris(stays,v)>=v.e&&!icerde)){ for(var t=0;t<Math.max(L.m,400);t++){var day=add(ref,t),tmp=stays.concat([[iso(ref),iso(day)]]);if(!uygun(day,tmp))break;n++;} }
+    var bug=(iso(ref)===iso(new Date()));
+    $('kAnsT').textContent=(icerde?'Şu an içerideysen, ':'')+(bug?'Bugün':uz(ref))+(icerde?' itibarıyla':' girersen');
+    $('kAnsN').textContent=gecersiz?'–':n; $('kAnsS').textContent=gecersiz?'Kuralı tamamla':(n?'gün kalabilirsin':'gün: giriş hakkın yok');
+    if(n){ $('kAnsCT').textContent='En geç çıkış'; $('kAnsC').textContent=uz(add(ref,n-1)); }
+    else if(!gecersiz){ var ilk=''; for(var q=1;q<=Math.max(L.m,400);q++){var dq=add(ref,q);if(uygun(dq,stays.concat([[iso(dq),iso(dq)]]))){ilk=uz(dq);break;}}
+      $('kAnsCT').textContent='İlk giriş hakkı'; $('kAnsC').textContent=ilk||'Bu vizeyle yok'; }
+    else { $('kAnsCT').textContent='En geç çıkış'; $('kAnsC').textContent='–'; }
+    var M=L.m||180, per=Math.max(1,Math.ceil(M/36)), adet=Math.ceil(M/per), st='';
+    for(var i=adet-1;i>=0;i--){ var dolu=0; for(var j=0;j<per;j++){ var g=add(ref,-(i*per+j)); if(i*per+j<M&&inStay(g,stays)) dolu++; } st+='<i class="'+(i===0?'t':(dolu?'u':''))+'"></i>'; }
+    $('kStrip').style.gridTemplateColumns='repeat('+adet+',1fr)'; $('kStrip').innerHTML=st;
+    $('kStripT').textContent='Son '+M+' gün · her kare '+per+' gün'+(u0(ref,M)?' · mor: bulunduğun günler':'');
+    var b0=add(ref,-(M-1)); $('kAx0').textContent=b0.getDate()+' '+['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'][b0.getMonth()].slice(0,3); $('kAx1').textContent=u0(ref,M)?u0(ref,M)+' gün kullanıldı':'';
+  }
+  function u0(ref,M){return used(ref,stays,M);}
   (function(){var o={};try{o=JSON.parse(localStorage.getItem('vz_kural')||'{}');}catch(_){}
-    if(o.k){var r=document.querySelector('input[name=kKural][value="'+o.k+'"]');if(r)r.checked=true;}
+    if(o.k){var r=document.querySelector('input[name=kKural][value="'+o.k+'"]');if(r)r.checked=true;if(o.k!=='s')$('kKuralC').open=true;}
     [['kVa','va'],['kVb','vb'],['kVg','vg'],['kVe','ve'],['kOn','on'],['kOm','om']].forEach(function(x){if(o[x[1]])$(x[0]).value=o[x[1]];});
     document.querySelectorAll('input[name=kKural]').forEach(function(r){r.addEventListener('change',calc);});
     ['kVa','kVb','kVg','kVe','kOn','kOm'].forEach(function(id){$(id).addEventListener('change',calc);$(id).addEventListener('input',calc);});})();
   $('sAdd').addEventListener('click',function(){var a=$('sIn').value,b=$('sOut').value;if(!a||!b||d0(b)<d0(a)){$('sOutBox').textContent='Giriş ve çıkış tarihini doğru gir (çıkış girişten önce olamaz).';return;}stays.push([a,b]);stays.sort();sv();$('sIn').value='';$('sOut').value='';drawStays();calc();});
-  $('sClr').addEventListener('click',function(){stays=[];sv();drawStays();calc();});
+  $('sClr').addEventListener('click',function(){if(stays.length&&!confirm('Tüm kalışlar silinsin mi?'))return;stays=[];sv();drawStays();calc();});
+  $('sOut').addEventListener('change',function(){var a=$('sIn').value,b=$('sOut').value;if(a&&b&&d0(b)>=d0(a))$('sAdd').click();});
   $('sRef').value=iso(new Date());$('sRef').addEventListener('change',calc);$('sPlan').addEventListener('change',calc);
   drawStays();calc();
 
@@ -2466,31 +2515,62 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
     $('vList').innerHTML=V.length?V.map(function(v,i){return '<div class="lnk"><div><b>'+e(v.c)+' · '+e(v.t)+'</b><small>'+fmt(d0(v.s))+' – '+fmt(d0(v.e))+' ('+days(v)+' gün)'+(v.u?'':' · uygun kullanılmadı')+'</small></div><button class="mini" data-v="'+i+'">Sil</button></div>';}).join(''):'<p class="note" style="text-align:center;padding:14px;border:1px dashed var(--line);border-radius:12px">Henüz vize eklenmedi.</p>';
     $('vList').querySelectorAll('[data-v]').forEach(function(b){b.addEventListener('click',function(){V.splice(+b.getAttribute('data-v'),1);svV();drawV();casc();});});
   }
-  function ladder(cur,nx){$('lad').innerHTML=T.map(function(x,i){var c=(i+1===cur)?'on':(i+1===nx?'nx':'');return '<div class="step '+c+'"><div class="dot">'+x[0]+'</div><div>'+e(x[1])+(i+1===cur?'<span class="tag">Son vizen</span>':(i+1===nx?'<span class="tag">Sıradaki</span>':''))+'<small>'+e(x[2])+'</small></div></div>';}).join('');}
-  function casc(){
-    if(!V.length){ladder(0,1);$('cOut').innerHTML='Vize eklemediysen ilk başvurunda <b>ilk vize</b> kademesindesin. Vize ekleyip Hesapla\'ya bas.';return;}
-    var L=V.slice().sort(function(a,b){return a.s<b.s?-1:1;}),last=L[L.length-1],cur=tierOf(last),lim=add(new Date(),-1096),lim=iso(lim);
-    var n3=L.filter(function(v){return v.u&&v.s>=lim;}).length,nx,msg;
-    if(!last.u){nx=cur;msg='Son vizeni uygun kullanmadığını işaretledin. Bu durumda kademe ilerlemez; yeni başvuruda ilk kademeden değerlendirilmen beklenir.';}
-    else if(cur>=5){nx=5;msg='Son vizen 5 yıllık görünüyor; en üst kademedesin.';}
-    else if(cur>=4){nx=5;msg='Son vizen 3 yıllık görünüyor. Uygun kullandıysan sıradaki: <b>5 yıllık</b>.';}
-    else if(cur===3){nx=4;msg='Son vizen 1 yıllık görünüyor. Uygun kullandıysan sıradaki: <b>3 yıllık</b>.';}
-    else if(n3>=2){nx=3;msg='Son 3 yılda uygun kullandığın '+n3+' vizen var. Sıradaki: <b>1 yıllık çok girişli</b>.';}
-    else if(n3===1){nx=2;msg='Son 3 yılda uygun kullandığın 1 vizen var. Sıradaki: <b>ikinci vize</b>; 90 gün / 6 ay çok girişli olabilir.';}
-    else{nx=1;msg='Son 3 yılda uygun kullandığın vize görünmüyor. Sıradaki: <b>ilk vize</b> kademesi.';}
-    ladder(cur,nx);
-    var ok=$('cPass').checked&&$('cRes').checked;
-    $('cOut').innerHTML=msg+(ok?'':'<p class="note">Kademe için pasaport geçerliliği ve Türkiye\'de ikamet şartlarını da işaretlemelisin.</p>')+'<p class="note">Bu bir vaat değil; kademe tahminidir. Konsolosluk başvuruyu ayrı değerlendirir ve daha kısa süre verebilir.</p>';
+  var AD=['','ilk vize','6 ay, çok girişli','1 yıllık, çok girişli','3 yıllık, çok girişli','5 yıllık, çok girişli'];
+  var RT=[['İlk vize','Seyahatin kadar'],['6 ay, çok girişli','İkinci vize: 90 gün / 6 ay'],['1 yıl, çok girişli','Son 3 yılda iki vizeyi uygun kullananlar'],['3 yıl','1 yıllığı uygun kullanınca'],['5 yıl','3 yıllığı uygun kullanınca']];
+  /* Vize rotası: geçilen duraklar dolu, son vizen uçakla, sıradaki durak sarı */
+  function ladder(cur,nx){$('lad').innerHTML=RT.map(function(x,i){var k=i+1,c=k===cur?'sen':(k===nx?'sira':(k<cur?'gec':''));
+    var st=k===cur?(nx===cur&&cur<5&&ladder.uy===false?'<span class="eg">şu an · ilerlemiyor</span>':'<span class="eg">son vizen</span>'):(k===nx?'<span class="eg">sıradaki durak</span>':'');
+    return '<div class="dur '+c+'"'+(k===cur?' aria-current="step"':'')+'><b>'+e(x[0])+'</b>'+st+'<small>'+e(x[1])+'</small></div>';}).join('');}
+  function sonuc(cur,nx,msg,uy){
+    ladder.uy=uy; ladder(cur,nx);
+    var ok=$('cPass').checked&&$('cRes').checked, bas;
+    if(cur&&nx===cur&&cur<5) bas=uy===false?'Kademe ilerlemeyebilir.':'Bir sonraki başvurunda yine <span class="mark">'+AD[nx]+'</span> vize alma ihtimalin var.';
+    else if(cur>=5) bas='En üst kademedesin: <span class="mark">5 yıllık</span> vizeyi yeniden isteyebilirsin.';
+    else bas='Bir sonraki başvurunda <span class="mark">'+AD[nx]+'</span> '+(nx===1?'kademesindesin.':'vize alma ihtimalin var.');
+    $('cOut').innerHTML='<div class="kzh">'+bas+'</div><div><p class="note">'+msg+(ok?'':' Kademe için pasaport geçerliliği ve Türkiye\'de yaşama şartlarını da aşağıda işaretle.')+'</p><p class="note" style="margin-top:6px">Bu bir söz değil; karar her zaman konsolosluğun, daha kısa süre de verebilir. Kaynak: AB Komisyonu, 29.07.2025.</p></div>';
   }
+  function casc(){
+    if(!V.length){sonuc(0,1,'Vize eklemediysen ilk başvurunda ilk vize kademesindesin.');return;}
+    var L=V.slice().sort(function(a,b){return a.s<b.s?-1:1;}),last=L[L.length-1],cur=tierOf(last),lim=add(new Date(),-1096),lim=iso(lim);
+    var n3=L.filter(function(v){return v.u&&v.s>=lim;}).length;
+    sonuc(cur,kural3(cur,last.u,n3),mesaj(cur,last.u,n3),!!last.u);
+  }
+  /* Kademe kuralı: hızlı sorular ve tarihli liste aynı kuralı kullanır */
+  function kural3(cur,uy,n3){ if(!uy) return cur; if(cur>=4) return 5; if(cur===3) return 4; if(n3>=2) return 3; if(n3===1) return 2; return 1; }
+  function mesaj(cur,uy,n3){
+    if(!uy) return 'Son vizeni uygun kullanmadığını işaretledin. Bu durumda kademe ilerlemez; yeni başvuruda ilk kademeden değerlendirilmen beklenir.';
+    if(cur>=5) return 'Son vizen 5 yıllık görünüyor.';
+    if(cur>=4) return 'Son vizen 3 yıllık. Uygun kullandıysan sıradaki 5 yıllık.';
+    if(cur===3) return 'Son vizen 1 yıllık. Uygun kullandıysan sıradaki 3 yıllık.';
+    if(n3>=2) return 'Son 3 yılda uygun kullandığın '+(n3>2?'en az 3':n3)+' vizen var.';
+    if(n3===1) return 'Son 3 yılda uygun kullandığın 1 vizen var. İkinci vize 90 gün / 6 ay çok girişli olabilir.';
+    return 'Son 3 yılda uygun kullandığın vize görünmüyor.';
+  }
+  function cq(n){var r=document.querySelector('input[name="cq'+n+'"]:checked');return r?+r.value:null;}
+  function hizli(){
+    var a=cq(1),b=cq(2),c=cq(3);
+    $('cq2C').hidden=$('cq3C').hidden=(a===0);
+    try{localStorage.setItem('vz_casq',JSON.stringify([a,b,c]));}catch(_){}
+    if(a===null){ladder(0,1);$('cOut').innerHTML='<div class="note">Soruları cevapla, sıradaki vizeni burada gör.</div>';return;}
+    if(a===0){sonuc(0,1,'Son 3 yılda vize almadıysan ilk başvurunda ilk vize kademesindesin.');return;}
+    if(b===null||c===null){ladder(0,0);$('cOut').innerHTML='<div class="note">'+(b===null?'2. soruyu':'3. soruyu')+' da cevapla.</div>';return;}
+    sonuc(b,kural3(b,c===1,c===1?a:0),mesaj(b,c===1,c===1?a:0),c===1);
+  }
+  var DETAY=false;
+  function mod(d){DETAY=d;$('cqHizli').hidden=d;$('cqDetay').hidden=!d;$('cqMod').textContent=d?'3 soruyla hızlıca hesaplamak istiyorum':'Vizelerimi tarihleriyle tek tek eklemek istiyorum';try{localStorage.setItem('vz_casm',d?'1':'0');}catch(_){} if(d)casc();else hizli();}
+  $('cqMod').addEventListener('click',function(){mod(!DETAY);});
+  document.querySelectorAll('input[name=cq1],input[name=cq2],input[name=cq3]').forEach(function(r){r.addEventListener('change',hizli);});
+  (function(){var q=[];try{q=JSON.parse(localStorage.getItem('vz_casq')||'[]');}catch(_){} [1,2,3].forEach(function(n){var v=q[n-1];if(v!==null&&v!==undefined){var r=document.querySelector('input[name="cq'+n+'"][value="'+v+'"]');if(r)r.checked=true;}});})();
+  var _m='0';try{_m=localStorage.getItem('vz_casm')||(V.length?'1':'0');}catch(_){}
   $('vAdd').addEventListener('click',function(){
     var s_=$('vS').value,e_=$('vE').value,c=$('vC').value,t=$('vT').value;
-    if(!s_||!e_||!c||!t||d0(e_)<d0(s_)){$('cOut').textContent='Başlangıç, bitiş, ülke ve tip alanlarını doldur; bitiş başlangıçtan önce olamaz.';return;}
-    V.push({s:s_,e:e_,c:c,t:t,u:$('vU').checked});svV();['vS','vE','vC','vT'].forEach(function(i){$(i).value='';});drawV();
+    if(!s_||!e_||!c||!t||d0(e_)<d0(s_)){$('vMsg').textContent='Başlangıç, bitiş, ülke ve tip alanlarını doldur; bitiş başlangıçtan önce olamaz.';return;}
+    $('vMsg').textContent='';V.push({s:s_,e:e_,c:c,t:t,u:$('vU').checked});svV();['vS','vE','vC','vT'].forEach(function(i){$(i).value='';});drawV();casc();
   });
   $('vClr').addEventListener('click',function(){V=[];svV();drawV();casc();});
   $('vCalc').addEventListener('click',casc);
-  ['cPass','cRes'].forEach(function(i){$(i).addEventListener('change',casc);});
-  drawV();ladder(0,1);
+  ['cPass','cRes'].forEach(function(i){$(i).addEventListener('change',function(){if(DETAY)casc();else hizli();});});
+  drawV();mod(_m==='1');
 
 
   // --- sigorta bağlantısı (acente linki gelince doldur)
@@ -3846,6 +3926,48 @@ input[type=text],input[type=date],input[type=number],input[type=search],input[ty
 /* Yatay taşma olmasın: gizli radyo düğmeleri kaydırma alanında kalsın, sayfa yana kaymasın */
 .seg{position:relative}
 @media (max-width:640px){body.vz-sf .vzbar{margin-left:calc(-1*max(14px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(14px,env(safe-area-inset-right,0px)));padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}}
+/* Vize karnem ve Cascade: adım numaraları, cevap bileti, zaman şeridi, vize rotası */
+.adim{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:700 1rem var(--f-display);color:var(--ink)}
+.adim b{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--brand);color:var(--surface);font:600 .8rem var(--f-mono)}
+.kzb{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative;display:grid}
+.kzb>div{padding:14px 16px;position:relative}
+.kzb>div+div{border-top:2px dashed color-mix(in srgb,var(--line) 55%,var(--muted))}
+.kzb>div+div::before,.kzb>div+div::after{content:"";position:absolute;top:-10px;width:18px;height:18px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);pointer-events:none}
+.kzb>div+div::before{left:-10px}.kzb>div+div::after{right:-10px}
+.kzb .note{margin:0}
+.kzn{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:4px}
+.kzn b{font:600 3rem/1 var(--f-mono);letter-spacing:-.04em;color:var(--ink)}
+.kzn span{font:700 1.1rem var(--f-display);color:var(--ink)}
+.kzr{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.kzr b,.kzb .mark,#cOut .mark{background:var(--sun);color:var(--navy);border-radius:6px;padding:2px 8px;font:600 1rem var(--f-mono);letter-spacing:-.01em}
+.kzm{font-family:var(--f-mono);font-weight:600}
+.kzh{font:600 1.05rem/1.7 var(--f-body);color:var(--ink)}.kzb .mark{-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.kzs{display:grid;grid-template-columns:repeat(36,1fr);gap:2px;margin:10px 0 4px}
+.kzs i{height:22px;border-radius:2px;background:color-mix(in srgb,var(--line) 70%,var(--surface))}
+.kzs i.u{background:var(--brand)}.kzs i.t{background:var(--sun);outline:2px solid var(--navy);outline-offset:-2px}
+.kza{display:flex;justify-content:space-between;font:500 .7rem var(--f-mono);color:var(--muted)}
+.kzp{margin-top:10px}
+.kzk{padding:14px 16px}
+.kzk summary{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;list-style:none}
+.kzk summary::-webkit-details-marker{display:none}
+.kzk summary>span:first-child{display:flex;flex-direction:column;gap:2px}
+#stays:not(:empty){margin-bottom:14px}
+.seg.kbig{display:grid;gap:8px;overflow:visible;flex-wrap:wrap}
+.seg.kbig.k4{grid-template-columns:repeat(4,minmax(0,1fr))}.seg.kbig.k2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg.kbig label{display:block}
+.seg.kbig span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:6px 10px;border-radius:12px;font-weight:600;white-space:normal}
+.rota{position:relative;padding:6px 0 0 34px}
+.rota::before{content:"";position:absolute;left:14px;top:18px;bottom:18px;border-left:2px dashed color-mix(in srgb,var(--brand) 30%,var(--line))}
+.dur{position:relative;padding:8px 0 14px}.dur:last-child{padding-bottom:0}
+.dur::before{content:"";position:absolute;left:-26px;top:12px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid color-mix(in srgb,var(--brand) 30%,var(--line))}
+.dur.gec::before{background:var(--brand);border-color:var(--brand)}
+.dur.sen::before{width:26px;height:26px;left:-33px;top:5px;border:0;background:var(--brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z'/%3E%3C/svg%3E") center/16px no-repeat}
+.dur.sira::before{background:var(--sun);border-color:var(--navy)}
+.dur b{font:700 .98rem var(--f-display);color:var(--ink)}.dur small{display:block;color:var(--muted);font-size:.82rem}
+.dur .eg{margin-left:8px;color:var(--brand);vertical-align:2px}
+.dur.sira .eg{color:var(--navy);background:var(--sun)!important;border-color:var(--navy)}
+#cOut{margin-top:0}
+.lnkb{background:none;border:0;padding:6px 4px;color:var(--brand);font:600 .9rem var(--f-body);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
 @media (prefers-reduced-motion:reduce){#vList .lnk,#stays .lnk,.eg,.tg,.pill{transform:none!important}}
 </style>
 <script>
