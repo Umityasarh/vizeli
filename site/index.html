@@ -104,11 +104,11 @@ dialog.vzg::backdrop{background:rgba(25,15,50,.55);backdrop-filter:blur(3px)}
 .vzg hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 .vzg .tehlike{color:#dc2626}
 /* Boş randevu bildirimi: sade, telefonda alttan açılan pencere */
-dialog.vzg.alt{--rb-bg:color-mix(in srgb,var(--ink) 6%,var(--surface));font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;border-radius:16px;box-shadow:0 12px 40px -12px rgba(0,0,0,.35);overflow-y:auto;max-height:calc(100vh - 24px)}
+dialog.vzg.alt{--rb-bg:color-mix(in srgb,var(--ink) 6%,var(--surface));font-family:var(--f-body);border-radius:16px;box-shadow:0 12px 40px -12px rgba(0,0,0,.35);overflow-y:auto;max-height:calc(100vh - 24px)}
 dialog.vzg.alt::backdrop{background:rgba(20,18,26,.45);backdrop-filter:none}
 .vzg.alt .vzg-i{padding:12px 20px 20px}
 .vzg.alt .vzg-x{top:6px;right:6px;width:44px;height:44px;background:transparent;color:var(--muted);font-size:1.5rem}
-.vzg.alt h2{font-family:inherit;font-size:1.15rem;font-weight:700;letter-spacing:-.01em;line-height:1.3;margin:6px 0 4px;padding-right:40px}
+.vzg.alt h2{font-family:var(--f-display);font-size:1.15rem;font-weight:700;letter-spacing:-.01em;line-height:1.3;margin:6px 0 4px;padding-right:40px}
 .vzg.alt .note{font-size:.875rem;line-height:1.5}
 .vzg.alt form{gap:22px;margin-top:18px}
 .vzg.alt fieldset{border:0;margin:0;padding:0;min-width:0}
@@ -120,7 +120,7 @@ dialog.vzg.alt::backdrop{background:rgba(20,18,26,.45);backdrop-filter:none}
 .rb-l label+label{border-top:1px solid var(--line)}
 .rb-l label{white-space:nowrap}
 .rb-l label::after{content:"";flex:none;width:7px;height:7px;margin-left:-4px;border:solid var(--muted);border-width:2px 2px 0 0;transform:rotate(45deg)}
-.vzg.alt .rb-l select{flex:1;min-width:0;border:0;border-radius:0;padding:8px 0;font:600 .9375rem system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-align:right;text-align-last:right;-webkit-appearance:none;appearance:none}
+.vzg.alt .rb-l select{flex:1;min-width:0;border:0;border-radius:0;padding:8px 0;font:600 .9375rem var(--f-body);text-align:right;text-align-last:right;-webkit-appearance:none;appearance:none}
 .rb-l .vzsw{flex:1;justify-content:flex-end;gap:8px}.rb-l .vzsw>select{background-image:none!important;padding-right:0}
 .rb-l .vzfk{width:28px;height:20px}.rb-l .vzfl{border-radius:4px;box-shadow:0 0 0 1px rgba(15,23,42,.12)}
 .rb-c{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.rb-c.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.rb-c.c6{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
@@ -144,7 +144,7 @@ dialog.vzg.alt::backdrop{background:rgba(20,18,26,.45);backdrop-filter:none}
 .rb-oz{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;min-height:20px;font-size:.8125rem;color:var(--muted)}
 .vzg.alt [data-rbp] input[type=text]{min-height:48px;border-radius:10px}
 .rb-g{display:flex;gap:8px;align-items:flex-start;margin:0;font-size:.8rem;line-height:1.5;color:var(--muted)}.rb-g svg{flex:none;margin-top:2px}
-.vzg.alt .ana{min-height:50px;border-radius:12px;background:var(--ink);color:var(--surface);font:600 1rem system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.vzg.alt .ana{min-height:50px;border-radius:12px;background:var(--ink);color:var(--surface);font:600 1rem var(--f-body)}
 .rb-alt{margin:-12px 0 0;text-align:center;font-size:.8rem;color:var(--muted)}
 /* Yönetici: Radara işaret koy */
 .rb-c.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.rb-s h3 span{font-weight:400}
@@ -158,7 +158,7 @@ dialog.vzg.alt::backdrop{background:rgba(20,18,26,.45);backdrop-filter:none}
 .rb-ch>.note{width:100%;margin:2px 0 0!important;font-size:.8rem}
 .vzg.alt .rb-ch input[type=text]{flex:1 1 100%;min-height:44px;border-radius:10px}
 #vgGun{display:grid;gap:8px}#vgGun:empty{display:none}
-.vzg.alt input[type=datetime-local]{min-height:48px;box-sizing:border-box;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:500 .95rem system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.vzg.alt input[type=datetime-local]{min-height:48px;box-sizing:border-box;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:500 .95rem var(--f-body)}
 .vzg.alt .rb-s>input[type=text]{min-height:48px;border-radius:10px}
 @media (max-width:600px){dialog.vzg.alt{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:16px 16px 0 0;max-height:92vh}
 .vzg.alt .vzg-i::before{content:"";display:block;width:36px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 6px}}
@@ -3595,53 +3595,53 @@ nav.tabs .tab{transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .
 }
 @media (prefers-reduced-motion:reduce){.vz-ind,.vz-bb .bi,nav.tabs .tab{transition:none!important}.vz-ind.go{animation:none}}
 /* Randevu Radarı: Boş randevu bildir penceresiyle aynı sade dil */
-#radar{--rb-bg:color-mix(in srgb,var(--ink) 6%,var(--surface));font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;gap:16px}
-#radar .kick2.urun{font:600 .8125rem system-ui,-apple-system,'Segoe UI',Roboto,sans-serif!important;color:var(--muted)!important;gap:8px}
-#radar .betab{font:600 .6875rem system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--muted);border:0;background:var(--rb-bg);border-radius:6px;padding:2px 6px;letter-spacing:0}
-#radar .kick2.urun+h2{font:700 1.3rem/1.25 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif!important;color:var(--ink)!important;letter-spacing:-.01em}
+#radar{--rb-bg:color-mix(in srgb,var(--ink) 6%,var(--surface));font-family:var(--f-body);gap:16px}
+#radar .kick2.urun{font:600 .8125rem var(--f-body)!important;color:var(--muted)!important;gap:8px}
+#radar .betab{font:600 .6875rem var(--f-body);color:var(--muted);border:0;background:var(--rb-bg);border-radius:6px;padding:2px 6px;letter-spacing:0}
+#radar .kick2.urun+h2{font:800 1.35rem/1.2 var(--f-display)!important;color:var(--ink)!important;letter-spacing:-.01em}
 #radar .tkh>div:last-child{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important;width:100%}
 #radar .tksel{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 14px;border:1px solid var(--line);border-radius:12px;font-size:.9375rem;font-weight:400;color:var(--ink);white-space:nowrap}
 #radar .tksel::after{content:"";flex:none;width:7px;height:7px;margin-left:-4px;border:solid var(--muted);border-width:2px 2px 0 0;transform:rotate(45deg)}
 #radar .tksel .vzsw{flex:1;justify-content:flex-end;gap:8px}
-#radar .tksel select{flex:1;min-width:0;border:0;border-radius:0;padding:8px 0;background:transparent!important;background-image:none!important;font:600 .9375rem system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);text-align:right;text-align-last:right;-webkit-appearance:none;appearance:none}
+#radar .tksel select{flex:1;min-width:0;border:0;border-radius:0;padding:8px 0;background:transparent!important;background-image:none!important;font:600 .9375rem var(--f-body);color:var(--ink);text-align:right;text-align-last:right;-webkit-appearance:none;appearance:none}
 #radar .tksel .vzfk{width:28px;height:20px}#radar .tksel .vzfl{border-radius:4px;box-shadow:0 0 0 1px rgba(15,23,42,.12)}
 .rb-l label,#radar .tksel{position:relative;cursor:pointer}
-.vzg.alt .rb-l select,#radar .tksel select{position:absolute;inset:0;z-index:2;width:100%!important;height:100%;min-height:0;max-width:none!important;box-sizing:border-box;margin:0;padding:0 34px 0 40%;border:0;background-color:transparent!important;background-image:none!important;cursor:pointer}
+.vzg.alt .rb-l select,#radar .tksel select{position:absolute;inset:0;z-index:2;width:100%!important;height:100%;min-height:0;max-width:none!important;box-sizing:border-box;margin:0;padding:0 34px 0 var(--lw,40%);border:0;background-color:transparent!important;background-image:none!important;cursor:pointer}
 .rb-l .vzsw,#radar .tksel .vzsw{justify-content:flex-start}
-#radar .tkh .mini{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 8px;white-space:nowrap;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:600 .84rem system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+#radar .tkh .mini{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 8px;white-space:nowrap;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:600 .84rem var(--f-body)}
 #radar .tkh .mini[hidden]{display:none}
 #radar .tkst{border-radius:12px}
 #radar .tkst>div{grid-template-columns:minmax(0,1fr) auto!important;column-gap:12px;padding:12px 14px!important}
-#radar .tkst i{grid-column:1;grid-row:1;font:400 .8125rem system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--muted);letter-spacing:0}
+#radar .tkst i{grid-column:1;grid-row:1;font:400 .8125rem var(--f-body);color:var(--muted);letter-spacing:0}
 #radar .tkst i::before{display:none}
 #radar .tkst span{grid-column:1;grid-row:2;font-size:.8125rem!important}
-#radar .tkst b{grid-column:2;grid-row:1/3;text-align:right;font:700 1.15rem/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif!important}
+#radar .tkst b{grid-column:2;grid-row:1/3;text-align:right;font:600 1.05rem/1.2 var(--f-mono)!important;letter-spacing:-.02em}
 #radar .tkst .thv b{color:var(--brand)}
 #radar #rdTxt{font-size:.9rem!important;line-height:1.6!important;color:color-mix(in srgb,var(--ink) 82%,var(--surface))}
 #radar .rdm,#radar .rdch,#radar .rdkb{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--surface)!important}
-#radar .rdm h3,#radar .rdch h3,#radar .rdkb h3{font:600 .9375rem system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;margin:0 0 4px}
-#radar .rdmh b{font:600 .875rem system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+#radar .rdm h3,#radar .rdch h3,#radar .rdkb h3{font:700 1rem var(--f-display);margin:0 0 4px}
+#radar .rdmh b{font:600 .875rem var(--f-body)}
 #radar .rdmh button{width:36px;height:36px;border:0;border-radius:8px;background:transparent;color:var(--muted)}
-#radar .rdg .wd{font:500 .72rem system-ui,-apple-system,'Segoe UI',Roboto,sans-serif!important}
-#radar .rdg .d{border-radius:8px;font:500 .875rem system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+#radar .rdg .wd{font:500 .72rem var(--f-body)!important}
+#radar .rdg .d{border-radius:8px;font:500 .875rem var(--f-body)}
 #radar .rdg .d.ko,#radar .rdg .d.kw,#radar .rdg .d.ks{font-weight:600}
 #radar .rdg .d.x{background:transparent;color:var(--brand);font-weight:600;outline:1.5px dashed var(--brand);outline-offset:-1.5px}
 #radar .rdlg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.78rem;color:color-mix(in srgb,var(--ink) 82%,var(--surface))}
 #radar .rdlg>span{align-items:center}
 #radar .rdlg .l{width:12px;height:12px;border-radius:3px;margin:0}
 #radar .rdlg .nk{flex:none;width:6px;height:6px;margin:0 3px;border-radius:50%}
-#radar .rdbars *{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif!important}
+#radar .rdbars *{font-family:var(--f-body)!important}
 #radar .rdbars>*{font-size:.6875rem}
 #radar .rdbars i{border-radius:4px}
 #radar .rdbars i u.o,#radar .rdbars i u.w,#radar .rdbars i u.s{background:color-mix(in srgb,var(--ink) 20%,var(--surface));box-shadow:none}
 #radar .rdbars .on i u{background:var(--brand)}
 #radar .rdbars .on i{box-shadow:none}
 #radar .rdbars em{font-weight:600;color:var(--muted)}
-#radar .rdkb .tg{font:600 .6875rem system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--rb-bg);color:var(--muted);border-radius:6px;padding:2px 6px}
+#radar .rdkb .tg{font:600 .6875rem var(--f-body);background:var(--rb-bg);color:var(--muted);border-radius:6px;padding:2px 6px}
 /* Alt sekme çubuğu: düz, seçili sekmede ince çizgi */
 @media (max-width:640px){
   .vz-bb{left:0;right:0;bottom:0;padding:2px 4px calc(4px + env(safe-area-inset-bottom,0px));border-radius:0;background:var(--surface,#fff);-webkit-backdrop-filter:none;backdrop-filter:none;border:0;border-top:1px solid var(--line,#e8e3f0);box-shadow:none}
-  .vz-bb button{padding:9px 2px 6px;font:500 .7rem system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--muted,#655c7a)}
+  .vz-bb button{padding:9px 2px 6px;font:500 .7rem var(--f-body);color:var(--muted,#655c7a)}
   .vz-bb .bi{font-size:21px}
   .vz-bb button.on{color:var(--brand,#6a35c9);font-weight:700}
   .vz-bb button.on .bi{transform:none}
@@ -3748,4 +3748,100 @@ nav.tabs .tab{transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .
   .vzm-i{width:36px!important;height:36px!important;font-size:1.2rem!important}
 }
 </style>
+<style id="vz-kimlik">
+/* Vizeli kimliği: tek satır seçimler, eşit köşeler, bilet, damga, fiş, kalkış tablosu */
+.card{border-radius:12px}
+.pill,.seg span,.krb .mini,.pop button,.hs-c,.vzr-i span,.vzr-d .tg,.trust span{border-radius:10px}
+.betab,.krl .br{border-radius:6px}
+input[type=text],input[type=date],input[type=number],input[type=search],input[type=email],input[type=tel],textarea{border-radius:12px}
+/* Seçim satırı: etiket solda, değer sağda, ok en sağda; satırın tamamı listeyi açar */
+.vz-row{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between;gap:12px!important;min-height:52px;padding:0 14px!important;margin:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);font:400 .9375rem var(--f-body)!important;color:var(--ink)!important;text-transform:none!important;letter-spacing:0!important;white-space:nowrap;position:relative;cursor:pointer;box-sizing:border-box;width:100%}
+.vz-row::after{content:"";flex:none;width:7px;height:7px;margin-left:-4px;border:solid var(--muted);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.vz-row select{position:absolute!important;inset:0;z-index:2;width:100%!important;max-width:none!important;height:100%!important;min-height:0!important;margin:0!important;padding:0 34px 0 var(--lw,40%)!important;border:0!important;border-radius:0!important;background:transparent!important;background-image:none!important;box-shadow:none!important;font:600 .9375rem var(--f-body)!important;color:var(--ink)!important;text-align:right;text-align-last:right;text-overflow:ellipsis;-webkit-appearance:none;appearance:none;cursor:pointer}
+.vz-row select:focus-visible{outline:2px solid var(--brand);outline-offset:-2px;border-radius:12px!important}
+.vz-row .vzsw{flex:1;justify-content:flex-start;gap:8px}
+.vz-row>label{margin:0!important;font:inherit!important;color:inherit!important;text-transform:none!important;letter-spacing:0!important;white-space:nowrap}
+.vz-row .vzfk{width:28px;height:20px}.vz-row .vzfl{border-radius:4px;box-shadow:0 0 0 1px rgba(15,23,42,.12)}
+/* Biniş kartı koçanı: özet satırları kesik çizgi ve yarım daire */
+.tkst>div+div{border-top:2px dashed color-mix(in srgb,var(--line) 55%,var(--muted))!important;overflow:visible}
+.tkst>div+div::before,.tkst>div+div::after{content:"";position:absolute;top:-10px;width:18px;height:18px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.tkst>div+div::before{left:-10px}.tkst>div+div::after{right:-10px}
+.tkst{overflow:hidden}
+.stat{border:1px solid var(--line);border-radius:12px;background:var(--surface);gap:0!important;overflow:hidden}
+.stat>div{padding:10px 12px;position:relative}
+.stat>div+div{border-left:2px dashed color-mix(in srgb,var(--line) 55%,var(--muted))}
+.stat b{font-family:var(--f-mono)!important;font-weight:600;letter-spacing:-.02em}
+/* Kalkış tablosu: rakamlar eşit genişlikte */
+.big,.out .big{font-family:var(--f-mono)!important;font-weight:600;letter-spacing:-.03em}
+#tmOut .rows b,#bsonuc .rows b{font-family:var(--f-mono);font-weight:600;letter-spacing:-.01em}
+/* Güneş sarısı: yalnızca en önemli bilgi */
+#radar .tkst .thv b,#tmOut .big,#bsonuc .big{background:#ffc93c;color:#2a1850!important;border-radius:6px;padding:2px 8px;justify-self:end;width:fit-content}
+#tmOut .big,#bsonuc .big{display:block;margin:4px auto 0 0;justify-self:start;align-self:flex-start}
+/* Damga: resmî, tahmini, kullanıcı bildirimi */
+.eg,.tg,.pill.ok,.pill.warn,.pill.bad{background:transparent!important;border:1.5px solid currentColor;border-radius:4px!important;transform:rotate(-2deg);display:inline-block;font:600 .62rem var(--f-mono)!important;letter-spacing:.08em;text-transform:uppercase;padding:1px 6px!important}
+/* Fiş: bütçe toplamı */
+#tmOut,#bsonuc{background:var(--surface);border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;padding-bottom:20px;position:relative;margin-bottom:14px}
+#tmOut::after,#bsonuc::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-10px;height:10px;background:linear-gradient(-45deg,transparent 7px,var(--surface) 0) 0 0/14px 10px repeat-x,linear-gradient(45deg,transparent 7px,var(--surface) 0) 0 0/14px 10px repeat-x;filter:drop-shadow(0 1px 0 var(--line))}
+#tmOut .rows>div,#bsonuc .rows>div{border-bottom:1px dashed var(--line)}
+/* Pasaport damgası: eski vizeler ve kalışlar */
+#vList .lnk,#stays .lnk{border:2px dashed color-mix(in srgb,var(--brand) 55%,transparent);border-radius:14px;padding:10px 12px;margin-top:8px;transform:rotate(-1deg);background:color-mix(in srgb,var(--brand) 4%,var(--surface))}
+#vList .lnk:nth-child(even),#stays .lnk:nth-child(even){transform:rotate(1deg)}
+#vList .lnk b,#stays .lnk b{color:var(--brand);font-family:var(--f-mono);font-weight:600;letter-spacing:.02em;text-transform:uppercase;font-size:.85rem}
+#vList .lnk small,#stays .lnk small{font-family:var(--f-mono);display:block}
+/* Evrak: hazır olan damgalanır, sayaç damga */
+#listOk li{position:relative}
+#listOk li::after{content:"HAZIR";position:absolute;right:4px;top:50%;transform:translateY(-50%) rotate(-8deg);font:700 .62rem var(--f-mono);letter-spacing:.1em;color:var(--ok);border:1.5px solid currentColor;border-radius:4px;padding:1px 5px;background:var(--surface)}
+#listOk li label{padding-right:64px}
+#progTxt{font:600 .75rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;border:1.5px solid currentColor;border-radius:4px;padding:1px 6px;display:inline-block;transform:rotate(-2deg)}
+/* Dilekçe: kâğıt sayfa ve HAZIR damgası */
+#dOutW,#nmOutW{position:relative}
+#dOut,#nmOut,#nmOutW textarea{background:#fffdf8!important;color:#1e1530!important;border:1px solid #eadfcb!important;border-radius:4px!important;box-shadow:0 1px 2px rgba(42,24,80,.06),0 12px 28px -14px rgba(42,24,80,.35);padding:22px 20px!important}
+#dOutW::before,#nmOutW::before{content:"HAZIR";position:absolute;right:14px;top:0;z-index:1;font:700 .8rem var(--f-mono);letter-spacing:.14em;color:var(--ok);border:2px solid currentColor;border-radius:6px;padding:3px 8px;transform:rotate(-10deg);background:color-mix(in srgb,#fffdf8 80%,transparent);pointer-events:none}
+/* Kapıda vize: kalkış tablosu */
+#klist{display:grid!important;grid-template-columns:1fr;gap:0!important;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+#klist .chip{display:grid!important;grid-template-columns:62px minmax(0,1fr) auto;align-items:center;gap:10px!important;border:0!important;border-radius:0!important;padding:10px 12px!important;max-width:none;background:var(--surface)!important}
+#klist .chip+.chip{border-top:1px dashed var(--line)!important}
+#klist .chip i{font:600 .6rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;font-style:normal}
+#klist .chip .note{font-family:var(--f-mono);font-size:.75rem;text-align:right}
+#klist .chip.has{box-shadow:inset 3px 0 0 var(--brand)}
+/* Merkez ücretleri: kapı tabelası */
+#mSelB .msg2>div+div{border-top:2px dashed color-mix(in srgb,var(--line) 55%,var(--muted))!important}
+#mSelB .msg2 small{font:600 .66rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+/* Ana sayfa araması: biniş kartı */
+.pick .pbox>svg{display:none}
+.pick .pbox::before{content:"İST →";flex:none;font:700 .8rem var(--f-mono);letter-spacing:.04em;color:#2a1850;padding-right:10px;border-right:2px dashed #d5cbe6}
+@media (prefers-reduced-motion:reduce){#vList .lnk,#stays .lnk,.eg,.tg,.pill{transform:none!important}}
+</style>
+<script>
+(function(){
+  var SEL='label:has(>select),label:has(>.vzsw),.fld:has(>select),.fld:has(>.vzsw)';
+  function sinif(){
+    try{document.querySelectorAll(SEL).forEach(function(r){
+      if(r.closest('.rb-l')||r.matches('#radar .tksel'))return;
+      var s=r.querySelector('select'); if(!s||s.multiple)return;
+      // yalnızca etiket + seçim: başka bir alan varsa dokunma
+      var dig=[].some.call(r.children,function(c){return c!==s&&!c.classList.contains('vzsw')&&c.tagName!=='LABEL';});
+      if(dig||r.classList.contains('vz-row'))return; r.classList.add('vz-row');
+    });}catch(e){}
+  }
+  function olc(){
+    document.querySelectorAll('.vz-row,.rb-l label,#radar .tksel').forEach(function(r){
+      var R=r.getBoundingClientRect(); if(!R.width)return; var m=0;
+      r.childNodes.forEach(function(n){
+        var b=null;
+        if(n.nodeType===3&&n.textContent.trim()){var g=document.createRange();g.selectNodeContents(n);b=g.getBoundingClientRect();}
+        else if(n.nodeType===1&&n.tagName==='LABEL')b=n.getBoundingClientRect();
+        else if(n.nodeType===1&&n.classList&&n.classList.contains('vzsw')){var f=n.querySelector('.vzfk');if(f)b=f.getBoundingClientRect();}
+        if(b&&b.width)m=Math.max(m,b.right-R.left);
+      });
+      if(m)r.style.setProperty('--lw',Math.round(m+12)+'px');
+    });
+  }
+  var bek=0; function tur(){if(bek)return;bek=requestAnimationFrame(function(){bek=0;sinif();olc();});}
+  sinif(); olc();
+  new MutationObserver(tur).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','open']});
+  addEventListener('resize',tur); addEventListener('load',tur);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(tur);
+})();
+</script>
 </body></html>
