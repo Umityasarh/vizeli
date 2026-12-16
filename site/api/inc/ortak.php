@@ -36,7 +36,7 @@ function sema(PDO $p): void {
     "ulke (uye_id INT NOT NULL, ulke VARCHAR(40) NOT NULL, PRIMARY KEY (uye_id, ulke))",
     "plan (id $id, uye_id INT NOT NULL, tur VARCHAR(10) NOT NULL, baslik VARCHAR(120) NOT NULL, veri TEXT NOT NULL, olusma INT NOT NULL)",
     "hiz (anahtar CHAR(64) NOT NULL, zaman INT NOT NULL)",
-    "rbildir (id $id, uye_id INT NULL, ulke VARCHAR(40) NOT NULL, sehir VARCHAR(40) NOT NULL, gorulme INT NOT NULL, notu VARCHAR(200) NULL, durum VARCHAR(10) NOT NULL DEFAULT 'bekliyor', olusma INT NOT NULL, gonderen CHAR(64) NULL)",
+    "rbildir (id $id, uye_id INT NULL, ulke VARCHAR(40) NOT NULL, sehir VARCHAR(40) NOT NULL, gorulme INT NOT NULL, notu VARCHAR(200) NULL, durum VARCHAR(10) NOT NULL DEFAULT 'bekliyor', olusma INT NOT NULL, gonderen CHAR(64) NULL, tarihler VARCHAR(400) NULL)",
     // Yöneticinin resmî randevu sitesinde kendi gördüğü açılışlar (radarda "Vizeli ekibi" olarak, kullanıcı bildirimi değil)
     "vgiris (id $id, ulke VARCHAR(40) NOT NULL, sehirler VARCHAR(255) NOT NULL, aylar VARCHAR(120) NOT NULL, tur CHAR(1) NOT NULL, gorulme INT NOT NULL, notu VARCHAR(200) NULL, olusma INT NOT NULL)",
   ];
@@ -47,6 +47,29 @@ function sema(PDO $p): void {
   // Eski kurulumlara sonradan eklenen sütunlar
   try { $p->query('SELECT gunler FROM vgiris LIMIT 0'); } catch (Throwable $e) { $p->exec('ALTER TABLE vgiris ADD COLUMN gunler TEXT NULL'); }
   try { $p->query('SELECT gonderen FROM rbildir LIMIT 0'); } catch (Throwable $e) { $p->exec('ALTER TABLE rbildir ADD COLUMN gonderen CHAR(64) NULL'); }
+  try { $p->query('SELECT tarihler FROM rbildir LIMIT 0'); } catch (Throwable $e) { $p->exec('ALTER TABLE rbildir ADD COLUMN tarihler VARCHAR(400) NULL'); }
+}
+
+/* Randevu bildirimindeki açık tarihler: "2027-01" (ay) ya da "2027-01-14" (gün), virgülle ayrılmış */
+function tarih_temizle($L): string {
+  $o = []; $alt = date('Y-m', time() - 31 * 86400);
+  foreach (is_array($L) ? $L : [] as $x) {
+    $x = (string)$x;
+    if (!preg_match('/^(\d{4})-(0[1-9]|1[0-2])(?:-(\d{2}))?$/', $x, $m)) continue;
+    if (isset($m[3]) && !checkdate((int)$m[2], (int)$m[3], (int)$m[1])) continue;
+    if (substr($x, 0, 7) < $alt) continue;
+    $o[$x] = 1; if (count($o) >= 36) break;
+  }
+  ksort($o); return implode(',', array_keys($o));
+}
+function tarih_metin(?string $s): string {
+  if (!$s) return '';
+  $AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+  $g = [];
+  foreach (explode(',', $s) as $x) { $k = substr($x, 0, 7); $g[$k] = $g[$k] ?? []; if (strlen($x) === 10) $g[$k][] = (int)substr($x, 8); }
+  $o = [];
+  foreach ($g as $k => $gun) { $ad = $AY[(int)substr($k, 5, 2) - 1] . ' ' . substr($k, 0, 4); $o[] = $gun ? implode(', ', $gun) . ' ' . $ad : $ad; }
+  return implode(' · ', $o);
 }
 
 function girdi(): array {
