@@ -1090,7 +1090,7 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
       <div class="seg" role="radiogroup" aria-label="Konaklama türü" id="tmT"><label><input type="radio" name="tmt" value="o" checked><span>Otel</span></label><label><input type="radio" name="tmt" value="h"><span>Hostel</span></label><label><input type="radio" name="tmt" value="e"><span>Kiralık ev</span></label></div>
       <div class="seg" role="radiogroup" aria-label="Şehir merkezine uzaklık" id="tmM" style="margin-top:8px"><label><input type="radio" name="tmm" value="a" checked><span>Merkeze 1 km'den yakın</span></label><label><input type="radio" name="tmm" value="b"><span>1–2 km</span></label><label><input type="radio" name="tmm" value="c"><span>2 km'den uzak</span></label></div>
       <div class="out" id="tmKon" aria-live="polite" style="margin-top:10px"></div>
-      <p style="margin:10px 0 0"><a id="tmBk" class="btn" href="https://www.booking.com/" target="_blank" rel="sponsored noopener" style="display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;background:var(--brand);color:var(--surface);font-weight:700;text-decoration:none">Booking.com'da konaklama ara ↗</a><br><small class="note" id="tmBkN">Seçtiğin şehir, tarihler, kişi sayısı ve konaklama türüyle açılır. Fiyatlar Booking.com'dan gelir.</small></p>
+      <p style="margin:10px 0 0"><a id="tmBk" class="btn" href="https://www.booking.com/" target="_blank" rel="sponsored noopener" style="display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;background:var(--brand);color:var(--surface);font-weight:700;text-decoration:none">Booking.com'da konaklama ara ↗</a><br><small class="note" id="tmBkN">Seçtiğin şehir, tarihler ve kişi sayısıyla açılır; otel seçtiysen yalnızca oteller gelir. Fiyatlar Booking.com'dan gelir.</small></p>
       <div class="fld" style="margin-top:10px"><label for="tmN">Gecelik fiyat, tüm grup için (TL)</label><input type="number" id="tmN" min="0" step="1" placeholder="Ortalama varsa kişi sayısına göre dolar"></div>
       <button type="button" class="mini p" id="tmGo" style="width:100%;margin-top:12px">Hesapla</button>
       <div class="out" id="tmOut" aria-live="polite" hidden></div>
@@ -3012,12 +3012,13 @@ bas(); document.addEventListener('DOMContentLoaded',bas); window.addEventListene
 <script>(function(){
 /* Booking.com arama bağlantısı. Ortaklık numarası (aid) onaylanınca AID'e yazılır. */
 var AID=''; window.VZ=window.VZ||{}; VZ.AID=function(){ return AID; };
-var TUR={o:'204',h:'203',e:'220'}, UZ={a:'1000',b:'3000'};
+var TUR={o:'204'};
 function $(i){return document.getElementById(i);}
 function sec(n){var r=document.querySelector('input[name="'+n+'"]:checked');return r?r.value:'';}
-function guncelle(){ var a=$('tmBk'); if(!a) return; var c=$('tmC'), o=c&&c.options[c.selectedIndex], sehir=o?o.textContent.split(' (')[0].trim():'', ulke=($('tmU')||{}).value||'';
-  var f=['review_score=70'], t=TUR[sec('tmt')], m=UZ[sec('tmm')]; if(t) f.push('ht_id='+t); if(m) f.push('distance='+m);
-  var q={ss:(sehir?sehir+', ':'')+ulke, checkin:($('tmG')||{}).value||'', checkout:($('tmD')||{}).value||'', group_adults:Math.max(1,parseInt(($('tmK')||{}).value,10)||1), no_rooms:1, group_children:0, lang:'tr', nflt:f.join(';')};
+function guncelle(){ var a=$('tmBk'); if(!a) return; var c=$('tmC'), o=c&&c.options[c.selectedIndex], sehir=(o&&o.value)?o.textContent.split(' (')[0].trim():'', ulke=($('tmU')||{}).value||'';
+  /* Yalnızca kesin bilinen otel türü filtresi gönderilir. Puan ve merkeze uzaklık filtreleri Booking'de sonuçları boşaltabildiği için eklenmez. */
+  var t=TUR[sec('tmt')], gi=($('tmG')||{}).value||'', ci=($('tmD')||{}).value||''; if(gi&&ci&&ci<=gi) ci='';
+  var q={ss:(sehir?sehir+', ':'')+ulke, checkin:gi, checkout:ci, group_adults:Math.max(1,parseInt(($('tmK')||{}).value,10)||1), no_rooms:1, group_children:0, lang:'tr', nflt:t?'ht_id='+t:''};
   if(AID) q.aid=AID;
   a.href='https://www.booking.com/searchresults.tr.html?'+Object.keys(q).filter(function(k){return q[k]!=='';}).map(function(k){return k+'='+encodeURIComponent(q[k]);}).join('&'); }
 document.addEventListener('change',guncelle,true); document.addEventListener('input',guncelle,true); window.addEventListener('load',guncelle); setInterval(guncelle,1500); guncelle();
