@@ -1089,9 +1089,9 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
       <div class="out" id="tmBN" style="margin-top:8px" hidden></div>
       <h3>4 · Konaklama <span class="eg">tahmini</span></h3>
       <div class="seg" role="radiogroup" aria-label="Konaklama türü" id="tmT"><label><input type="radio" name="tmt" value="o" checked><span>Otel</span></label><label><input type="radio" name="tmt" value="h"><span>Hostel</span></label><label><input type="radio" name="tmt" value="e"><span>Kiralık ev</span></label></div>
-      <div class="seg" role="radiogroup" aria-label="Şehir merkezine uzaklık" id="tmM" style="margin-top:8px"><label><input type="radio" name="tmm" value="a" checked><span>Merkeze 1 km'den yakın</span></label><label><input type="radio" name="tmm" value="b"><span>1–2 km</span></label><label><input type="radio" name="tmm" value="c"><span>2 km'den uzak</span></label></div>
+      <div class="seg" role="radiogroup" aria-label="Şehir merkezine uzaklık" id="tmM" style="margin-top:8px"><label><input type="radio" name="tmm" value="a" checked><span>Merkeze 1 km'den az</span></label><label><input type="radio" name="tmm" value="b"><span>Merkeze 3 km'den az</span></label><label><input type="radio" name="tmm" value="c"><span>Fark etmez</span></label></div>
       <div class="out" id="tmKon" aria-live="polite" style="margin-top:10px"></div>
-      <p style="margin:10px 0 0"><a id="tmBk" class="btn" href="https://www.booking.com/" target="_blank" rel="sponsored noopener" style="display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;background:var(--brand);color:var(--surface);font-weight:700;text-decoration:none">Booking.com'da konaklama ara ↗</a><br><small class="note" id="tmBkN">Seçtiğin şehir, tarihler, kişi sayısı, konaklama türü ve merkeze uzaklıkla açılır. Fiyatlar Booking.com'dan gelir.</small></p>
+      <p style="margin:10px 0 0"><a id="tmBk" class="btn" href="https://www.booking.com/" target="_blank" rel="sponsored noopener" style="display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;background:var(--brand);color:var(--surface);font-weight:700;text-decoration:none">Booking.com'da konaklama ara ↗</a><br><small class="note" id="tmBkN">Seçtiğin şehir, tarihler, kişi sayısı, konaklama türü ve merkeze uzaklıkla açılır; fiyatlar TL. Fiyatlar Booking.com'dan gelir.</small></p>
       <div class="fld" style="margin-top:10px"><label for="tmN">Gecelik fiyat, tüm grup için (TL)</label><input type="number" id="tmN" min="0" step="1" placeholder="Ortalama varsa kişi sayısına göre dolar"></div>
       <button type="button" class="mini p" id="tmGo" style="width:100%;margin-top:12px">Hesapla</button>
       <div class="out" id="tmOut" aria-live="polite" hidden></div>
@@ -1105,7 +1105,8 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
      VZ.KON={'İtalya':{src:'Kaynak adı',d:'2026-12-11',sehir:'Roma',o:{a:{1:[fiyatlar],2:[fiyatlar]},b:{...},c:{...}},h:{...},e:{...}}}
      o otel, h hostel, e kiralık ev; a <1 km, b 1-2 km, c >2 km; 1 ve 2 kişi dahil gecelik TL, yalnızca puanı 7,5 ve üstü ilanlar. */
   VZ.KON=VZ.KON||{};
-  var TY={o:'otel',h:'hostel',e:'kiralık ev'}, MZ={a:"merkeze 1 km'den yakın",b:'merkeze 1–2 km',c:"merkeze 2 km'den uzak"};
+  var TY={o:'otel',h:'hostel',e:'kiralık ev'}, MZ={a:"merkeze 1 km'den az",b:"merkeze 3 km'den az",c:'merkeze uzaklık fark etmez'};
+  function bh(x){ return x?x.charAt(0).toLocaleUpperCase('tr-TR')+x.slice(1):x; }
   var cur={v:'',s:''}, auto=true;
   function tl(n){return Math.round(n).toLocaleString('tr-TR')+' TL';}
   function eu(n){return (Math.round(n*100)/100).toLocaleString('tr-TR')+' €';}
@@ -1128,12 +1129,12 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
     function line(lbl,L){ if(!L.length) return '<div><span>'+lbl+'</span><span class="note">veri yok</span></div>';
       return '<div><span>'+lbl+'<br><small class="note">'+L.length+' ilan'+(L.length<5?', <b>veri az</b>':'')+'</small></span><b>'+tl(avg(L))+'</b></div>'; }
     if(L1.length||L2.length){
-      h='<b>'+(K.sehir?K.sehir+', ':'')+TY[t]+', '+MZ[m]+'</b><span class="note"> · gecelik ortalama</span><div class="rows" style="margin-top:6px">'+line('1 kişi dahil',L1)+line('2 kişi dahil',L2)+'</div>'+
+      h='<b>'+bh((K.sehir?K.sehir+', ':'')+TY[t]+', '+MZ[m])+'</b><span class="note"> · gecelik ortalama</span><div class="rows" style="margin-top:6px">'+line('1 kişi dahil',L1)+line('2 kişi dahil',L2)+'</div>'+
         '<p class="note" style="margin:6px 0 0">Aritmetik ortalama, yalnızca puanı 7,5 ve üstü ilanlar. Kaynak: '+K.src+', '+K.d+'.</p>';
       if(auto){ var a1=avg(L1), a2=avg(L2), g=0;
         if(t==='h') g=a1*k; else if(k===1) g=a1||a2; else g=(a2||a1*2)*Math.ceil(k/2);
         $('tmN').value=g?Math.round(g):''; }
-    } else { h='<b>'+TY[t]+', '+MZ[m]+'</b><p class="note" style="margin:4px 0 0">Bu seçim için fiyat verisi henüz yok. Fiyatlar bağlandığında, puanı 10 üzerinden 7,5 ve üstü olan yerlerin <b>1 kişi dahil</b> ve <b>2 kişi dahil</b> gecelik ortalaması burada ayrı ayrı görünecek. Şimdilik bulduğun gecelik fiyatı aşağıya yaz.</p>'; if(auto) $('tmN').value=''; }
+    } else { h='<b>'+bh(TY[t]+', '+MZ[m])+'</b><p class="note" style="margin:4px 0 0">Bu seçim için fiyat verisi henüz yok. Fiyatlar bağlandığında, puanı 10 üzerinden 7,5 ve üstü olan yerlerin <b>1 kişi dahil</b> ve <b>2 kişi dahil</b> gecelik ortalaması burada ayrı ayrı görünecek. Şimdilik bulduğun gecelik fiyatı aşağıya yaz.</p>'; if(auto) $('tmN').value=''; }
     $('tmKon').innerHTML=h; hesap(); }
   function hesap(){ var k=Math.max(1,Math.round(num($('tmK').value))||1), kur=KUR||num($('tmKur').value), g=$('tmG').value, d=$('tmD').value, ge=0;
     if(g&&d){ var a=g.split('-'),b=d.split('-'); ge=Math.round((new Date(+b[0],+b[1]-1,+b[2])-new Date(+a[0],+a[1]-1,+a[2]))/864e5); }
@@ -1172,8 +1173,8 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
   var AVIA_MARKER='820708'; /* Travelpayouts marker numarası gelince buraya yazılacak */
   function vzAvia(U,g){ var d=$('tmD').value, k=Math.max(1,Math.round(+$('tmK').value)||1), kod=U&&U.kod; if(!kod||!g) return '';
     function dm(x){ return x.slice(8,10)+x.slice(5,7); }
-    var url='https://www.aviasales.com/search/IST'+dm(g)+kod+(d?dm(d):'')+k+(AVIA_MARKER?'?marker='+AVIA_MARKER:'');
-    return '<p style="margin:10px 0 0"><a class="btn" href="'+url+'" target="_blank" rel="sponsored noopener" style="display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;background:var(--brand);color:var(--surface);font-weight:700;text-decoration:none">Aviasales\'te bu bileti ara ↗</a></p><p class="note" style="margin:4px 0 0">Seçtiğin şehir, tarihler ve kişi sayısıyla açılır. Fiyatlar Aviasales\'ten gelir.</p>'; }
+    var url='https://www.aviasales.com/search/IST'+dm(g)+kod+(d?dm(d):'')+k+'?currency=try&locale=tr'+(AVIA_MARKER?'&marker='+AVIA_MARKER:'');
+    return '<p style="margin:10px 0 0"><a class="btn" href="'+url+'" target="_blank" rel="sponsored noopener" style="display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;background:var(--brand);color:var(--surface);font-weight:700;text-decoration:none">Aviasales\'te bu bileti ara ↗</a></p><p class="note" style="margin:4px 0 0">Seçtiğin şehir, tarihler ve kişi sayısıyla açılır. Fiyatlar Aviasales\'ten TL olarak gelir.</p>'; }
   var CAL_CUR='TRY';
   function vzPara(p){ return (CAL_CUR==='EUR'&&KUR)?Math.round(p/KUR).toLocaleString('tr-TR')+' €':Math.round(p).toLocaleString('tr-TR')+' ₺'; }
   function vzIsi(A,g){ var G=A.gunler; if(!G) return ''; var ks=Object.keys(G); if(ks.length<5) return '';
@@ -3112,7 +3113,7 @@ bas(); document.addEventListener('DOMContentLoaded',bas); window.addEventListene
 /* Booking.com arama bağlantısı. Ortaklık numarası (aid) onaylanınca AID'e yazılır. */
 var AID=''; window.VZ=window.VZ||{}; VZ.AID=function(){ return AID; };
 /* Booking filtreleri: konaklama türü (ht_id) ve şehir merkezine uzaklık (metre). Aynı gruptaki iki değer "ya da" olarak çalışır. */
-var TUR={o:'ht_id=204',h:'ht_id=203',e:'ht_id=201;ht_id=220'}, UZ={a:'distance=1000',b:'distance=3000'};
+var TUR={o:'ht_id=204',h:'ht_id=203',e:'ht_id=201;ht_id=220'}, UZ={a:'distance=1000',b:'distance=3000'}; /* c: Fark etmez, filtre yok */
 function $(i){return document.getElementById(i);}
 function sec(n){var r=document.querySelector('input[name="'+n+'"]:checked');return r?r.value:'';}
 function par(q,on,v){ if(!/^\d{4}-\d{2}-\d{2}$/.test(v)) return; var p=v.split('-'); q[on]=v; q[on+'_year']=p[0]; q[on+'_month']=String(+p[1]); q[on+'_monthday']=String(+p[2]); }
@@ -3121,7 +3122,7 @@ function adres(){ var c=$('tmC'), o=c&&c.options[c.selectedIndex], ulke=($('tmU'
   var q={ss:(sehir?sehir+', ':'')+ulke};
   /* Tarihler hem yeni (checkin=2027-02-11) hem eski (checkin_year/month/monthday) biçimde gider: Booking'in uygulaması ve sitesi farklı olanı okuyabiliyor. */
   if(gi&&ci){ par(q,'checkin',gi); par(q,'checkout',ci); }
-  q.group_adults=Math.max(1,parseInt(($('tmK')||{}).value,10)||1); q.no_rooms=1; q.group_children=0; q.lang='tr';
+  q.group_adults=Math.max(1,parseInt(($('tmK')||{}).value,10)||1); q.no_rooms=1; q.group_children=0; q.lang='tr'; q.selected_currency='TRY';
   var f=[TUR[sec('tmt')],UZ[sec('tmm')]].filter(Boolean); if(f.length) q.nflt=f.join(';');
   if(AID) q.aid=AID;
   return 'https://www.booking.com/searchresults.tr.html?'+Object.keys(q).map(function(k){return k+'='+encodeURIComponent(q[k]);}).join('&'); }
@@ -3327,8 +3328,8 @@ setInterval(guncelle,700); guncelle();
       h+='</ol>'+(d.trip?'':ymk(d.st,zs[0]))+'</div>'; });
     var P=(window.VZ&&VZ.PART)||{}, aid=VZ.AID?VZ.AID():'', uU='', bU='', uT='Önce gidiş tarihini seç', bT=uT;
     if(D0){ var gd=D0, dn=iso(tarih(D0,G)), dm=function(x){ return x.slice(8,10)+x.slice(5,7); }, kt=function(x){ return tarih(x,0).getDate()+' '+AY[tarih(x,0).getMonth()]; };
-      uU=C.iata?'https://www.aviasales.com/search/IST'+dm(gd)+C.iata+dm(dn)+K+'?marker=820708':'https://www.aviasales.com/?marker=820708'; uT='İstanbul → '+city+', '+kt(gd)+' – '+kt(dn)+', '+K+' kişi';
-      var q={ss:(C.en||city)+', '+C.ulke,checkin:gd,checkout:dn,group_adults:K,no_rooms:1,group_children:0,lang:'tr'}; [['checkin',gd],['checkout',dn]].forEach(function(x){ var p=String(x[1]||'').split('-'); if(p.length===3){ q[x[0]+'_year']=p[0]; q[x[0]+'_month']=String(+p[1]); q[x[0]+'_monthday']=String(+p[2]); } }); if(aid) q.aid=aid;
+      uU=C.iata?'https://www.aviasales.com/search/IST'+dm(gd)+C.iata+dm(dn)+K+'?currency=try&locale=tr&marker=820708':'https://www.aviasales.com/?currency=try&locale=tr&marker=820708'; uT='İstanbul → '+city+', '+kt(gd)+' – '+kt(dn)+', '+K+' kişi';
+      var q={ss:(C.en||city)+', '+C.ulke,checkin:gd,checkout:dn,group_adults:K,no_rooms:1,group_children:0,lang:'tr',selected_currency:'TRY'}; [['checkin',gd],['checkout',dn]].forEach(function(x){ var p=String(x[1]||'').split('-'); if(p.length===3){ q[x[0]+'_year']=p[0]; q[x[0]+'_month']=String(+p[1]); q[x[0]+'_monthday']=String(+p[2]); } }); if(aid) q.aid=aid;
       bU='https://www.booking.com/searchresults.tr.html?'+Object.keys(q).map(function(k){return k+'='+encodeURIComponent(q[k]);}).join('&'); bT=city+', '+G+' gece, '+K+' kişi'; }
     var ISO=UL[$('rtU').value]||'', AVR=/^(AT|BE|BG|CH|CZ|DE|DK|EE|ES|FI|FR|GB|GR|HR|HU|IS|IT|LT|LU|LV|MT|NL|NO|PL|PT|RO|SE|SI|SK)$/.test(ISO), AB=AVR&&!/^(CH|GB|IS|NO)$/.test(ISO);
     var GC=/^(amsterdam|barcelona|berlin|dubai|dublin|london|londra|new york|paris|rome|roma|singapore|singapur|las vegas|san francisco|los angeles|miami|chicago|boston)$/i.test(C.en||city)||/^(amsterdam|barcelona|berlin|dubai|dublin|londra|new york|paris|roma|singapur|las vegas|san francisco|los angeles|miami|chicago|boston)$/i.test(city);
@@ -3978,6 +3979,8 @@ input[type=text],input[type=date],input[type=number],input[type=search],input[ty
 .dur.sira .eg{color:var(--navy);background:var(--sun)!important;border-color:var(--navy)}
 #cOut{margin-top:0}
 .lnkb{background:none;border:0;padding:6px 4px;color:var(--brand);font:600 .9rem var(--f-body);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
+/* Bütçe konaklama seçimleri telefonda alt satıra sarılır, kaydırma gerekmez */
+#tmT,#tmM{flex-wrap:wrap!important;overflow:visible!important}
 @media (prefers-reduced-motion:reduce){#vList .lnk,#stays .lnk,.eg,.tg,.pill{transform:none!important}}
 </style>
 <script>
