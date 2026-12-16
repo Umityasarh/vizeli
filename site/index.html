@@ -913,7 +913,7 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
   <section class="panel" id="p-plan" role="tabpanel" aria-labelledby="t-plan">
     <div class="card rdr" id="radar">
       <div class="tkh"><div><p class="kick2 urun">Randevu Radarı <span class="betab">Beta</span></p><h2 class="s" style="margin:0">Tahmini randevu açılma dönemi</h2></div>
-        <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap"><label class="tksel">Ülke<select id="rdU"></select></label><button type="button" class="mini" id="rdHaber" hidden>🔔 Açılınca haber ver</button><button type="button" class="mini" id="rdGordum" hidden>Boş randevu bildir</button></div></div>
+        <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap"><label class="tksel">Ülke<select id="rdU"></select></label><button type="button" class="mini" id="rdHaber" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>Haber ver</span></button><button type="button" class="mini" id="rdGordum" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"/></svg><span>Boş randevu bildir</span></button></div></div>
       <div class="tkst" id="rdSt"></div>
       <p id="rdTxt" style="margin:0;font-size:.9rem;line-height:1.5"></p>
       <div class="rdb">
@@ -921,7 +921,7 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
           <h3>Açılış takvimi</h3>
           <div class="rdmh"><button type="button" id="rdP" aria-label="Önceki ay">‹</button><b id="rdAy"></b><button type="button" id="rdN" aria-label="Sonraki ay">›</button></div>
           <div class="rdg" id="rdG"></div>
-          <div class="rdlg"><span><i class="l rko"></i><span><b>Randevu açıldı:</b> Boş randevu bu gün görüldü.</span></span><span><i class="l rkw"></i><span><b>Bekleme listesi:</b> Sıraya girme bu gün açıldı.</span></span><span><i class="l rks"></i><span><b>Açık görüldü:</b> Kontrolde bu gün boş yer vardı.</span></span><span><i class="l rdx"></i><span><b>Tahmini açılış:</b> Vizeli tahmini; geçmiş açılışlara ve duyurulara göre, kesin değil.</span></span><span><i class="l" style="position:relative"><b style="position:absolute;right:1px;top:1px;width:6px;height:6px;border-radius:50%;background:#f59e0b"></b></i><span><b>Turuncu nokta:</b> Üyelerimiz o gün randevu gördüğünü bildirdi.</span></span><span><i class="l" style="position:relative"><b style="position:absolute;left:1px;top:1px;width:6px;height:6px;border-radius:50%;background:#2563eb"></b></i><span><b>Mavi nokta:</b> Vizeli ekibi resmî randevu sitesinde bu gün açık randevu gördü.</span></span></div>
+          <div class="rdlg"><span title="Boş randevu bu gün görüldü."><i class="l rko"></i>Randevu açıldı</span><span title="Sıraya girme bu gün açıldı."><i class="l rkw"></i>Bekleme listesi</span><span title="Kontrolde bu gün boş yer vardı."><i class="l rks"></i>Açık görüldü</span><span title="Geçmiş açılışlara ve duyurulara göre; kesin değil."><i class="l rdx"></i>Vizeli tahmini</span><span title="Üyelerimiz o gün randevu gördüğünü bildirdi."><i class="nk" style="background:#f59e0b"></i>Üye bildirimi</span><span title="Vizeli ekibi resmî randevu sitesinde bu gün açık randevu gördü."><i class="nk" style="background:#2563eb"></i>Vizeli ekibi gördü</span></div>
         </div>
         <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
           <div class="rdch"><h3>Hangi aylarda açıldı?</h3><div class="rdbars" id="rdAylar"></div><p class="note" style="margin:0">Bir aya dokun, takvim o aya gitsin.</p></div>
@@ -2755,7 +2755,7 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
   var KB=null;
   function kbCiz(){ try{ drawCal(); }catch(x){} var el=$('rdKb'); if(!el) return; var l=(KB||[]).filter(function(x){return x.ulke===cur.n;}).slice(0,3);
     if(!l.length){ el.hidden=true; return; } el.hidden=false;
-    el.innerHTML='<h3>👀 Kullanıcıların gördükleri</h3><ul>'+l.map(function(x){ var d=new Date(x.zaman*1e3); return '<li><span class="tg">kullanıcı bildirimi</span><b>'+e(x.sehir)+'</b> · '+d.getDate()+' '+AY[d.getMonth()]+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+' · '+ago(d)+(x.acik?'<div class="note" style="margin:2px 0 0">Açık tarihler: '+e(x.acik)+'</div>':'')+(x.not?'<div class="note" style="margin:2px 0 0">'+e(x.not)+'</div>':'')+'</li>'; }).join('')+'</ul><p class="note" style="margin:6px 0 0">Üyelerin bildirdiği, kontrol edilip onaylanan görülmeler; resmî kaynak değildir. Randevu o sırada dolmuş olabilir.</p>'; }
+    el.innerHTML='<h3>Kullanıcıların gördükleri</h3><ul>'+l.map(function(x){ var d=new Date(x.zaman*1e3); return '<li><span class="tg">kullanıcı bildirimi</span><b>'+e(x.sehir)+'</b> · '+d.getDate()+' '+AY[d.getMonth()]+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+' · '+ago(d)+(x.acik?'<div class="note" style="margin:2px 0 0">Açık tarihler: '+e(x.acik)+'</div>':'')+(x.not?'<div class="note" style="margin:2px 0 0">'+e(x.not)+'</div>':'')+'</li>'; }).join('')+'</ul><p class="note" style="margin:6px 0 0">Üyelerin bildirdiği, kontrol edilip onaylanan görülmeler; resmî kaynak değildir. Randevu o sırada dolmuş olabilir.</p>'; }
   // Son alınan cevap VZ.KBJ'de tutulur; radar yeniden çizilince eski (önbellekteki) cevap yeni girişleri ezmesin diye yeniden istenmez.
   function kbUygula(j){ KB=j.bildirimler||[]; VZ.MRK=(j.merkezler&&!Array.isArray(j.merkezler))?j.merkezler:{}; var vg=j.vizeli||[], sv=JSON.stringify(vg); if(sv!==(VZ.VGs||'[]')){ VZ.VG=vg; VZ.VGs=sv; VZ.radarRun(VZ.RADAR); return; } kbCiz(); }
   VZ.rdKb=function(yeni){ fetch('/api/bildirimler.php'+(yeni?'?t='+Date.now():''),{cache:yeni?'no-store':'no-cache'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){ if(j){ VZ.KBJ=j; kbUygula(j); } }).catch(function(){}); };
@@ -3474,7 +3474,7 @@ document.addEventListener('change',guncelle,true); document.addEventListener('in
     else goster('bilgi',msj('Bağlantının süresi dolmuş ya da daha önce kullanılmış. Giriş yapmayı dene ya da yeniden üye ol.'));
   } else yenile();
   var RG=document.getElementById('rdGordum'); if(RG){ RG.hidden=false; RG.addEventListener('click',function(){ if(BEN&&BEN.yonetici) vgirAc(); else goster('gordum'); }); }
-  function rhGuncel(){ var R=document.getElementById('rdHaber'), u=document.getElementById('rdU'); if(!R||!u||!u.options[u.selectedIndex]) return; var n=u.options[u.selectedIndex].text.trim(), v=BEN&&(BEN.ulkeler||[]).indexOf(n)>=0; R.textContent=v?'🔕 Bildirimi kapat':'🔔 Açılınca haber ver'; R.title=v?n+' için bildirimleri kapat':''; }
+  function rhGuncel(){ var R=document.getElementById('rdHaber'), u=document.getElementById('rdU'); if(!R||!u||!u.options[u.selectedIndex]) return; var n=u.options[u.selectedIndex].text.trim(), v=BEN&&(BEN.ulkeler||[]).indexOf(n)>=0; R.innerHTML=v?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.7 3A6 6 0 0 1 18 8a21 21 0 0 0 .6 5"/><path d="M17 17H3s3-2 3-9a4.7 4.7 0 0 1 .3-1.7"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="m2 2 20 20"/></svg><span>Bildirimi kapat</span>':'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>Haber ver</span>'; R.title=v?n+' için bildirimleri kapat':''; }
   var RU=document.getElementById('rdU'); if(RU) RU.addEventListener('change',rhGuncel);
   var RH=document.getElementById('rdHaber'); if(RH){ RH.hidden=false; RH.addEventListener('click',function(){ var u=document.getElementById('rdU'); VZ.uyelik.haberVer(u.options[u.selectedIndex].text.trim()); }); }
   VZ.uyelik={ ben:function(){ return BEN; }, ac:function(v){ goster(v||(BEN?'hesap':'giris')); }, bekleyen:null,
@@ -3594,6 +3594,57 @@ nav.tabs .tab{transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .
   @keyframes vzSq{40%{scale:1.12 .9}}
 }
 @media (prefers-reduced-motion:reduce){.vz-ind,.vz-bb .bi,nav.tabs .tab{transition:none!important}.vz-ind.go{animation:none}}
+/* Randevu Radarı: Boş randevu bildir penceresiyle aynı sade dil */
+#radar{--rb-bg:color-mix(in srgb,var(--ink) 6%,var(--surface));font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;gap:16px}
+#radar .kick2.urun{font:600 .8125rem system-ui,-apple-system,'Segoe UI',Roboto,sans-serif!important;color:var(--muted)!important;gap:8px}
+#radar .betab{font:600 .6875rem system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--muted);border:0;background:var(--rb-bg);border-radius:6px;padding:2px 6px;letter-spacing:0}
+#radar .kick2.urun+h2{font:700 1.3rem/1.25 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif!important;color:var(--ink)!important;letter-spacing:-.01em}
+#radar .tkh>div:last-child{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important;width:100%}
+#radar .tksel{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 14px;border:1px solid var(--line);border-radius:12px;font-size:.9375rem;font-weight:400;color:var(--ink);white-space:nowrap}
+#radar .tksel::after{content:"";flex:none;width:7px;height:7px;margin-left:-4px;border:solid var(--muted);border-width:2px 2px 0 0;transform:rotate(45deg)}
+#radar .tksel .vzsw{flex:1;justify-content:flex-end;gap:8px}
+#radar .tksel select{flex:1;min-width:0;border:0;border-radius:0;padding:8px 0;background:transparent!important;background-image:none!important;font:600 .9375rem system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);text-align:right;text-align-last:right;-webkit-appearance:none;appearance:none}
+#radar .tksel .vzfk{width:28px;height:20px}#radar .tksel .vzfl{border-radius:4px;box-shadow:0 0 0 1px rgba(15,23,42,.12)}
+#radar .tkh .mini{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 8px;white-space:nowrap;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:600 .84rem system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+#radar .tkh .mini[hidden]{display:none}
+#radar .tkst{border-radius:12px}
+#radar .tkst>div{grid-template-columns:minmax(0,1fr) auto!important;column-gap:12px;padding:12px 14px!important}
+#radar .tkst i{grid-column:1;grid-row:1;font:400 .8125rem system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--muted);letter-spacing:0}
+#radar .tkst i::before{display:none}
+#radar .tkst span{grid-column:1;grid-row:2;font-size:.8125rem!important}
+#radar .tkst b{grid-column:2;grid-row:1/3;text-align:right;font:700 1.15rem/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif!important}
+#radar .tkst .thv b{color:var(--brand)}
+#radar #rdTxt{font-size:.9rem!important;line-height:1.6!important;color:color-mix(in srgb,var(--ink) 82%,var(--surface))}
+#radar .rdm,#radar .rdch,#radar .rdkb{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--surface)!important}
+#radar .rdm h3,#radar .rdch h3,#radar .rdkb h3{font:600 .9375rem system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;margin:0 0 4px}
+#radar .rdmh b{font:600 .875rem system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+#radar .rdmh button{width:36px;height:36px;border:0;border-radius:8px;background:transparent;color:var(--muted)}
+#radar .rdg .wd{font:500 .72rem system-ui,-apple-system,'Segoe UI',Roboto,sans-serif!important}
+#radar .rdg .d{border-radius:8px;font:500 .875rem system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+#radar .rdg .d.ko,#radar .rdg .d.kw,#radar .rdg .d.ks{font-weight:600}
+#radar .rdg .d.x{background:transparent;color:var(--brand);font-weight:600;outline:1.5px dashed var(--brand);outline-offset:-1.5px}
+#radar .rdlg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.78rem;color:color-mix(in srgb,var(--ink) 82%,var(--surface))}
+#radar .rdlg>span{align-items:center}
+#radar .rdlg .l{width:12px;height:12px;border-radius:3px;margin:0}
+#radar .rdlg .nk{flex:none;width:6px;height:6px;margin:0 3px;border-radius:50%}
+#radar .rdbars *{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif!important}
+#radar .rdbars>*{font-size:.6875rem}
+#radar .rdbars i{border-radius:4px}
+#radar .rdbars i u.o,#radar .rdbars i u.w,#radar .rdbars i u.s{background:color-mix(in srgb,var(--ink) 20%,var(--surface));box-shadow:none}
+#radar .rdbars .on i u{background:var(--brand)}
+#radar .rdbars .on i{box-shadow:none}
+#radar .rdbars em{font-weight:600;color:var(--muted)}
+#radar .rdkb .tg{font:600 .6875rem system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--rb-bg);color:var(--muted);border-radius:6px;padding:2px 6px}
+/* Alt sekme çubuğu: düz, seçili sekmede ince çizgi */
+@media (max-width:640px){
+  .vz-bb{left:0;right:0;bottom:0;padding:2px 4px calc(4px + env(safe-area-inset-bottom,0px));border-radius:0;background:var(--surface,#fff);-webkit-backdrop-filter:none;backdrop-filter:none;border:0;border-top:1px solid var(--line,#e8e3f0);box-shadow:none}
+  .vz-bb button{padding:9px 2px 6px;font:500 .7rem system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--muted,#655c7a)}
+  .vz-bb .bi{font-size:21px}
+  .vz-bb button.on{color:var(--brand,#6a35c9);font-weight:700}
+  .vz-bb button.on .bi{transform:none}
+  .vz-ind{top:0;bottom:auto;height:3px;border-radius:0;background:linear-gradient(var(--brand,#6a35c9),var(--brand,#6a35c9)) center top/28px 3px no-repeat!important;box-shadow:none!important}
+  .vz-ind.go{animation:none}
+}
 </style>
 <script>
 (function(){
@@ -3650,8 +3701,8 @@ nav.tabs .tab{transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .
   var nav=document.querySelector('nav.tabs'); if(!nav) return;
   var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function ic(t){ var s=document.querySelector('#t-'+t+' .ic svg'); return s?s.outerHTML:''; }
-  var I=[['md:vize','🛂','Vize','#6a35c9'],['md:vizeli','😎','Vizeli','#f59e0b'],['tab:plan',ic('plan'),'Radar','#6a35c9'],['tab:atama',ic('atama'),'Bekleme','#e8821a'],
-    ['all','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>','Tümü','#1e1530']];
+  var I=[['md:vize','🛂','Vize','#6a35c9'],['md:vizeli','😎','Vizeli','#f59e0b'],['tab:plan','📡','Radar','#6a35c9'],['tab:atama','⏳','Bekleme','#e8821a'],
+    ['all','🗂️','Tümü','#1e1530']];
   var bar=document.createElement('nav'); bar.className='vz-bb'; bar.setAttribute('aria-label','Hızlı menü');
   var ind=document.createElement('span'); ind.className='vz-ind'; ind.setAttribute('aria-hidden','true'); bar.appendChild(ind);
   I.forEach(function(x){ var b=document.createElement('button'); b.type='button'; b.setAttribute('data-a',x[0]); b.setAttribute('data-c',x[3]); b.innerHTML='<span class="bi">'+x[1]+'</span><span>'+x[2]+'</span>'; bar.appendChild(b); });
