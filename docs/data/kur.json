@@ -1,33 +1,33 @@
 {
- "tarih": "2026-12-15",
+ "tarih": "2026-12-16",
  "kurlar": {
   "USD": {
-   "doviz_alis": 51.1632,
-   "doviz_satis": 51.2554,
-   "efektif_satis": 51.3322
+   "doviz_alis": 51.1883,
+   "doviz_satis": 51.2805,
+   "efektif_satis": 51.3575
   },
   "EUR": {
-   "doviz_alis": 54.9301,
-   "doviz_satis": 55.029,
-   "efektif_satis": 55.1116
+   "doviz_alis": 54.885,
+   "doviz_satis": 54.9839,
+   "efektif_satis": 55.0663
   },
   "GBP": {
-   "doviz_alis": 65.543,
-   "doviz_satis": 65.8847,
-   "efektif_satis": 65.9835
+   "doviz_alis": 65.2933,
+   "doviz_satis": 65.6337,
+   "efektif_satis": 65.7322
   },
   "CHF": {
-   "doviz_alis": 58.834,
-   "doviz_satis": 59.2118,
-   "efektif_satis": 59.3006
+   "doviz_alis": 58.6349,
+   "doviz_satis": 59.0113,
+   "efektif_satis": 59.0999
   },
   "CAD": {
-   "doviz_alis": 35.4123,
-   "doviz_satis": 35.572,
-   "efektif_satis": 35.7072
+   "doviz_alis": 35.3578,
+   "doviz_satis": 35.5173,
+   "efektif_satis": 35.6523
   }
  },
  "kaynak": "Türkiye Cumhuriyet Merkez Bankası, günlük gösterge niteliğindeki kurlar",
  "kaynak_url": "https://www.tcmb.gov.tr/kurlar/today.xml",
- "okundu": "2026-12-16T11:55+03:00"
+ "okundu": "2026-12-17T00:40+03:00"
 }
