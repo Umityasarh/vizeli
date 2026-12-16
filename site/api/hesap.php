@@ -139,7 +139,7 @@ case 'plan_sil': {
 
 case 'indir': {
   $u = uye_sart(); $o = ['uye' => array_diff_key($u, ['sifre_hash' => 1, 'id' => 1])];
-  foreach (['ulke' => 'ulke', 'plan' => 'id, tur, baslik, veri, olusma', 'rbildir' => 'ulke, sehir, gorulme, notu, durum, olusma'] as $t => $c) { $s = $p->prepare("SELECT $c FROM $t WHERE uye_id = ?"); $s->execute([$u['id']]); $o[$t] = $s->fetchAll(); }
+  foreach (['ulke' => 'ulke', 'plan' => 'id, tur, baslik, veri, olusma', 'rbildir' => 'ulke, sehir, gorulme, notu, tarihler, durum, olusma'] as $t => $c) { $s = $p->prepare("SELECT $c FROM $t WHERE uye_id = ?"); $s->execute([$u['id']]); $o[$t] = $s->fetchAll(); }
   header('Content-Disposition: attachment; filename="vizeli-verilerim.json"');
   cevap($o);
 }
@@ -163,6 +163,7 @@ case 'randevu_bildir': {
   if ($u) hiz_sinir('rbildir', 10, 86400); else hiz_sinir('rbildir_m', 4, 86400);
   $temiz = fn($x, $n) => trim(mb_substr(strip_tags((string)$x), 0, $n));
   $ulke = $temiz($G['ulke'] ?? '', 40); $sehir = $temiz($G['sehir'] ?? '', 40); $not = $temiz($G['notu'] ?? '', 200);
+  $tarih = tarih_temizle($G['tarihler'] ?? []); $acik = tarih_metin($tarih);
   $t = (int)($G['gorulme'] ?? 0);
   if ($ulke === '' || $sehir === '') hata('Ülke ve şehri seç.');
   if ($t < time() - 3 * 86400 || $t > time() + 600) hata('Görme zamanı son 3 gün içinde olmalı.');
@@ -172,27 +173,28 @@ case 'randevu_bildir': {
   $q = $p->prepare('SELECT COUNT(*) AS n, SUM(CASE WHEN ulke = ? AND sehir = ? AND olusma > ? THEN 1 ELSE 0 END) AS ayni FROM rbildir WHERE gonderen = ? AND olusma > ?');
   $q->execute([$ulke, $sehir, time() - 86400, $gon, time() - 7 * 86400]); $r = $q->fetch();
   $uyari = ''; if ((int)$r['ayni'] > 0) $uyari = '⚠️ Aynı kişi son 24 saatte ' . $ulke . ' · ' . $sehir . ' için ' . (int)$r['ayni'] . ' bildirim daha gönderdi.'; elseif ((int)$r['n'] >= 2) $uyari = '⚠️ Aynı kişiden son 7 günde ' . (int)$r['n'] . ' bildirim daha var.';
-  $p->prepare('INSERT INTO rbildir (uye_id, ulke, sehir, gorulme, notu, durum, olusma, gonderen) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')->execute([$u ? $u['id'] : null, $ulke, $sehir, $t, $not ?: null, $oto ? 'onay' : 'bekliyor', time(), $gon]);
+  $p->prepare('INSERT INTO rbildir (uye_id, ulke, sehir, gorulme, notu, durum, olusma, gonderen, tarihler) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')->execute([$u ? $u['id'] : null, $ulke, $sehir, $t, $not ?: null, $oto ? 'onay' : 'bekliyor', time(), $gon, $tarih ?: null]);
   if (!$oto) foreach ($GLOBALS['A']['yoneticiler'] ?? [] as $y) eposta_gonder($y, "Vizeli: yeni randevu bildirimi ($ulke, $sehir)", "Onay bekleyen yeni bir randevu bildirimi var ($kim)." . ($uyari ? "\n$uyari" : '') . "
 
-$ulke · $sehir · " . date('d.m.Y H:i', $t) . ($not ? "
+$ulke · $sehir · " . date('d.m.Y H:i', $t) . ($acik ? "
+Açık tarihler: $acik" : '') . ($not ? "
 Not: $not" : '') . "
 
 Onaylamak için sitede Hesabım > Bekleyen bildirimler.
 " . site_adresi());
-  if (!$oto) telefon_bildir(($uyari ? '⚠️ ' : '') . "Yeni randevu bildirimi ($kim): $ulke", "$sehir · " . date('d.m.Y H:i', $t) . ($not ? "\nNot: $not" : '') . ($uyari ? "\n$uyari" : '') . "\nOnay bekliyor: Hesabım > Bekleyen bildirimler", site_adresi());
+  if (!$oto) telefon_bildir(($uyari ? '⚠️ ' : '') . "Yeni randevu bildirimi ($kim): $ulke", "$sehir · " . date('d.m.Y H:i', $t) . ($acik ? "\nAçık tarihler: $acik" : '') . ($not ? "\nNot: $not" : '') . ($uyari ? "\n$uyari" : '') . "\nOnay bekliyor: Hesabım > Bekleyen bildirimler", site_adresi());
   cevap(['tamam' => true, 'onay' => $oto]);
 }
 
 case 'yonetim_liste': {
   $u = uye_sart(); if (!yonetici($u)) hata('Yetkin yok.', 403);
-  $s = $p->query("SELECT id, ulke, sehir, gorulme, notu, durum, olusma, gonderen FROM rbildir ORDER BY (durum = 'bekliyor') DESC, olusma DESC LIMIT 60");
+  $s = $p->query("SELECT id, ulke, sehir, gorulme, notu, durum, olusma, gonderen, tarihler FROM rbildir ORDER BY (durum = 'bekliyor') DESC, olusma DESC LIMIT 60");
   $L = $s->fetchAll(); $say = [];
   foreach ($L as $r) if ($r['gonderen']) $say[$r['gonderen']][] = $r;
   cevap(['liste' => array_map(function ($r) use ($say) {
     $ayni = 0; $top = 0;
     foreach ($say[$r['gonderen']] ?? [] as $o) { if ($o['id'] == $r['id'] || abs($o['olusma'] - $r['olusma']) > 7 * 86400) continue; $top++; if ($o['ulke'] === $r['ulke'] && $o['sehir'] === $r['sehir'] && abs($o['olusma'] - $r['olusma']) <= 86400) $ayni++; }
-    return ['id' => (int)$r['id'], 'ulke' => $r['ulke'], 'sehir' => $r['sehir'], 'gorulme' => (int)$r['gorulme'], 'notu' => $r['notu'], 'durum' => $r['durum'], 'ayni' => $ayni, 'top' => $top];
+    return ['id' => (int)$r['id'], 'ulke' => $r['ulke'], 'sehir' => $r['sehir'], 'gorulme' => (int)$r['gorulme'], 'notu' => $r['notu'], 'acik' => tarih_metin($r['tarihler']), 'durum' => $r['durum'], 'ayni' => $ayni, 'top' => $top];
   }, $L)]);
 }
 

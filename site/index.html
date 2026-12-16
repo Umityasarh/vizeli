@@ -103,6 +103,51 @@ dialog.vzg::backdrop{background:rgba(25,15,50,.55);backdrop-filter:blur(3px)}
 .vzg .ul{display:flex;flex-wrap:wrap;gap:6px}.vzg .ul label{display:flex;gap:4px;align-items:center;padding:5px 9px;border:1px solid var(--line);border-radius:999px;font-size:.8rem;cursor:pointer}
 .vzg hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 .vzg .tehlike{color:#dc2626}
+/* Boş randevu bildirimi: sade, telefonda alttan açılan pencere */
+dialog.vzg.alt{--rb-bg:color-mix(in srgb,var(--ink) 6%,var(--surface));font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;border-radius:16px;box-shadow:0 12px 40px -12px rgba(0,0,0,.35);overflow-y:auto;max-height:calc(100vh - 24px)}
+dialog.vzg.alt::backdrop{background:rgba(20,18,26,.45);backdrop-filter:none}
+.vzg.alt .vzg-i{padding:12px 20px 20px}
+.vzg.alt .vzg-x{top:6px;right:6px;width:44px;height:44px;background:transparent;color:var(--muted);font-size:1.5rem}
+.vzg.alt h2{font-family:inherit;font-size:1.15rem;font-weight:700;letter-spacing:-.01em;line-height:1.3;margin:6px 0 4px;padding-right:40px}
+.vzg.alt .note{font-size:.875rem;line-height:1.5}
+.vzg.alt form{gap:22px;margin-top:18px}
+.vzg.alt fieldset{border:0;margin:0;padding:0;min-width:0}
+.rb-s{display:grid;gap:8px}
+.rb-s h3,.rb-s legend{display:flex;justify-content:space-between;width:100%;margin:0 0 8px;padding:0;font-size:.8125rem;font-weight:600;color:var(--muted)}
+.rb-s h3{margin:0}.rb-s legend span{font-weight:400}
+.rb-l{border:1px solid var(--line);border-radius:12px}
+.rb-l label{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:0 14px;font-size:.9375rem}
+.rb-l label+label{border-top:1px solid var(--line)}
+.rb-l label{white-space:nowrap}
+.rb-l label::after{content:"";flex:none;width:7px;height:7px;margin-left:-4px;border:solid var(--muted);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.vzg.alt .rb-l select{flex:1;min-width:0;border:0;border-radius:0;padding:8px 0;font:600 .9375rem system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-align:right;text-align-last:right;-webkit-appearance:none;appearance:none}
+.rb-l .vzsw{flex:1;justify-content:flex-end;gap:8px}.rb-l .vzsw>select{background-image:none!important;padding-right:0}
+.rb-l .vzfk{width:28px;height:20px}.rb-l .vzfl{border-radius:4px;box-shadow:0 0 0 1px rgba(15,23,42,.12)}
+.rb-c{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.rb-c.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.rb-c.c6{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.rb-c label,.rb-sg label,.rb-k .gg label{position:relative;display:block}
+.rb-c input,.rb-sg input,.rb-k input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.rb-c span,.rb-sg span,.rb-k .gg span{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:var(--rb-bg);font-size:.875rem;font-weight:600;color:var(--ink)}
+.rb-c input:checked+span,.rb-k input:checked+span{background:var(--brand);color:var(--brand-ink)}
+.rb-c input:focus-visible+span,.rb-sg input:focus-visible+span,.rb-k input:focus-visible+span{outline:2px solid var(--brand);outline-offset:2px}
+.rb-t span{min-height:36px;border-radius:8px;background:var(--surface);border:1px solid var(--line);font-weight:500;font-size:.8125rem}
+.rb-c.rb-t input:checked+span{background:var(--surface);color:var(--ink);border-color:var(--ink);font-weight:700}
+.rb-sg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:3px;border-radius:10px;background:var(--rb-bg)}
+.rb-sg span{min-height:38px;border-radius:8px;background:transparent;font-size:.84rem}
+.rb-sg input:checked+span{background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+[data-rbp]{display:grid;gap:8px;margin-top:10px}[data-rbp][hidden]{display:none}
+.rb-k{border:1px solid var(--line);border-radius:12px;padding:10px 8px 8px}
+.rb-k b{display:block;text-align:center;font-size:.875rem;margin-bottom:6px}
+.rb-k .hf,.rb-k .gg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.rb-k .hf span{font-size:.72rem;color:var(--muted);padding-bottom:4px}
+.rb-k .gg span{min-height:40px;border-radius:8px;background:transparent;font-weight:500}
+.rb-k input:disabled{cursor:default}.rb-k input:disabled+span{opacity:.35}
+.rb-oz{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;min-height:20px;font-size:.8125rem;color:var(--muted)}
+.vzg.alt [data-rbp] input[type=text]{min-height:48px;border-radius:10px}
+.rb-g{display:flex;gap:8px;align-items:flex-start;margin:0;font-size:.8rem;line-height:1.5;color:var(--muted)}.rb-g svg{flex:none;margin-top:2px}
+.vzg.alt .ana{min-height:50px;border-radius:12px;background:var(--ink);color:var(--surface);font:600 1rem system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.rb-alt{margin:-12px 0 0;text-align:center;font-size:.8rem;color:var(--muted)}
+@media (max-width:600px){dialog.vzg.alt{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:16px 16px 0 0;max-height:92vh}
+.vzg.alt .vzg-i::before{content:"";display:block;width:36px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 6px}}
 .vzg-t{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;z-index:999;max-width:min(520px,calc(100vw - 32px));padding:12px 18px;border-radius:14px;background:#1e1530;color:#fff;font:600 .9rem var(--f-body,inherit);box-shadow:0 14px 40px -12px rgba(0,0,0,.5);transition:opacity .3s,transform .3s;pointer-events:none}
 .vzg-t.on{opacity:1;transform:translate(-50%,0)}
 .vzw{margin-bottom:14px}body:has(#p-home[hidden]) .vzw{display:none}
@@ -854,7 +899,7 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
   <section class="panel" id="p-plan" role="tabpanel" aria-labelledby="t-plan">
     <div class="card rdr" id="radar">
       <div class="tkh"><div><p class="kick2 urun">Randevu Radarı <span class="betab">Beta</span></p><h2 class="s" style="margin:0">Tahmini randevu açılma dönemi</h2></div>
-        <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap"><label class="tksel">Ülke<select id="rdU"></select></label><button type="button" class="mini" id="rdHaber" hidden>🔔 Açılınca haber ver</button><button type="button" class="mini" id="rdGordum" hidden>👀 Randevu gördüm</button></div></div>
+        <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap"><label class="tksel">Ülke<select id="rdU"></select></label><button type="button" class="mini" id="rdHaber" hidden>🔔 Açılınca haber ver</button><button type="button" class="mini" id="rdGordum" hidden>Boş randevu bildir</button></div></div>
       <div class="tkst" id="rdSt"></div>
       <p id="rdTxt" style="margin:0;font-size:.9rem;line-height:1.5"></p>
       <div class="rdb">
@@ -2696,7 +2741,7 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
   var KB=null;
   function kbCiz(){ try{ drawCal(); }catch(x){} var el=$('rdKb'); if(!el) return; var l=(KB||[]).filter(function(x){return x.ulke===cur.n;}).slice(0,3);
     if(!l.length){ el.hidden=true; return; } el.hidden=false;
-    el.innerHTML='<h3>👀 Kullanıcıların gördükleri</h3><ul>'+l.map(function(x){ var d=new Date(x.zaman*1e3); return '<li><span class="tg">kullanıcı bildirimi</span><b>'+e(x.sehir)+'</b> · '+d.getDate()+' '+AY[d.getMonth()]+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+' · '+ago(d)+(x.not?'<div class="note" style="margin:2px 0 0">'+e(x.not)+'</div>':'')+'</li>'; }).join('')+'</ul><p class="note" style="margin:6px 0 0">Üyelerin bildirdiği, kontrol edilip onaylanan görülmeler; resmî kaynak değildir. Randevu o sırada dolmuş olabilir.</p>'; }
+    el.innerHTML='<h3>👀 Kullanıcıların gördükleri</h3><ul>'+l.map(function(x){ var d=new Date(x.zaman*1e3); return '<li><span class="tg">kullanıcı bildirimi</span><b>'+e(x.sehir)+'</b> · '+d.getDate()+' '+AY[d.getMonth()]+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+' · '+ago(d)+(x.acik?'<div class="note" style="margin:2px 0 0">Açık tarihler: '+e(x.acik)+'</div>':'')+(x.not?'<div class="note" style="margin:2px 0 0">'+e(x.not)+'</div>':'')+'</li>'; }).join('')+'</ul><p class="note" style="margin:6px 0 0">Üyelerin bildirdiği, kontrol edilip onaylanan görülmeler; resmî kaynak değildir. Randevu o sırada dolmuş olabilir.</p>'; }
   // Son alınan cevap VZ.KBJ'de tutulur; radar yeniden çizilince eski (önbellekteki) cevap yeni girişleri ezmesin diye yeniden istenmez.
   function kbUygula(j){ KB=j.bildirimler||[]; VZ.MRK=(j.merkezler&&!Array.isArray(j.merkezler))?j.merkezler:{}; var vg=j.vizeli||[], sv=JSON.stringify(vg); if(sv!==(VZ.VGs||'[]')){ VZ.VG=vg; VZ.VGs=sv; VZ.radarRun(VZ.RADAR); return; } kbCiz(); }
   VZ.rdKb=function(yeni){ fetch('/api/bildirimler.php'+(yeni?'?t='+Date.now():''),{cache:yeni?'no-store':'no-cache'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){ if(j){ VZ.KBJ=j; kbUygula(j); } }).catch(function(){}); };
@@ -3274,13 +3319,19 @@ document.addEventListener('change',guncelle,true); document.addEventListener('in
     sil:function(m){ return '<h2 id="vzgH">Hesabımı sil</h2><p class="note">Hesabın, kayıtlı planların ve bildirim tercihlerin hemen silinir. Geri alınamaz.</p>'+(m||'')+
       '<form data-f="sil"><label class="f">Onaylamak için e-posta adresini yaz<input type="email" name="onay" required></label><button class="ana" style="background:#dc2626">Hesabımı kalıcı olarak sil</button></form><div class="alt"><button type="button" class="lnk" data-v="hesap">Vazgeç</button></div>'; },
     gordum:function(m){ var u=document.getElementById('rdU'), ul=u?[].map.call(u.options,function(o){return o.text.trim();}):[], cu=u&&u.options[u.selectedIndex]?u.options[u.selectedIndex].text.trim():'';
-      var n=new Date(), loc=new Date(n.getTime()-n.getTimezoneOffset()*6e4).toISOString().slice(0,16), en=new Date(n.getTime()-3*864e5-n.getTimezoneOffset()*6e4).toISOString().slice(0,16);
-      return '<h2 id="vzgH">👀 Randevu gördüm</h2><p class="note">Resmî randevu sitesinde boş randevu gördüysen bildir; onaylanınca radarda <b>kullanıcı bildirimi</b> olarak görünür ve o ülkeyi takip edenlerin işine yarar.</p>'+(m||'')+
-      (BEN?'':'<p class="note" style="margin:0 0 8px">Üye olmadan da bildirebilirsin.</p>')+'<form data-f="gordum"><input type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><label class="f">Ülke<select name="rulke" required>'+ul.map(function(x){ return '<option'+(x===cu?' selected':'')+'>'+e(x)+'</option>'; }).join('')+'</select></label>'+
-      '<label class="f">Hangi şehirdeki merkez?<select name="sehir" required>'+['İstanbul','Ankara','İzmir','Antalya','Bursa','Gaziantep','Edirne','Trabzon','Diğer'].map(function(x){ return '<option>'+x+'</option>'; }).join('')+'</select></label>'+
-      '<label class="f">Ne zaman gördün?<input type="datetime-local" name="zaman" value="'+loc+'" min="'+en+'" max="'+loc+'" required></label>'+
-      '<label class="f">Not (isteğe bağlı)<input type="text" name="notu" maxlength="200" placeholder="ör. Ocak ortası için 3 boş gün vardı"></label>'+
-      '<p class="note" style="margin:0">Ad, telefon, pasaport ya da randevu numarası yazma. Satış ve aracı ilanları onaylanmaz.</p><button class="ana">Bildir</button></form>'; },
+      RB.gs={}; RB.tab=0; RB.ay=rbAylar();
+      var sec=function(nm,v,ad,on){ return '<label><input type="radio" name="'+nm+'" value="'+v+'"'+(on?' checked':'')+'><span>'+ad+'</span></label>'; };
+      return '<h2 id="vzgH">Boş randevu bildir</h2><p class="note">Resmî randevu sitesinde gördüğün boş yeri paylaş. Kontrol edildikten sonra radarda yayınlanır.</p>'+(m||'')+
+      '<form data-f="gordum"><input type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">'+
+      '<section class="rb-s"><h3>Nerede gördün?</h3><div class="rb-l"><label>Ülke<select name="rulke" required>'+ul.map(function(x){ return '<option'+(x===cu?' selected':'')+'>'+e(x)+'</option>'; }).join('')+'</select></label>'+
+      '<label>Başvuru merkezi<select name="sehir" required>'+['İstanbul','Ankara','İzmir','Antalya','Bursa','Gaziantep','Edirne','Trabzon','Diğer'].map(function(x){ return '<option>'+x+'</option>'; }).join('')+'</select></label></div></section>'+
+      '<fieldset class="rb-s"><legend>Ne zaman gördün?</legend><div class="rb-c">'+[['simdi','Az önce'],['bugun','Bugün'],['dun','Dün'],['once','2–3 gün']].map(function(z,i){ return sec('zsec',z[0],z[1],!i); }).join('')+'</div></fieldset>'+
+      '<fieldset class="rb-s"><legend>Hangi tarihler boştu? <span>İsteğe bağlı</span></legend><div class="rb-sg">'+[['ay','Ay seç'],['gun','Gün seç'],['yaz','Yazarak']].map(function(z){ return sec('tmod',z[0],z[1],z[0]==='gun'); }).join('')+'</div>'+
+      '<div data-rbp="ay" hidden><div class="rb-c c3">'+RB.ay.map(function(a){ return '<label><input type="checkbox" name="tay" value="'+a.k+'"><span>'+AYA[a.m]+'</span></label>'; }).join('')+'</div><p class="rb-oz">Birden çok ay seçebilirsin.</p></div>'+
+      '<div data-rbp="gun"><div class="rb-c c6 rb-t">'+RB.ay.map(function(a,i){ return sec('tgay',i,AYA[a.m].slice(0,3),!i); }).join('')+'</div><div class="rb-k" id="rbK">'+rbTakvim()+'</div><p class="rb-oz"><span id="rbOz">'+rbOzet()+'</span><button type="button" class="lnk" data-rbtemizle hidden>Temizle</button></p></div>'+
+      '<div data-rbp="yaz" hidden><input type="text" name="tyaz" maxlength="200" aria-label="Boş tarihler" placeholder="Örn. 14–16 Ocak, şubat başı"></div></fieldset>'+
+      '<p class="rb-g"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Ad, telefon, pasaport veya randevu numarası paylaşma. Satış ve aracı ilanları yayınlanmaz.</span></p>'+
+      '<button class="ana">Bildirimi gönder</button>'+(BEN?'':'<p class="rb-alt">Üye olmadan da gönderebilirsin.</p>')+'</form>'; },
     vgir:function(m){ var u=document.getElementById('rdU'), cu=(VZ.uyelik&&VZ.uyelik._vu)||(u&&u.options[u.selectedIndex]?u.options[u.selectedIndex].text.trim():''), ul={};
       (u?[].map.call(u.options,function(o){ return o.text.trim(); }):[]).concat((VZ.EC||[]).map(function(k){ return k[0]; })).forEach(function(x){ ul[x]=1; });
       ul=Object.keys(ul).sort(function(a,b){ return a.localeCompare(b,'tr'); });
@@ -3299,15 +3350,39 @@ document.addEventListener('change',guncelle,true); document.addEventListener('in
       '<div class="alt"><button type="button" class="lnk" data-v="hesap">Hesabıma dön</button></div>'; },
     yonetim:function(m){ var L=VZ.uyelik._yl||[];
       return '<h2 id="vzgH">Bekleyen bildirimler</h2>'+(m||'')+(L.length?'<ul class="yl">'+L.map(function(r){ var d=new Date(r.gorulme*1e3);
-        return '<li><b>'+e(r.ulke)+' · '+e(r.sehir)+'</b> <span class="note">'+d.toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' · '+({bekliyor:'⏳ bekliyor',onay:'✅ onaylı',red:'❌ reddedildi'}[r.durum]||r.durum)+'</span>'+(r.notu?'<div class="note">'+e(r.notu)+'</div>':'')+(r.ayni?'<div class="note" style="color:#b45309;font-weight:600">⚠️ Aynı kişiden 24 saat içinde aynı ülke ve şehir için '+r.ayni+' bildirim daha</div>':(r.top>=2?'<div class="note" style="color:#b45309">⚠️ Aynı kişiden 7 gün içinde '+r.top+' bildirim daha</div>':''))+
+        return '<li><b>'+e(r.ulke)+' · '+e(r.sehir)+'</b> <span class="note">'+d.toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' · '+({bekliyor:'⏳ bekliyor',onay:'✅ onaylı',red:'❌ reddedildi'}[r.durum]||r.durum)+'</span>'+(r.acik?'<div class="note">Açık tarihler: '+e(r.acik)+'</div>':'')+(r.notu?'<div class="note">'+e(r.notu)+'</div>':'')+(r.ayni?'<div class="note" style="color:#b45309;font-weight:600">⚠️ Aynı kişiden 24 saat içinde aynı ülke ve şehir için '+r.ayni+' bildirim daha</div>':(r.top>=2?'<div class="note" style="color:#b45309">⚠️ Aynı kişiden 7 gün içinde '+r.top+' bildirim daha</div>':''))+
           (r.durum==='bekliyor'?'<div class="k"><button type="button" class="mini" data-karar="onay" data-id="'+r.id+'">Onayla</button><button type="button" class="mini" data-karar="red" data-id="'+r.id+'">Reddet</button></div>':'')+'</li>'; }).join('')+'</ul>':'<p class="note">Bildirim yok.</p>')+
         '<div class="alt"><button type="button" class="lnk" data-v="hesap">Hesabıma dön</button></div>'; },
     bilgi:function(m){ return '<h2 id="vzgH">Vizeli</h2>'+m+'<div class="alt"><button type="button" class="lnk" data-v="giris">Giriş yap</button></div>'; }
   };
   var KOD='';
+  /* Boş randevu bildirimi: ay ve gün seçimi */
+  var AYA=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'], RB={gs:{},tab:0,ay:[]};
+  function iki(n){ return ('0'+n).slice(-2); }
+  function rbAylar(){ var n=new Date(), L=[]; for(var i=0;i<6;i++){ var d=new Date(n.getFullYear(),n.getMonth()+i,1); L.push({y:d.getFullYear(),m:d.getMonth(),k:d.getFullYear()+'-'+iki(d.getMonth()+1)}); } return L; }
+  function rbTakvim(){ var a=RB.ay[RB.tab], bas=(new Date(a.y,a.m,1).getDay()+6)%7, son=new Date(a.y,a.m+1,0).getDate(), b=new Date(), h='';
+    b.setHours(0,0,0,0);
+    for(var i=0;i<bas;i++) h+='<span></span>';
+    for(var d=1;d<=son;d++){ var k=a.k+'-'+iki(d), gec=new Date(a.y,a.m,d)<b;
+      h+='<label><input type="checkbox" name="tgun" value="'+k+'" aria-label="'+d+' '+AYA[a.m]+'"'+(RB.gs[k]?' checked':'')+(gec?' disabled':'')+'><span>'+d+'</span></label>'; }
+    return '<b>'+AYA[a.m]+' '+a.y+'</b><div class="hf" aria-hidden="true"><span>Pt</span><span>Sa</span><span>Ça</span><span>Pe</span><span>Cu</span><span>Ct</span><span>Pz</span></div><div class="gg">'+h+'</div>'; }
+  function rbSecili(){ return Object.keys(RB.gs).sort(); }
+  function rbOzet(){ var L=rbSecili(), g={}, o=[]; if(!L.length) return 'Boş gördüğün günlere dokun.';
+    L.forEach(function(k){ var ay=k.slice(0,7); (g[ay]=g[ay]||[]).push(+k.slice(8)); });
+    Object.keys(g).forEach(function(ay){ o.push(g[ay].join(', ')+' '+AYA[+ay.slice(5)-1]); }); return o.join(' · '); }
+  function rbZaman(z){ var n=new Date(), x=new Date(n);
+    if(z==='bugun'){ x.setHours(0,0,0,0); return Math.round(Math.max(x.getTime(),n.getTime()-2*36e5)/1e3); }
+    if(z==='dun'||z==='once'){ x.setDate(x.getDate()-(z==='dun'?1:2)); x.setHours(12,0,0,0); return Math.round(x.getTime()/1e3); }
+    return Math.round(n.getTime()/1e3); }
+  I.addEventListener('change',function(ev){ var t=ev.target;
+    if(t.name==='tmod') [].forEach.call(I.querySelectorAll('[data-rbp]'),function(p){ p.hidden=p.getAttribute('data-rbp')!==t.value; });
+    else if(t.name==='tgay'){ RB.tab=+t.value; document.getElementById('rbK').innerHTML=rbTakvim(); }
+    else if(t.name==='tgun'){ if(t.checked) RB.gs[t.value]=1; else delete RB.gs[t.value]; rbOzetCiz(); } });
+  function rbOzetCiz(){ var o=document.getElementById('rbOz'), b=I.querySelector('[data-rbtemizle]'); if(o) o.textContent=rbOzet(); if(b) b.hidden=!rbSecili().length; }
+  I.addEventListener('click',function(ev){ if(!ev.target.closest('[data-rbtemizle]')) return; RB.gs={}; document.getElementById('rbK').innerHTML=rbTakvim(); rbOzetCiz(); });
   function goster(v,m){
     if(window.__vzEm&&v!=='bilgi'){ try{ sessionStorage.setItem('vzGuvenli','1'); history.replaceState(null,'',location.pathname+location.search+'#hesap=ac-'+v); }catch(x){} location.reload(); return; }
-    I.innerHTML=V[v](m); ac(); var f=I.querySelector('input'); if(f&&v!=='hesap') setTimeout(function(){ f.focus(); },50); }
+    D.classList.toggle('alt',v==='gordum'); I.innerHTML=V[v](m); ac(); var f=I.querySelector('input'); if(f&&v!=='hesap') setTimeout(function(){ f.focus(); },50); }
   function yenile(cb){ return api({is:'ben'}).then(function(j){ BEN=j.uye||null; B.textContent=BEN?(BEN.ad?BEN.ad:'Hesabım'):'Giriş'; rhGuncel(); if(cb) cb(); return BEN; }); }
   B.addEventListener('click',function(){ BEN?goster('hesap'):goster('giris'); });
   function yonetimAc(m){ api({is:'yonetim_liste'}).then(function(j){ if(j.hata) return goster('hesap',msj(j.hata)); VZ.uyelik._yl=j.liste||[]; goster('yonetim',m); }); }
@@ -3356,7 +3431,9 @@ document.addEventListener('change',guncelle,true); document.addEventListener('in
     [].forEach.call(f.elements,function(x){ if(!x.name||x.name==='ulke') return; d[x.name]=x.type==='checkbox'?x.checked:x.value; });
     if(t==='tercih') d.ulkeler=[].slice.call(f.querySelectorAll('input[name=ulke]:checked')).map(function(x){ return x.value; });
     if(t==='yenile') d.k=KOD;
-    if(t==='gordum'){ d.gorulme=Math.round(new Date(d.zaman).getTime()/1e3); delete d.zaman; d.ulke=d.rulke; delete d.rulke; }
+    if(t==='gordum'){ var sc=function(nm){ return (f.querySelector('input[name='+nm+']:checked')||{}).value||''; }, md=sc('tmod');
+      d={web:f.elements.web.value,ulke:f.elements.rulke.value,sehir:f.elements.sehir.value,gorulme:rbZaman(sc('zsec')),notu:md==='yaz'?f.elements.tyaz.value:'',
+        tarihler:md==='ay'?[].slice.call(f.querySelectorAll('input[name=tay]:checked')).map(function(x){ return x.value; }):md==='gun'?rbSecili():[]}; }
     d.is={giris:'giris',kayit:'kayit',unuttum:'sifre_unuttum',yenile:'sifre_yenile',tercih:'tercih',sil:'sil',gordum:'randevu_bildir'}[t];
     if(t==='vgir'){ var sc=function(nm){ return [].slice.call(f.querySelectorAll('input[name='+nm+']:checked')).map(function(x){ return x.value; }); };
       if(!sc('vsehir').length) return goster('vgir',msj('En az bir şehir seç.'));
