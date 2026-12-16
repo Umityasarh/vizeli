@@ -1420,7 +1420,7 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
         <div class="fld"><label for="dUlke">Başvurulan ülke</label><select id="dUlke"></select></div>
         <div class="fld"><label for="dSehir">Başvuru şehri</label><select id="dSehir"><option>İstanbul</option><option>Ankara</option><option>İzmir</option><option>Antalya</option><option>Gaziantep</option><option>Bursa</option></select></div>
         <div class="fld"><label for="dAd">Ad soyad</label><input id="dAd" autocomplete="name" placeholder="Pasaporttaki gibi"></div>
-        <div class="fld"><label for="dDog">Doğum tarihi</label><input id="dDog" type="date"></div>
+        <div class="fld"><label for="dDogT">Doğum tarihi <span class="note">(GG.AA.YYYY)</span></label><input id="dDogT" type="text" inputmode="numeric" autocomplete="bday" placeholder="ör. 14.05.1968" maxlength="10" aria-describedby="dDogH"><input id="dDog" type="hidden"><p class="note" id="dDogH" style="margin:4px 0 0" aria-live="polite">Rakamları yazman yeterli, noktalar kendiliğinden gelir.</p></div>
         <div class="fld"><label for="dPas">Pasaport no</label><input id="dPas" placeholder="U12345678"></div>
         <div class="fld"><label for="dGir">Giriş</label><select id="dGir"><option value="s">Tek giriş</option><option value="m">Çok giriş</option></select></div>
         <div class="fld"><label for="dBas">Gidiş</label><input id="dBas" type="date"></div>
@@ -3042,7 +3042,7 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
 </style>
 <script>(function(){
 /* Vizeli takvimi: tüm tarih alanları için Türkçe takvim; çiftlerde (gidiş-dönüş) tek takvimde aralık seçimi. */
-var CIFT=[['tmG','tmD','Gidiş','Dönüş'],['sIn','sOut','Giriş','Çıkış'],['vS','vE','Başlangıç','Bitiş'],['kVa','kVb','Başlangıç','Bitiş']];
+var CIFT=[['tmG','tmD','Gidiş','Dönüş'],['dBas','dBit','Gidiş','Dönüş'],['nmBas','nmBit','Gidiş','Dönüş'],['sIn','sOut','Giriş','Çıkış'],['vS','vE','Başlangıç','Bitiş'],['kVa','kVb','Başlangıç','Bitiş']];
 var AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'], AYK=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'], GUN=['Pt','Sa','Ça','Pe','Cu','Ct','Pz'], GUNU=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
 function p2(n){return ('0'+n).slice(-2);} function iso(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());}
 function prs(s){ if(!s||!/^\d{4}-\d\d-\d\d$/.test(s)) return null; return new Date(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10)); }
@@ -3859,6 +3859,24 @@ nav.tabs .tab{transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .
   .vzm-i{width:36px!important;height:36px!important;font-size:1.2rem!important}
 }
 </style>
+<script>(function(){
+/* Doğum tarihi: takvim yerine GG.AA.YYYY yazılır; noktalar kendiliğinden eklenir, gizli alana YYYY-AA-GG gider */
+var t=document.getElementById('dDogT'), h=document.getElementById('dDog'), n=document.getElementById('dDogH');
+if(t&&h){ t.addEventListener('input',function(){ var d=t.value.replace(/\D/g,'').slice(0,8), o=d;
+  if(d.length>4) o=d.slice(0,2)+'.'+d.slice(2,4)+'.'+d.slice(4); else if(d.length>2) o=d.slice(0,2)+'.'+d.slice(2);
+  if(o!==t.value) t.value=o; h.value=''; t.removeAttribute('aria-invalid');
+  if(d.length===8){ var g=+d.slice(0,2), a=+d.slice(2,4), y=+d.slice(4), x=new Date(y,a-1,g), bu=new Date();
+    if(x.getFullYear()===y&&x.getMonth()===a-1&&x.getDate()===g&&y>=1900&&x<=bu){ h.value=y+'-'+d.slice(2,4)+'-'+d.slice(0,2); n.textContent='Tamam: '+g+' '+['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'][a-1]+' '+y+'.'; }
+    else { t.setAttribute('aria-invalid','true'); n.textContent='Bu tarih geçersiz görünüyor; gün.ay.yıl sırasıyla yaz.'; } }
+  else n.textContent='Rakamları yazman yeterli, noktalar kendiliğinden gelir.'; }); }
+/* Dilekçe ve niyet mektubu: gidiş seçilince dönüş en erken ertesi gün; dönüş boşsa ya da gidişten önceyse 5 gün sonrası önerilir (Bütçe'deki gibi) */
+function iso(x){return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2);}
+[['dBas','dBit'],['nmBas','nmBit']].forEach(function(c){ var a=document.getElementById(c[0]), b=document.getElementById(c[1]); if(!a||!b) return;
+  a.min=iso(new Date());
+  function uy(){ if(!a.value){ b.min=''; return; } var m=new Date(a.value+'T12:00:00'); m.setDate(m.getDate()+1); b.min=iso(m);
+    if(!b.value||b.value<b.min){ var v=new Date(a.value+'T12:00:00'); v.setDate(v.getDate()+5); b.value=iso(v); b.dispatchEvent(new Event('input',{bubbles:true})); } }
+  a.addEventListener('change',uy); a.addEventListener('input',uy); });
+})();</script>
 <style id="vz-kimlik">
 /* Vizeli kimliği: tek satır seçimler, eşit köşeler, bilet, damga, fiş, kalkış tablosu */
 .card{border-radius:12px}
@@ -3981,6 +3999,8 @@ input[type=text],input[type=date],input[type=number],input[type=search],input[ty
 .lnkb{background:none;border:0;padding:6px 4px;color:var(--brand);font:600 .9rem var(--f-body);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
 /* Bütçe konaklama seçimleri telefonda alt satıra sarılır, kaydırma gerekmez */
 #tmT,#tmM{flex-wrap:wrap!important;overflow:visible!important}
+/* Takvimdeki Tamam düğmesi: genel beyaz zemin kuralı yazıyı görünmez yapıyordu */
+.vzt-ft .ok{background:var(--brand)!important;border-color:var(--brand)!important;color:var(--brand-ink)!important}
 @media (prefers-reduced-motion:reduce){#vList .lnk,#stays .lnk,.eg,.tg,.pill{transform:none!important}}
 </style>
 <script>
