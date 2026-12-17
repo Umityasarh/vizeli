@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T20:50:12+00:00",
+ "generated_at": "2026-12-17T21:00:15+00:00",
  "countries": [
   {
    "slug": "cekya",
@@ -78,7 +78,7 @@
    "open_count": 3,
    "last_30_days": 3,
    "mean_gap_days": 1.5,
-   "next_estimate": "2026-12-17",
+   "next_estimate": "2026-12-19",
    "by_weekday": [
     0,
     0,
@@ -135,7 +135,7 @@
    "open_count": 3,
    "last_30_days": 3,
    "mean_gap_days": 6,
-   "next_estimate": "2026-12-17",
+   "next_estimate": "2026-12-23",
    "by_weekday": [
     1,
     0,
@@ -214,7 +214,7 @@
    "open_count": 25,
    "last_30_days": 2,
    "mean_gap_days": 12.4,
-   "next_estimate": "2026-12-17",
+   "next_estimate": "2026-12-29",
    "by_weekday": [
     9,
     5,
@@ -394,7 +394,7 @@
     "2026-12-05"
    ],
    "open_count": 5,
-   "last_30_days": 4,
+   "last_30_days": 3,
    "mean_gap_days": 17,
    "next_estimate": "2026-12-22",
    "by_weekday": [
@@ -811,7 +811,7 @@
    "open_count": 3,
    "last_30_days": 3,
    "mean_gap_days": 1.5,
-   "next_estimate": "2026-12-17",
+   "next_estimate": "2026-12-19",
    "by_weekday": [
     1,
     1,
@@ -882,7 +882,7 @@
    "open_count": 17,
    "last_30_days": 3,
    "mean_gap_days": 16.4,
-   "next_estimate": "2026-12-17",
+   "next_estimate": "2027-01-02",
    "by_weekday": [
     5,
     6,
@@ -1364,7 +1364,7 @@
    "open_count": 7,
    "last_30_days": 0,
    "mean_gap_days": 39.2,
-   "next_estimate": "2026-12-17",
+   "next_estimate": "2027-01-25",
    "by_weekday": [
     0,
     1,
