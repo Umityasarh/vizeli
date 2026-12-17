@@ -1,0 +1,50 @@
+# Vizeli uygulaması (Expo)
+
+Vizeli'nin Android ve iOS uygulaması. Sitedeki API'yi (`site/api/`) ve radar verisini (`docs/data/`) kullanır, siteye dokunmaz: `yayinla.yml` yalnızca `site/**` değişince yayın yapar.
+
+- **Ad:** Vizeli
+- **Paket kimliği:** `online.vizeli.app` (iOS ve Android)
+- **Expo SDK:** 58
+
+## Telefonda denemek (Expo Go)
+
+1. Telefona Play Store'dan **Expo Go** uygulamasını kur.
+2. Bilgisayarda Node.js 20 veya üstü kurulu olsun.
+3. Bu klasörde:
+
+```bash
+cd uygulama
+npm install
+npx expo start
+```
+
+4. Ekranda çıkan QR kodu Expo Go ile okut. Telefon ile bilgisayar aynı Wi-Fi'da olmalı; olmuyorsa `npx expo start --tunnel` dene.
+
+Expo Go'da anlık bildirim (push) çalışmaz. Bildirimi denemek için test derlemesi (EAS) gerekir.
+
+## Test derlemesi (EAS, daha sonra)
+
+Ücretsiz bir Expo hesabı gerekir.
+
+```bash
+npm install -g eas-cli
+eas login
+eas init            # proje kimliğini verir
+eas build -p android --profile preview
+```
+
+`eas init`'in verdiği kimliği `EAS_PROJECT_ID` ortam değişkeni olarak ver ya da `app.config.ts`'e yaz.
+
+## Klasörler
+
+- `src/app/` ekranlar (expo-router). `(sekmeler)/` alt sekmeler: Radar, Takibim, Vizeli oldum, Hesabım.
+- `src/lib/` API, oturum, radar verisi, bildirim, tarih yardımcıları.
+- `src/components/` ortak parçalar.
+- `src/veri/` sabit veriler (resmî başvuru siteleri).
+
+## Kontrol
+
+```bash
+npx tsc --noEmit
+npx expo export --platform android
+```
