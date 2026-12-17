@@ -11,9 +11,11 @@ import { useRadar } from '@/lib/radar-baglam';
 import { siraliUlkeler } from '@/lib/radar';
 import { ne_zaman } from '@/lib/tarih';
 import { useTakip } from '@/lib/takip';
+import { t, yerel } from '@/dil';
+import { ulkeAdi } from '@/veri/ulkeler';
 
 export default function RadarEkrani() {
-  const t = useTheme();
+  const tema = useTheme();
   const { sonuc, hata, yukleniyor, yenile } = useRadar();
   const takip = useTakip();
   const [filtre, setFiltre] = useState<'hepsi' | 'takip'>('hepsi');
@@ -21,35 +23,35 @@ export default function RadarEkrani() {
 
   const ulkeler = useMemo(() => {
     if (!sonuc) return [];
-    const a = ara.trim().toLocaleLowerCase('tr');
+    const a = ara.trim().toLocaleLowerCase(yerel());
     return siraliUlkeler(sonuc.radar).filter(
-      (u) => (filtre === 'hepsi' || takip.takipte(u.name)) && (!a || u.name.toLocaleLowerCase('tr').includes(a)),
+      (u) => (filtre === 'hepsi' || takip.takipte(u.name)) && (!a || u.name.toLocaleLowerCase('tr').includes(a) || ulkeAdi(u.name).toLocaleLowerCase(yerel()).includes(a)),
     );
   }, [sonuc, filtre, ara, takip]);
 
-  const alt = sonuc ? `Veri ${ne_zaman(sonuc.radar.uretim)} güncellendi` : 'Vize randevularının en son ne zaman açıldığı';
+  const alt = sonuc ? t('radar.guncellendi', { zaman: ne_zaman(sonuc.radar.uretim) }) : t('radar.alt');
 
   return (
-    <Ekran baslik="Randevu radarı" alt={alt} yenileniyor={yukleniyor && !!sonuc} onYenile={yenile}>
+    <Ekran baslik={t('radar.baslik')} alt={alt} yenileniyor={yukleniyor && !!sonuc} onYenile={yenile}>
       {hata ? <Uyari metin={hata} tur={sonuc ? 'bilgi' : 'hata'} /> : null}
       {!sonuc && yukleniyor ? <Yukleniyor /> : null}
-      {!sonuc && !yukleniyor ? <Dugme baslik="Tekrar dene" onPress={yenile} /> : null}
+      {!sonuc && !yukleniyor ? <Dugme baslik={t('genel.tekrarDene')} onPress={yenile} /> : null}
 
       {sonuc ? (
         <>
           <TextInput
             value={ara}
             onChangeText={setAra}
-            placeholder="Ülke ara"
-            placeholderTextColor={t.textSecondary}
-            accessibilityLabel="Ülke ara"
-            style={[styles.ara, { color: t.text, backgroundColor: t.backgroundElement, borderColor: t.line }]}
+            placeholder={t('radar.ara')}
+            placeholderTextColor={tema.textSecondary}
+            accessibilityLabel={t('radar.ara')}
+            style={[styles.ara, { color: tema.text, backgroundColor: tema.backgroundElement, borderColor: tema.line }]}
           />
           <View style={styles.filtre} accessibilityRole="tablist">
             {(
               [
-                ['hepsi', 'Tüm ülkeler'],
-                ['takip', `Takip ettiklerim (${takip.liste.length})`],
+                ['hepsi', t('radar.tumu')],
+                ['takip', t('radar.takipEttiklerim', { n: takip.liste.length })],
               ] as const
             ).map(([k, ad]) => (
               <Pressable
@@ -57,8 +59,8 @@ export default function RadarEkrani() {
                 accessibilityRole="tab"
                 accessibilityState={{ selected: filtre === k }}
                 onPress={() => setFiltre(k)}
-                style={[styles.secim, { backgroundColor: filtre === k ? t.brand : t.backgroundElement, borderColor: filtre === k ? t.brand : t.line }]}>
-                <ThemedText type="smallBold" style={{ color: filtre === k ? t.brandText : t.text }}>
+                style={[styles.secim, { backgroundColor: filtre === k ? tema.brand : tema.backgroundElement, borderColor: filtre === k ? tema.brand : tema.line }]}>
+                <ThemedText type="smallBold" style={{ color: filtre === k ? tema.brandText : tema.text }}>
                   {ad}
                 </ThemedText>
               </Pressable>
@@ -66,7 +68,7 @@ export default function RadarEkrani() {
           </View>
 
           {filtre === 'takip' && !takip.liste.length ? (
-            <Uyari metin="Henüz takip ettiğin ülke yok. Bir ülkenin yanındaki yıldıza dokun; randevu açılınca sana haber verelim." />
+            <Uyari metin={t('radar.takipBos')} />
           ) : null}
 
           {ulkeler.map((u) => (
@@ -80,8 +82,7 @@ export default function RadarEkrani() {
           ))}
 
           <ThemedText type="tiny" themeColor="textSecondary" style={{ marginTop: Spacing.three, textAlign: 'center' }}>
-            Veriler herkese açık duyurulardan ve Vizeli ekibinin resmî sitelerde gördüklerinden derlenir. Tahminler garanti değildir. Vizeli randevu satmaz;
-            randevuyu yalnızca resmî siteden al.
+            {t('radar.kaynakNotu')}
           </ThemedText>
         </>
       ) : null}

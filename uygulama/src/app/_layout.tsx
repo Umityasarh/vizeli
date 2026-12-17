@@ -9,37 +9,46 @@ import { bildirimDokunusunuDinle, bildirimGosterimiAyarla } from '@/lib/bildirim
 import { OturumSaglayici } from '@/lib/oturum';
 import { siraliUlkeler } from '@/lib/radar';
 import { RadarSaglayici, useRadar } from '@/lib/radar-baglam';
+import { DilSaglayici, t } from '@/dil';
 
 SplashScreen.preventAutoHideAsync();
 bildirimGosterimiAyarla();
 
 export default function KokDuzen() {
-  const sema = useColorScheme() === 'dark' ? 'dark' : 'light';
-  const t = Colors[sema];
-  const tema = sema === 'dark' ? DarkTheme : DefaultTheme;
-
   useEffect(() => {
     SplashScreen.hideAsync().catch(() => {});
   }, []);
 
   return (
     <SafeAreaProvider>
-      <ThemeProvider value={{ ...tema, colors: { ...tema.colors, primary: t.brand, background: t.background, card: t.background, text: t.text, border: t.line } }}>
-        <OturumSaglayici>
-          <RadarSaglayici>
-            <BildirimYonlendir />
-            <Stack screenOptions={{ headerTintColor: t.brand, headerTitleStyle: { color: t.text }, headerStyle: { backgroundColor: t.background }, headerBackTitle: 'Geri' }}>
-              <Stack.Screen name="(sekmeler)" options={{ headerShown: false, title: 'Vizeli' }} />
-              <Stack.Screen name="ulke/[slug]" options={{ title: '' }} />
-              <Stack.Screen name="giris" options={{ title: 'Giriş yap', presentation: 'modal' }} />
-              <Stack.Screen name="kayit" options={{ title: 'Üye ol', presentation: 'modal' }} />
-              <Stack.Screen name="sifre-unuttum" options={{ title: 'Şifremi unuttum', presentation: 'modal' }} />
-              <Stack.Screen name="hesap-sil" options={{ title: 'Hesabımı sil', presentation: 'modal' }} />
-            </Stack>
-          </RadarSaglayici>
-        </OturumSaglayici>
-      </ThemeProvider>
+      <DilSaglayici>
+        <Gezinme />
+      </DilSaglayici>
     </SafeAreaProvider>
+  );
+}
+
+/* Dil sağlayıcısının içinde çizilir; dil değişince başlıklar da yeni dille kurulur. */
+function Gezinme() {
+  const sema = useColorScheme() === 'dark' ? 'dark' : 'light';
+  const renk = Colors[sema];
+  const tema = sema === 'dark' ? DarkTheme : DefaultTheme;
+  return (
+    <ThemeProvider value={{ ...tema, colors: { ...tema.colors, primary: renk.brand, background: renk.background, card: renk.background, text: renk.text, border: renk.line } }}>
+      <OturumSaglayici>
+        <RadarSaglayici>
+          <BildirimYonlendir />
+          <Stack screenOptions={{ headerTintColor: renk.brand, headerTitleStyle: { color: renk.text }, headerStyle: { backgroundColor: renk.background }, headerBackTitle: t('baslik.geri') }}>
+            <Stack.Screen name="(sekmeler)" options={{ headerShown: false, title: 'Vizeli' }} />
+            <Stack.Screen name="ulke/[slug]" options={{ title: '' }} />
+            <Stack.Screen name="giris" options={{ title: t('baslik.girisYap'), presentation: 'modal' }} />
+            <Stack.Screen name="kayit" options={{ title: t('baslik.uyeOl'), presentation: 'modal' }} />
+            <Stack.Screen name="sifre-unuttum" options={{ title: t('baslik.sifreUnuttum'), presentation: 'modal' }} />
+            <Stack.Screen name="hesap-sil" options={{ title: t('baslik.hesapSil'), presentation: 'modal' }} />
+          </Stack>
+        </RadarSaglayici>
+      </OturumSaglayici>
+    </ThemeProvider>
   );
 }
 

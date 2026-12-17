@@ -5,6 +5,7 @@ import { ThemedText } from '@/components/themed-text';
 import { Dugme, Ekran, Girdi, Uyari } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
 import { HesapApi } from '@/lib/api';
+import { t } from '@/dil';
 
 export default function SifreUnuttumEkrani() {
   const [eposta, setEposta] = useState('');
@@ -14,7 +15,7 @@ export default function SifreUnuttumEkrani() {
 
   async function gonder() {
     setHata('');
-    if (!eposta.trim()) return setHata('E-posta adresini yaz.');
+    if (!eposta.trim()) return setHata(t('kayit.epostaYaz'));
     setBekle(true);
     try {
       await HesapApi.sifreUnuttum(eposta.trim());
@@ -30,20 +31,20 @@ export default function SifreUnuttumEkrani() {
     <Ekran ustBosluk={false}>
       {bitti ? (
         <>
-          <Uyari tur="tamam" metin="Bu adresle bir hesap varsa şifre yenileme bağlantısı gönderdik (1 saat geçerli)." />
+          <Uyari tur="tamam" metin={t('sifreUnuttum.gonderildi')} />
           <ThemedText type="small" style={{ marginBottom: Spacing.three }}>
-            Bağlantı sitede açılır. Yeni şifreni orada belirleyip buradan giriş yapabilirsin.
+            {t('sifreUnuttum.sonraki')}
           </ThemedText>
-          <Dugme baslik="Giriş ekranına dön" onPress={() => router.replace('/giris')} />
+          <Dugme baslik={t('sifreUnuttum.giriseDon')} onPress={() => router.replace('/giris')} />
         </>
       ) : (
         <>
           <ThemedText type="small" themeColor="textSecondary" style={{ marginBottom: Spacing.three }}>
-            Hesabının e-posta adresini yaz, şifre yenileme bağlantısı gönderelim.
+            {t('sifreUnuttum.metin')}
           </ThemedText>
           {hata ? <Uyari metin={hata} tur="hata" /> : null}
-          <Girdi etiket="E-posta" value={eposta} onChangeText={setEposta} autoCapitalize="none" autoComplete="email" keyboardType="email-address" onSubmitEditing={gonder} />
-          <Dugme baslik="Bağlantı gönder" onPress={gonder} yukleniyor={bekle} />
+          <Girdi etiket={t('genel.eposta')} value={eposta} onChangeText={setEposta} autoCapitalize="none" autoComplete="email" keyboardType="email-address" onSubmitEditing={gonder} />
+          <Dugme baslik={t('sifreUnuttum.gonder')} onPress={gonder} yukleniyor={bekle} />
         </>
       )}
     </Ekran>

@@ -4,6 +4,7 @@ import { ThemedText } from '@/components/themed-text';
 import { Dugme, Ekran, Kart } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
 import { SITE } from '@/lib/ayar';
+import { t } from '@/dil';
 
 /*
  * "Vizeli oldum" adımı (rota, eSIM, transfer, şehir planı) sitede yenileniyor.
@@ -12,13 +13,13 @@ import { SITE } from '@/lib/ayar';
  */
 export default function VizeliOldumEkrani() {
   return (
-    <Ekran baslik="Vizeli oldum" alt="Vizen çıktı, sırada yolculuk var">
+    <Ekran baslik={t('sekme.vizeliOldum')} alt={t('vizeliOldum.alt')}>
       <Kart>
-        <ThemedText type="heading">Bu bölüm hazırlanıyor</ThemedText>
+        <ThemedText type="heading">{t('vizeliOldum.hazirlaniyor')}</ThemedText>
         <ThemedText type="small" themeColor="textSecondary" style={{ marginVertical: Spacing.two }}>
-          Rota, eSIM, havalimanı transferi ve şehir planı ekranları çok yakında burada. Şimdilik sitede kullanabilirsin.
+          {t('vizeliOldum.metin')}
         </ThemedText>
-        <Dugme baslik="Sitede aç" tur="ikincil" onPress={() => openBrowserAsync(`${SITE}/`)} />
+        <Dugme baslik={t('vizeliOldum.sitedeAc')} tur="ikincil" onPress={() => openBrowserAsync(`${SITE}/`)} />
       </Kart>
     </Ekran>
   );

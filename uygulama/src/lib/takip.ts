@@ -5,6 +5,8 @@ import { Alert } from 'react-native';
 
 import { ULKE_SINIR } from '@/lib/ayar';
 import { useOturum } from '@/lib/oturum';
+import { t } from '@/dil';
+import { ulkeAdi } from '@/veri/ulkeler';
 
 export function useTakip() {
   const { uye, takipKaydet } = useOturum();
@@ -13,22 +15,22 @@ export function useTakip() {
 
   async function degistir(ulke: string) {
     if (!uye) {
-      Alert.alert('Giriş yapman gerekiyor', `${ulke} için randevu açılınca haber almak üzere önce giriş yap ya da üye ol.`, [
-        { text: 'Vazgeç', style: 'cancel' },
-        { text: 'Giriş yap', onPress: () => router.push('/giris') },
+      Alert.alert(t('takip.girisGerekli'), t('takip.girisGerekliMetin', { ad: ulkeAdi(ulke) }), [
+        { text: t('genel.vazgec'), style: 'cancel' },
+        { text: t('genel.girisYap'), onPress: () => router.push('/giris') },
       ]);
       return;
     }
     const var_ = liste.includes(ulke);
     if (!var_ && liste.length >= ULKE_SINIR) {
-      Alert.alert('Ülke sınırı', `En fazla ${ULKE_SINIR} ülke takip edebilirsin. Yeni bir ülke eklemek için önce birini çıkar.`);
+      Alert.alert(t('takip.sinirBaslik'), t('takip.sinirMetin', { sinir: ULKE_SINIR }));
       return;
     }
     setBekleyen(ulke);
     try {
       await takipKaydet(var_ ? liste.filter((x) => x !== ulke) : [...liste, ulke]);
     } catch (e) {
-      Alert.alert('Kaydedilemedi', (e as Error).message);
+      Alert.alert(t('genel.kaydedilemedi'), (e as Error).message);
     } finally {
       setBekleyen(null);
     }

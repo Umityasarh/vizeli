@@ -6,6 +6,7 @@ import { ThemedText } from '@/components/themed-text';
 import { Dugme, Ekran, Girdi, Uyari } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
 import { useOturum } from '@/lib/oturum';
+import { t } from '@/dil';
 
 export default function GirisEkrani() {
   const { giris } = useOturum();
@@ -16,7 +17,7 @@ export default function GirisEkrani() {
 
   async function gonder() {
     setHata('');
-    if (!eposta.trim() || !sifre) return setHata('E-posta ve şifreni yaz.');
+    if (!eposta.trim() || !sifre) return setHata(t('giris.eksik'));
     setBekle(true);
     try {
       await giris(eposta, sifre);
@@ -31,15 +32,15 @@ export default function GirisEkrani() {
   return (
     <Ekran ustBosluk={false}>
       <ThemedText type="small" themeColor="textSecondary" style={{ marginBottom: Spacing.three }}>
-        Sitedeki Vizeli hesabınla giriş yap. Takip ettiğin ülkeler ve planların burada da görünür.
+        {t('giris.metin')}
       </ThemedText>
       {hata ? <Uyari metin={hata} tur="hata" /> : null}
-      <Girdi etiket="E-posta" value={eposta} onChangeText={setEposta} autoCapitalize="none" autoComplete="email" keyboardType="email-address" textContentType="emailAddress" />
-      <Girdi etiket="Şifre" value={sifre} onChangeText={setSifre} secureTextEntry autoComplete="current-password" textContentType="password" onSubmitEditing={gonder} />
-      <Dugme baslik="Giriş yap" onPress={gonder} yukleniyor={bekle} />
+      <Girdi etiket={t('genel.eposta')} value={eposta} onChangeText={setEposta} autoCapitalize="none" autoComplete="email" keyboardType="email-address" textContentType="emailAddress" />
+      <Girdi etiket={t('genel.sifre')} value={sifre} onChangeText={setSifre} secureTextEntry autoComplete="current-password" textContentType="password" onSubmitEditing={gonder} />
+      <Dugme baslik={t('genel.girisYap')} onPress={gonder} yukleniyor={bekle} />
       <View style={{ gap: Spacing.two, marginTop: Spacing.three }}>
-        <Dugme baslik="Şifremi unuttum" tur="sade" onPress={() => router.replace('/sifre-unuttum')} />
-        <Dugme baslik="Hesabın yok mu? Üye ol" tur="ikincil" onPress={() => router.replace('/kayit')} />
+        <Dugme baslik={t('giris.unuttum')} tur="sade" onPress={() => router.replace('/sifre-unuttum')} />
+        <Dugme baslik={t('giris.uyeDegil')} tur="ikincil" onPress={() => router.replace('/kayit')} />
       </View>
     </Ekran>
   );

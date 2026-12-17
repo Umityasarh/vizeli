@@ -4,37 +4,39 @@ import { ThemedText } from '@/components/themed-text';
 import { Kart, Rozet } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
-import { TUR_AD, type Tur, type Ulke } from '@/lib/radar';
+import { turAd, type Tur, type Ulke } from '@/lib/radar';
 import { gunAd, kalanGun, ne_zaman } from '@/lib/tarih';
+import { t, tl } from '@/dil';
+import { ulkeAdi } from '@/veri/ulkeler';
 
 export function useTurRenk() {
-  const t = useTheme();
-  return (k: Tur | null) => (k === 'open' ? t.acik : k === 'waitlist' ? t.bekleme : k === 'seen' ? t.gorulen : t.textSecondary);
+  const tema = useTheme();
+  return (k: Tur | null) => (k === 'open' ? tema.acik : k === 'waitlist' ? tema.bekleme : k === 'seen' ? tema.gorulen : tema.textSecondary);
 }
 
 export function TurRozeti({ tur }: { tur: Tur | null }) {
   const renk = useTurRenk();
-  return <Rozet metin={tur ? TUR_AD[tur] : 'Henüz açılış görülmedi'} renk={renk(tur)} />;
+  return <Rozet metin={tur ? turAd(tur) : t('tur.hicYok')} renk={renk(tur)} />;
 }
 
 export function UlkeKarti({ u, takipte, onPress, onTakip }: { u: Ulke; takipte: boolean; onPress: () => void; onTakip: () => void }) {
-  const t = useTheme();
+  const tema = useTheme();
   const sehir = u.last_cities.length ? u.last_cities.join(', ') : '';
   return (
-    <Kart onPress={onPress} erisimEtiketi={`${u.name}, ayrıntılar`}>
+    <Kart onPress={onPress} erisimEtiketi={t('genel.ayrintilar', { ad: ulkeAdi(u.name) })}>
       <View style={styles.ust}>
         <View style={{ flex: 1 }}>
-          <ThemedText type="heading">{u.name}</ThemedText>
+          <ThemedText type="heading">{ulkeAdi(u.name)}</ThemedText>
           <ThemedText type="tiny" themeColor="textSecondary">
             {u.operator}
           </ThemedText>
         </View>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={takipte ? `${u.name} takibini bırak` : `${u.name} açılınca haber ver`}
+          accessibilityLabel={t(takipte ? 'radar.takibiBirak' : 'radar.haberVer', { ad: ulkeAdi(u.name) })}
           hitSlop={12}
           onPress={onTakip}
-          style={[styles.takip, { borderColor: takipte ? t.sun : t.line, backgroundColor: takipte ? t.sun + '33' : 'transparent' }]}>
+          style={[styles.takip, { borderColor: takipte ? tema.sun : tema.line, backgroundColor: takipte ? tema.sun + '33' : 'transparent' }]}>
           <ThemedText style={{ fontSize: 18 }}>{takipte ? '★' : '☆'}</ThemedText>
         </Pressable>
       </View>
@@ -48,7 +50,7 @@ export function UlkeKarti({ u, takipte, onPress, onTakip }: { u: Ulke; takipte: 
         ) : null}
         {u.next_estimate ? (
           <ThemedText type="small">
-            Tahmini sonraki açılış: <ThemedText type="smallBold">{gunAd(u.next_estimate, false)}</ThemedText>
+            {t('radar.tahminiSonraki')}<ThemedText type="smallBold">{gunAd(u.next_estimate, false)}</ThemedText>
             <ThemedText type="small" themeColor="textSecondary">{` (${kalanGun(u.next_estimate)})`}</ThemedText>
           </ThemedText>
         ) : null}
@@ -59,18 +61,18 @@ export function UlkeKarti({ u, takipte, onPress, onTakip }: { u: Ulke; takipte: 
 
 /* Haftanın günlerine göre açılış sayısı: basit yatay çubuklar */
 export function GunGrafigi({ sayilar }: { sayilar: number[] }) {
-  const t = useTheme();
+  const tema = useTheme();
   const en = Math.max(1, ...sayilar);
-  const AD = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+  const AD = tl('zaman.haftaKisa');
   return (
     <View accessible accessibilityLabel={AD.map((a, i) => `${a} ${sayilar[i] ?? 0}`).join(', ')} style={{ gap: 6 }}>
       {AD.map((a, i) => (
         <View key={a} style={styles.cubukSatir}>
-          <ThemedText type="tiny" themeColor="textSecondary" style={{ width: 32 }}>
+          <ThemedText type="tiny" themeColor="textSecondary" style={{ width: 36 }}>
             {a}
           </ThemedText>
-          <View style={[styles.cubukZemin, { backgroundColor: t.backgroundSelected }]}>
-            <View style={[styles.cubuk, { width: `${((sayilar[i] ?? 0) / en) * 100}%`, backgroundColor: t.brand }]} />
+          <View style={[styles.cubukZemin, { backgroundColor: tema.backgroundSelected }]}>
+            <View style={[styles.cubuk, { width: `${((sayilar[i] ?? 0) / en) * 100}%`, backgroundColor: tema.brand }]} />
           </View>
           <ThemedText type="tiny" style={{ width: 22, textAlign: 'right' }}>
             {sayilar[i] ?? 0}

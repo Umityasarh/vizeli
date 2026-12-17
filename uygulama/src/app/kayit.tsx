@@ -7,6 +7,7 @@ import { Dugme, Ekran, Girdi, Onay, Uyari } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
 import { HesapApi } from '@/lib/api';
 import { GIZLILIK } from '@/lib/ayar';
+import { t } from '@/dil';
 
 export default function KayitEkrani() {
   const [ad, setAd] = useState('');
@@ -20,9 +21,9 @@ export default function KayitEkrani() {
 
   async function gonder() {
     setHata('');
-    if (!eposta.trim()) return setHata('E-posta adresini yaz.');
-    if (sifre.length < 8) return setHata('Şifre en az 8 karakter olmalı.');
-    if (!aydinlatma) return setHata('Devam etmek için aydınlatma metnini okuduğunu işaretle.');
+    if (!eposta.trim()) return setHata(t('kayit.epostaYaz'));
+    if (sifre.length < 8) return setHata(t('kayit.sifreKisa'));
+    if (!aydinlatma) return setHata(t('kayit.aydinlatmaGerekli'));
     setBekle(true);
     try {
       await HesapApi.kayit({ eposta: eposta.trim(), sifre, ad: ad.trim(), bulten });
@@ -37,36 +38,37 @@ export default function KayitEkrani() {
   if (bitti)
     return (
       <Ekran ustBosluk={false}>
-        <Uyari tur="tamam" metin={`${eposta.trim()} adresine bir onay e-postası gönderdik. Bağlantı 48 saat geçerli.`} />
+        <Uyari tur="tamam" metin={t('kayit.gonderildi', { eposta: eposta.trim() })} />
         <ThemedText type="small" style={{ marginBottom: Spacing.three }}>
-          Bağlantıyı açınca site, güvenlik için şifreni bir kez daha belirlemeni isteyebilir. Sonra buraya dönüp giriş yap.
+          {t('kayit.sonraki')}
         </ThemedText>
-        <Dugme baslik="Giriş ekranına git" onPress={() => router.replace('/giris')} />
+        <Dugme baslik={t('kayit.giriseGit')} onPress={() => router.replace('/giris')} />
       </Ekran>
     );
 
   return (
     <Ekran ustBosluk={false}>
       <ThemedText type="small" themeColor="textSecondary" style={{ marginBottom: Spacing.three }}>
-        Üyelik ücretsiz. Takip ettiğin ülkede randevu açılınca haber verelim.
+        {t('kayit.metin')}
       </ThemedText>
       {hata ? <Uyari metin={hata} tur="hata" /> : null}
-      <Girdi etiket="Adın (isteğe bağlı)" value={ad} onChangeText={setAd} autoComplete="given-name" maxLength={60} />
-      <Girdi etiket="E-posta" value={eposta} onChangeText={setEposta} autoCapitalize="none" autoComplete="email" keyboardType="email-address" textContentType="emailAddress" />
-      <Girdi etiket="Şifre (en az 8 karakter)" value={sifre} onChangeText={setSifre} secureTextEntry autoComplete="new-password" textContentType="newPassword" />
+      <Girdi etiket={t('kayit.adIstege')} value={ad} onChangeText={setAd} autoComplete="given-name" maxLength={60} />
+      <Girdi etiket={t('genel.eposta')} value={eposta} onChangeText={setEposta} autoCapitalize="none" autoComplete="email" keyboardType="email-address" textContentType="emailAddress" />
+      <Girdi etiket={t('kayit.sifreEn8')} value={sifre} onChangeText={setSifre} secureTextEntry autoComplete="new-password" textContentType="newPassword" />
       <Onay secili={aydinlatma} onDegis={setAydinlatma}>
         <ThemedText type="small">
+          {t('kayit.onayOnce')}
           <ThemedText type="link" onPress={() => openBrowserAsync(GIZLILIK)}>
-            Aydınlatma metnini
-          </ThemedText>{' '}
-          okudum.
+            {t('kayit.onayBag')}
+          </ThemedText>
+          {t('kayit.onaySonra')}
         </ThemedText>
       </Onay>
       <Onay secili={bulten} onDegis={setBulten}>
-        <ThemedText type="small">Vizeli bülteni de gelsin (ayda bir ipuçları ve fırsatlar; istediğin an kapatırsın).</ThemedText>
+        <ThemedText type="small">{t('kayit.bulten')}</ThemedText>
       </Onay>
-      <Dugme baslik="Üye ol" onPress={gonder} yukleniyor={bekle} />
-      <Dugme baslik="Zaten üyeyim, giriş yap" tur="sade" onPress={() => router.replace('/giris')} style={{ marginTop: Spacing.two }} />
+      <Dugme baslik={t('genel.uyeOl')} onPress={gonder} yukleniyor={bekle} />
+      <Dugme baslik={t('kayit.zatenUye')} tur="sade" onPress={() => router.replace('/giris')} style={{ marginTop: Spacing.two }} />
     </Ekran>
   );
 }

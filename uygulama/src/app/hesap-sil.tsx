@@ -5,6 +5,7 @@ import { ThemedText } from '@/components/themed-text';
 import { Dugme, Ekran, Girdi, Uyari } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
 import { useOturum } from '@/lib/oturum';
+import { t } from '@/dil';
 
 /* Mağaza kuralı: hesap açılabilen uygulamada hesap silme uygulamanın içinden yapılabilmeli. Sunucudaki "sil" işlemini kullanır (site ile aynı). */
 export default function HesapSilEkrani() {
@@ -30,37 +31,37 @@ export default function HesapSilEkrani() {
   if (bitti)
     return (
       <Ekran ustBosluk={false}>
-        <Uyari tur="tamam" metin="Hesabın ve kayıtlı bilgilerin silindi." />
-        <Dugme baslik="Tamam" onPress={() => router.back()} />
+        <Uyari tur="tamam" metin={t('hesapSil.silindi')} />
+        <Dugme baslik={t('genel.tamam')} onPress={() => router.back()} />
       </Ekran>
     );
 
   if (!uye)
     return (
       <Ekran ustBosluk={false}>
-        <Uyari metin="Hesabını silmek için önce giriş yap." />
-        <Dugme baslik="Giriş yap" onPress={() => router.replace('/giris')} />
+        <Uyari metin={t('hesapSil.onceGiris')} />
+        <Dugme baslik={t('genel.girisYap')} onPress={() => router.replace('/giris')} />
       </Ekran>
     );
 
   return (
     <Ekran ustBosluk={false}>
       <ThemedText type="small" style={{ marginBottom: Spacing.two }}>
-        Hesabını silersen üyelik bilgilerin, takip ettiğin ülkeler, kayıtlı planların ve bu telefonun bildirim kaydı kalıcı olarak silinir. Bu işlem geri alınamaz.
+        {t('hesapSil.uyari')}
       </ThemedText>
       <ThemedText type="small" themeColor="textSecondary" style={{ marginBottom: Spacing.three }}>
-        Onaylanmış randevu bildirimlerin radarda kimliğin olmadan kalır.
+        {t('hesapSil.not')}
       </ThemedText>
       {hata ? <Uyari metin={hata} tur="hata" /> : null}
       <Girdi
-        etiket={`Onaylamak için e-posta adresini yaz (${uye.eposta})`}
+        etiket={t('hesapSil.onayEtiket', { eposta: uye.eposta })}
         value={onay}
         onChangeText={setOnay}
         autoCapitalize="none"
         keyboardType="email-address"
         autoCorrect={false}
       />
-      <Dugme baslik="Hesabımı kalıcı olarak sil" tur="tehlike" onPress={sil} yukleniyor={bekle} devreDisi={onay.trim().toLowerCase() !== uye.eposta.toLowerCase()} />
+      <Dugme baslik={t('hesapSil.sil')} tur="tehlike" onPress={sil} yukleniyor={bekle} devreDisi={onay.trim().toLowerCase() !== uye.eposta.toLowerCase()} />
     </Ekran>
   );
 }

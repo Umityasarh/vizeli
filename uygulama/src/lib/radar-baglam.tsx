@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { AppState } from 'react-native';
 
 import { onbellektenAl, radarAl, type RadarSonucu } from '@/lib/radar';
+import { t } from '@/dil';
 
 type Deger = { sonuc: RadarSonucu | null; hata: string | null; yukleniyor: boolean; yenile: () => Promise<void> };
 const Baglam = createContext<Deger | null>(null);
@@ -19,10 +20,10 @@ export function RadarSaglayici({ children }: { children: ReactNode }) {
     try {
       const s = await radarAl();
       setSonuc(s);
-      setHata(s.cevrimdisi ? 'İnternete bağlanılamadı; en son alınan veri gösteriliyor.' : null);
+      setHata(s.cevrimdisi ? t('hata.radarCevrimdisi') : null);
       son.current = Date.now();
     } catch (e) {
-      setHata((e as Error).message || 'Radar verisi alınamadı.');
+      setHata((e as Error).message || t('hata.radarAlinamadi'));
     } finally {
       setYukleniyor(false);
     }

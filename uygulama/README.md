@@ -35,12 +35,17 @@ eas build -p android --profile preview
 
 `eas init`'in verdiği kimliği `EAS_PROJECT_ID` ortam değişkeni olarak ver ya da `app.config.ts`'e yaz.
 
+## Diller
+
+Ekranlara metin yazılmaz; bütün metinler `src/dil/` altındaki sözlüklerdedir: `tr.ts` (ana dil) ve `en.ts`. Yeni dil için `en.ts` gibi bir dosya açılır, `src/dil/index.tsx` içindeki `DILLER` listesine eklenir; eksik kalan metin Türkçeye düşer. Uygulama telefonun dilini kullanır, telefonun dili desteklenmiyorsa İngilizce açılır; Hesabım > Dil'den değiştirilebilir. Tarih, saat ve para biçimi telefonun bölgesine ve saat dilimine göredir; para birimi sabit yazılmaz, veriyle birlikte gelir (`para(tutar, birim)`). Ülke adları `src/veri/ulkeler.ts` içinde (sunucu ülkeyi Türkçe adıyla tanır, ekranda seçili dilde görünür).
+
 ## Klasörler
 
 - `src/app/` ekranlar (expo-router). `(sekmeler)/` alt sekmeler: Radar, Takibim, Vizeli oldum, Hesabım.
 - `src/lib/` API, oturum, radar verisi, bildirim, tarih yardımcıları.
 - `src/components/` ortak parçalar.
-- `src/veri/` sabit veriler (resmî başvuru siteleri).
+- `src/dil/` metinler ve dil seçimi.
+- `src/veri/` sabit veriler (ülke adları, resmî başvuru siteleri).
 
 ## Kontrol
 

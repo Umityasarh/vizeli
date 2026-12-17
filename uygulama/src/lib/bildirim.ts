@@ -15,6 +15,7 @@ import Constants, { ExecutionEnvironment } from 'expo-constants';
 import { Platform } from 'react-native';
 
 import { ApiHatasi, hesap } from '@/lib/api';
+import { t } from '@/dil';
 
 const KAYITLI = 'vizeli_push_token';
 
@@ -26,10 +27,10 @@ function projeKimligi(): string | undefined {
 }
 
 export function pushDurumu(): PushDurum {
-  if (Platform.OS === 'web') return { destek: false, neden: 'Tarayıcıda telefon bildirimi yok.' };
+  if (Platform.OS === 'web') return { destek: false, neden: t('push.web') };
   if (Constants.executionEnvironment === ExecutionEnvironment.StoreClient)
-    return { destek: false, neden: 'Expo Go ile denerken telefon bildirimi çalışmaz; test sürümünde açılacak. Şimdilik bildirimler e-postayla gelir.' };
-  if (!projeKimligi()) return { destek: false, neden: 'Telefon bildirimi, Expo hesabı bağlanınca açılacak. Şimdilik bildirimler e-postayla gelir.' };
+    return { destek: false, neden: t('push.expoGo') };
+  if (!projeKimligi()) return { destek: false, neden: t('push.projeYok') };
   return { destek: true };
 }
 
@@ -54,7 +55,7 @@ export async function pushKaydet(): Promise<KayitSonucu> {
   const N = modul();
   if (Platform.OS === 'android') {
     await N.setNotificationChannelAsync('randevu', {
-      name: 'Randevu açılışları',
+      name: t('push.kanal'),
       importance: N.AndroidImportance.HIGH,
       vibrationPattern: [0, 250, 250, 250],
     });

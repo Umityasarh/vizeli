@@ -8,6 +8,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { ApiHatasi, zamanAsimli } from '@/lib/api';
 import { BILDIRIM_API, VERI_KOK } from '@/lib/ayar';
+import { t } from '@/dil';
 
 export type Tur = 'open' | 'waitlist' | 'seen';
 
@@ -56,12 +57,13 @@ export type RadarSonucu = { radar: Radar; alindi: number; cevrimdisi: boolean };
 
 const ONBELLEK = 'vizeli_radar_v1';
 
-export const TUR_AD: Record<Tur, string> = { open: 'Randevu açıldı', waitlist: 'Bekleme listesi açıldı', seen: 'Açık randevu görüldü' };
-export const EKIP_TUR_AD: Record<EkipGirisi['tur'], string> = { o: 'Randevu açıldı', w: 'Bekleme listesi açıldı', s: 'Açık randevu görüldü', t: 'Vizeli tahmini' };
+export const turAd = (k: Tur) => t(`tur.${k}`);
+const EKIP: Record<EkipGirisi['tur'], Tur | 'tahmin'> = { o: 'open', w: 'waitlist', s: 'seen', t: 'tahmin' };
+export const ekipTurAd = (k: EkipGirisi['tur']) => t(`tur.${EKIP[k]}`);
 
 async function json<T>(adres: string): Promise<T> {
   const r = await zamanAsimli(adres, { headers: { Accept: 'application/json' }, cache: 'no-store' } as RequestInit);
-  if (!r.ok) throw new ApiHatasi(`Veri alınamadı (${r.status}).`, r.status);
+  if (!r.ok) throw new ApiHatasi(t('hata.veriAlinamadi', { kod: r.status }), r.status);
   return (await r.json()) as T;
 }
 

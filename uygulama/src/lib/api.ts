@@ -6,6 +6,7 @@
 import * as SecureStore from 'expo-secure-store';
 
 import { HESAP_API } from '@/lib/ayar';
+import { gecerliDil, t } from '@/dil';
 
 const ANAHTAR = 'vizeli_oturum';
 let bellek: string | null | undefined;
@@ -45,8 +46,8 @@ export async function zamanAsimli(adres: string, secenek: RequestInit = {}, ms =
   try {
     return await fetch(adres, { ...secenek, signal: iptal.signal });
   } catch (e) {
-    if ((e as Error)?.name === 'AbortError') throw new ApiHatasi('Sunucu zamanında cevap vermedi. İnternet bağlantını kontrol et.', 0);
-    throw new ApiHatasi('İnternete bağlanılamadı. Bağlantını kontrol edip tekrar dene.', 0);
+    if ((e as Error)?.name === 'AbortError') throw new ApiHatasi(t('hata.zamanAsimi'), 0);
+    throw new ApiHatasi(t('hata.baglanti'), 0);
   } finally {
     clearTimeout(sayac);
   }
@@ -60,6 +61,7 @@ export async function hesap<T = Record<string, unknown>>(govde: Record<string, u
     credentials: 'include',
     headers: {
       'Content-Type': 'application/json',
+      'Accept-Language': gecerliDil(), // sunucu ileride hata mesajlarını bu dilde verebilsin
       Accept: 'application/json',
       ...(k ? { Authorization: `Bearer ${k}`, 'X-Vizeli-Oturum': k } : {}),
     },
@@ -69,10 +71,10 @@ export async function hesap<T = Record<string, unknown>>(govde: Record<string, u
   try {
     j = (await yanit.json()) as Record<string, unknown>;
   } catch {
-    throw new ApiHatasi(yanit.status >= 500 ? 'Sunucuda geçici bir sorun var. Biraz sonra tekrar dene.' : 'Sunucudan beklenmeyen bir cevap geldi.', yanit.status);
+    throw new ApiHatasi(yanit.status >= 500 ? t('hata.sunucu') : t('hata.beklenmeyen'), yanit.status);
   }
   if (!yanit.ok || typeof j.hata === 'string') {
-    throw new ApiHatasi(typeof j.hata === 'string' ? j.hata : 'Bir sorun oldu, biraz sonra tekrar dene.', yanit.status);
+    throw new ApiHatasi(typeof j.hata === 'string' ? j.hata : t('hata.genel'), yanit.status);
   }
   return j as T;
 }
@@ -94,7 +96,7 @@ export const HesapApi = {
   },
   async giris(eposta: string, sifre: string): Promise<void> {
     const j = await hesap<{ oturum?: string }>({ is: 'giris', eposta, sifre, hatirla: true, uygulama: true });
-    if (!j.oturum) throw new ApiHatasi('Giriş yapıldı ama oturum alınamadı. Lütfen tekrar dene.', 200);
+    if (!j.oturum) throw new ApiHatasi(t('hata.oturumYok'), 200);
     await oturumKaydet(j.oturum);
   },
   async cikis(): Promise<void> {

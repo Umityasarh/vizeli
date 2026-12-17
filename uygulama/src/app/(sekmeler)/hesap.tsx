@@ -2,7 +2,7 @@ import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { openBrowserAsync } from 'expo-web-browser';
 import { useEffect, useState } from 'react';
-import { Alert, Switch, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, Switch, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { Bolum, Dugme, Ekran, Girdi, Kart, Uyari, Yukleniyor } from '@/components/ui';
@@ -11,9 +11,11 @@ import { useTheme } from '@/hooks/use-theme';
 import { HesapApi } from '@/lib/api';
 import { GIZLILIK, SITE } from '@/lib/ayar';
 import { useOturum } from '@/lib/oturum';
+import { cihazDili, DILLER, t, useDil, type Dil } from '@/dil';
+import { ulkeAdi } from '@/veri/ulkeler';
 
 export default function HesapEkrani() {
-  const t = useTheme();
+  const tema = useTheme();
   const { uye, hazir, cevrimdisi, cikis, guncelle, yenile } = useOturum();
   const [ad, setAd] = useState('');
   const [mesaj, setMesaj] = useState<{ m: string; tur: 'tamam' | 'hata' } | null>(null);
@@ -24,30 +26,54 @@ export default function HesapEkrani() {
 
   useEffect(() => setAd(uye?.ad ?? ''), [uye?.ad]);
 
-  const surum = `Sürüm ${Constants.expoConfig?.version ?? ''}`;
+  const { secim, dilSec } = useDil();
+  const surum = t('hesap.surum', { surum: Constants.expoConfig?.version ?? '' });
+  const cihazAd = DILLER.find((d) => d.kod === cihazDili())?.ad ?? '';
+  const dilSecenek: [Dil | null, string][] = [[null, t('hesap.dilCihaz', { ad: cihazAd })], ...DILLER.map((d): [Dil, string] => [d.kod, d.ad])];
   const altBaglantilar = (
-    <Bolum baslik="Hakkında">
-      <Dugme baslik="Aydınlatma metni ve gizlilik" tur="sade" onPress={() => openBrowserAsync(GIZLILIK)} />
+    <>
+    <Bolum baslik={t('hesap.dil')}>
+      <View style={styles.dil} accessibilityRole="radiogroup">
+        {dilSecenek.map(([kod, ad]) => {
+          const secili = secim === kod;
+          return (
+            <Pressable
+              key={kod ?? 'cihaz'}
+              accessibilityRole="radio"
+              accessibilityState={{ checked: secili }}
+              onPress={() => dilSec(kod)}
+              style={[styles.cip, { backgroundColor: secili ? tema.brand : tema.backgroundElement, borderColor: secili ? tema.brand : tema.line }]}>
+              <ThemedText type="small" style={{ color: secili ? tema.brandText : tema.text }}>
+                {ad}
+              </ThemedText>
+            </Pressable>
+          );
+        })}
+      </View>
+    </Bolum>
+    <Bolum baslik={t('hesap.hakkinda')}>
+      <Dugme baslik={t('hesap.gizlilik')} tur="sade" onPress={() => openBrowserAsync(GIZLILIK)} />
       <Dugme baslik="vizeli.online" tur="sade" onPress={() => openBrowserAsync(`${SITE}/`)} />
       <ThemedText type="tiny" themeColor="textSecondary" style={{ textAlign: 'center', marginTop: Spacing.two }}>
         {surum}
       </ThemedText>
     </Bolum>
+    </>
   );
 
   if (!hazir) return <Yukleniyor />;
 
   if (!uye)
     return (
-      <Ekran baslik="Hesabım">
+      <Ekran baslik={t('hesap.baslik')}>
         <Kart>
-          <ThemedText type="heading">Vizeli hesabın</ThemedText>
+          <ThemedText type="heading">{t('hesap.hesabin')}</ThemedText>
           <ThemedText type="small" themeColor="textSecondary" style={{ marginVertical: Spacing.two }}>
-            Sitedeki hesabınla giriş yap; takip ettiğin ülkeler ve planların burada da görünsün. Hesabın yoksa ücretsiz üye olabilirsin.
+            {t('hesap.girisMetin')}
           </ThemedText>
           <View style={{ gap: Spacing.two }}>
-            <Dugme baslik="Giriş yap" onPress={() => router.push('/giris')} />
-            <Dugme baslik="Üye ol" tur="ikincil" onPress={() => router.push('/kayit')} />
+            <Dugme baslik={t('genel.girisYap')} onPress={() => router.push('/giris')} />
+            <Dugme baslik={t('genel.uyeOl')} tur="ikincil" onPress={() => router.push('/kayit')} />
           </View>
         </Kart>
         {altBaglantilar}
@@ -59,7 +85,7 @@ export default function HesapEkrani() {
     setBekle(true);
     try {
       await guncelle({ ad: ad.trim() });
-      setMesaj({ m: 'Adın kaydedildi.', tur: 'tamam' });
+      setMesaj({ m: t('hesap.adKaydedildi'), tur: 'tamam' });
     } catch (e) {
       setMesaj({ m: (e as Error).message, tur: 'hata' });
     } finally {
@@ -71,20 +97,20 @@ export default function HesapEkrani() {
     try {
       await guncelle({ bulten: v });
     } catch (e) {
-      Alert.alert('Kaydedilemedi', (e as Error).message);
+      Alert.alert(t('genel.kaydedilemedi'), (e as Error).message);
     }
   }
 
   async function sifreDegistir() {
     setMesaj(null);
-    if (yeni.length < 8) return setMesaj({ m: 'Yeni şifre en az 8 karakter olmalı.', tur: 'hata' });
+    if (yeni.length < 8) return setMesaj({ m: t('hesap.sifreKisa'), tur: 'hata' });
     setBekle(true);
     try {
       await HesapApi.sifreDegistir(eski, yeni);
       setEski('');
       setYeni('');
       setSifreAcik(false);
-      setMesaj({ m: 'Şifren değişti. Diğer cihazlardaki oturumların kapatıldı.', tur: 'tamam' });
+      setMesaj({ m: t('hesap.sifreDegisti'), tur: 'tamam' });
     } catch (e) {
       setMesaj({ m: (e as Error).message, tur: 'hata' });
     } finally {
@@ -93,71 +119,76 @@ export default function HesapEkrani() {
   }
 
   function cikisYap() {
-    Alert.alert('Çıkış yapılsın mı?', 'Bu telefona randevu bildirimi gelmez; e-posta bildirimlerin devam eder.', [
-      { text: 'Vazgeç', style: 'cancel' },
-      { text: 'Çıkış yap', style: 'destructive', onPress: () => cikis() },
+    Alert.alert(t('hesap.cikisSoru'), t('hesap.cikisMetin'), [
+      { text: t('genel.vazgec'), style: 'cancel' },
+      { text: t('hesap.cikisYap'), style: 'destructive', onPress: () => cikis() },
     ]);
   }
 
   return (
-    <Ekran baslik="Hesabım" alt={uye.eposta} onYenile={yenile}>
-      {cevrimdisi ? <Uyari metin="İnternete bağlanılamadı; hesap bilgilerin en son hâliyle gösteriliyor." /> : null}
+    <Ekran baslik={t('hesap.baslik')} alt={uye.eposta} onYenile={yenile}>
+      {cevrimdisi ? <Uyari metin={t('hesap.cevrimdisi')} /> : null}
       {mesaj ? <Uyari metin={mesaj.m} tur={mesaj.tur} /> : null}
 
       <Kart>
-        <Girdi etiket="Adın" value={ad} onChangeText={setAd} maxLength={60} autoComplete="given-name" />
-        <Dugme baslik="Adı kaydet" tur="ikincil" onPress={adKaydet} yukleniyor={bekle} devreDisi={ad.trim() === (uye.ad ?? '')} />
+        <Girdi etiket={t('hesap.adin')} value={ad} onChangeText={setAd} maxLength={60} autoComplete="given-name" />
+        <Dugme baslik={t('hesap.adiKaydet')} tur="ikincil" onPress={adKaydet} yukleniyor={bekle} devreDisi={ad.trim() === (uye.ad ?? '')} />
       </Kart>
 
       <Kart>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: Spacing.two }}>
           <View style={{ flex: 1 }}>
-            <ThemedText type="smallBold">Vizeli bülteni</ThemedText>
+            <ThemedText type="smallBold">{t('hesap.bulten')}</ThemedText>
             <ThemedText type="tiny" themeColor="textSecondary">
-              Ayda bir ipuçları ve fırsatlar
+              {t('hesap.bultenAlt')}
             </ThemedText>
           </View>
-          <Switch value={uye.bulten} onValueChange={bultenDegis} trackColor={{ true: t.brand }} accessibilityLabel="Vizeli bülteni" />
+          <Switch value={uye.bulten} onValueChange={bultenDegis} trackColor={{ true: tema.brand }} accessibilityLabel={t('hesap.bulten')} />
         </View>
       </Kart>
 
       <Kart>
-        <ThemedText type="smallBold">Takip ettiğin ülkeler</ThemedText>
+        <ThemedText type="smallBold">{t('hesap.takipUlkeler')}</ThemedText>
         <ThemedText type="small" themeColor="textSecondary" style={{ marginBottom: Spacing.two }}>
-          {uye.ulkeler.length ? uye.ulkeler.join(', ') : 'Henüz yok'}
+          {uye.ulkeler.length ? uye.ulkeler.map(ulkeAdi).join(', ') : t('hesap.henuzYok')}
         </ThemedText>
-        <Dugme baslik="Takibimi düzenle" tur="sade" onPress={() => router.navigate('/takip')} />
+        <Dugme baslik={t('hesap.takibiDuzenle')} tur="sade" onPress={() => router.navigate('/takip')} />
       </Kart>
 
       {uye.planlar.length ? (
         <Kart>
-          <ThemedText type="smallBold">Kayıtlı planların</ThemedText>
+          <ThemedText type="smallBold">{t('hesap.planlar')}</ThemedText>
           {uye.planlar.map((p) => (
             <ThemedText key={p.id} type="small" themeColor="textSecondary">
               • {p.baslik}
             </ThemedText>
           ))}
           <ThemedText type="tiny" themeColor="textSecondary" style={{ marginTop: 6 }}>
-            Planlar şimdilik sitede açılıyor.
+            {t('hesap.planNotu')}
           </ThemedText>
         </Kart>
       ) : null}
 
-      <Bolum baslik="Güvenlik">
+      <Bolum baslik={t('hesap.guvenlik')}>
         {sifreAcik ? (
           <Kart>
-            <Girdi etiket="Mevcut şifre" value={eski} onChangeText={setEski} secureTextEntry autoComplete="current-password" />
-            <Girdi etiket="Yeni şifre (en az 8 karakter)" value={yeni} onChangeText={setYeni} secureTextEntry autoComplete="new-password" />
-            <Dugme baslik="Şifreyi değiştir" onPress={sifreDegistir} yukleniyor={bekle} />
+            <Girdi etiket={t('hesap.mevcutSifre')} value={eski} onChangeText={setEski} secureTextEntry autoComplete="current-password" />
+            <Girdi etiket={t('hesap.yeniSifre')} value={yeni} onChangeText={setYeni} secureTextEntry autoComplete="new-password" />
+            <Dugme baslik={t('hesap.sifreyiDegistir')} onPress={sifreDegistir} yukleniyor={bekle} />
           </Kart>
         ) : (
-          <Dugme baslik="Şifremi değiştir" tur="ikincil" onPress={() => setSifreAcik(true)} />
+          <Dugme baslik={t('hesap.sifremiDegistir')} tur="ikincil" onPress={() => setSifreAcik(true)} />
         )}
-        <Dugme baslik="Çıkış yap" tur="sade" onPress={cikisYap} style={{ marginTop: Spacing.two }} />
-        <Dugme baslik="Hesabımı sil" tur="sade" onPress={() => router.push('/hesap-sil')} />
+        <Dugme baslik={t('hesap.cikisYap')} tur="sade" onPress={cikisYap} style={{ marginTop: Spacing.two }} />
+        <Dugme baslik={t('hesap.hesabimiSil')} tur="sade" onPress={() => router.push('/hesap-sil')} />
       </Bolum>
 
       {altBaglantilar}
     </Ekran>
   );
 }
+
+const styles = StyleSheet.create({
+  dil: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two },
+  cip: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, borderWidth: 1 },
+});

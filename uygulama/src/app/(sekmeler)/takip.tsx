@@ -14,16 +14,18 @@ import { siraliUlkeler } from '@/lib/radar';
 import { useRadar } from '@/lib/radar-baglam';
 import { ne_zaman } from '@/lib/tarih';
 import { useTakip } from '@/lib/takip';
+import { t, yerel } from '@/dil';
+import { ulkeAdi } from '@/veri/ulkeler';
 
-const PUSH_MESAJ: Record<KayitSonucu, string> = {
-  tamam: 'Bu telefon kaydedildi. Takip ettiğin ülkede randevu açılınca bildirim gelecek.',
-  izin_yok: 'Bildirim izni verilmedi. Telefonun Ayarlar > Uygulamalar > Vizeli > Bildirimler bölümünden açabilirsin.',
-  desteklenmiyor: 'Bu sürümde telefon bildirimi henüz yok; bildirimler e-postayla gelir.',
-  sunucu_hazir_degil: 'Telefon bildirimi sunucuda henüz açılmadı; şimdilik bildirimler e-postayla gelir.',
-};
+const PUSH_MESAJ = {
+  tamam: 'push.tamam',
+  izin_yok: 'push.izinYok',
+  desteklenmiyor: 'push.desteklenmiyor',
+  sunucu_hazir_degil: 'push.sunucuHazirDegil',
+} as const satisfies Record<KayitSonucu, string>;
 
 export default function TakipEkrani() {
-  const t = useTheme();
+  const tema = useTheme();
   const { uye, hazir, yenile } = useOturum();
   const { sonuc } = useRadar();
   const takip = useTakip();
@@ -46,7 +48,7 @@ export default function TakipEkrani() {
     try {
       const s = await pushKaydet();
       setKayitli(s === 'tamam');
-      setPush({ yukleniyor: false, mesaj: PUSH_MESAJ[s], tur: s === 'tamam' ? 'tamam' : 'bilgi' });
+      setPush({ yukleniyor: false, mesaj: t(PUSH_MESAJ[s]), tur: s === 'tamam' ? 'tamam' : 'bilgi' });
     } catch (e) {
       setPush({ yukleniyor: false, mesaj: (e as Error).message, tur: 'hata' });
     }
@@ -54,15 +56,15 @@ export default function TakipEkrani() {
 
   if (hazir && !uye) {
     return (
-      <Ekran baslik="Takibim" alt="Randevu açılınca haber al">
+      <Ekran baslik={t('takip.baslik')} alt={t('takip.alt')}>
         <Kart>
-          <ThemedText type="heading">Randevu açılınca haber verelim</ThemedText>
+          <ThemedText type="heading">{t('takip.girisBaslik')}</ThemedText>
           <ThemedText type="small" themeColor="textSecondary" style={{ marginVertical: Spacing.two }}>
-            En fazla {ULKE_SINIR} ülke seç. Seçtiğin ülkede randevu ya da bekleme listesi açılınca sana e-posta gönderiyoruz. Sitedeki seçimlerin burada da geçerli.
+            {t('takip.girisMetin', { sinir: ULKE_SINIR })}
           </ThemedText>
           <View style={{ gap: Spacing.two }}>
-            <Dugme baslik="Giriş yap" onPress={() => router.push('/giris')} />
-            <Dugme baslik="Üye ol" tur="ikincil" onPress={() => router.push('/kayit')} />
+            <Dugme baslik={t('genel.girisYap')} onPress={() => router.push('/giris')} />
+            <Dugme baslik={t('genel.uyeOl')} tur="ikincil" onPress={() => router.push('/kayit')} />
           </View>
         </Kart>
       </Ekran>
@@ -70,20 +72,20 @@ export default function TakipEkrani() {
   }
 
   return (
-    <Ekran baslik="Takibim" alt={`${takip.liste.length} / ${ULKE_SINIR} ülke takipte`} onYenile={yenile}>
+    <Ekran baslik={t('takip.baslik')} alt={t('takip.altSayi', { n: takip.liste.length, sinir: ULKE_SINIR })} onYenile={yenile}>
       {takiptekiler.map((u) => (
-        <Kart key={u.slug} onPress={() => router.push({ pathname: '/ulke/[slug]', params: { slug: u.slug } })} erisimEtiketi={`${u.name}, ayrıntılar`}>
+        <Kart key={u.slug} onPress={() => router.push({ pathname: '/ulke/[slug]', params: { slug: u.slug } })} erisimEtiketi={t('genel.ayrintilar', { ad: ulkeAdi(u.name) })}>
           <View style={styles.satir}>
             <View style={{ flex: 1, gap: 4 }}>
-              <ThemedText type="heading">{u.name}</ThemedText>
+              <ThemedText type="heading">{ulkeAdi(u.name)}</ThemedText>
               <TurRozeti tur={u.last_kind} />
               {u.last_posted_at ? (
                 <ThemedText type="small" themeColor="textSecondary">
-                  Son duyuru {ne_zaman(u.last_posted_at)}
+                  {t('takip.sonDuyuru', { zaman: ne_zaman(u.last_posted_at) })}
                 </ThemedText>
               ) : null}
             </View>
-            <Dugme baslik="Çıkar" tur="sade" yukleniyor={takip.bekleyen === u.name} onPress={() => takip.degistir(u.name)} style={{ minHeight: 40 }} />
+            <Dugme baslik={t('takip.cikar')} tur="sade" yukleniyor={takip.bekleyen === u.name} onPress={() => takip.degistir(u.name)} style={{ minHeight: 40 }} />
           </View>
         </Kart>
       ))}
@@ -91,16 +93,16 @@ export default function TakipEkrani() {
         <Kart key={a}>
           <View style={styles.satir}>
             <ThemedText type="heading" style={{ flex: 1 }}>
-              {a}
+              {ulkeAdi(a)}
             </ThemedText>
-            <Dugme baslik="Çıkar" tur="sade" yukleniyor={takip.bekleyen === a} onPress={() => takip.degistir(a)} style={{ minHeight: 40 }} />
+            <Dugme baslik={t('takip.cikar')} tur="sade" yukleniyor={takip.bekleyen === a} onPress={() => takip.degistir(a)} style={{ minHeight: 40 }} />
           </View>
         </Kart>
       ))}
-      {!takip.liste.length ? <Uyari metin="Henüz takip ettiğin ülke yok. Aşağıdan ülke ekle." /> : null}
+      {!takip.liste.length ? <Uyari metin={t('takip.bos')} /> : null}
 
       <Dugme
-        baslik={ekle ? 'Listeyi kapat' : 'Ülke ekle'}
+        baslik={t(ekle ? 'takip.listeyiKapat' : 'takip.ulkeEkle')}
         tur={ekle ? 'sade' : 'ikincil'}
         onPress={() => setEkle(!ekle)}
         devreDisi={!ekle && takip.liste.length >= ULKE_SINIR}
@@ -108,40 +110,41 @@ export default function TakipEkrani() {
       />
       {!ekle && takip.liste.length >= ULKE_SINIR ? (
         <ThemedText type="tiny" themeColor="textSecondary" style={{ marginTop: 6 }}>
-          {ULKE_SINIR} ülke sınırına ulaştın. Yeni ülke için önce birini çıkar.
+          {t('takip.sinirDoldu', { sinir: ULKE_SINIR })}
         </ThemedText>
       ) : null}
       {ekle ? (
         <View style={styles.izgara}>
           {ulkeler
             .filter((u) => !takip.takipte(u.name))
+            .sort((x, y) => ulkeAdi(x.name).localeCompare(ulkeAdi(y.name), yerel()))
             .map((u) => (
               <Pressable
                 key={u.slug}
                 accessibilityRole="button"
-                accessibilityLabel={`${u.name} ekle`}
+                accessibilityLabel={t('takip.ekle', { ad: ulkeAdi(u.name) })}
                 disabled={takip.liste.length >= ULKE_SINIR || !!takip.bekleyen}
                 onPress={() => takip.degistir(u.name)}
-                style={({ pressed }) => [styles.cip, { borderColor: t.line, backgroundColor: t.backgroundElement, opacity: pressed || takip.liste.length >= ULKE_SINIR ? 0.5 : 1 }]}>
-                <ThemedText type="small">+ {u.name}</ThemedText>
+                style={({ pressed }) => [styles.cip, { borderColor: tema.line, backgroundColor: tema.backgroundElement, opacity: pressed || takip.liste.length >= ULKE_SINIR ? 0.5 : 1 }]}>
+                <ThemedText type="small">+ {ulkeAdi(u.name)}</ThemedText>
               </Pressable>
             ))}
         </View>
       ) : null}
 
-      <Bolum baslik="Nasıl haber alırsın">
+      <Bolum baslik={t('takip.nasil')}>
         <Kart>
-          <ThemedText type="smallBold">E-posta</ThemedText>
+          <ThemedText type="smallBold">{t('genel.eposta')}</ThemedText>
           <ThemedText type="small" themeColor="textSecondary">
-            Açık. Bildirimler {uye?.eposta} adresine gider.
+            {t('takip.epostaAcik', { eposta: uye?.eposta ?? '' })}
           </ThemedText>
         </Kart>
         <Kart>
-          <ThemedText type="smallBold">Telefon bildirimi</ThemedText>
+          <ThemedText type="smallBold">{t('takip.telefon')}</ThemedText>
           <ThemedText type="small" themeColor="textSecondary" style={{ marginBottom: durum.destek ? Spacing.two : 0 }}>
-            {durum.destek ? (kayitli ? 'Bu telefon kayıtlı.' : 'Bu telefona da bildirim gelsin mi?') : durum.neden}
+            {durum.destek ? t(kayitli ? 'takip.telefonKayitli' : 'takip.telefonSor') : durum.neden}
           </ThemedText>
-          {durum.destek ? <Dugme baslik={kayitli ? 'Kaydı yenile' : 'Bildirimleri aç'} tur={kayitli ? 'sade' : 'ana'} yukleniyor={push.yukleniyor} onPress={pushAc} /> : null}
+          {durum.destek ? <Dugme baslik={t(kayitli ? 'takip.kaydiYenile' : 'takip.bildirimAc')} tur={kayitli ? 'sade' : 'ana'} yukleniyor={push.yukleniyor} onPress={pushAc} /> : null}
         </Kart>
         {push.mesaj ? <Uyari metin={push.mesaj} tur={push.tur} /> : null}
       </Bolum>
