@@ -1,6 +1,6 @@
 <?php
 /* Vizeli üyelik API'si. Site ve ileride mobil uygulamalar aynı uç noktayı kullanır.
-   POST /api/hesap.php  {"is":"kayit"|"giris"|"cikis"|"ben"|"sifre_unuttum"|"sifre_yenile"|"tercih"|"plan_kaydet"|"plan_sil"|"sifre_degistir"|"sil", ...}
+   POST /api/hesap.php  {"is":"kayit"|"giris"|"cikis"|"ben"|"sifre_unuttum"|"sifre_yenile"|"tercih"|"plan_kaydet"|"plan_sil"|"sifre_degistir"|"sil"|"cihaz_kaydet"|"cihaz_sil", ...}
    GET  /api/hesap.php?is=onay&k=...   (e-postadaki onay bağlantısı)
    GET  /api/hesap.php?is=indir         (verilerimi indir) */
 declare(strict_types=1);
@@ -139,7 +139,7 @@ case 'plan_sil': {
 
 case 'indir': {
   $u = uye_sart(); $o = ['uye' => array_diff_key($u, ['sifre_hash' => 1, 'id' => 1])];
-  foreach (['ulke' => 'ulke', 'plan' => 'id, tur, baslik, veri, olusma', 'rbildir' => 'ulke, sehir, gorulme, notu, tarihler, durum, olusma'] as $t => $c) { $s = $p->prepare("SELECT $c FROM $t WHERE uye_id = ?"); $s->execute([$u['id']]); $o[$t] = $s->fetchAll(); }
+  foreach (['ulke' => 'ulke', 'cihaz' => 'platform, olusma', 'plan' => 'id, tur, baslik, veri, olusma', 'rbildir' => 'ulke, sehir, gorulme, notu, tarihler, durum, olusma'] as $t => $c) { $s = $p->prepare("SELECT $c FROM $t WHERE uye_id = ?"); $s->execute([$u['id']]); $o[$t] = $s->fetchAll(); }
   header('Content-Disposition: attachment; filename="vizeli-verilerim.json"');
   cevap($o);
 }
@@ -147,7 +147,7 @@ case 'indir': {
 case 'sil': {
   $u = uye_sart();
   if (mb_strtolower(trim((string)($G['onay'] ?? ''))) !== mb_strtolower($u['eposta'])) hata('Silmek için e-posta adresini aynen yaz.');
-  foreach (['oturum', 'kod', 'ulke', 'plan'] as $t) $p->prepare("DELETE FROM $t WHERE uye_id = ?")->execute([$u['id']]);
+  foreach (['oturum', 'kod', 'ulke', 'plan', 'cihaz'] as $t) $p->prepare("DELETE FROM $t WHERE uye_id = ?")->execute([$u['id']]);
   $p->prepare("DELETE FROM rbildir WHERE uye_id = ? AND durum <> 'onay'")->execute([$u['id']]);
   $p->prepare('UPDATE rbildir SET uye_id = NULL WHERE uye_id = ?')->execute([$u['id']]);
   $p->prepare('DELETE FROM uye WHERE id = ?')->execute([$u['id']]);
@@ -256,6 +256,26 @@ case 'vizeli_sil': {
   $u = uye_sart(); if (!yonetici($u)) hata('Yetkin yok.', 403);
   $p->prepare('DELETE FROM vgiris WHERE id = ?')->execute([(int)($G['id'] ?? 0)]);
   @unlink(__DIR__ . '/inc/bildirimler.json');
+  cevap(['tamam' => true]);
+}
+
+/* Mobil uygulama: bu telefonun bildirim adresini üyeye bağlar ya da kaldırır */
+case 'cihaz_kaydet': {
+  $u = uye_sart(); hiz_sinir('cihaz', 20, 3600);
+  $tk = trim((string)($G['token'] ?? ''));
+  if (!preg_match('/^Expo(nent)?PushToken\[[A-Za-z0-9_-]{10,180}\]$/', $tk)) hata('Geçersiz bildirim adresi.');
+  $pf = in_array($G['platform'] ?? '', ['android', 'ios'], true) ? $G['platform'] : 'android';
+  $p->prepare('DELETE FROM cihaz WHERE token = ?')->execute([$tk]);
+  $p->prepare('INSERT INTO cihaz (uye_id, token, platform, olusma) VALUES (?, ?, ?, ?)')->execute([$u['id'], $tk, $pf, time()]);
+  // Bir üyede en fazla 5 telefon: eskiler silinir
+  $s = $p->prepare('SELECT id FROM cihaz WHERE uye_id = ? ORDER BY olusma DESC, id DESC'); $s->execute([$u['id']]);
+  foreach (array_slice(array_column($s->fetchAll(), 'id'), 5) as $eski) $p->prepare('DELETE FROM cihaz WHERE id = ?')->execute([$eski]);
+  cevap(['tamam' => true]);
+}
+
+case 'cihaz_sil': {
+  $u = uye_sart();
+  $p->prepare('DELETE FROM cihaz WHERE uye_id = ? AND token = ?')->execute([$u['id'], trim((string)($G['token'] ?? ''))]);
   cevap(['tamam' => true]);
 }
 

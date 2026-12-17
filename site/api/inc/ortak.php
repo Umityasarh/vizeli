@@ -44,6 +44,8 @@ function sema(PDO $p): void {
   // Yöneticinin resmî sitelerden girdiği merkez şehirleri (ülke başına)
   $p->exec("CREATE TABLE IF NOT EXISTS merkez (ulke VARCHAR(40) NOT NULL PRIMARY KEY, sehirler VARCHAR(600) NOT NULL, guncel INT NOT NULL)$son");
   $p->exec("CREATE TABLE IF NOT EXISTS hgonder (uye_id INT NOT NULL, ulke VARCHAR(40) NOT NULL, zaman INT NOT NULL)$son");
+  // Mobil uygulamanın bildirim adresleri (Expo push token). Bir üyenin birden çok telefonu olabilir.
+  $p->exec("CREATE TABLE IF NOT EXISTS cihaz (id $id, uye_id INT NOT NULL, token VARCHAR(200) NOT NULL UNIQUE, platform VARCHAR(10) NOT NULL, olusma INT NOT NULL)$son");
   // Eski kurulumlara sonradan eklenen sütunlar
   try { $p->query('SELECT gunler FROM vgiris LIMIT 0'); } catch (Throwable $e) { $p->exec('ALTER TABLE vgiris ADD COLUMN gunler TEXT NULL'); }
   try { $p->query('SELECT gonderen FROM rbildir LIMIT 0'); } catch (Throwable $e) { $p->exec('ALTER TABLE rbildir ADD COLUMN gonderen CHAR(64) NULL'); }
@@ -131,8 +133,11 @@ function oturum_ac(int $uye, bool $hatirla): string {
   return $k;
 }
 function oturum_kodu(): string {
-  $h = $_SERVER['HTTP_AUTHORIZATION'] ?? '';
+  // Bazı sunucular Authorization başlığını PHP'ye geçirmez; uygulama aynı kodu X-Vizeli-Oturum başlığıyla da yollar.
+  $h = $_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '';
   if (stripos($h, 'Bearer ') === 0) return trim(substr($h, 7));
+  $x = trim((string)($_SERVER['HTTP_X_VIZELI_OTURUM'] ?? ''));
+  if ($x !== '') return $x;
   return (string)($_COOKIE['vz_oturum'] ?? '');
 }
 function uye(): ?array {
@@ -168,10 +173,36 @@ function uyelere_haber(PDO $p, string $ulke, array $olay): int {
     . "\nKaynak: " . ($olay['kaynak'] ?? 'Vizeli radarı') . ', ' . date('d.m.Y H:i')
     . "\n\nRandevu kısa sürede dolabilir. Randevuyu yalnızca resmî siteden al; Vizeli randevu satmaz.\nRadar: " . site_adresi() . "/"
     . "\n\nBu e-postayı $ulke için “Açılınca haber ver” dediğin için aldın. Kapatmak için sitede Hesabım > ülke seçimlerinden $ulke işaretini kaldır.";
+  // Uygulamayı kuran üyelere telefon bildirimi de gider (e-postaya ek olarak)
+  $bas = "$ulke: $tur"; $kisa = ($sh ? "Şehir: $sh. " : '') . ($tr ? 'Tarihler: ' . implode(', ', array_slice($tr, 0, 4)) . (count($tr) > 4 ? '…' : '') . '. ' : '') . 'Randevuyu yalnızca resmî siteden al.';
+  $bildirilen = push_gonder($p, array_column($L, 'id'), $bas, $kisa, ['ulke' => $ulke, 'tur' => $olay['tur'] ?? 'o']);
   $n = 0; $k = $p->prepare('INSERT INTO hgonder (uye_id, ulke, zaman) VALUES (?, ?, ?)');
-  foreach ($L as $u) { if (eposta_gonder($u['eposta'], "Vizeli: $ulke $tur", 'Merhaba' . ($u['ad'] ? ' ' . $u['ad'] : '') . ",\n\n" . $metin)) { $k->execute([$u['id'], $ulke, time()]); $n++; } }
+  foreach ($L as $u) {
+    $e = eposta_gonder($u['eposta'], "Vizeli: $ulke $tur", 'Merhaba' . ($u['ad'] ? ' ' . $u['ad'] : '') . ",\n\n" . $metin);
+    if ($e || isset($bildirilen[(int)$u['id']])) { $k->execute([$u['id'], $ulke, time()]); $n++; }
+  }
   $p->prepare('DELETE FROM hgonder WHERE zaman < ?')->execute([time() - 2 * 86400]);
   return $n;
+}
+
+/* Expo'nun bildirim servisiyle uygulamaya anlık bildirim. Bildirimin gittiği üye kimliklerini döner ([id => true]).
+   Telefon uygulamayı silmişse (DeviceNotRegistered) adres silinir. Servis yanıt vermezse sessizce geçer. */
+function push_gonder(PDO $p, array $uyeler, string $baslik, string $metin, array $veri = []): array {
+  $uyeler = array_values(array_unique(array_map('intval', $uyeler))); if (!$uyeler) return [];
+  $s = $p->prepare('SELECT uye_id, token FROM cihaz WHERE uye_id IN (' . implode(',', array_fill(0, count($uyeler), '?')) . ')');
+  $s->execute($uyeler); $C = $s->fetchAll(); if (!$C) return [];
+  $gitti = []; $sil = $p->prepare('DELETE FROM cihaz WHERE token = ?');
+  foreach (array_chunk($C, 100) as $parca) {
+    $m = array_map(fn($c) => ['to' => $c['token'], 'title' => $baslik, 'body' => $metin, 'data' => $veri, 'sound' => 'default', 'channelId' => 'randevu', 'priority' => 'high'], $parca);
+    $x = stream_context_create(['http' => ['method' => 'POST', 'header' => "Content-Type: application/json\r\nAccept: application/json\r\n", 'content' => json_encode($m, JSON_UNESCAPED_UNICODE), 'timeout' => 8, 'ignore_errors' => true]]);
+    $y = json_decode((string)@file_get_contents('https://exp.host/--/api/v2/push/send', false, $x), true);
+    foreach ((array)($y['data'] ?? []) as $i => $r) {
+      if (!isset($parca[$i]) || !is_array($r)) continue;
+      if (($r['status'] ?? '') === 'ok') $gitti[(int)$parca[$i]['uye_id']] = true;
+      elseif (($r['details']['error'] ?? '') === 'DeviceNotRegistered') $sil->execute([$parca[$i]['token']]);
+    }
+  }
+  return $gitti;
 }
 
 // Yöneticinin telefonuna (ntfy uygulaması) kısa bildirim. Konu yoksa ya da servis yanıt vermezse sessizce geçer.

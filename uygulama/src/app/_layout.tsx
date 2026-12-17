@@ -1,13 +1,14 @@
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import { DarkTheme, DefaultTheme, router, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useColorScheme } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { Colors } from '@/constants/theme';
-import { bildirimGosterimiAyarla } from '@/lib/bildirim';
+import { bildirimDokunusunuDinle, bildirimGosterimiAyarla } from '@/lib/bildirim';
 import { OturumSaglayici } from '@/lib/oturum';
-import { RadarSaglayici } from '@/lib/radar-baglam';
+import { siraliUlkeler } from '@/lib/radar';
+import { RadarSaglayici, useRadar } from '@/lib/radar-baglam';
 
 SplashScreen.preventAutoHideAsync();
 bildirimGosterimiAyarla();
@@ -26,6 +27,7 @@ export default function KokDuzen() {
       <ThemeProvider value={{ ...tema, colors: { ...tema.colors, primary: t.brand, background: t.background, card: t.background, text: t.text, border: t.line } }}>
         <OturumSaglayici>
           <RadarSaglayici>
+            <BildirimYonlendir />
             <Stack screenOptions={{ headerTintColor: t.brand, headerTitleStyle: { color: t.text }, headerStyle: { backgroundColor: t.background }, headerBackTitle: 'Geri' }}>
               <Stack.Screen name="(sekmeler)" options={{ headerShown: false, title: 'Vizeli' }} />
               <Stack.Screen name="ulke/[slug]" options={{ title: '' }} />
@@ -39,4 +41,18 @@ export default function KokDuzen() {
       </ThemeProvider>
     </SafeAreaProvider>
   );
+}
+
+/* Bildirime dokunulunca o ülkenin sayfasını açar. Ülke adını radar verisindeki kısa adla eşler. */
+function BildirimYonlendir() {
+  const { sonuc } = useRadar();
+  const [bekleyen, setBekleyen] = useState<string | null>(null);
+  useEffect(() => bildirimDokunusunuDinle(setBekleyen), []);
+  useEffect(() => {
+    if (!bekleyen || !sonuc) return;
+    const u = siraliUlkeler(sonuc.radar).find((x) => x.name.toLocaleLowerCase('tr') === bekleyen.toLocaleLowerCase('tr'));
+    setBekleyen(null);
+    if (u) router.push({ pathname: '/ulke/[slug]', params: { slug: u.slug } });
+  }, [bekleyen, sonuc]);
+  return null;
 }

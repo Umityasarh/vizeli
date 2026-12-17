@@ -87,3 +87,16 @@ export async function pushKaydiniSil(): Promise<void> {
 export async function pushKayitliMi(): Promise<boolean> {
   return !!(await AsyncStorage.getItem(KAYITLI));
 }
+
+/* Bildirime dokununca: sunucu bildirime ülke adını koyar ({ ulke: "Hollanda" }). Uygulama kapalıyken gelen dokunuş da yakalanır. */
+export function bildirimDokunusunuDinle(ac: (ulkeAdi: string) => void): () => void {
+  if (!pushDurumu().destek) return () => {};
+  const N = modul();
+  const isle = (y: { notification: { request: { content: { data?: Record<string, unknown> | null } } } } | null | undefined) => {
+    const ad = y?.notification.request.content.data?.ulke;
+    if (typeof ad === 'string' && ad) ac(ad);
+  };
+  isle(N.getLastNotificationResponse());
+  const abone = N.addNotificationResponseReceivedListener(isle);
+  return () => abone.remove();
+}
