@@ -8,7 +8,7 @@ Vizeli'nin Android ve iOS uygulaması. Sitedeki API'yi (`site/api/`) ve radar ve
 
 ## Telefonda denemek (Expo Go)
 
-1. Telefona Play Store'dan **Expo Go** uygulamasını kur.
+1. Telefona **Expo Go** uygulamasını kur (iPhone'da App Store'dan, Android'de Play Store'dan).
 2. Bilgisayarda Node.js 20 veya üstü kurulu olsun.
 3. Bu klasörde:
 
@@ -18,11 +18,13 @@ npm install
 npx expo start
 ```
 
-4. Ekranda çıkan QR kodu Expo Go ile okut. Telefon ile bilgisayar aynı Wi-Fi'da olmalı; olmuyorsa `npx expo start --tunnel` dene.
+4. Ekranda çıkan QR kodu iPhone'da kamerayla, Android'de Expo Go ile okut. Telefon ile bilgisayar aynı Wi-Fi'da olmalı; olmuyorsa `npx expo start --tunnel` dene.
 
 Expo Go'da anlık bildirim (push) çalışmaz. Bildirimi denemek için test derlemesi (EAS) gerekir.
 
 ## Test derlemesi (EAS, daha sonra)
+
+iPhone'a test sürümü (TestFlight) kurmak için ücretli Apple Developer hesabı da gerekir. Android APK için gerekmez.
 
 Ücretsiz bir Expo hesabı gerekir.
 
