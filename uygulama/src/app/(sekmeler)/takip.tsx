@@ -57,7 +57,7 @@ export default function TakipEkrani() {
 
   if (hazir && !uye) {
     return (
-      <Ekran ustParca={<UstHap />} ust={t('radarOzet.ust')} baslik={t('takip.baslik')} alt={t('takip.alt')}>
+      <Ekran ustParca={<UstHap />} baslik={t('takip.baslik')} alt={t('takip.alt')}>
         <Kart>
           <ThemedText type="heading">{t('takip.girisBaslik')}</ThemedText>
           <ThemedText type="small" themeColor="textSecondary" style={{ marginVertical: Spacing.two }}>
@@ -73,7 +73,7 @@ export default function TakipEkrani() {
   }
 
   return (
-    <Ekran ustParca={<UstHap />} ust={t('radarOzet.ust')} baslik={t('takip.baslik')} alt={t('takip.altSayi', { n: takip.liste.length, sinir: ULKE_SINIR })} onYenile={yenile}>
+    <Ekran ustParca={<UstHap />} baslik={t('takip.baslik')} alt={t('takip.altSayi', { n: takip.liste.length, sinir: ULKE_SINIR })} onYenile={yenile}>
       {takiptekiler.map((u) => (
         <Kart key={u.slug} onPress={() => router.push({ pathname: '/ulke/[slug]', params: { slug: u.slug } })} erisimEtiketi={t('genel.ayrintilar', { ad: ulkeAdi(u.name) })}>
           <View style={styles.satir}>
