@@ -1,23 +1,20 @@
 /*
  * Ana sayfa: sitenin (vizeli.online) ilk ekranı. Üstte logo hapı, mor tanıtım kartı ve "Nereye gidiyorsun?" araması,
- * altında "Vize yolculuğu / Vizeli oldum" seçimi, seçime göre adımlar ve Randevu Radarı kartı.
+ * altında "Vize yolculuğu / Vizeli oldum" seçimi ve seçime göre adımlar. Radar kendi sekmesinde.
  */
 import { router } from 'expo-router';
 import { openBrowserAsync } from 'expo-web-browser';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop, SvgXml } from 'react-native-svg';
 
 import { UstHap } from '@/components/logo';
-import { RadarOzet } from '@/components/radar-ozet';
 import { ThemedText } from '@/components/themed-text';
-import { Dugme, Ekran, Kart, Uyari, Yukleniyor } from '@/components/ui';
+import { Ekran, Kart } from '@/components/ui';
 import { Golge, Spacing, Yazi } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { SITE } from '@/lib/ayar';
-import { acilisliUlkeler, varsayilanUlke } from '@/lib/radar-hesap';
 import { useRadar } from '@/lib/radar-baglam';
-import { useTakip } from '@/lib/takip';
 import { t, tl, yerel } from '@/dil';
 import { HERO_SVG, VIZE_ADIMLARI, VIZELI_ADIMLARI, type Adim } from '@/veri/site-parca';
 import { ulkeAdi } from '@/veri/ulkeler';
@@ -25,7 +22,7 @@ import { ulkeAdi } from '@/veri/ulkeler';
 const POPULER = ['İtalya', 'Almanya', 'Fransa'];
 
 /* Arka plan geçişi (sitedeki gibi); Svg ile çizilir, ek paket gerekmez */
-function Gecis({ renkler, yuvarlak, aci = 'capraz' }: { renkler: string[]; yuvarlak: number; aci?: 'capraz' | 'yatay' }) {
+function Gecis({ renkler, yuvarlak, aci = 'capraz' }: { renkler: readonly string[]; yuvarlak: number; aci?: 'capraz' | 'yatay' }) {
   const id = `g${renkler.join('').replace(/#/g, '')}`;
   return (
     <Svg style={StyleSheet.absoluteFill} pointerEvents="none">
@@ -42,34 +39,20 @@ function Gecis({ renkler, yuvarlak, aci = 'capraz' }: { renkler: string[]; yuvar
 }
 
 export default function AnaSayfa() {
-  const tema = useTheme();
-  const { sonuc, hata, yukleniyor, yenile } = useRadar();
-  const takip = useTakip();
+  const { sonuc, yukleniyor, yenile } = useRadar();
   const [mod, setMod] = useState<'vize' | 'vizeli'>('vize');
-  const [radarUlke, setRadarUlke] = useState<string | null>(null);
-
-  const ulkeler = useMemo(() => (sonuc ? acilisliUlkeler(sonuc.radar) : []), [sonuc]);
-  const secili = useMemo(() => {
-    if (!sonuc) return null;
-    if (radarUlke && ulkeler.includes(radarUlke)) return radarUlke;
-    return takip.liste.find((u) => ulkeler.includes(u)) ?? varsayilanUlke(sonuc.radar);
-  }, [sonuc, radarUlke, ulkeler, takip.liste]);
 
   return (
     <Ekran ustParca={<UstHap />} yenileniyor={yukleniyor && !!sonuc} onYenile={yenile}>
       <Hero />
       <ModSecici mod={mod} onDegis={setMod} />
       {mod === 'vize' ? <VizeYolu /> : <VizeliYolu />}
-
-      {hata && !sonuc ? <Uyari metin={hata} tur="hata" /> : null}
-      {!sonuc && yukleniyor ? <Yukleniyor /> : null}
-      {sonuc && secili ? <RadarOzet radar={sonuc.radar} ad={secili} onAdDegis={setRadarUlke} /> : null}
-      <Dugme baslik={t('anasayfa.radarGit')} tur="ikincil" onPress={() => router.push('/radar')} style={{ backgroundColor: tema.brandSoft, borderColor: tema.brandSoft }} />
     </Ekran>
   );
 }
 
 function Hero() {
+  const tema = useTheme();
   const { sonuc } = useRadar();
   const [ara, setAra] = useState('');
   const [bulunamadi, setBulunamadi] = useState(false);
@@ -87,7 +70,7 @@ function Hero() {
 
   return (
     <View style={[styles.hero, Golge]}>
-      <Gecis renkler={['#2a1850', '#3d2676', '#5b3a9a']} yuvarlak={24} />
+      <Gecis renkler={tema.hero} yuvarlak={24} />
       <View accessible accessibilityRole="image" accessibilityLabel={t('anasayfa.heroCizim')} style={{ width: '100%', aspectRatio: 360 / 170 }}>
         <SvgXml xml={HERO_SVG} width="100%" height="100%" />
       </View>

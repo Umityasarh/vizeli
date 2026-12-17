@@ -35,7 +35,6 @@ export const tr = {
     modVizeAlt: 'Başvurudan vizeye adım adım',
     modVizeli: 'Vizeli oldum',
     modVizeliAlt: 'Rota, eSIM, transfer, şehir planı',
-    radarGit: '📡 Randevu Radarına git',
   },
   yol: {
     ust: 'Vize yolculuğu',

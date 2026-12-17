@@ -33,7 +33,6 @@ export const en: Sozluk = {
     modVizeAlt: 'From application to visa, step by step',
     modVizeli: 'Got my visa',
     modVizeliAlt: 'Route, eSIM, transfer, city plan',
-    radarGit: '📡 Go to the Appointment Radar',
   },
   yol: {
     ust: 'Visa journey',
