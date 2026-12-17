@@ -33,7 +33,7 @@ eas init            # proje kimliğini verir
 eas build -p android --profile preview
 ```
 
-`eas init`'in verdiği kimliği `EAS_PROJECT_ID` ortam değişkeni olarak ver ya da `app.config.ts`'e yaz.
+`eas init`'in verdiği proje kimliği `app.config.ts` içindeki `EAS_PROJE_KIMLIGI` satırına yazılır. `preview` derlemesi telefona doğrudan kurulabilen bir APK verir.
 
 ## Diller
 
