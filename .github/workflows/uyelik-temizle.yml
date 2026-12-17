@@ -14,7 +14,7 @@ permissions:
 jobs:
   temizle:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - name: Temizlik isteği gönder
         env:
@@ -22,4 +22,7 @@ jobs:
         run: |
           if [ -z "$DB_PASS" ]; then echo "Üyelik henüz kurulmamış."; exit 0; fi
           K=$(printf '%s' "$DB_PASS|tetik" | sha256sum | cut -d' ' -f1)
-          curl -fsS -X POST -H "X-Vizeli-Anahtar: $K" https://vizeli.online/api/temizle.php
+          # Temizlik tekrar çalışsa da zararı yok; bağlantı açılmazsa 20 sn'de vazgeçip 4 kez dener.
+          curl -fsS --connect-timeout 20 --max-time 60 --retry 3 --retry-all-errors --retry-delay 20 \
+            -X POST -H "X-Vizeli-Anahtar: $K" https://vizeli.online/api/temizle.php \
+            || { echo "Bağlanamadı: $(date -u +%FT%TZ), çıkış IP'si: $(curl -s --max-time 10 https://api.ipify.org || echo bilinmiyor)"; exit 1; }

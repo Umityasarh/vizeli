@@ -46,7 +46,17 @@ jobs:
           H="${S#ftp://}"; H="${H%/}"
           # FTP girişte hesabın kendi public_html'ine düşer; site ise /domains/vizeli.online/public_html'de.
           # Şifreli bağlantı (FTPS). Bağlantı kurulamazsa yanlış klasöre yüklememek için iş durur.
-          L=$(curl -sS --ssl-reqd -k --list-only --user "$U:$P" "ftp://$H/%2Fdomains/") || { echo "FTPS bağlantısı kurulamadı."; exit 1; }
+          # Bağlantı bazen hiç açılmıyor (port 21'e cevap gelmiyor). 135 sn beklemek yerine 20 sn'de vazgeç, 4 kez dene.
+          L=""; OK=0
+          for i in 1 2 3 4; do
+            if L=$(curl -sS --connect-timeout 20 --max-time 60 --ssl-reqd -k --list-only --user "$U:$P" "ftp://$H/%2Fdomains/"); then OK=1; break; fi
+            echo "Deneme $i/4 olmadı ($(date -u +%H:%M:%S) UTC)."; [ $i -lt 4 ] && sleep $((i*15))
+          done
+          if [ $OK -ne 1 ]; then
+            echo "FTPS bağlantısı kurulamadı."
+            echo "Hostinger'a iletmek için: saat $(date -u +%FT%TZ), bu makinenin çıkış IP'si: $(curl -s --max-time 10 https://api.ipify.org || echo bilinmiyor)"
+            exit 1
+          fi
           if printf '%s\n' "$L" | tr -d '\r' | grep -qx "vizeli.online"; then
             D="/domains/vizeli.online/public_html/"
           else
