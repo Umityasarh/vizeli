@@ -29,8 +29,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
           cache: pip
@@ -42,10 +42,12 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           SITE_URL: ${{ vars.SITE_URL }}
           DB_PASS: ${{ secrets.DB_PASS }}
+          UYELIK_ANAHTAR: ${{ secrets.UYELIK_ANAHTAR }}
         run: |
-          # "Açılınca haber ver" üyeleri için vizeli.online'a giden tetik anahtarı (DB şifresinden türetilir, kendisi gönderilmez)
-          if [ -n "$DB_PASS" ]; then export VIZELI_TETIK=$(printf '%s' "$DB_PASS|tetik" | sha256sum | cut -d' ' -f1); fi
-          unset DB_PASS
+          # "Açılınca haber ver" üyeleri için vizeli.online'a giden tetik anahtarı (UYELIK_ANAHTAR varsa ondan, yoksa DB şifresinden türetilir; kendisi gönderilmez)
+          KAYNAK="${UYELIK_ANAHTAR:-$DB_PASS}"
+          if [ -n "$DB_PASS" ] && [ -n "$KAYNAK" ]; then export VIZELI_TETIK=$(printf '%s' "$KAYNAK|tetik" | sha256sum | cut -d' ' -f1); fi
+          unset DB_PASS UYELIK_ANAHTAR KAYNAK
           git config user.name "vizeli-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           end=$(( $(date +%s) + 330*60 ))

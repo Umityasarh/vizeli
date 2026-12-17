@@ -1,6 +1,14 @@
 <?php
 /* Vizeli üyelik: ortak yardımcılar. Ayarlar inc/ayar.php'den gelir (yükleme sırasında GitHub Secrets'tan üretilir, repoda yoktur). */
 declare(strict_types=1);
+/* Hata ayrıntıları ziyaretçiye gösterilmez; yalnızca sunucu günlüğüne yazılır */
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
+set_exception_handler(function (Throwable $e): void {
+  error_log('vizeli: ' . get_class($e) . ' ' . $e->getMessage() . ' @ ' . basename($e->getFile()) . ':' . $e->getLine());
+  if (!headers_sent()) { http_response_code(500); header('Content-Type: application/json; charset=utf-8'); header('Cache-Control: no-store'); }
+  echo '{"hata":"Bir sorun oluştu. Biraz sonra tekrar dene."}';
+});
 $AYAR_DOSYA = __DIR__ . '/ayar.php';
 if (!is_file($AYAR_DOSYA)) { http_response_code(503); header('Content-Type: application/json; charset=utf-8'); echo '{"hata":"Üyelik henüz açık değil."}'; exit; }
 $A = require $AYAR_DOSYA;
@@ -98,6 +106,15 @@ function hiz_sinir(string $is, int $adet, int $saniye): void {
   if ((int)$s->fetchColumn() >= $adet) hata('Çok fazla deneme. Biraz sonra tekrar dene.', 429);
   $p->prepare('INSERT INTO hiz (anahtar, zaman) VALUES (?, ?)')->execute([$k, $simdi]);
 }
+
+/* Hesap başına hız sınırı: aynı e-postaya farklı IP'lerden yapılan denemeler de sayılır.
+   Yalnızca başarısız denemeler kaydedilir (hiz_kaydet); anahtar tuzlu karma, e-posta saklanmaz. */
+function hiz_anahtar(string $is, string $deger): string { global $A; return hash('sha256', $A['tuz'] . '|' . $is . '|h|' . $deger); }
+function hiz_kontrol(string $is, string $deger, int $adet, int $saniye): void {
+  $s = db()->prepare('SELECT COUNT(*) FROM hiz WHERE anahtar = ? AND zaman > ?'); $s->execute([hiz_anahtar($is, $deger), time() - $saniye]);
+  if ((int)$s->fetchColumn() >= $adet) hata('Bu hesap için çok fazla hatalı deneme oldu. Biraz sonra tekrar dene ya da "Şifremi unuttum"u kullan.', 429);
+}
+function hiz_kaydet(string $is, string $deger): void { db()->prepare('INSERT INTO hiz (anahtar, zaman) VALUES (?, ?)')->execute([hiz_anahtar($is, $deger), time()]); }
 
 function rastgele(): string { return rtrim(strtr(base64_encode(random_bytes(32)), '+/', '-_'), '='); }
 function karma(string $s): string { return hash('sha256', $s); }

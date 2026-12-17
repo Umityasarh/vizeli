@@ -1,11 +1,11 @@
 name: Siteyi vizeli.online'a yükle
 
-# site/ klasörünü Hostinger'a yükler. İki yol var:
-# 1) SFTP (SSH anahtarıyla, port 65002). Sırlar: SFTP_HOST, SFTP_USER, SFTP_KEY (özel anahtar).
-#    İsteğe bağlı: SFTP_PORT (yoksa 65002), SFTP_KNOWN_HOSTS (sunucu parmak izi), değişken SFTP_DIR
-#    (yoksa domains/vizeli.online/public_html). Bu üç sır tanımlıysa her zaman bu yol kullanılır.
-# 2) FTPS (eski yol). Sırlar: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD; isteğe bağlı değişken FTP_DIR.
-#    SFTP sırları yoksa bu yol kullanılır.
+# site/ klasörünü Hostinger'a SFTP (SSH anahtarı, port 65002) ile yükler.
+# Sırlar: SFTP_HOST, SFTP_USER, SFTP_KEY (özel anahtar). İsteğe bağlı: SFTP_PORT (yoksa 65002),
+# SFTP_KNOWN_HOSTS (sunucunun known_hosts satırı), değişkenler SFTP_DIR (yoksa domains/vizeli.online/public_html)
+# ve SFTP_PARMAK_IZI (sunucu anahtarının SHA256 parmak izi; yoksa aşağıdaki sabit değer).
+# Sunucu kimliği her yayında bu parmak iziyle karşılaştırılır; tutmazsa hiçbir dosya gönderilmez.
+# Eski FTPS yolu kaldırıldı (17 Ara 2026): FTP şifresi değişti ve FTP sırları silindi.
 # Şifreler ve anahtarlar yalnızca GitHub Secrets'ta durur; kayıtlarda görünmez.
 # site/ altında bir değişiklik main'e girince ya da elle başlatılınca çalışır.
 
@@ -29,52 +29,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - name: Yükleme yolunu seç (SFTP ya da FTPS)
-        id: yol
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: SFTP sırlarını denetle
         env:
           SH: ${{ secrets.SFTP_HOST }}
           SU: ${{ secrets.SFTP_USER }}
           SK: ${{ secrets.SFTP_KEY }}
-          S: ${{ secrets.FTP_SERVER }}
-          U: ${{ secrets.FTP_USERNAME }}
-          P: ${{ secrets.FTP_PASSWORD }}
         run: |
-          if [ -n "$SH" ] && [ -n "$SU" ] && [ -n "$SK" ]; then echo "mod=sftp" >> "$GITHUB_OUTPUT"; echo "Yol: SFTP (SSH anahtarı)"; exit 0; fi
-          if [ -n "$SH$SU$SK" ]; then echo "Uyarı: SFTP sırlarının bir kısmı eksik (SFTP_HOST, SFTP_USER, SFTP_KEY); FTPS kullanılıyor."; fi
-          for v in S U P; do [ -n "${!v}" ] || { echo "FTP sırlarından biri eksik (FTP_SERVER, FTP_USERNAME, FTP_PASSWORD)"; exit 1; }; done
-          echo "mod=ftps" >> "$GITHUB_OUTPUT"; echo "Yol: FTPS"
-      - name: Hedef klasörü bul
-        id: hedef
-        if: steps.yol.outputs.mod == 'ftps'
-        env:
-          S: ${{ secrets.FTP_SERVER }}
-          U: ${{ secrets.FTP_USERNAME }}
-          P: ${{ secrets.FTP_PASSWORD }}
-          ELLE: ${{ vars.FTP_DIR }}
-        run: |
-          if [ -n "$ELLE" ]; then echo "dir=$ELLE" >> "$GITHUB_OUTPUT"; echo "Elle verilen klasör: $ELLE"; exit 0; fi
-          H="${S#ftp://}"; H="${H%/}"
-          # FTP girişte hesabın kendi public_html'ine düşer; site ise /domains/vizeli.online/public_html'de.
-          # Şifreli bağlantı (FTPS). Bağlantı kurulamazsa yanlış klasöre yüklememek için iş durur.
-          # Bağlantı bazen hiç açılmıyor (port 21'e cevap gelmiyor). 135 sn beklemek yerine 20 sn'de vazgeç, 4 kez dene.
-          L=""; OK=0
-          for i in 1 2 3 4; do
-            if L=$(curl -sS --connect-timeout 20 --max-time 60 --ssl-reqd -k --list-only --user "$U:$P" "ftp://$H/%2Fdomains/"); then OK=1; break; fi
-            echo "Deneme $i/4 olmadı ($(date -u +%H:%M:%S) UTC)."; [ $i -lt 4 ] && sleep $((i*15))
-          done
-          if [ $OK -ne 1 ]; then
-            echo "FTPS bağlantısı kurulamadı."
-            echo "Hostinger'a iletmek için: saat $(date -u +%FT%TZ), bu makinenin çıkış IP'si: $(curl -s --max-time 10 https://api.ipify.org || echo bilinmiyor)"
-            exit 1
-          fi
-          if printf '%s\n' "$L" | tr -d '\r' | grep -qx "vizeli.online"; then
-            D="/domains/vizeli.online/public_html/"
-          else
-            D="./"
-          fi
-          echo "Seçilen klasör: $D"
-          echo "dir=$D" >> "$GITHUB_OUTPUT"
+          for v in SH SU SK; do [ -n "${!v}" ] || { echo "SFTP sırlarından biri eksik (SFTP_HOST, SFTP_USER, SFTP_KEY); yükleme yapılmadı."; exit 1; }; done
+          echo "Yol: SFTP (SSH anahtarı)"
       - name: Üyelik ayar dosyasını üret (sırlar varsa)
         env:
           DB_HOST: ${{ secrets.DB_HOST }}
@@ -84,33 +47,24 @@ jobs:
           MAIL_PASS: ${{ secrets.MAIL_PASS }}
           YONETICI_EPOSTA: ${{ secrets.YONETICI_EPOSTA }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          # İsteğe bağlı: tuz ve tetik anahtarı bundan türetilir; yoksa eskisi gibi DB_PASS'tan
+          UYELIK_ANAHTAR: ${{ secrets.UYELIK_ANAHTAR }}
         run: |
           # Şifreler yalnızca sunucudaki site/api/inc/ayar.php'ye yazılır; repoda ve kayıtlarda görünmez.
           EKSIK=""; for v in DB_HOST DB_NAME DB_USER DB_PASS MAIL_PASS; do [ -n "${!v}" ] || EKSIK="$EKSIK $v"; done
           if [ -n "$EKSIK" ]; then echo "Üyelik kapalı kalır. Eksik sır(lar):$EKSIK"; exit 0; fi
           php -r '
-            $t = getenv("DB_PASS");
+            $t = getenv("DB_PASS"); $k = getenv("UYELIK_ANAHTAR") ?: $t;
             $a = ["dsn" => "mysql:host=" . getenv("DB_HOST") . ";dbname=" . getenv("DB_NAME") . ";charset=utf8mb4",
                   "db_kullanici" => getenv("DB_USER"), "db_sifre" => $t,
                   "site" => "https://vizeli.online", "kokenler" => ["https://vizeli.online", "https://www.vizeli.online"],
-                  "tuz" => hash("sha256", $t . "|tuz"), "tetik_anahtar" => hash("sha256", $t . "|tetik"),
+                  "tuz" => hash("sha256", $k . "|tuz"), "tetik_anahtar" => hash("sha256", $k . "|tetik"),
                   "smtp" => ["sunucu" => "smtp.hostinger.com", "port" => 465, "kullanici" => "info@vizeli.online", "sifre" => getenv("MAIL_PASS"), "kimden" => "info@vizeli.online"],
                   "yoneticiler" => array_values(array_filter(array_map("trim", explode(",", (string)getenv("YONETICI_EPOSTA"))))),
                   "ntfy" => (string)getenv("NTFY_TOPIC")];
             file_put_contents("site/api/inc/ayar.php", "<?php\nreturn " . var_export($a, true) . ";\n");'
           php -l site/api/inc/ayar.php >/dev/null && echo "Üyelik ayarı hazır."
-      - name: Yükle (FTPS)
-        if: steps.yol.outputs.mod == 'ftps'
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: ./site/
-          server-dir: ${{ steps.hedef.outputs.dir }}
       - name: Yükle (SFTP)
-        if: steps.yol.outputs.mod == 'sftp'
         env:
           H: ${{ secrets.SFTP_HOST }}
           U: ${{ secrets.SFTP_USER }}
@@ -118,22 +72,37 @@ jobs:
           PORT: ${{ secrets.SFTP_PORT }}
           KH: ${{ secrets.SFTP_KNOWN_HOSTS }}
           ELLE: ${{ vars.SFTP_DIR }}
+          # Hostinger sunucusunun ED25519 anahtarı (17 Ara 2026'daki ilk SFTP yayınında görülen)
+          FP: ${{ vars.SFTP_PARMAK_IZI || 'SHA256:U8f0rcaShvrSQhcdsbfF2VMUlYGrEU9mxQa/eh/RqkE' }}
         run: |
           PORT="${PORT:-65002}"; D="${ELLE:-domains/vizeli.online/public_html}"; D="${D%/}"
           ipyaz(){ echo "Hostinger'a iletmek için: saat $(date -u +%FT%TZ), port $PORT, bu makinenin çıkış IP'si: $(curl -s --max-time 10 https://api.ipify.org || echo bilinmiyor)"; }
           install -d -m 700 ~/.ssh
           printf '%s\n' "$KEY" | tr -d '\r' > ~/.ssh/vizeli; chmod 600 ~/.ssh/vizeli
-          # Sunucunun kimliği: SFTP_KNOWN_HOSTS verildiyse ona göre; yoksa ilk bağlantıda okunur (4 deneme).
-          if [ -n "$KH" ]; then printf '%s\n' "$KH" | tr -d '\r' > ~/.ssh/known_hosts
+          # Sunucunun kimliği: SFTP_KNOWN_HOSTS verildiyse ondan, yoksa sunucudan okunur (4 deneme).
+          # Her iki durumda da yalnızca bilinen parmak iziyle eşleşen anahtar kabul edilir; eşleşmezse yükleme yapılmaz.
+          if [ -n "$KH" ]; then printf '%s\n' "$KH" | tr -d '\r' > ~/.ssh/aday
           else
             for i in 1 2 3 4; do
-              ssh-keyscan -T 20 -p "$PORT" "$H" > ~/.ssh/known_hosts 2>/dev/null || true
-              [ -s ~/.ssh/known_hosts ] && break
+              ssh-keyscan -T 20 -t ed25519 -p "$PORT" "$H" > ~/.ssh/aday 2>/dev/null || true
+              [ -s ~/.ssh/aday ] && break
               echo "Sunucu kimliği okunamadı, deneme $i/4 ($(date -u +%H:%M:%S) UTC)."; [ $i -lt 4 ] && sleep $((i*15))
             done
-            [ -s ~/.ssh/known_hosts ] || { echo "SSH bağlantısı kurulamadı."; ipyaz; exit 1; }
+            [ -s ~/.ssh/aday ] || { echo "SSH bağlantısı kurulamadı."; ipyaz; exit 1; }
           fi
-          echo "Sunucu parmak izi:"; ssh-keygen -lf ~/.ssh/known_hosts | sed 's/^/  /'
+          : > ~/.ssh/known_hosts
+          while IFS= read -r satir; do
+            [ -n "$satir" ] || continue
+            fp=$(printf '%s\n' "$satir" | ssh-keygen -lf - 2>/dev/null | awk '{print $2}')
+            if [ -n "$fp" ] && [ "$fp" = "$FP" ]; then printf '%s\n' "$satir" >> ~/.ssh/known_hosts; fi
+          done < ~/.ssh/aday
+          if [ ! -s ~/.ssh/known_hosts ]; then
+            echo "UYARI: Sunucunun kimliği beklenen parmak iziyle eşleşmedi. Yükleme yapılmadı."
+            echo "Beklenen: $FP"; echo "Gelen:"; ssh-keygen -lf ~/.ssh/aday 2>/dev/null | sed 's/^/  /' || true
+            echo "Hostinger sunucu anahtarını değiştirdiyse yeni parmak izini Hostinger'dan doğrulayıp SFTP_PARMAK_IZI değişkenine yaz."
+            exit 1
+          fi
+          echo "Sunucu kimliği doğrulandı: $FP"
           SSHK="ssh -i $HOME/.ssh/vizeli -p $PORT -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=15 -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
           # Yanlış klasöre yüklememek için: hedef klasör yoksa iş durur. Bağlantı açılmazsa 4 kez dener.
           OK=0
@@ -147,8 +116,28 @@ jobs:
           echo "Hedef klasör: $D"
           # Yalnızca değişen dosyalar gider; sunucuda olup burada olmayan dosyalar silinmez.
           for i in 1 2 3; do
-            set +e; rsync -rltz --chmod=D755,F644 --exclude='.git*' --stats -e "$SSHK" ./site/ "$U@$H:$D/"; rc=$?; set -e
-            [ $rc -eq 0 ] && { echo "Yükleme tamam."; exit 0; }
+            set +e; rsync -rltz --chmod=D755,F644 --exclude='.git*' --exclude='/api/inc/ayar.php' --stats -e "$SSHK" ./site/ "$U@$H:$D/"; rc=$?; set -e
+            [ $rc -eq 0 ] && break
             echo "Yükleme yarıda kaldı (kod $rc), deneme $i/3."; [ $i -lt 3 ] && sleep $((i*20))
           done
-          echo "Yükleme tamamlanamadı."; ipyaz; exit 1
+          [ $rc -eq 0 ] || { echo "Yükleme tamamlanamadı."; ipyaz; exit 1; }
+          echo "Yükleme tamam."
+          # Şifreleri tutan ayar dosyası ayrı gider: yalnızca hesap sahibi okuyabilsin (600)
+          if [ -f site/api/inc/ayar.php ]; then
+            for i in 1 2 3; do
+              set +e; rsync -tz --chmod=F600 -e "$SSHK" site/api/inc/ayar.php "$U@$H:$D/api/inc/ayar.php"; rc=$?; set -e
+              [ $rc -eq 0 ] && break; [ $i -lt 3 ] && sleep $((i*20))
+            done
+            [ $rc -eq 0 ] || { echo "Üyelik ayar dosyası gönderilemedi."; ipyaz; exit 1; }
+            echo "Üyelik ayar dosyası gönderildi (izin 600)."
+          fi
+      - name: Yayından sonra üyelik API'sini dene
+        if: hashFiles('site/api/inc/ayar.php') != ''
+        run: |
+          # Ayar dosyası okunamıyorsa (ör. izin sorunu) burada görünür; site dosyalarına dokunmaz.
+          for i in 1 2 3; do
+            c=$(curl -sS -o /tmp/ben.json -w '%{http_code}' --max-time 20 -X POST -H 'Content-Type: application/json' -d '{"is":"ben"}' https://vizeli.online/api/hesap.php || true)
+            if [ "$c" = "200" ] && grep -q '"uye"' /tmp/ben.json; then echo "Üyelik API'si çalışıyor."; exit 0; fi
+            echo "Deneme $i/3: HTTP $c"; [ $i -lt 3 ] && sleep 15
+          done
+          echo "Üyelik API'si beklenen cevabı vermedi. ayar.php iznini 644'e geri almak için Hostinger dosya yöneticisini kullan ve haber ver."; exit 1
