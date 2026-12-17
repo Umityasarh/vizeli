@@ -1618,6 +1618,7 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
   <!-- ARAÇLAR -->
   <section class="panel" id="p-arac" role="tabpanel" aria-labelledby="t-arac" hidden>
     <div><h2>Vize Karnem</h2><p class="lead">Schengen'de son 180 günde en fazla 90 gün kalabilirsin. Gittiğin tarihleri ekle, gerisini biz sayalım.</p></div>
+    <div class="krota" id="kRota" hidden></div>
 
     <section class="kzb" id="kAns" aria-live="polite" aria-label="Kalan gün hakkın">
       <div><span class="note" id="kAnsT">Bugün girersen</span><div class="kzn"><b id="kAnsN">90</b><span id="kAnsS">gün kalabilirsin</span></div></div>
@@ -2582,7 +2583,19 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
   function drawV(){
     $('vList').innerHTML=V.length?V.map(function(v,i){return '<div class="lnk"><div><b>'+e(v.c)+' · '+e(v.t)+'</b><small>'+fmt(d0(v.s))+' – '+fmt(d0(v.e))+' ('+days(v)+' gün)'+(v.u?'':' · uygun kullanılmadı')+'</small></div><button class="mini" data-v="'+i+'">Sil</button></div>';}).join(''):'<p class="note" style="text-align:center;padding:14px;border:1px dashed var(--line);border-radius:12px">Henüz vize eklenmedi.</p>';
     $('vList').querySelectorAll('[data-v]').forEach(function(b){b.addEventListener('click',function(){V.splice(+b.getAttribute('data-v'),1);svV();drawV();casc();});});
+    kRota();
   }
+  /* Geçerliliği bugünden sonraya uzanan bir vize varsa: rota kartı */
+  var AYA=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+  function kRota(){ var el=$('kRota'); if(!el) return; var bg=new Date(); bg.setHours(0,0,0,0); var L=V.filter(function(v){ return v.e&&d0(v.e)>=bg; }).map(function(v){ return {c:v.c,s:v.s,e:v.e}; });
+    var kb=$('kVb')&&$('kVb').value, ka=$('kVa')&&$('kVa').value, kr=document.querySelector('input[name="kKural"]:checked'); if(kr&&kr.value==='v'&&kb&&d0(kb)>=bg) L.push({c:'',s:ka||'',e:kb});
+    L.sort(function(a,b){ return a.e<b.e?1:-1; }); var v=L[0]; if(!v){ el.hidden=true; el.innerHTML=''; return; }
+    var e2=d0(v.e), son=e2.getDate()+' '+AYA[e2.getMonth()]+' '+e2.getFullYear();
+    el.hidden=false; el.innerHTML='<div><b>🎉 '+(v.c?e(v.c)+' vizen':'Vizen')+' '+son+' tarihine kadar geçerli</b><span>Gel, gün gün rotanı çıkaralım: duraklar, uçak, konaklama ve eSIM tek planda.</span></div><button type="button" class="mini p" id="kRotaGo">Rotamı çıkar</button>';
+    $('kRotaGo').onclick=function(){ var u=$('rtU'); if(u&&v.c){ for(var i=0;i<u.options.length;i++){ if(u.options[i].text===v.c){ u.value=v.c; u.dispatchEvent(new Event('change')); break; } } }
+      var d=$('rtD'); if(d){ var t=new Date(); t.setDate(t.getDate()+1); var a=v.s&&d0(v.s)>t?d0(v.s):t; if(a<=e2) d.value=iso(a); }
+      location.hash='#rota'; setTimeout(function(){ var r=$('rota'); if(r) r.scrollIntoView({behavior:'smooth',block:'start'}); },90); }; }
+  ['kVa','kVb'].forEach(function(i){ var x=$(i); if(x) x.addEventListener('change',kRota); }); document.addEventListener('change',function(ev){ if(ev.target&&ev.target.name==='kKural') kRota(); });
   var AD=['','ilk vize','6 ay, çok girişli','1 yıllık, çok girişli','3 yıllık, çok girişli','5 yıllık, çok girişli'];
   var RT=[['İlk vize','Seyahatin kadar'],['6 ay, çok girişli','İkinci vize: 90 gün / 6 ay'],['1 yıl, çok girişli','Son 3 yılda iki vizeyi uygun kullananlar'],['3 yıl','1 yıllığı uygun kullanınca'],['5 yıl','3 yıllığı uygun kullanınca']];
   /* Vize rotası: geçilen duraklar dolu, son vizen uçakla, sıradaki durak sarı */
@@ -4141,6 +4154,8 @@ function basla(){ if(!$('dlk')||$('dlk')._kuruldu) return; $('dlk')._kuruldu=1; 
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',basla); else setTimeout(basla,0);
 })();</script>
 <style id="vz-kimlik">
+.krota{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:14px 16px;border-radius:16px;background:linear-gradient(120deg,#fff7e0,#fde9b0);border:1px solid #f3d27a;color:#3b2a00}.krota b{display:block;font-size:1rem}.krota span{display:block;font-size:.86rem;margin-top:2px}.krota .mini{white-space:nowrap}
+
 .thg{margin:10px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.thg summary{cursor:pointer;padding:12px 16px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;list-style:none}.thg summary::-webkit-details-marker{display:none}.thg summary::after{content:"▾";margin-left:auto;color:var(--muted)}.thg[open] summary::after{content:"▴"}.thg summary span{font-size:.82rem;color:var(--muted)}.thg ul{list-style:none;margin:0;padding:0 16px}.thg li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:.88rem}.thg li span{display:block;color:var(--muted);font-size:.8rem}.thg em{font-style:normal;font-weight:600;font-size:.82rem;white-space:nowrap;color:var(--muted)}.thg em.ok{color:#15803d}.thg em.no{color:#b45309}.thg .note{margin:0;padding:8px 16px 12px;font-size:.76rem}
 
 .insf{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin:0 0 12px}.insf label{display:flex;flex-direction:column;gap:4px;font-size:.82rem;font-weight:600}.insf select,.insf input{width:100%;box-sizing:border-box}@media(max-width:520px){.insf{grid-template-columns:1fr 1fr}.insf label:first-child{grid-column:1/-1}}.inswa{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;background:#25d366;color:#0b3d1f!important;font-weight:700;text-decoration:none}.inswa:hover{filter:brightness(.96)}
