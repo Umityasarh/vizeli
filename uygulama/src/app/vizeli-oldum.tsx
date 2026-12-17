@@ -13,7 +13,7 @@ import { t } from '@/dil';
  */
 export default function VizeliOldumEkrani() {
   return (
-    <Ekran baslik={t('sekme.vizeliOldum')} alt={t('vizeliOldum.alt')}>
+    <Ekran ustBosluk={false} baslik={t('sekme.vizeliOldum')} alt={t('vizeliOldum.alt')}>
       <Kart>
         <ThemedText type="heading">{t('vizeliOldum.hazirlaniyor')}</ThemedText>
         <ThemedText type="small" themeColor="textSecondary" style={{ marginVertical: Spacing.two }}>

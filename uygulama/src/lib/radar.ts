@@ -7,7 +7,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { ApiHatasi, zamanAsimli } from '@/lib/api';
-import { BILDIRIM_API, VERI_KOK } from '@/lib/ayar';
+import { BILDIRIM_API, SITE, VERI_KOK } from '@/lib/ayar';
 import { t } from '@/dil';
 
 export type Tur = 'open' | 'waitlist' | 'seen';
@@ -44,8 +44,12 @@ export type Olay = {
 export type EkipGirisi = { ulke: string; sehirler: string[]; aylar: string[]; tur: 'o' | 'w' | 's' | 't'; zaman: number; not: string | null };
 export type KullaniciBildirimi = { ulke: string; sehir: string; zaman: number; not: string | null; acik: string };
 
+/* Vizeli'nin haftalık açılış tahmini (sitedeki veri/tahmin.json); "m" metni sitede yazıldığı gibi Türkçe gelir. */
+export type Tahmin = { bit: string; ulkeler: Record<string, { g: string[]; m: string }> };
+
 export type Radar = {
   uretim: string;
+  tahmin?: Tahmin | null;
   ulkeler: Ulke[];
   katalog: { slug: string; name: string; operator: string }[];
   olaylar: Olay[];
@@ -80,8 +84,15 @@ async function agdanAl(): Promise<Radar> {
   } catch {
     ek = {};
   }
+  let tahmin: Tahmin | null = null;
+  try {
+    tahmin = await json<Tahmin>(`${SITE}/veri/tahmin.json?t=${t}`);
+  } catch {
+    tahmin = null;
+  }
   return {
     uretim: ozet.generated_at,
+    tahmin,
     ulkeler: ozet.countries ?? [],
     katalog: ozet.catalog ?? [],
     olaylar: Array.isArray(olaylar) ? olaylar : [],

@@ -15,20 +15,26 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
-import { MaxContentWidth, Spacing } from '@/constants/theme';
+import { Golge, MaxContentWidth, Spacing, Yazi } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 export function Ekran({
   children,
   baslik,
+  ust,
   alt,
+  ustParca,
   yenileniyor,
   onYenile,
   ustBosluk = true,
 }: {
   children: ReactNode;
   baslik?: string;
+  /* Başlığın üstündeki küçük renkli satır (sitedeki "kick") */
+  ust?: string;
   alt?: string;
+  /* Başlığın da üstünde duran parça (ana ekrandaki logo hapı gibi) */
+  ustParca?: ReactNode;
   yenileniyor?: boolean;
   onYenile?: () => void;
   ustBosluk?: boolean;
@@ -41,8 +47,14 @@ export function Ekran({
       contentContainerStyle={[styles.ekranIc, { paddingTop: (ustBosluk ? ic.top : 0) + Spacing.three, paddingBottom: ic.bottom + 110 }]}
       keyboardShouldPersistTaps="handled"
       refreshControl={onYenile ? <RefreshControl refreshing={!!yenileniyor} onRefresh={onYenile} tintColor={t.brand} colors={[t.brand]} /> : undefined}>
+      {ustParca}
       {baslik ? (
         <View style={{ marginBottom: Spacing.three }}>
+          {ust ? (
+            <ThemedText type="eyebrow" themeColor="brand" style={{ marginBottom: 4 }}>
+              {ust}
+            </ThemedText>
+          ) : null}
           <ThemedText type="title">{baslik}</ThemedText>
           {alt ? (
             <ThemedText type="small" themeColor="textSecondary" style={{ marginTop: 4 }}>
@@ -58,7 +70,7 @@ export function Ekran({
 
 export function Kart({ children, style, onPress, erisimEtiketi }: { children: ReactNode; style?: StyleProp<ViewStyle>; onPress?: () => void; erisimEtiketi?: string }) {
   const t = useTheme();
-  const st = [styles.kart, { backgroundColor: t.backgroundElement, borderColor: t.line }, style];
+  const st = [styles.kart, Golge, { backgroundColor: t.backgroundElement, borderColor: t.line }, style];
   if (!onPress) return <View style={st}>{children}</View>;
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={erisimEtiketi} onPress={onPress} style={({ pressed }) => [st, pressed && { opacity: 0.75 }]}>
@@ -94,7 +106,7 @@ export function Dugme({
       disabled={kapali}
       onPress={onPress}
       style={({ pressed }) => [styles.dugme, { backgroundColor: arka, borderColor: kenar, opacity: kapali ? 0.55 : pressed ? 0.8 : 1 }, style]}>
-      {yukleniyor ? <ActivityIndicator color={yazi} /> : <ThemedText style={{ color: yazi, fontWeight: 700, fontSize: 16 }}>{baslik}</ThemedText>}
+      {yukleniyor ? <ActivityIndicator color={yazi} /> : <ThemedText style={{ color: yazi, fontWeight: 800, fontSize: 16 }}>{baslik}</ThemedText>}
     </Pressable>
   );
 }
@@ -121,7 +133,7 @@ export function Girdi({ etiket, ...p }: TextInputProps & { etiket: string }) {
         accessibilityLabel={etiket}
         placeholderTextColor={t.textSecondary}
         {...p}
-        style={[styles.girdi, { color: t.text, backgroundColor: t.backgroundElement, borderColor: t.line }, p.style]}
+        style={[styles.girdi, { fontFamily: Yazi.govde[400], color: t.text, backgroundColor: t.backgroundElement, borderColor: t.line }, p.style]}
       />
     </View>
   );
@@ -176,8 +188,8 @@ export function Yukleniyor() {
 
 const styles = StyleSheet.create({
   ekranIc: { paddingHorizontal: Spacing.three, width: '100%', maxWidth: MaxContentWidth, alignSelf: 'center' },
-  kart: { borderRadius: 16, borderWidth: StyleSheet.hairlineWidth, padding: Spacing.three, marginBottom: Spacing.two },
-  dugme: { minHeight: 50, borderRadius: 14, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center', paddingHorizontal: Spacing.three },
+  kart: { borderRadius: 20, borderWidth: 1, padding: Spacing.three, marginBottom: Spacing.three },
+  dugme: { minHeight: 50, borderRadius: 999, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center', paddingHorizontal: Spacing.three },
   rozet: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: 6, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, borderWidth: 1 },
   nokta: { width: 8, height: 8, borderRadius: 4 },
   girdi: { minHeight: 50, borderRadius: 12, borderWidth: 1, paddingHorizontal: 14, fontSize: 16 },

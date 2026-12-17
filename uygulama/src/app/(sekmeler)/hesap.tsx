@@ -5,11 +5,12 @@ import { useEffect, useState } from 'react';
 import { Alert, Pressable, Share, StyleSheet, Switch, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { Bolum, Dugme, Ekran, Girdi, Kart, Uyari, Yukleniyor } from '@/components/ui';
+import { Bolum, Cipler, Dugme, Ekran, Girdi, Kart, Uyari, Yukleniyor } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { HesapApi } from '@/lib/api';
 import { GIZLILIK, SITE } from '@/lib/ayar';
+import { useGorunum, type Gorunum } from '@/lib/gorunum';
 import { useOturum } from '@/lib/oturum';
 import { cihazDili, DILLER, t, useDil, type Dil } from '@/dil';
 import { ulkeAdi } from '@/veri/ulkeler';
@@ -27,6 +28,7 @@ export default function HesapEkrani() {
   useEffect(() => setAd(uye?.ad ?? ''), [uye?.ad]);
 
   const { secim, dilSec } = useDil();
+  const gorunum = useGorunum();
   const surum = t('hesap.surum', { surum: Constants.expoConfig?.version ?? '' });
   const cihazAd = DILLER.find((d) => d.kod === cihazDili())?.ad ?? '';
   const dilSecenek: [Dil | null, string][] = [[null, t('hesap.dilCihaz', { ad: cihazAd })], ...DILLER.map((d): [Dil, string] => [d.kod, d.ad])];
@@ -50,6 +52,17 @@ export default function HesapEkrani() {
           );
         })}
       </View>
+    </Bolum>
+    <Bolum baslik={t('hesap.gorunum')}>
+      <Cipler<Gorunum>
+        secenekler={[
+          ['acik', t('hesap.gorunumAcik')],
+          ['koyu', t('hesap.gorunumKoyu')],
+          ['sistem', t('hesap.gorunumSistem')],
+        ]}
+        deger={gorunum.secim}
+        onDegis={gorunum.degistir}
+      />
     </Bolum>
     <Bolum baslik={t('hesap.hakkinda')}>
       <Dugme baslik={t('hesap.gizlilik')} tur="sade" onPress={() => openBrowserAsync(GIZLILIK)} />

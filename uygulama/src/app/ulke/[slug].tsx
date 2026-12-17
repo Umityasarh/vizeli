@@ -2,14 +2,14 @@ import { Stack, useLocalSearchParams } from 'expo-router';
 import { openBrowserAsync } from 'expo-web-browser';
 import { View } from 'react-native';
 
-import { GunGrafigi, TurRozeti, useTurRenk } from '@/components/radar-parca';
+import { useTurRenk } from '@/components/radar-parca';
+import { RadarOzet } from '@/components/radar-ozet';
 import { ThemedText } from '@/components/themed-text';
-import { Bolum, Dugme, Ekran, Kart, Satir, Uyari, Yukleniyor } from '@/components/ui';
+import { Bolum, Dugme, Ekran, Kart, Uyari, Yukleniyor } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
 import { useRadar } from '@/lib/radar-baglam';
 import { ekipTurAd, turAd, siraliUlkeler, ulkeBildirimleri, ulkeEkip, ulkeOlaylari } from '@/lib/radar';
-import { gunAd, kalanGun, ne_zaman, saatliTarih, veriGunu } from '@/lib/tarih';
-import { useTakip } from '@/lib/takip';
+import { gunAd, saatliTarih } from '@/lib/tarih';
 import { RESMI_SITELER } from '@/veri/resmi-siteler';
 import { t } from '@/dil';
 import { ulkeAdi } from '@/veri/ulkeler';
@@ -19,7 +19,6 @@ const AY = /^\d{4}-\d{2}$/;
 export default function UlkeEkrani() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
   const { sonuc, yukleniyor, yenile } = useRadar();
-  const takip = useTakip();
   const renk = useTurRenk();
 
   if (!sonuc) return <Yukleniyor />;
@@ -35,7 +34,6 @@ export default function UlkeEkrani() {
   const ekip = ulkeEkip(sonuc.radar, u.name).filter((g) => g.zaman * 1000 > Date.now() - 60 * 86400000).slice(0, 6);
   const kullanici = ulkeBildirimleri(sonuc.radar, u.name).slice(0, 6);
   const resmi = RESMI_SITELER[u.name];
-  const takipte = takip.takipte(u.name);
   const ad = ulkeAdi(u.name);
   const tarihler = (L: string[]) => L.map((d) => gunAd(d, AY.test(d))).join(', ');
 
@@ -43,51 +41,11 @@ export default function UlkeEkrani() {
     <Ekran ustBosluk={false} yenileniyor={yukleniyor} onYenile={yenile}>
       <Stack.Screen options={{ title: ad }} />
       <ThemedText type="title">{ad}</ThemedText>
-      <ThemedText type="small" themeColor="textSecondary" style={{ marginBottom: Spacing.two }}>
+      <ThemedText type="small" themeColor="textSecondary" style={{ marginBottom: Spacing.three }}>
         {t('ulke.basvuru', { kurum: u.operator })}
       </ThemedText>
-      <TurRozeti tur={u.last_kind} />
-
-      <Kart style={{ marginTop: Spacing.three }}>
-        {u.last_posted_at ? (
-          <>
-            <Satir sol={t('ulke.sonDuyuru')} sag={`${saatliTarih(u.last_posted_at)} (${ne_zaman(u.last_posted_at)})`} />
-            {u.last_cities.length ? <Satir sol={t('ulke.sehir')} sag={u.last_cities.join(', ')} /> : null}
-            {u.last_dates.length ? <Satir sol={t('ulke.acikTarihler')} sag={tarihler(u.last_dates)} /> : null}
-            <Satir sol={t('ulke.son30')} sag={t('zaman.gun', { n: u.last_30_days })} />
-            {u.mean_gap_days ? <Satir sol={t('ulke.ortalamaAralik')} sag={t('zaman.gun', { n: u.mean_gap_days })} /> : null}
-            {u.next_estimate ? <Satir sol={t('ulke.tahminiSonraki')} sag={`${gunAd(u.next_estimate)} (${kalanGun(u.next_estimate)})`} /> : null}
-            {u.top_weekday ? <Satir sol={t('ulke.enSikGun')} sag={`${veriGunu(u.top_weekday)}${u.top_hour != null ? `, ${t('ulke.saatCivari', { saat: String(u.top_hour).padStart(2, '0') })}` : ''}`} /> : null}
-          </>
-        ) : (
-          <ThemedText type="small" themeColor="textSecondary">
-            {t('ulke.henuzYok')}
-          </ThemedText>
-        )}
-      </Kart>
-      {u.next_estimate ? (
-        <ThemedText type="tiny" themeColor="textSecondary">
-          {t('ulke.tahminNotu')}
-        </ThemedText>
-      ) : null}
-
-      <View style={{ gap: Spacing.two, marginTop: Spacing.three }}>
-        <Dugme
-          baslik={t(takipte ? 'ulke.takibiBirak' : 'ulke.haberVer')}
-          tur={takipte ? 'ikincil' : 'ana'}
-          yukleniyor={takip.bekleyen === u.name}
-          onPress={() => takip.degistir(u.name)}
-        />
-        {resmi ? <Dugme baslik={t('ulke.resmiSite', { kurum: resmi.kurum })} tur="ikincil" onPress={() => openBrowserAsync(resmi.adres)} /> : null}
-      </View>
-
-      {u.by_weekday.some((x) => x > 0) ? (
-        <Bolum baslik={t('ulke.hangiGunler')}>
-          <Kart>
-            <GunGrafigi sayilar={u.by_weekday} />
-          </Kart>
-        </Bolum>
-      ) : null}
+      <RadarOzet radar={sonuc.radar} ad={u.name} ayrintiDugmesi={false} />
+      {resmi ? <Dugme baslik={t('ulke.resmiSite', { kurum: resmi.kurum })} tur="ikincil" onPress={() => openBrowserAsync(resmi.adres)} /> : null}
 
       {ekip.length ? (
         <Bolum baslik={t('ulke.ekip')}>

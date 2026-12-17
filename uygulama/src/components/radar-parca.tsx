@@ -34,10 +34,12 @@ export function UlkeKarti({ u, takipte, onPress, onTakip }: { u: Ulke; takipte: 
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t(takipte ? 'radar.takibiBirak' : 'radar.haberVer', { ad: ulkeAdi(u.name) })}
-          hitSlop={12}
+          hitSlop={8}
           onPress={onTakip}
-          style={[styles.takip, { borderColor: takipte ? tema.sun : tema.line, backgroundColor: takipte ? tema.sun + '33' : 'transparent' }]}>
-          <ThemedText style={{ fontSize: 18 }}>{takipte ? '★' : '☆'}</ThemedText>
+          style={({ pressed }) => [styles.takip, { borderColor: takipte ? tema.brand : tema.line, backgroundColor: takipte ? tema.brandSoft : tema.backgroundElement, opacity: pressed ? 0.6 : 1 }]}>
+          <ThemedText type="tiny" style={{ fontWeight: 700, fontSize: 13, color: takipte ? tema.brand : tema.text }}>
+            {takipte ? `✓ ${t('radarOzet.takipte')}` : `🔔 ${t('radarOzet.haberVer')}`}
+          </ThemedText>
         </Pressable>
       </View>
       <View style={{ marginTop: Spacing.two, gap: 6 }}>
@@ -85,7 +87,7 @@ export function GunGrafigi({ sayilar }: { sayilar: number[] }) {
 
 const styles = StyleSheet.create({
   ust: { flexDirection: 'row', alignItems: 'flex-start', gap: Spacing.two },
-  takip: { width: 40, height: 40, borderRadius: 20, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  takip: { minHeight: 36, paddingHorizontal: 12, borderRadius: 10, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   cubukSatir: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   cubukZemin: { flex: 1, height: 10, borderRadius: 5, overflow: 'hidden' },
   cubuk: { height: 10, borderRadius: 5 },
