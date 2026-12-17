@@ -1,6 +1,7 @@
 /* Ortak arayüz parçaları: ekran, kart, düğme, rozet, giriş kutusu. */
-import { type ReactNode } from 'react';
+import { type ReactNode, type Ref } from 'react';
 import {
+  type ScrollViewInstance,
   ActivityIndicator,
   Pressable,
   RefreshControl,
@@ -27,8 +28,11 @@ export function Ekran({
   yenileniyor,
   onYenile,
   ustBosluk = true,
+  kaydirmaRef,
 }: {
   children: ReactNode;
+  /* Ekranı koddan kaydırmak için (ör. rota çıkınca sonuca inmek) */
+  kaydirmaRef?: Ref<ScrollViewInstance>;
   baslik?: string;
   /* Başlığın üstündeki küçük renkli satır (sitedeki "kick") */
   ust?: string;
@@ -43,6 +47,7 @@ export function Ekran({
   const ic = useSafeAreaInsets();
   return (
     <ScrollView
+      ref={kaydirmaRef}
       style={{ flex: 1, backgroundColor: t.background }}
       contentContainerStyle={[styles.ekranIc, { paddingTop: (ustBosluk ? ic.top : 0) + Spacing.three, paddingBottom: ic.bottom + 110 }]}
       keyboardShouldPersistTaps="handled"

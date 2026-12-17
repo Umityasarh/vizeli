@@ -17,6 +17,7 @@ import { SITE } from '@/lib/ayar';
 import { useRadar } from '@/lib/radar-baglam';
 import { t, tl, yerel } from '@/dil';
 import { HERO_SVG, VIZE_ADIMLARI, VIZELI_ADIMLARI, type Adim } from '@/veri/site-parca';
+import { ORTAK } from '@/veri/rota-veri';
 import { ulkeAdi } from '@/veri/ulkeler';
 
 const POPULER = ['İtalya', 'Almanya', 'Fransa'];
@@ -153,7 +154,9 @@ function ModSecici({ mod, onDegis }: { mod: 'vize' | 'vizeli'; onDegis: (m: 'viz
 }
 
 /* Sitedeki "Vizeye giden yol": numaralı adımlar, dokununca açılır */
-function Adimlar({ adimlar, adlar, altlar, metinler, onGit, gitYazi }: { adimlar: Adim[]; adlar: string[]; altlar: string[]; metinler: string[]; onGit: (a: Adim, i: number) => { yazi: string; is: () => void } | null; gitYazi?: string }) {
+type Git = { yazi: string; is: () => void; ikincil?: boolean };
+
+function Adimlar({ adimlar, adlar, altlar, metinler, onGit, gitYazi }: { adimlar: Adim[]; adlar: string[]; altlar: string[]; metinler: string[]; onGit: (a: Adim, i: number) => Git | Git[] | null; gitYazi?: string }) {
   const tema = useTheme();
   const [acik, setAcik] = useState<number | null>(null);
   return (
@@ -161,7 +164,8 @@ function Adimlar({ adimlar, adlar, altlar, metinler, onGit, gitYazi }: { adimlar
       <View style={[styles.yolCizgi, { backgroundColor: tema.line }]} />
       {adimlar.map((a, i) => {
         const ac = acik === i;
-        const git = onGit(a, i);
+        const g = onGit(a, i);
+        const gitler = g ? (Array.isArray(g) ? g : [g]) : [];
         return (
           <View key={i} style={styles.adim}>
             <View style={[styles.adimNo, { backgroundColor: ac ? '#f59e0b' : '#6e48c4', borderColor: tema.backgroundElement }]}>
@@ -187,12 +191,24 @@ function Adimlar({ adimlar, adlar, altlar, metinler, onGit, gitYazi }: { adimlar
               {ac ? (
                 <View style={{ paddingHorizontal: 14, paddingBottom: 14, gap: 10 }}>
                   <ThemedText type="small">{metinler[i]}</ThemedText>
-                  {git ? (
-                    <Pressable accessibilityRole="button" onPress={git.is} style={({ pressed }) => [styles.adimGit, { backgroundColor: tema.brand, opacity: pressed ? 0.8 : 1 }]}>
-                      <ThemedText type="smallBold" style={{ color: tema.brandText }}>
-                        {git.yazi}
-                      </ThemedText>
-                    </Pressable>
+                  {gitler.length ? (
+                    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+                      {gitler.map((git) => (
+                        <Pressable
+                          key={git.yazi}
+                          accessibilityRole="button"
+                          onPress={git.is}
+                          style={({ pressed }) => [
+                            styles.adimGit,
+                            git.ikincil ? { borderWidth: 1.5, borderColor: tema.line } : { backgroundColor: tema.brand },
+                            { opacity: pressed ? 0.8 : 1 },
+                          ]}>
+                          <ThemedText type="smallBold" style={{ color: git.ikincil ? tema.text : tema.brandText }}>
+                            {git.yazi}
+                          </ThemedText>
+                        </Pressable>
+                      ))}
+                    </View>
                   ) : gitYazi ? (
                     <View style={[styles.adimGit, { backgroundColor: tema.line }]}>
                       <ThemedText type="smallBold" themeColor="textSecondary">
@@ -250,6 +266,21 @@ function VizeYolu() {
   );
 }
 
+/* Vizeli oldum adımlarının düğmeleri sitedeki gibi: rota uygulamada açılır, diğerleri ortaklık bağlantıları */
+function vizeliGit(i: number): Git[] | null {
+  const dis = (yazi: string, adres: string | undefined, ikincil = false): Git[] => (adres ? [{ yazi, is: () => openBrowserAsync(adres), ikincil }] : []);
+  const L: Git[][] = [
+    [{ yazi: t('vizeliYol.git.rota'), is: () => router.push('/vizeli-oldum') }],
+    [{ yazi: t('vizeliYol.git.onceRota'), is: () => router.push('/vizeli-oldum') }],
+    dis(t('vizeliYol.git.esim'), ORTAK.esim),
+    [...dis(t('vizeliYol.git.transfer'), ORTAK.transfer), ...dis(t('vizeliYol.git.araba'), ORTAK.araba, true)],
+    [...dis(t('vizeliYol.git.kart'), ORTAK.kart), ...dis(t('vizeliYol.git.bilet'), ORTAK.bilet, true)],
+    [],
+    dis(t('vizeliYol.git.tazminat'), ORTAK.tazminat),
+  ];
+  return L[i]?.length ? L[i] : null;
+}
+
 function VizeliYolu() {
   const tema = useTheme();
   return (
@@ -278,10 +309,10 @@ function VizeliYolu() {
         altlar={tl('vizeliYol.adimAlt')}
         metinler={tl('vizeliYol.adimMetin')}
         gitYazi={t('vizeliYol.yakinda')}
-        onGit={(a) => (a.git ? { yazi: t('yol.sitede'), is: () => openBrowserAsync(`${SITE}/#${a.git}`) } : null)}
+        onGit={(_, i) => vizeliGit(i)}
       />
       <ThemedText type="tiny" themeColor="textSecondary" style={{ textAlign: 'center' }}>
-        {t('vizeliYol.sitedeNot')}
+        {t('vizeliYol.ortakNot')}
       </ThemedText>
     </Kart>
   );

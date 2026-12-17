@@ -122,6 +122,10 @@ export const HesapApi = {
   tercih(o: { ad?: string; bulten?: boolean; ulkeler?: string[] }) {
     return hesap({ is: 'tercih', ...o });
   },
+  /* Rota ya da plan kaydı; site ile aynı "plan_kaydet" işlemi (hesapta en fazla 30) */
+  planKaydet(tur: 'plan' | 'rota', baslik: string, veri: unknown) {
+    return hesap<{ id: number }>({ is: 'plan_kaydet', tur, baslik, veri });
+  },
   async sil(onay: string): Promise<void> {
     await hesap({ is: 'sil', onay });
     await oturumKaydet(null);

@@ -27,6 +27,14 @@ export function gunAd(iso: string, yilGoster = true): string {
   return bicim({ day: 'numeric', month: 'long', ...(yilGoster ? { year: 'numeric' } : {}), timeZone: 'UTC' }).format(d);
 }
 
+/* "2027-01-16" → "16 Ocak Cumartesi" (rota günleri için; yıl yok) */
+export function gunVeHafta(iso: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!m) return iso;
+  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12));
+  return `${bicim({ day: 'numeric', month: 'long', timeZone: 'UTC' }).format(d)} ${bicim({ weekday: 'long', timeZone: 'UTC' }).format(d)}`;
+}
+
 /* Haftanın günü (0 = Pazartesi) seçili dilde, uzun ad */
 export function haftaGunu(i: number): string {
   return bicim({ weekday: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(2024, 0, 1 + i, 12))); // 1 Ocak 2024 Pazartesi
