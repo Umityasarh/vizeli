@@ -28,6 +28,7 @@
 .vzr-p{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
 .vzr-p>*{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:.85rem}
 .vzr-p b{font-size:.92rem}.vzr-p .yk{opacity:.6}
+.vzr-dm{margin-top:8px}.vzr-dm>summary{cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-weight:700;font-size:.85rem;color:var(--brand);list-style:none}.vzr-dm>summary::-webkit-details-marker{display:none}.vzr-dm>summary::after{content:'⌄';transition:transform .2s}.vzr-dm[open]>summary::after{transform:rotate(180deg)}.vzr-dm .vzr-p{margin-top:8px}
 @media(max-width:860px){.vzr-f{grid-template-columns:1fr 1fr}}@media(max-width:640px){.vzr-f label:first-child{grid-column:1/-1}.vzr-p{grid-template-columns:1fr 1fr}.vzr-d li{grid-template-columns:52px 1fr}}
 .vzm{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:6px;border-radius:22px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);isolation:isolate}
 .vzm-pill{position:absolute;z-index:-1;top:6px;bottom:6px;left:6px;width:calc(50% - 6px);border-radius:17px;background:linear-gradient(120deg,#4a2f8a,#6e48c4 55%,#8b5cf6);box-shadow:0 10px 24px -10px rgba(74,47,138,.7);transition:transform .55s cubic-bezier(.65,0,.25,1)}
@@ -1846,10 +1847,9 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
 </script>
   </section>
   <section class="panel" id="p-rota" role="tabpanel" data-baslik="Rotamı Çıkar" hidden>
-  <section class="card vzr" id="rota" aria-labelledby="rotaH">
-    <p class="kick2">Vizeli olanlar için · yeni</p>
-    <h2 id="rotaH" class="s" style="margin:0 0 4px">Hey vizeli! Vizeni aldığına göre gerisini de beraber planlayalım</h2>
-    <p class="note" style="margin:0 0 12px">Birkaç soru seç, gün gün rotan çıksın. Yanında uçak, konaklama, eSIM ve transfer de tek yerde.</p>
+  <section class="card vzr" id="rota" aria-labelledby="rotaH" style="scroll-margin-top:80px">
+    <h2 id="rotaH" class="s" style="margin:0 0 4px">Gün gün rotanı çıkaralım</h2>
+    <p class="note" style="margin:0 0 12px">Şehrini, tarihini ve neleri sevdiğini seç; duraklar, uçak, konaklama ve eSIM tek planda.</p>
     <div class="vzr-f">
       <label>Ülke<select id="rtU"></select></label>
       <label>Şehir<select id="rtS"></select></label>
@@ -3069,7 +3069,7 @@ var CIFT=[['tmG','tmD','Gidiş','Dönüş'],['dBas','dBit','Gidiş','Dönüş'],
 var AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'], AYK=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'], GUN=['Pt','Sa','Ça','Pe','Cu','Ct','Pz'], GUNU=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
 function p2(n){return ('0'+n).slice(-2);} function iso(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());}
 function prs(s){ if(!s||!/^\d{4}-\d\d-\d\d$/.test(s)) return null; return new Date(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10)); }
-function yaz(s){ var d=prs(s); return d? d.getDate()+' '+AYK[d.getMonth()]+' '+d.getFullYear()+', '+GUNU[d.getDay()].slice(0,3) : ''; }
+function yaz(s){ var d=prs(s); return d? d.getDate()+' '+AYK[d.getMonth()]+' '+d.getFullYear()+', '+['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'][d.getDay()] : ''; }
 var IC='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
 function ates(el){ el.dispatchEvent(new Event('input',{bubbles:true})); el.dispatchEvent(new Event('change',{bubbles:true})); }
 var pop=null, durum=null;
@@ -3359,16 +3359,17 @@ setInterval(guncelle,700); guncelle();
     var trU=AVR?P.transfer:(P.transfer2||P.transfer), arU=/^(GE|AE|TH|ID|GR)$/.test(ISO)?(P.araba2||P.araba):P.araba;
     var blU=P.bilet?'https://tp.media/r?campaign_id=137&marker=820708&p=4110&trs=616871&u='+encodeURIComponent('https://www.klook.com/search/result/?query='+encodeURIComponent(C.en||city)):'';
     function card(t,d,u,ext){ return u?'<a href="'+u+'"'+(ext?' target="_blank" rel="sponsored noopener"':'')+'><b>'+t+(ext?' ↗':'')+'</b><span class="note">'+d+'</span></a>':'<div class="yk"><b>'+t+'</b><span class="note">'+d+' · yakında</span></div>'; }
-    h+='<p class="kick2" style="margin:16px 0 0">Yolculuk paketin</p><div class="vzr-p">'+
-      card('✈️ Uçak bileti',uT,uU,1)+card('🏨 Konaklama',bT,bU,1)+
-      card('📶 eSIM','Varınca internetin hazır',P.esim,1)+card('🚕 Havalimanı transferi','Otele doğrudan git',trU,1)+
-      card('🚗 Araç kirala','Şehir dışına çıkacaksan',arU,1)+
-      (GC?card('🎟️ Şehir kartı','Bu şehirde Go City var: tek kartla birçok yere giriş',P.kart,1):'')+
-      card('🎫 Müze ve gezi biletleri','Sıra beklemeden, '+e(city)+' için',blU,1)+
-      card('🎧 Sesli rehber','Gezerken kulağında rehber',P.rehber,1)+
-      card('🧳 Bavul emaneti','Otelden çıktın, uçağa saatler var mı?',P.emanet,1)+
-      (AVR?card('⏱️ Uçuşun gecikti mi?','3 saatten fazla rötarda tazminat hakkın olabilir',P.tazminat,1):'')+
-      card('🎶 Konser ve etkinlik','Gittiğin tarihlerde neler var?','')+'</div>';
+    /* paket: öne çıkanlar üstte, kalanlar "Daha fazla" altında */
+    var pkO=[card('✈️ Uçak bileti',uT,uU,1),card('🏨 Konaklama',bT,bU,1),card('📶 eSIM','Varınca internetin hazır',P.esim,1),
+      card('🚗 Araç kirala','Şehir dışına çıkacaksan',arU,1),
+      GC?card('🎟️ Şehir kartı','Bu şehirde Go City var: tek kartla birçok yere giriş',P.kart,1):'',
+      card('🎫 Müze ve gezi biletleri','Sıra beklemeden, '+e(city)+' için',blU,1)].join('');
+    var pkD=[card('🚕 Havalimanı transferi','Otele doğrudan git',trU,1),card('🎧 Sesli rehber','Gezerken kulağında rehber',P.rehber,1),
+      card('🧳 Bavul emaneti','Otelden çıktın, uçağa saatler var mı?',P.emanet,1),
+      AVR?card('⏱️ Uçuşun gecikti mi?','3 saatten fazla rötarda tazminat hakkın olabilir',P.tazminat,1):'',
+      card('🎶 Konser ve etkinlik','Gittiğin tarihlerde neler var?','')].filter(Boolean);
+    h+='<p class="kick2" style="margin:16px 0 0">Yolculuk paketin</p><div class="vzr-p">'+pkO+'</div>'+
+      (pkD.length?'<details class="vzr-dm"><summary>Daha fazla ('+pkD.length+')</summary><div class="vzr-p">'+pkD.join('')+'</div></details>':'');
     h+='<p class="note" style="margin:8px 0 0">Bilet ve otel bağlantıları Aviasales ve Booking.com\'da senin tarihlerinle açılır; fiyatı ve son kararı orada görürsün. Paketteki bağlantılar ortaklık bağlantısıdır; oradan alışveriş yaparsan Vizeli küçük bir pay alabilir, senin ödediğin tutar değişmez. En ucuz uçuş günlerini karşılaştırmak istersen <a href="#butce" style="color:var(--brand)">Bütçe takvimine</a> bak.</p>';
     if(window.VZ&&VZ.uyelik) h+='<p style="margin:12px 0 0"><button type="button" class="mini" id="rtKaydet">💾 Bu rotayı kaydet</button></p>';
     h+=C.osm?'<p class="src">Duraklar OpenStreetMap katkıcılarının verisinden (ODbL lisansı), şehir listesi GeoNames verisinden (CC BY 4.0) otomatik seçildi; tür ve süre tahminidir. Bağlantı varsa mekanın kendi sitesine, yoksa bilgi sayfasına gider. Açılış saatleri ve bilet fiyatlarını yazmıyoruz; gitmeden önce resmî siteden bak. "Bilet ara (Klook)" bir ortaklık bağlantısıdır; oradan alışveriş yaparsan Vizeli küçük bir pay alabilir, senin ödediğin tutar değişmez.</p>':'<p class="src">Duraklar şehrin resmî turizm sitesi ('+e(C.t)+') ve mekanların kendi resmî sitelerine bağlanır. Açılış saatleri ve bilet fiyatlarını burada yazmıyoruz, sık değişir; gitmeden önce resmî siteden bak. Süreler tahminidir. Son kontrol: 12 Aralık 2026. "Bilet ara (Klook)" bir ortaklık bağlantısıdır.</p>';
@@ -3856,7 +3857,7 @@ nav.tabs .tab{transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .
   function sync(){
     var a='all';
     if(nav.classList.contains('open')) a='all';
-    else if(document.body.classList.contains('vz-sf')){ var s=nav.querySelector('.tab[aria-selected="true"]'); var n=s&&s.getAttribute('data-tab'); a=(n==='plan'||n==='butce')?'tab:'+n:'all'; }
+    else if(document.body.classList.contains('vz-sf')){ var s=nav.querySelector('.tab[aria-selected="true"]'); var n=s?s.getAttribute('data-tab'):location.hash.slice(1); a=(n==='plan'||n==='butce')?'tab:'+n:(n==='rota'?'md:vizeli':'all'); }
     else a=document.body.classList.contains('mode-vizeli')?'md:vizeli':'md:vize';
     var on=bar.querySelector('[data-a="'+a+'"]');
     Array.prototype.forEach.call(bar.querySelectorAll('button'),function(b){ b.classList.toggle('on',b===on); });
