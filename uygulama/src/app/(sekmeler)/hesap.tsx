@@ -2,7 +2,7 @@ import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { openBrowserAsync } from 'expo-web-browser';
 import { useEffect, useState } from 'react';
-import { Alert, Pressable, StyleSheet, Switch, View } from 'react-native';
+import { Alert, Pressable, Share, StyleSheet, Switch, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { Bolum, Dugme, Ekran, Girdi, Kart, Uyari, Yukleniyor } from '@/components/ui';
@@ -118,6 +118,19 @@ export default function HesapEkrani() {
     }
   }
 
+  async function verileriIndir() {
+    setMesaj(null);
+    setBekle(true);
+    try {
+      const j = await HesapApi.verilerim();
+      await Share.share({ title: t('hesap.verilerimBaslik'), message: JSON.stringify(j, null, 2) });
+    } catch (e) {
+      setMesaj({ m: (e as Error).message, tur: 'hata' });
+    } finally {
+      setBekle(false);
+    }
+  }
+
   function cikisYap() {
     Alert.alert(t('hesap.cikisSoru'), t('hesap.cikisMetin'), [
       { text: t('genel.vazgec'), style: 'cancel' },
@@ -180,7 +193,14 @@ export default function HesapEkrani() {
           <Dugme baslik={t('hesap.sifremiDegistir')} tur="ikincil" onPress={() => setSifreAcik(true)} />
         )}
         <Dugme baslik={t('hesap.cikisYap')} tur="sade" onPress={cikisYap} style={{ marginTop: Spacing.two }} />
-        <Dugme baslik={t('hesap.hesabimiSil')} tur="sade" onPress={() => router.push('/hesap-sil')} />
+      </Bolum>
+
+      <Bolum baslik={t('hesap.verilerBolum')}>
+        <ThemedText type="tiny" themeColor="textSecondary" style={{ marginBottom: Spacing.two }}>
+          {t('hesap.verilerimNot')}
+        </ThemedText>
+        <Dugme baslik={t('hesap.verilerim')} tur="ikincil" onPress={verileriIndir} yukleniyor={bekle} />
+        <Dugme baslik={t('hesap.hesabimiSil')} tur="sade" onPress={() => router.push('/hesap-sil')} style={{ marginTop: Spacing.two }} />
       </Bolum>
 
       {altBaglantilar}

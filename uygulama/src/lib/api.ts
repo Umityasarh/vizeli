@@ -90,6 +90,10 @@ export type Uye = {
 };
 
 export const HesapApi = {
+  /* Hesaptaki bütün kişisel veriler (KVKK / GDPR erişim ve taşınabilirlik hakkı); site ile aynı "indir" işlemi */
+  verilerim(): Promise<Record<string, unknown>> {
+    return hesap({ is: 'indir' });
+  },
   async ben(): Promise<Uye | null> {
     const j = await hesap<{ uye: Uye | null }>({ is: 'ben' });
     return j.uye;
