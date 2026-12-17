@@ -1196,11 +1196,12 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
     function o(x){return '<option value="'+x.kod+'">'+x.ad+'</option>';}
     var L=UL.sehirler||[{ad:UL.sehir,kod:UL.kod,populer:true}], P=L.filter(function(x){return x.populer;}), D=L.filter(function(x){return !x.populer;});
     s.innerHTML='<optgroup label="Popüler">'+P.map(o).join('')+'</optgroup>'+(D.length?'<optgroup label="Diğer şehirler">'+D.map(o).join('')+'</optgroup>':''); }
+  var THY_URL='https://www.turkishairlines.com/tr-tr/'; VZ.THY_URL=THY_URL; /* THY ortaklık programı onaylanınca ortaklık bağlantısı buraya */
   var AVIA_MARKER='820708'; /* Travelpayouts marker numarası gelince buraya yazılacak */
   function vzAvia(U,g){ var d=$('tmD').value, k=Math.max(1,Math.round(+$('tmK').value)||1), kod=U&&U.kod; if(!kod||!g) return '';
     function dm(x){ return x.slice(8,10)+x.slice(5,7); }
     var url='https://www.aviasales.com/search/'+VZ.klk()+dm(g)+kod+(d?dm(d):'')+k+'?currency=try&locale=tr'+(AVIA_MARKER?'&marker='+AVIA_MARKER:'');
-    return '<p style="margin:10px 0 0"><a class="btn" href="'+url+'" target="_blank" rel="sponsored noopener" style="display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;background:var(--brand);color:var(--surface);font-weight:700;text-decoration:none">Aviasales\'te bu bileti ara ↗</a></p><p class="note" style="margin:4px 0 0">Seçtiğin şehir, tarihler ve kişi sayısıyla açılır. Fiyatlar Aviasales\'ten TL olarak gelir.</p>'; }
+    return '<p style="margin:10px 0 0"><a class="btn" href="'+url+'" target="_blank" rel="sponsored noopener" style="display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;background:var(--brand);color:var(--surface);font-weight:700;text-decoration:none">Aviasales\'te bu bileti ara ↗</a> <a class="btn" href="'+THY_URL+'" target="_blank" rel="noopener" data-tk="thy" style="display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:9px 15px;border-radius:999px;border:1.5px solid var(--brand);color:var(--brand);font-weight:700;text-decoration:none">Turkish Airlines\'ta ara ↗</a></p><p class="note" style="margin:4px 0 0">Aviasales seçtiğin şehir, tarihler ve kişi sayısıyla açılır, fiyatları TL olarak karşılaştırır. Turkish Airlines kendi sitesinde açılır; tarihleri orada seçersin.</p>'; }
   var CAL_CUR='TRY';
   function vzPara(p){ return (CAL_CUR==='EUR'&&KUR)?Math.round(p/KUR).toLocaleString('tr-TR')+' €':Math.round(p).toLocaleString('tr-TR')+' ₺'; }
   function vzIsi(A,g){ var G=A.gunler; if(!G) return ''; var ks=Object.keys(G); if(ks.length<5) return '';
@@ -3505,7 +3506,8 @@ setInterval(guncelle,700); guncelle();
     var blU=P.bilet?'https://tp.media/r?campaign_id=137&marker=820708&p=4110&trs=616871&u='+encodeURIComponent('https://www.klook.com/search/result/?query='+encodeURIComponent(C.en||city)):'';
     function card(t,d,u,ext){ return u?'<a href="'+u+'"'+(ext?' target="_blank" rel="sponsored noopener"':'')+'><b>'+t+(ext?' ↗':'')+'</b><span class="note">'+d+'</span></a>':'<div class="yk"><b>'+t+'</b><span class="note">'+d+' · yakında</span></div>'; }
     /* paket: öne çıkanlar üstte, kalanlar "Daha fazla" altında */
-    var pkO=[card('✈️ Uçak bileti',uT,uU,1),card('🏨 Konaklama',bT,bU,1),card('📶 eSIM','Varınca internetin hazır',P.esim,1),
+    var thy='<a href="'+(VZ.THY_URL||'https://www.turkishairlines.com/tr-tr/')+'" target="_blank" rel="noopener" data-tk="thy"><b>✈️ Turkish Airlines ↗</b><span class="note">Kendi sitesinde, tarihleri orada seç</span></a>';
+    var pkO=[card('✈️ Uçak bileti',uT,uU,1),thy,card('🏨 Konaklama',bT,bU,1),card('📶 eSIM','Varınca internetin hazır',P.esim,1),
       card('🚗 Araç kirala','Şehir dışına çıkacaksan',arU,1),
       GC?card('🎟️ Şehir kartı','Bu şehirde Go City var: tek kartla birçok yere giriş',P.kart,1):'',
       card('🎫 Müze ve gezi biletleri','Sıra beklemeden, '+e(city)+' için',blU,1)].join('');
@@ -3519,7 +3521,7 @@ setInterval(guncelle,700); guncelle();
     pkD=pkD.map(function(x){ return x.replace(/^<(a|div)( class="yk")?/,function(m,t,c){ return '<'+t+' class="vzr-x'+(c?' yk':'')+'"'; }); });
     h+='<p class="kick2" style="margin:16px 0 0">Yolculuk paketin</p><div class="vzr-p">'+pkO+pkD.join('')+
       (pkD.length?'<button type="button" class="vzr-mb" aria-expanded="false" data-n="'+pkD.length+'">Daha fazla göster ('+pkD.length+')</button>':'')+'</div>';
-    h+='<p class="note" style="margin:8px 0 0">Bilet ve otel bağlantıları Aviasales ve Booking.com\'da senin tarihlerinle açılır; fiyatı ve son kararı orada görürsün. Paketteki bağlantılar ortaklık bağlantısıdır; oradan alışveriş yaparsan Vizeli küçük bir pay alabilir, senin ödediğin tutar değişmez. En ucuz uçuş günlerini karşılaştırmak istersen <a href="#butce" style="color:var(--brand)">Bütçe takvimine</a> bak.</p>';
+    h+='<p class="note" style="margin:8px 0 0">Bilet ve otel bağlantıları Aviasales ve Booking.com\'da senin tarihlerinle açılır; fiyatı ve son kararı orada görürsün. Paketteki bağlantıların çoğu ortaklık bağlantısıdır; oradan alışveriş yaparsan Vizeli küçük bir pay alabilir, senin ödediğin tutar değişmez. En ucuz uçuş günlerini karşılaştırmak istersen <a href="#butce" style="color:var(--brand)">Bütçe takvimine</a> bak.</p>';
     if(window.VZ&&VZ.uyelik) h+='<p style="margin:12px 0 0"><button type="button" class="mini" id="rtKaydet">💾 Bu rotayı kaydet</button></p>';
     h+=C.osm?'<p class="src">Duraklar OpenStreetMap katkıcılarının verisinden (ODbL lisansı), şehir listesi GeoNames verisinden (CC BY 4.0) otomatik seçildi; tür ve süre tahminidir. Bağlantı varsa mekanın kendi sitesine, yoksa bilgi sayfasına gider. Açılış saatleri ve bilet fiyatlarını yazmıyoruz; gitmeden önce resmî siteden bak. "Bilet ara (Klook)" bir ortaklık bağlantısıdır; oradan alışveriş yaparsan Vizeli küçük bir pay alabilir, senin ödediğin tutar değişmez.</p>':'<p class="src">Duraklar şehrin resmî turizm sitesi ('+e(C.t)+') ve mekanların kendi resmî sitelerine bağlanır. Açılış saatleri ve bilet fiyatlarını burada yazmıyoruz, sık değişir; gitmeden önce resmî siteden bak. Süreler tahminidir. Son kontrol: 12 Aralık 2026. "Bilet ara (Klook)" bir ortaklık bağlantısıdır.</p>';
     h+='<p class="src" id="rtFotoNot" hidden>Fotoğraflar Wikimedia Commons\'tan, özgür lisanslı; her fotoğrafa dokununca çeken kişi ve lisans yazar. Fotoğraf her zaman o mekanın kendisi olmayabilir.</p>';
