@@ -212,3 +212,27 @@ export function Onay({ secili, onDegis, children }: { secili: boolean; onDegis: 
     </Pressable>
   );
 }
+
+/* Tek seçimli küçük düğmeler (çip) */
+export function Cipler<T extends string | number | null>({ secenekler, deger, onDegis }: { secenekler: [T, string][]; deger: T; onDegis: (v: T) => void }) {
+  const t = useTheme();
+  return (
+    <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: Spacing.three }}>
+      {secenekler.map(([v, ad]) => {
+        const secili = v === deger;
+        return (
+          <Pressable
+            key={String(v)}
+            accessibilityRole="radio"
+            accessibilityState={{ checked: secili }}
+            onPress={() => onDegis(v)}
+            style={{ paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, borderWidth: 1, backgroundColor: secili ? t.brand : t.backgroundElement, borderColor: secili ? t.brand : t.line }}>
+            <ThemedText type="small" style={{ color: secili ? t.brandText : t.text }}>
+              {ad}
+            </ThemedText>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}

@@ -15,6 +15,10 @@ export default function Sekmeler() {
         <NativeTabs.Trigger.Label>{t('sekme.takip')}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf={{ default: 'bell', selected: 'bell.fill' }} md="notifications" />
       </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="vizelerim">
+        <NativeTabs.Trigger.Label>{t('sekme.vizelerim')}</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf={{ default: 'person.text.rectangle', selected: 'person.text.rectangle.fill' }} md="badge" />
+      </NativeTabs.Trigger>
       <NativeTabs.Trigger name="vizeli-oldum">
         <NativeTabs.Trigger.Label>{t('sekme.vizeliOldum')}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf={{ default: 'airplane', selected: 'airplane' }} md="flight_takeoff" />

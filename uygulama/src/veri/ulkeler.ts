@@ -23,7 +23,9 @@ export const ULKELER: Record<string, Kayit> = {
   isvec: { iso: 'SE', tr: 'İsveç', en: 'Sweden' },
   isvicre: { iso: 'CH', tr: 'İsviçre', en: 'Switzerland' },
   italya: { iso: 'IT', tr: 'İtalya', en: 'Italy' },
+  izlanda: { iso: 'IS', tr: 'İzlanda', en: 'Iceland' },
   letonya: { iso: 'LV', tr: 'Letonya', en: 'Latvia' },
+  lihtenstayn: { iso: 'LI', tr: 'Lihtenştayn', en: 'Liechtenstein' },
   litvanya: { iso: 'LT', tr: 'Litvanya', en: 'Lithuania' },
   luksemburg: { iso: 'LU', tr: 'Lüksemburg', en: 'Luxembourg' },
   macaristan: { iso: 'HU', tr: 'Macaristan', en: 'Hungary' },
@@ -36,6 +38,11 @@ export const ULKELER: Record<string, Kayit> = {
   slovenya: { iso: 'SI', tr: 'Slovenya', en: 'Slovenia' },
   yunanistan: { iso: 'GR', tr: 'Yunanistan', en: 'Greece' },
 };
+
+/* Schengen bölgesindeki ülkeler (Türkçe adla): vize ve kalış hesabında seçilir */
+export const SCHENGEN: string[] = Object.entries(ULKELER)
+  .filter(([k]) => k !== 'ingiltere')
+  .map(([, v]) => v.tr);
 
 const TR_AD: Record<string, Kayit> = Object.fromEntries(Object.values(ULKELER).map((k) => [k.tr.toLocaleLowerCase('tr'), k]));
 
