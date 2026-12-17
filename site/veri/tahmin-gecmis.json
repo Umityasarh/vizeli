@@ -1,0 +1,21 @@
+{
+  "not": "Bitmiş haftaların tahminleri. tahmin.json yeni haftaya geçmeden önce eski hafta buraya eklenir; sitedeki 'Geçmiş tahminler' listesi buradan beslenir.",
+  "haftalar": [
+    {
+      "hafta": "14–20 Aralık 2026",
+      "bit": "2026-12-20",
+      "tarih": "2026-12-12",
+      "ulkeler": {
+        "Yunanistan": {"g": ["2026-12-14", "2026-12-15", "2026-12-16"], "m": "14–16 Aralık, 09:00–15:00 arası; tüm bölgeler için"},
+        "İtalya": {"g": ["2026-12-16", "2026-12-17", "2026-12-18"], "m": "16–18 Aralık; Ankara bölgesi için"},
+        "İspanya": {"g": ["2026-12-16"], "m": "16 Aralık, 09:00; Ocak'ın ilk haftası için"},
+        "Hollanda": {"g": ["2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18", "2026-12-19"], "m": "14–19 Aralık arası bekleme listesi"},
+        "Belçika": {"g": ["2026-12-17", "2026-12-18"], "m": "17–18 Aralık; yeni haftanın randevuları"},
+        "Portekiz": {"g": ["2026-12-17", "2026-12-18"], "m": "17–18 Aralık; İstanbul"},
+        "Macaristan": {"g": ["2026-12-17", "2026-12-18"], "m": "17–18 Aralık; Ankara ve İstanbul"},
+        "Slovenya": {"g": ["2026-12-15", "2026-12-17", "2026-12-18"], "m": "15 Aralık; 17–18 Aralık'ta Ocak randevuları"},
+        "Hırvatistan": {"g": [], "m": "Bu hafta bekleme listesi açılması bekleniyor"}
+      }
+    }
+  ]
+}
