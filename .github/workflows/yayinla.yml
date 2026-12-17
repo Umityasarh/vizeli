@@ -1,8 +1,12 @@
 name: Siteyi vizeli.online'a yükle
 
-# site/ klasörünü Hostinger'a FTP ile yükler.
-# Gerekli sırlar: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD (yalnızca GitHub Secrets'ta).
-# İsteğe bağlı değişken: FTP_DIR. Verilmezse /domains/vizeli.online/public_html/ kullanılır.
+# site/ klasörünü Hostinger'a yükler. İki yol var:
+# 1) SFTP (SSH anahtarıyla, port 65002). Sırlar: SFTP_HOST, SFTP_USER, SFTP_KEY (özel anahtar).
+#    İsteğe bağlı: SFTP_PORT (yoksa 65002), SFTP_KNOWN_HOSTS (sunucu parmak izi), değişken SFTP_DIR
+#    (yoksa domains/vizeli.online/public_html). Bu üç sır tanımlıysa her zaman bu yol kullanılır.
+# 2) FTPS (eski yol). Sırlar: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD; isteğe bağlı değişken FTP_DIR.
+#    SFTP sırları yoksa bu yol kullanılır.
+# Şifreler ve anahtarlar yalnızca GitHub Secrets'ta durur; kayıtlarda görünmez.
 # site/ altında bir değişiklik main'e girince ya da elle başlatılınca çalışır.
 
 on:
@@ -26,16 +30,23 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: FTP sırları tanımlı mı?
+      - name: Yükleme yolunu seç (SFTP ya da FTPS)
+        id: yol
         env:
+          SH: ${{ secrets.SFTP_HOST }}
+          SU: ${{ secrets.SFTP_USER }}
+          SK: ${{ secrets.SFTP_KEY }}
           S: ${{ secrets.FTP_SERVER }}
           U: ${{ secrets.FTP_USERNAME }}
           P: ${{ secrets.FTP_PASSWORD }}
         run: |
+          if [ -n "$SH" ] && [ -n "$SU" ] && [ -n "$SK" ]; then echo "mod=sftp" >> "$GITHUB_OUTPUT"; echo "Yol: SFTP (SSH anahtarı)"; exit 0; fi
+          if [ -n "$SH$SU$SK" ]; then echo "Uyarı: SFTP sırlarının bir kısmı eksik (SFTP_HOST, SFTP_USER, SFTP_KEY); FTPS kullanılıyor."; fi
           for v in S U P; do [ -n "${!v}" ] || { echo "FTP sırlarından biri eksik (FTP_SERVER, FTP_USERNAME, FTP_PASSWORD)"; exit 1; }; done
-          echo "Sırlar tamam"
+          echo "mod=ftps" >> "$GITHUB_OUTPUT"; echo "Yol: FTPS"
       - name: Hedef klasörü bul
         id: hedef
+        if: steps.yol.outputs.mod == 'ftps'
         env:
           S: ${{ secrets.FTP_SERVER }}
           U: ${{ secrets.FTP_USERNAME }}
@@ -88,7 +99,8 @@ jobs:
                   "ntfy" => (string)getenv("NTFY_TOPIC")];
             file_put_contents("site/api/inc/ayar.php", "<?php\nreturn " . var_export($a, true) . ";\n");'
           php -l site/api/inc/ayar.php >/dev/null && echo "Üyelik ayarı hazır."
-      - name: Yükle
+      - name: Yükle (FTPS)
+        if: steps.yol.outputs.mod == 'ftps'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -97,3 +109,46 @@ jobs:
           protocol: ftps
           local-dir: ./site/
           server-dir: ${{ steps.hedef.outputs.dir }}
+      - name: Yükle (SFTP)
+        if: steps.yol.outputs.mod == 'sftp'
+        env:
+          H: ${{ secrets.SFTP_HOST }}
+          U: ${{ secrets.SFTP_USER }}
+          KEY: ${{ secrets.SFTP_KEY }}
+          PORT: ${{ secrets.SFTP_PORT }}
+          KH: ${{ secrets.SFTP_KNOWN_HOSTS }}
+          ELLE: ${{ vars.SFTP_DIR }}
+        run: |
+          PORT="${PORT:-65002}"; D="${ELLE:-domains/vizeli.online/public_html}"; D="${D%/}"
+          ipyaz(){ echo "Hostinger'a iletmek için: saat $(date -u +%FT%TZ), port $PORT, bu makinenin çıkış IP'si: $(curl -s --max-time 10 https://api.ipify.org || echo bilinmiyor)"; }
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$KEY" | tr -d '\r' > ~/.ssh/vizeli; chmod 600 ~/.ssh/vizeli
+          # Sunucunun kimliği: SFTP_KNOWN_HOSTS verildiyse ona göre; yoksa ilk bağlantıda okunur (4 deneme).
+          if [ -n "$KH" ]; then printf '%s\n' "$KH" | tr -d '\r' > ~/.ssh/known_hosts
+          else
+            for i in 1 2 3 4; do
+              ssh-keyscan -T 20 -p "$PORT" "$H" > ~/.ssh/known_hosts 2>/dev/null || true
+              [ -s ~/.ssh/known_hosts ] && break
+              echo "Sunucu kimliği okunamadı, deneme $i/4 ($(date -u +%H:%M:%S) UTC)."; [ $i -lt 4 ] && sleep $((i*15))
+            done
+            [ -s ~/.ssh/known_hosts ] || { echo "SSH bağlantısı kurulamadı."; ipyaz; exit 1; }
+          fi
+          echo "Sunucu parmak izi:"; ssh-keygen -lf ~/.ssh/known_hosts | sed 's/^/  /'
+          SSHK="ssh -i $HOME/.ssh/vizeli -p $PORT -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=15 -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
+          # Yanlış klasöre yüklememek için: hedef klasör yoksa iş durur. Bağlantı açılmazsa 4 kez dener.
+          OK=0
+          for i in 1 2 3 4; do
+            set +e; $SSHK "$U@$H" "test -d '$D'"; rc=$?; set -e
+            if [ $rc -eq 0 ]; then OK=1; break; fi
+            if [ $rc -ne 255 ]; then echo "Hedef klasör sunucuda yok: $D (yükleme yapılmadı)."; exit 1; fi
+            echo "Bağlantı olmadı, deneme $i/4 ($(date -u +%H:%M:%S) UTC)."; [ $i -lt 4 ] && sleep $((i*15))
+          done
+          [ $OK -eq 1 ] || { echo "SSH bağlantısı kurulamadı (anahtar ya da erişim sorunu da olabilir)."; ipyaz; exit 1; }
+          echo "Hedef klasör: $D"
+          # Yalnızca değişen dosyalar gider; sunucuda olup burada olmayan dosyalar silinmez.
+          for i in 1 2 3; do
+            set +e; rsync -rltz --chmod=D755,F644 --exclude='.git*' --stats -e "$SSHK" ./site/ "$U@$H:$D/"; rc=$?; set -e
+            [ $rc -eq 0 ] && { echo "Yükleme tamam."; exit 0; }
+            echo "Yükleme yarıda kaldı (kod $rc), deneme $i/3."; [ $i -lt 3 ] && sleep $((i*20))
+          done
+          echo "Yükleme tamamlanamadı."; ipyaz; exit 1
