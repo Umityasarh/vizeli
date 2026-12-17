@@ -5,7 +5,7 @@ $AYAR_DOSYA = __DIR__ . '/ayar.php';
 if (!is_file($AYAR_DOSYA)) { http_response_code(503); header('Content-Type: application/json; charset=utf-8'); echo '{"hata":"Üyelik henüz açık değil."}'; exit; }
 $A = require $AYAR_DOSYA;
 date_default_timezone_set('Europe/Istanbul');
-const METIN_SURUM = '1.1';
+const METIN_SURUM = '1.2';
 const ULKE_SINIR = 5;
 
 function cevap(array $v, int $kod = 200): never {
