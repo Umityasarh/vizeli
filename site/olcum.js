@@ -5,7 +5,7 @@
       bağlantıya tıklanınca kendi sunucumuzda günlük toplam sayılır: gün, hangi ortak, sitenin hangi bölümü.
       Çerez, IP adresi ya da kişiye bağlanan bir kimlik saklanmaz (api/sayac.php). */
 (function(){
-  var CF_TOKEN='';
+  var CF_TOKEN='1c3252c18aa1486c993ea3aad257c35f';
   try{
     if(CF_TOKEN&&/(^|\.)vizeli\.online$/.test(location.hostname)){
       var s=document.createElement('script'); s.defer=true; s.src='https://static.cloudflareinsights.com/beacon.min.js';
