@@ -3539,14 +3539,14 @@ setInterval(guncelle,700); guncelle();
     var gezme=function(x){ if(gzd(x)) return false; if(C.lat!=null&&x.la!=null&&hkm(C.lat,C.lon,x.la,x.lo)>12) return false;
       if(x.w!=null&&x.w<0.5&&!x.r&&x.k.indexOf('yemek')>=0) return false; return true; };
     var L=C.s.map(function(x,i){ var sc=x.k.filter(function(k){return I.indexOf(k)>=0;}).length; return {x:x,i:i,ok:sc,sc:(x.w||0)+(x.m?1.5:0)+sc*0.6+(C.osm?0:(C.s.length-i)*0.2)+bp(x)}; })
-      .filter(function(o){return o.ok>=1&&gezme(o.x);}).sort(function(a,b){return b.sc-a.sc||a.i-b.i;});
+      .filter(function(o){return o.ok>=1&&!(o.x.k[0]==='muze'&&I.indexOf('muze')<0)&&gezme(o.x);}).sort(function(a,b){return b.sc-a.sc||a.i-b.i;});
     /* Aynı resmî siteyi paylaşan müze şubelerinden (ör. Ulusal Galeri'nin binaları) yalnızca en bilineni */
     var gU={}; L=L.filter(function(o){ var u=o.x.r&&o.x.k.indexOf('muze')>=0&&o.x.u; if(!u) return true; u=u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''); if(gU[u]) return false; gU[u]=1; return true; });
-    /* Aynı yerin iki kaydı (ör. Sant Pau Recinte Modernista ile Hospital de Sant Pau): 350 m içinde ve adında ortak özel bir kelime varsa yalnızca biri */
-    var SW=ayniSW(city,C.en), AL=[]; L=L.filter(function(o){ var x=o.x, tk=adK(x,SW); if(x.la==null||!tk.length){ AL.push({x:x,tk:tk}); return true; }
-      var es=AL.filter(function(a){ return a.x.la!=null&&hkm(a.x.la,a.x.lo,x.la,x.lo)<0.35&&a.tk.some(function(t){ return tk.indexOf(t)>=0; }); })[0];
-      if(es){ var k=es.x; if(x.h>k.h) k.h=x.h; if(x.b&&!k.b) k.b=1; if(!k.f&&x.f) k.f=x.f; x.k.forEach(function(t){ if(k.k.indexOf(t)<0) k.k.push(t); }); return false; }
-      AL.push({x:x,tk:tk}); return true; });
+    /* Aynı yerin iki kaydı (ör. Sant Pau Recinte Modernista ile Hospital de Sant Pau): 350 m içinde ve adında ortak özel bir kelime varsa, ya da İngilizce adı aynıysa (Berlin Duvarı / Berliner Mauer) yalnızca biri */
+    var SW=ayniSW(city,C.en), AL=[]; L=L.filter(function(o){ var x=o.x, tk=adK(x,SW); if(x.la==null||!tk.length){ AL.push({x:x,tk:tk,o:o}); return true; }
+      var ex=sade(x.en), es=AL.filter(function(a){ return a.x.la!=null&&((ex.length>=6&&sade(a.x.en)===ex)||(hkm(a.x.la,a.x.lo,x.la,x.lo)<0.35&&a.tk.some(function(t){ return tk.indexOf(t)>=0; }))); })[0];
+      if(es){ if(!es.kp){ var kp=Object.assign({},es.x); kp.k=es.x.k.slice(); es.o.x=kp; es.x=kp; es.kp=1; } var k=es.x; if(x.h>k.h) k.h=x.h; if(x.b&&!k.b) k.b=1; if(!k.f&&x.f) k.f=x.f; x.k.forEach(function(t){ if(k.k.indexOf(t)<0) k.k.push(t); }); return false; }
+      AL.push({x:x,tk:tk,o:o}); return true; });
     var D=[]; for(var i=0;i<G;i++) D.push({st:[],h:0,z:{}});
     var trip=null, nd=G, YT=null;
     if(G>=2&&YM2==='gun'){ YT=(YSEC&&YK.filter(function(y){ return y.n===YSEC; })[0])||(G>=4?YK[0]:null)||null;
