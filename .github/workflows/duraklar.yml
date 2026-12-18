@@ -79,6 +79,12 @@ jobs:
           pattern: durak-*
           path: site/veri/duraklar
           merge-multiple: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Resmî tatilleri güncelle (takvimler ve rota için)
+        continue-on-error: true
+        run: pip install holidays && python -m scripts.tatiller
       - name: Kaydet ve siteyi yükle
         env:
           GH_TOKEN: ${{ github.token }}
@@ -86,7 +92,7 @@ jobs:
           ls site/veri/duraklar || exit 0
           git config user.name "vizeli-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/veri/duraklar
+          git add site/veri/duraklar site/veri/tatiller.json
           if git diff --cached --quiet; then echo "değişiklik yok"; exit 0; fi
           git commit -q -m "Rota durakları güncellendi"
           for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && break; sleep 10; done

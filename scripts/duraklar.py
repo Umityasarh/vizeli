@@ -16,10 +16,14 @@ import urllib.parse
 
 import httpx
 
+from scripts.acilis import acilis
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 VERI = ROOT / "site" / "veri"
 CIKIS = VERI / "duraklar"
 SEHIR_SAYISI = int(os.getenv("DURAK_SEHIR", "15"))
+# Wikidata'da "takson" sınıfları: tür, cins vb. Bunlara bağlı OSM noktaları hayvanat bahçesindeki bölümlerdir.
+TAKSON = {"Q16521", "Q7432", "Q55983715", "Q23038290", "Q310890", "Q4886", "Q34740", "Q35409"}
 OP = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
 
 
@@ -81,18 +85,18 @@ def cek(c: httpx.Client, q: str) -> dict:
     return {"elements": []}
 
 
-def unluluk(c: httpx.Client, qids: list[str]) -> dict[str, int]:
+def unluluk(c: httpx.Client, qids: list[str]) -> dict[str, dict]:
     """Wikidata'dan her yerin kaç Wikipedia dilinde maddesi olduğunu (sitelinks) okur.
     Sagrada Família gibi gerçekten ünlü yerlerin 100'e yakın dilde maddesi varken
     küçük, ilginç müzelerin birkaç dilde maddesi olur; sıralama buna göre yapılır."""
-    sonuc: dict[str, int] = {}
+    sonuc: dict[str, dict] = {}
     for i in range(0, len(qids), 50):
         parca = list(qids[i:i + 50])
         deneme = 0
         while parca and deneme < 6:
             try:
                 r = c.get("https://www.wikidata.org/w/api.php", params={
-                    "action": "wbgetentities", "ids": "|".join(parca), "props": "sitelinks", "format": "json"})
+                    "action": "wbgetentities", "ids": "|".join(parca), "props": "sitelinks|labels|claims", "languages": "tr|en", "format": "json"})
                 if r.status_code == 429:
                     raise httpx.HTTPError("429")
                 r.raise_for_status()
@@ -108,7 +112,17 @@ def unluluk(c: httpx.Client, qids: list[str]) -> dict[str, int]:
                     break
                 for q, e in (j.get("entities") or {}).items():
                     sl = e.get("sitelinks") or {}
-                    sonuc[q] = sum(1 for k in sl if k.endswith("wiki") and k not in ("commonswiki", "specieswiki"))
+                    cl = e.get("claims") or {}
+                    lb = e.get("labels") or {}
+
+                    def deger(p):
+                        return [((x.get("mainsnak") or {}).get("datavalue") or {}).get("value") for x in cl.get(p, [])]
+                    p31 = [v.get("id") for v in deger("P31") if isinstance(v, dict)]
+                    p18 = [v for v in deger("P18") if isinstance(v, str)]
+                    trw = (sl.get("trwiki") or {}).get("title", "")
+                    sonuc[q] = {"sl": sum(1 for k in sl if k.endswith("wiki") and k not in ("commonswiki", "specieswiki")),
+                                "trw": re.sub(r"\s*\([^)]*\)$", "", trw), "tr": (lb.get("tr") or {}).get("value", ""),
+                                "en": (lb.get("en") or {}).get("value", ""), "p31": p31, "f": p18[0] if p18 else ""}
                 break
             except (httpx.HTTPError, ValueError) as ex:
                 deneme += 1
@@ -133,7 +147,15 @@ def isle(j: dict, lat: float, lon: float, c: httpx.Client | None = None) -> dict
             intl = bool(re.search(r"international|uluslararası", " ".join([t.get("name", ""), t.get("aerodrome:type", ""), t.get("aerodrome", "")]), re.I))
             ap.append((0 if intl else 1, math.hypot(la - lat, lo - lon), t["iata"]))
             continue
-        n = t.get("name:tr") or t.get("name")
+        # Hayvanat bahçesindeki hayvan bölümleri (kırmızı panda, goril...) gezi yeri değildir.
+        if t.get("attraction") == "animal" or t.get("zoo") or t.get("animal") or t.get("enclosure") or t.get("species"):
+            continue
+        yerel = t.get("name") or ""
+        trosm = t.get("name:tr") or ""
+        # OSM'deki Türkçe ad zaman zaman yanlış ya da cümle gibi girilmiş oluyor; yalnızca ad gibi görünenler alınır.
+        if trosm and (not trosm[:1].isupper() or len(trosm.split()) > 6):
+            trosm = ""
+        n = trosm or yerel
         if not n or n in gor:
             continue
         gor.add(n)
@@ -145,23 +167,49 @@ def isle(j: dict, lat: float, lon: float, c: httpx.Client | None = None) -> dict
         wp = t.get("wikipedia", "")
         u = site or ("https://tr.wikipedia.org/wiki/" + urllib.parse.quote(wp[3:].replace(" ", "_")) if wp.startswith("tr:") else f"https://www.openstreetmap.org/{x['type']}/{x['id']}")
         q = t.get("wikidata", "")
-        st.append({"q": q if re.fullmatch(r"Q\d+", q) else "", "n": n, "en": t.get("name:en") or t.get("name"), "la": round(la, 5), "lo": round(lo, 5), "k": k, "h": h, "b": b,
-                   "m": 1 if (t.get("wikipedia") and t.get("name:tr")) else 0, "w": w, "u": u, "r": 1 if site else 0})
+        d = {"q": q if re.fullmatch(r"Q\d+", q) else "", "n": n, "yn": yerel, "en": t.get("name:en") or t.get("name"), "la": round(la, 5), "lo": round(lo, 5), "k": k, "h": h, "b": b,
+             "m": 1 if (t.get("wikipedia") and trosm) else 0, "w": w, "u": u, "r": 1 if site else 0}
+        d.update(acilis(t.get("opening_hours")))
+        st.append(d)
     st.sort(key=lambda s: -s["w"])
     # Ünlülüğü Wikidata'dan doğrula: ilk 200 aday için kaç dilde Wikipedia maddesi olduğuna bak.
     aday = st[:200]
     sl = unluluk(c, [s["q"] for s in aday if s["q"]]) if c else {}
     if sl:
+        temiz = []
         for s in aday:
-            n = sl.get(s["q"])
-            if n is not None:
-                s["w"] = round(min(n, 120) / 8 + (1 if s["m"] else 0), 2)
+            v = sl.get(s["q"])
+            if v is not None:
+                if set(v["p31"]) & TAKSON:
+                    continue  # bir hayvan ya da bitki türü (hayvanat bahçesindeki bölüm), gezi yeri değil
+                # Türkçe ad: Türkçe Vikipedi madde adı, yoksa Wikidata'daki Türkçe etiket
+                tr = v["trw"] or v["tr"]
+                if tr:
+                    s["n"] = tr
+                    s["m"] = 1 if v["trw"] else s["m"]
+                elif not s["n"] or s["n"] == s["yn"]:
+                    s["n"] = v["en"] or s["en"] or s["yn"]  # Türkçesi yoksa İngilizce adı, yerel ad altta görünür
+                if v["en"]:
+                    s["en"] = v["en"]
+                if v["f"]:
+                    s["f"] = v["f"]  # Wikimedia Commons fotoğrafı (Wikidata P18)
+                s["w"] = round(min(v["sl"], 120) / 8 + (1 if s["m"] else 0), 2)
             else:
                 s["w"] = round(s["w"] / 3, 2)  # Wikidata'da bulunamayan yer arkaya
-        aday.sort(key=lambda s: -s["w"])
-        st = aday
+            temiz.append(s)
+        temiz.sort(key=lambda s: -s["w"])
+        st = temiz
+    gor2 = set()
+    son = []
     for s in st:
         s.pop("q", None)
+        if s["n"] in gor2:
+            continue  # Türkçe adı aynı çıkan iki kayıt (ör. aynı yerin iki parçası)
+        gor2.add(s["n"])
+        if s.get("yn") == s["n"]:
+            s.pop("yn")
+        son.append(s)
+    st = son
     ap.sort()
     return {"iata": ap[0][2] if ap else "", "s": st[:45]}
 
