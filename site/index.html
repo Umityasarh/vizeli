@@ -188,6 +188,7 @@ body.mode-vizeli .vzt-vize,body.mode-vizeli nav.tabs,body.mode-vizeli #p-home>*{
 @media(max-width:760px){.vzt{padding:20px 14px 6px}.vzt-ol::before,.vzt-fill{left:19px}.vzt-st,.vzt-st:nth-child(odd){width:100%;margin-left:0;padding:0 0 18px 50px;transform:translate(30px,16px)}.vzt-dot,.vzt-st:nth-child(odd) .vzt-dot{left:0;right:auto}.vzt-st.in{transform:none}}
 @media(max-width:460px){.vzm-b{flex-direction:column;align-items:flex-start;gap:6px;padding:12px}.vzm-i{width:40px;height:40px;font-size:1.35rem}.vzm-b b{font-size:.95rem}.vzm-b small{font-size:.72rem}}
 @media (prefers-reduced-motion:reduce){.vzm-pill,.vzt-st,.vzt-dot,.vzt-x,.vzt-c,.vzt-e,.vzm-i{transition:none}.vzt-st{opacity:1;transform:none}.vzt-dot{transform:none}.vzt-plane,.vzt-cl,.vzt-sky .r1,.vzm-out,.vzm-in{animation:none}.vzt-sky .r1{stroke-dashoffset:0}.vzt-plane{offset-distance:62%}}
+.kIleri{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line,#e4def2)}.kIleri p{margin:6px 0 0}
 </style><style>:root{--fo0:#fff;--fo1:rgba(255,255,255,.93);--fo2:rgba(255,255,255,.64)}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--fo0:#221a3a;--fo1:rgba(34,26,58,.93);--fo2:rgba(34,26,58,.62)}}:root[data-theme="dark"]{--fo0:#221a3a;--fo1:rgba(34,26,58,.93);--fo2:rgba(34,26,58,.62)}</style><style id="vz-sade">
 /* Sade görünüm: kartsız adımlar, çizgi ikonlar, seyrek etiketler */
 .vzt-h em{background:none;color:#6e48c4;-webkit-text-fill-color:#6e48c4}
@@ -2533,6 +2534,18 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
     } else {
       h=(stays.length?'':'<p>Henüz kalış eklemedin; hesap, bu dönemde hiç bulunmadığını varsayar.</p>')+'<b>Toplam '+Math.max(rem,0)+' gün hakkın kaldı.</b><p class="note">'+fmt(ref)+' tarihinde son '+L.m+' günde '+u+' gün kullanılmış.'+(rem<0?' '+L.n+' günü aşmış görünüyorsun.':'')+'</p>';
       if(rem<=0){for(var q=1;q<=L.m;q++){if(used(add(ref,q),stays,L.m)<L.n){h+='<p>Bir gün hakkın açılacağı ilk tarih: <b>'+fmt(add(ref,q))+'</b></p>';break;}}}
+    }
+    /* İleri tarihli (planlanan) kalışlar: hesap tarihinden sonra biten kalışlar ayrıca kontrol edilir */
+    var ileri=stays.filter(function(x){return d0(x[1])>ref;});
+    if(ileri.length){
+      var sonG=ileri.reduce(function(m,x){var b=d0(x[1]);return b>m?b:m;},d0(ileri[0][1])),ilkHata=null;
+      for(var gd=add(ref,1);gd<=sonG;gd=add(gd,1)){ if(inStay(gd,stays)&&!uygun(gd,stays)){ilkHata=new Date(gd);break;} }
+      var u2=used(sonG,stays,L.m),r2=L.n-u2;
+      h+='<div class="kIleri"><b>İleri tarihli kalışların: '+ileri.length+' kalış, toplam '+ileri.reduce(function(t,x){return t+Math.round((d0(x[1])-d0(x[0]))/864e5)+1;},0)+' gün.</b>';
+      h+=ilkHata?'<p>Bu planla <b>'+uz(ilkHata)+'</b> günü sınırı aşıyorsun. O kalışta en geç <b>'+uz(add(ilkHata,-1))+'</b> günü çıkman gerekir.</p>'
+        :'<p>Hepsi kurala uyuyor. Son kalışın bittiği '+uz(sonG)+' günü, son '+L.m+' günde '+u2+' gün kullanmış olacaksın; o gün '+Math.max(r2,0)+' gün hakkın kalır.</p>';
+      if(k==='v'&&v&&ileri.some(function(x){return d0(x[0])<v.a||d0(x[1])>v.b;}))h+='<p>Kalışlarından en az biri vizenin geçerlilik tarihlerinin dışında.</p>';
+      h+='</div>';
     }
     var po=$('kPlanOut'); po.hidden=!$('sPlan').value; po.innerHTML='';
     if($('sPlan').value){
