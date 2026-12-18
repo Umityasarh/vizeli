@@ -2659,7 +2659,7 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
 
   // --- sigorta teklifi: SEDDK kayıtlı acentenin şirket WhatsApp hattına hazır mesajla gider. Vizeli form ya da kişisel veri toplamaz.
   // INS_WA: ülke koduyla, yalnız rakam (ör. 905xxxxxxxxx). Boşsa düğme görünmez.
-  var INS_WA='', INS_KOD='VIZELI';
+  var INS_WA='905326960609', INS_KOD='VIZELI';
   VZ.sigortaWa=function(n){ if(n) INS_WA=String(n).replace(/\D/g,''); insCiz(); };
   function insCiz(){ var box=$('insBox'); if(!box||!INS_WA) return;
     var UL=['Almanya','Avusturya','Belçika','Bulgaristan','Çekya','Danimarka','Estonya','Finlandiya','Fransa','Hırvatistan','Hollanda','İspanya','İsveç','İsviçre','İtalya','İzlanda','Letonya','Lihtenştayn','Litvanya','Lüksemburg','Macaristan','Malta','Norveç','Polonya','Portekiz','Romanya','Slovakya','Slovenya','Yunanistan','Birden fazla ülke'];
