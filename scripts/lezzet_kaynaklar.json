@@ -1,0 +1,124 @@
+{
+ "_aciklama": "Lezzet rehberindeki mekanların kontrol edildiği kaynaklar (site/veri/lezzet.json). Son kontrol 19 Aralık 2026.",
+ "NL/Amsterdam": {
+  "Winkel 43": "https://winkel43.nl/en/",
+  "Van Stapele Koekmakerij": "https://vanstapele.com/en",
+  "Fabel Friet": "https://www.iamsterdam.com/en/whats-on/calendar/eating-and-drinking/restaurants/fabel-friet-nieuwendijk"
+ },
+ "CZ/Prag": {
+  "Lokál Dlouhá": "https://lokal-dlouha.ambi.cz/en",
+  "Café Louvre": "https://cafelouvre.cz/en/history"
+ },
+ "DE/Berlin": {
+  "Curry 36": "https://visitberlin.de/en/curry-36",
+  "Konnopke's Imbiss": "https://www.timeout.com/berlin/restaurants/konnopkes-imbiss"
+ },
+ "DE/Münih": {
+  "Schneider Bräuhaus": "https://www.timeout.com/munich/bars-and-pubs/schneider-brauhaus",
+  "Viktualienmarkt": "https://www.munich.travel/en/topics/eat-drink/bavarian-food"
+ },
+ "DE/Hamburg": {
+  "Brücke 10": "https://www.hamburg-tourism.de/shoppen-geniessen/restaurants-cafes/bruecke-10/"
+ },
+ "DE/Köln": {
+  "Früh am Dom": "https://willkommen.koelntourismus.de/en/gastro/frueh-am-dom"
+ },
+ "DE/Dresden": {
+  "Pfunds Molkerei": "https://www.pfunds.de/en"
+ },
+ "AT/Viyana": {
+  "Figlmüller": "https://www.figlmueller.at/en",
+  "Café Sacher": "https://www.sacher.com/en/blog/vienna-food/"
+ },
+ "AT/Salzburg": {
+  "Café Tomaselli": "https://www.salzburg.info/en/travel-info/infos/cafe-tomaselli_az_6929"
+ },
+ "BE/Brüksel": {
+  "Maison Dandoy": "https://www.frommers.com/destinations/brussels/shopping/maison-dandoy"
+ },
+ "BE/Brugge": {
+  "The Chocolate Line": "https://acc.visitbruges.be/en/the-chocolate-line"
+ },
+ "DK/Kopenhag": {
+  "Aamanns 1921": "https://www.visitcopenhagen.com/aamanns-1921-gdk1094457",
+  "Torvehallerne": "https://www.visitcopenhagen.com/copenhagen/eat-drink/restaurants/best-smorrebrod-and-traditional-danish-food"
+ },
+ "FR/Paris": {
+  "Du Pain et des Idées": "https://www.dupainetdesidees.com/en/index.html"
+ },
+ "FR/Nice": {
+  "Chez Pipo": "https://www.explorenicecotedazur.com/en/restaurant/chez-pipo/",
+  "Chez Thérésa": "https://www.explorenicecotedazur.com/en/info/chez-theresa-en/"
+ },
+ "FR/Lyon": {
+  "Les Halles de Lyon Paul Bocuse": "https://www.lyon.fr/lieu/halles/halles-de-lyon-paul-bocuse"
+ },
+ "FR/Marseille": {
+  "Chez Fonfon": "https://www.marseille-tourisme.com/en/organize-your-stay/where-to-eat-in-marseille/restaurants-in-marseille/chez-fonfon-marseille-7eme-en-2826329/"
+ },
+ "FR/Bordeaux": {
+  "Baillardran": "https://www.france.fr/en/article/best-canneles-bordeaux/"
+ },
+ "FR/Strasbourg": {
+  "Winstub": "https://www.visitstrasbourg.fr/en/eating-at-a-winstub/"
+ },
+ "ES/Madrid": {
+  "Chocolatería San Ginés": "https://www.esmadrid.com/churros-con-chocolate-receta-san-gines-madrid"
+ },
+ "ES/Barcelona": {
+  "Mercat de la Boqueria": "https://www.lonelyplanet.com/spain/barcelona/attractions/mercat-de-la-boqueria/a/poi-sig/1260157/360761"
+ },
+ "IT/Roma": {
+  "Antico Forno Roscioli": "https://turismoroma.it/en/hospitality/antico-forno-roscioli"
+ },
+ "IT/Napoli": {
+  "L'Antica Pizzeria da Michele": "https://www.afar.com/places/lantica-pizzeria-da-michele-naples"
+ },
+ "IT/Floransa": {
+  "Mercato Centrale": "https://tablejourney.com/italy/florence/street-food/mercato-centrale-upstairs/"
+ },
+ "PT/Lizbon": {
+  "Pastéis de Belém": "https://www.timeout.com/lisbon/restaurants/antiga-confeitaria-de-belem",
+  "Manteigaria": "https://www.timeout.com/time-out-market-lisboa/restaurants/manteigaria-pasteis-de-nata"
+ },
+ "HU/Budapest": {
+  "Büyük Pazar Halı (Nagy Vásárcsarnok)": "https://www.inyourpocket.com/hungary/budapest/articles/what-to-eat-and-drink-in-budapest"
+ },
+ "GR/Atina": {
+  "Kostas (Agias Irinis)": "https://www.thisisathens.org/restaurants/kostas-agias-irinis",
+  "Lukumades": "https://www.thisisathens.org/cafes-bakeries/lukumades"
+ },
+ "GB/Londra": {
+  "Borough Market": ""
+ },
+ "IT/Venedik": {
+  "Cantina Do Mori": "https://www.frommers.com/destinations/venice/restaurants/do-mori",
+  "All'Arco": "https://www.timeout.com/venice/bars-and-pubs/allarco"
+ },
+ "PT/Porto": {
+  "Café Santiago": "https://visitporto.travel/poi/5ff5e2da9296f500018d0904"
+ },
+ "IT/Milano": {
+  "Luini": "https://theculturetrip.com/europe/italy/articles/milans-deep-fried-panzerotti-is-a-local-gem",
+  "Pasticceria Marchesi": "https://spottedbylocals.com/milan/marchesi"
+ },
+ "PT/Sintra": {
+  "Piriquita": "https://visitsintra.travel/en/eat-drink/regional-flavours/travesseiros"
+ },
+ "ES/Valencia": {
+  "Horchatería Santa Catalina": "https://www.timeout.com/es/valencia/bares-y-pubs/horchateria-santa-catalina"
+ },
+ "US/New York": {
+  "Katz's Delicatessen": "https://nyctourism.com/restaurants/katzs-delicatessen"
+ },
+ "JP/Tokyo": {
+  "Tsukiji Dış Pazarı": "https://www.gotokyo.org/en/story/guide/tsukijioutermarket/index.html"
+ },
+ "AE/Dubai": {
+  "Al Ustad Special Kebab": "https://www.theworlds50best.com/discovery/Establishments/United-Arab-Emirates/Dubai/Al-Ustad-Special-Kabab.html",
+  "Arabian Tea House": "https://www.emirates.com/uk/english/dubai-experience/restaurants/2124/arabian-tea-house"
+ },
+ "IT/Bologna": {
+  "Osteria del Sole": "https://www.bolognawelcome.com/en/clubs/typical-bolognese-tavern/osteria-del-sole-en"
+ }
+}
