@@ -3473,6 +3473,21 @@ setInterval(guncelle,700); guncelle();
   var FLIX='https://www.flixbus.com/';
   function rayl(iso){ return (RAIL[iso]||[]).map(function(r){ return '<a href="'+r[1]+'" target="_blank" rel="noopener">'+r[0]+' ↗</a>'; }).join(' · '); }
   function hkm(a,b,c,d){ var R0=6371, x=(c-a)*Math.PI/180, y=(d-b)*Math.PI/180, q=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)*Math.sin(y/2); return 2*R0*Math.asin(Math.sqrt(q)); }
+  /* Gezi süresi: veriden gelen tarihî yapılar ve parklar için varsayılan süre kısa kalıyor (Sagrada Familia 45 dk gibi).
+     Ünlü (çok dilde maddesi olan) yerlere gerçekçi süre ver; elle girilmiş durakların süresine dokunma. */
+  function sureD(x){ if(x.w==null) return; if(x.h0==null) x.h0=x.h; var h=x.h0, w=x.w;
+    if(h>=0.75&&h<=1&&(x.k.indexOf('tarih')>=0||x.k.indexOf('doga')>=0)&&x.k.indexOf('yemek')<0) h=Math.max(h,w>=10?2:w>=5?1.5:w>=3?1:h);
+    else if(h===2&&x.k.indexOf('muze')>=0&&w>=10) h=2.5;
+    x.h=h; }
+  /* Gezi yeri olmayan kayıtlar: anma plaketi, tek tek mezarlar, otel, bakanlık, büyükelçilik, fakülte binası */
+  var GZD=/gedenktafel|\b(blue|green|red) plaque|plaque comm|stolperstein|^tombe d|\bgrav$|^grave of|ministerstw|bakanlığı|ministry of|embaixada|embassy|botschaft|ambassade|faculdade|facultat|facultad|faculty of|^porta gaud|^(the )?hotel\b|\bhotel$|ascend hotel|piața volant/i;
+  function gzd(x){ return [x.n,x.yn,x.en].some(function(n){ return n&&GZD.test(n)&&!/h[oô]tel (de|d'|des|du)\b/i.test(n); }); }
+  function sade(t){ return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i'); }
+  var SW0='the and del dei des der die das von van les los las della delle sant santa santo saint san sankt maria aziz casa museu museo museum musee muzesi muze basilica bazilikasi catedral cathedral katedrali kilisesi church iglesia chiesa eglise kirche parc park parki parque parco plaza placa piazza place platz meydani palau palazzo palais palace sarayi castle kalesi kale tower kulesi torre ulusal national nacional nazionale national centre center centro galeria gallery galerie galerisi hospital modernista recinte monument'.split(' ');
+  function ayniSW(city,en){ var o={}; SW0.forEach(function(w){ o[w]=1; }); [city,en].forEach(function(c){ sade(c).split(/[^a-z0-9]+/).forEach(function(w){ if(w) o[w]=1; }); }); return o; }
+  function adK(x,SW){ var o=[]; [x.n,x.yn,x.en].forEach(function(n){ sade(n).split(/[^a-z0-9]+/).forEach(function(w){ if(w.length>=3&&!SW[w]&&o.indexOf(w)<0) o.push(w); }); }); return o; }
+  /* İki durak arası yol süresi (saat): 300 m'ye kadar yok sayılır, 1,5 km'ye kadar yürüyüş, ötesi toplu taşıma */
+  function yolS(a,b){ if(!a||!b||a.la==null||b.la==null) return 0; var d=hkm(a.la,a.lo,b.la,b.lo); if(d<0.3) return 0; return d<=1.5?d*1.25/4.5:0.25+d*1.3/18; }
   /* Yakındaki şehirler: aynı ülkenin hazır durak dosyasındaki şehirlerden 30–280 km uzaktakiler, bilinirliğe ve yakınlığa göre */
   function yakinlar(city,ulke){ var iso=UL[ulke], H=DS[iso]||{}, L=(SV&&SV[iso])||[], me=L.filter(function(x){ return x[0]===city; })[0]; if(!me) return [];
     return Object.keys(H).filter(function(n){ return n!==city&&H[n].s&&H[n].s.length>=3; }).map(function(n){ var c=L.filter(function(x){ return x[0]===n; })[0]; if(!c) return null; var km=hkm(me[2],me[3],c[2],c[3]);
@@ -3518,10 +3533,20 @@ setInterval(guncelle,700); guncelle();
     var kapali=function(x,dt){ if(!dt) return ''; var k=iso(dt); if(x.kg&&x.kg.indexOf(dt.getDay())>=0) return 'g'; if(x.kd&&x.kd.indexOf(k)>=0) return 'd'; if(x.kt&&x.kt.indexOf(k.slice(5))>=0) return 'd'; if(x.ph&&TTU[k]) return 't'; return ''; };
     var I=[].slice.call(document.querySelectorAll('#rtI input:checked')).map(function(x){return x.value;}); if(!I.length) I=DEF;
     var BT=rad('rtB')||'o', YM2=rad('rtY')||'gun', bp=function(x){ return BT==='e'?(x.b?-1.2:0.4):(BT==='r'?(x.b?0.6:0):0); };
+    C.s.forEach(sureD); if(YK) YK.forEach(function(y){ y.S.forEach(sureD); });
+    /* Gezilecek yer sayılmayanlar: plaket, otel vb.; şehir merkezinden 12 km'den uzak düşen kayıtlar (ör. yüzlerce km'lik Via Agrippa yolunun orta noktası);
+       Wikipedia'da maddesi olmayan, sitesi olmayan semt pazarları */
+    var gezme=function(x){ if(gzd(x)) return false; if(C.lat!=null&&x.la!=null&&hkm(C.lat,C.lon,x.la,x.lo)>12) return false;
+      if(x.w!=null&&x.w<0.5&&!x.r&&x.k.indexOf('yemek')>=0) return false; return true; };
     var L=C.s.map(function(x,i){ var sc=x.k.filter(function(k){return I.indexOf(k)>=0;}).length; return {x:x,i:i,ok:sc,sc:(x.w||0)+(x.m?1.5:0)+sc*0.6+(C.osm?0:(C.s.length-i)*0.2)+bp(x)}; })
-      .filter(function(o){return o.ok>=1;}).sort(function(a,b){return b.sc-a.sc||a.i-b.i;});
+      .filter(function(o){return o.ok>=1&&gezme(o.x);}).sort(function(a,b){return b.sc-a.sc||a.i-b.i;});
     /* Aynı resmî siteyi paylaşan müze şubelerinden (ör. Ulusal Galeri'nin binaları) yalnızca en bilineni */
     var gU={}; L=L.filter(function(o){ var u=o.x.r&&o.x.k.indexOf('muze')>=0&&o.x.u; if(!u) return true; u=u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''); if(gU[u]) return false; gU[u]=1; return true; });
+    /* Aynı yerin iki kaydı (ör. Sant Pau Recinte Modernista ile Hospital de Sant Pau): 350 m içinde ve adında ortak özel bir kelime varsa yalnızca biri */
+    var SW=ayniSW(city,C.en), AL=[]; L=L.filter(function(o){ var x=o.x, tk=adK(x,SW); if(x.la==null||!tk.length){ AL.push({x:x,tk:tk}); return true; }
+      var es=AL.filter(function(a){ return a.x.la!=null&&hkm(a.x.la,a.x.lo,x.la,x.lo)<0.35&&a.tk.some(function(t){ return tk.indexOf(t)>=0; }); })[0];
+      if(es){ var k=es.x; if(x.h>k.h) k.h=x.h; if(x.b&&!k.b) k.b=1; if(!k.f&&x.f) k.f=x.f; x.k.forEach(function(t){ if(k.k.indexOf(t)<0) k.k.push(t); }); return false; }
+      AL.push({x:x,tk:tk}); return true; });
     var D=[]; for(var i=0;i<G;i++) D.push({st:[],h:0,z:{}});
     var trip=null, nd=G, YT=null;
     if(G>=2&&YM2==='gun'){ YT=(YSEC&&YK.filter(function(y){ return y.n===YSEC; })[0])||(G>=4?YK[0]:null)||null;
@@ -3529,7 +3554,8 @@ setInterval(guncelle,700); guncelle();
         tl.forEach(function(o){ if(D0&&kapali(o.x,tarih(D0,G-1))) return; if(ts.length<2||th+o.x.h<=Math.max(3,cap-3)){ if(ts.length>=6) return; var y=JSON.parse(JSON.stringify(o.x)); y.sh=YT.n; y.she=YT.en; y.z=YT.n; ts.push(y); th+=y.h; } });
         trip={x:{n:YT.n,h:th,z:YT.n,k:[]},st:ts}; nd=G-1; }
       else if(G>=4){ trip=L.filter(function(o){return o.x.d&&!(D0&&kapali(o.x,tarih(D0,G-1)));})[0]; if(trip) nd=G-1; } }
-    var budget=nd*cap*0.9, sel=[], used=0; L.forEach(function(o){ if(o.x.d) return; if(used+o.x.h<=budget){ sel.push(o.x); used+=o.x.h; } });
+    var SC0=new Map(); L.forEach(function(o){ SC0.set(o.x,o.sc); });
+    var budget=nd*cap*0.8, sel=[], used=0; L.forEach(function(o){ if(o.x.d) return; if(used+o.x.h<=budget){ sel.push(o.x); used+=o.x.h; } });
     var km=function(a,b){ return Math.hypot(a.la-b.la,(a.lo-b.lo)*Math.cos(a.la*Math.PI/180))*111; };
     var ZM={}; sel.forEach(function(x){ var z=x.z||'?', m=ZM[z]||(ZM[z]={la:0,lo:0,n:0}); m.la+=x.la||0; m.lo+=x.lo||0; m.n++; });
     var ZS=Object.keys(ZM); ZS.forEach(function(z){ ZM[z].la/=ZM[z].n; ZM[z].lo/=ZM[z].n; });
@@ -3537,14 +3563,22 @@ setInterval(guncelle,700); guncelle();
     if(sel.some(function(x){return x.la==null;})) zsira=(C.zo||[]).slice();
     var zi=function(z){ var k=zsira.indexOf(z||'?'); return k<0?99:k; };
     sel.sort(function(a,b){ return zi(a.z)-zi(b.z); });
-    var hedef=used/nd, di=0; sel.forEach(function(x){ while(di<nd-1&&(D[di].h+x.h>cap||D[di].h+x.h/2>hedef)) di++; var d=D[di]; if(d.h+x.h>cap+0.5&&d.st.length) return; d.st.push(x); d.h+=x.h; d.z[x.z]=1; });
+    var yp=function(d,x){ if(!d.st.length) return 0; var m=9; d.st.forEach(function(y){ var t=yolS(y,x); if(t<m) m=t; }); return m===9?0:m; };
+    /* Küçük şehir: gezilecek yerler daha az güne sığıyorsa günleri yarı boş bırakma; önce dolu günler, kalan günler serbest */
+    var ndE=nd; if(nd>=2&&used<nd*cap*0.45) ndE=Math.max(1,Math.min(nd,Math.ceil(used/(cap*0.75))));
+    var hedef=used/ndE, di=0; sel.forEach(function(x){ while(di<ndE-1&&(D[di].h+x.h+yp(D[di],x)>cap||D[di].h+x.h/2>hedef)) di++; var d=D[di], y=yp(d,x); if(d.h+x.h+y>cap+0.5&&d.st.length) return; d.st.push(x); d.h+=x.h+y; d.z[x.z]=1; });
+    D.forEach(function(d){ d.h=d.st.reduce(function(t,x){ return t+x.h; },0); });
+    var bm=function(x){ return x.k.indexOf('muze')>=0&&x.h>=2; }, bms=function(d){ return d.st.filter(bm).length; };
+    D.forEach(function(d,j){ if(j>=nd) return; while(bms(d)>2){ var fz=d.st.filter(bm).sort(function(a,b){ return (SC0.get(a)||0)-(SC0.get(b)||0); })[0], hd=-1;
+        for(var t=0;t<nd;t++) if(t!==j&&bms(D[t])<2&&D[t].h+fz.h<=cap+0.5&&(hd<0||D[t].h<D[hd].h)) hd=t;
+        d.st.splice(d.st.indexOf(fz),1); d.h-=fz.h; if(hd>=0){ D[hd].st.push(fz); D[hd].h+=fz.h; } } });
     /* Kapalı günler: o gün kapalı olan yeri sonraki açık güne (yoksa önceki açık güne) taşı; o gün çok dolarsa oradan bir yeri geri al */
     sel.forEach(function(x){ delete x.kay; delete x.kap; });
     if(D0) for(var j=0;j<nd;j++){ var dj=tarih(D0,j); D[j].st.slice().forEach(function(x){ var neden=kapali(x,dj); if(!neden) return;
         var hd=-1; for(var t2=j+1;t2<nd;t2++) if(!kapali(x,tarih(D0,t2))){ hd=t2; break; } if(hd<0) for(var t3=j-1;t3>=0;t3--) if(!kapali(x,tarih(D0,t3))){ hd=t3; break; }
         if(hd<0){ x.kap=1; return; }
         D[j].st.splice(D[j].st.indexOf(x),1); D[j].h-=x.h; D[hd].st.push(x); D[hd].h+=x.h; x.kay={g:j,n:neden};
-        if(D[hd].h>cap+0.5){ var geri=null; D[hd].st.forEach(function(y){ if(y===x||y.kay||kapali(y,dj)) return; if(!geri||Math.abs(y.h-x.h)<Math.abs(geri.h-x.h)) geri=y; });
+        if(D[hd].h>cap+0.5||bms(D[hd])>2){ var geri=null; D[hd].st.forEach(function(y){ if(y===x||y.kay||kapali(y,dj)) return; if(bms(D[hd])>2&&!bm(y)) return; if(!geri||Math.abs(y.h-x.h)<Math.abs(geri.h-x.h)) geri=y; });
           if(geri){ D[hd].st.splice(D[hd].st.indexOf(geri),1); D[hd].h-=geri.h; D[j].st.push(geri); D[j].h+=geri.h; } } }); }
     D.forEach(function(d,j){ if(j<nd){ d.z={}; d.st.forEach(function(x){ d.z[x.z]=1; }); } });
     if(trip&&trip.st){ var td=D[G-1]; td.st=trip.st; td.h=trip.x.h; td.trip=1; td.yt=YT; td.z[YT.n]=1; }
@@ -3559,13 +3593,19 @@ setInterval(guncelle,700); guncelle();
     var son=null;
     var ISO0=UL[$('rtU').value]||'', TP={5:'Sakin',7:'Dengeli',9:'Dolu dolu'}[cap]||'Dengeli', BTT={e:'Ekonomik: önce ücretsiz yerler',o:'Orta bütçe',r:'Rahat: biletli müze ve turlar öncelikli'}[BT];
     h+='<p class="vzr-ozet"><b>'+e(city)+', '+G+' gün</b> · '+TP+' tempo · '+BTT+' · '+I.map(function(k){ return IL[k]; }).join(', ')+'</p>';
-    D.forEach(function(d,j){ if(!d.st.length) return; d.st=d.yt?d.st:yolla(d.st,son); if(!d.yt) son=d.st[d.st.length-1]; var t=0;
+    var SCM=new Map(); L.forEach(function(o){ SCM.set(o.x,o.sc); });
+    var yolT=function(st){ var t=0; for(var i=1;i<st.length;i++) t+=yolS(st[i-1],st[i]); return t; };
+    var bosG=0;
+    D.forEach(function(d,j){ if(!d.st.length){ if(j<nd&&ndE<nd){ var dt0=D0?tarih(D0,j):null; bosG++; h+='<div class="vzr-d vzr-bos"><h3>'+(j+1)+'. gün'+(dt0?' · '+dt0.getDate()+' '+AY[dt0.getMonth()]+' '+GUN[dt0.getDay()]:'')+' · serbest gün</h3><p class="note">Bu şehrin öne çıkan yerleri önceki günlere sığdı. Bu günü dinlenmeye ya da aşağıdaki yakın şehirlerden birine ayırabilirsin.</p></div>'; } return; }
+      d.st=d.yt?d.st:yolla(d.st,son);
+      if(!d.yt&&!d.trip){ d.yol=yolT(d.st); while(d.st.length>2&&d.h+d.yol>cap+0.5){ var en=null; d.st.forEach(function(x){ if(x.kay) return; if(!en||(SCM.get(x)||0)<(SCM.get(en)||0)) en=x; }); if(!en) break; d.st.splice(d.st.indexOf(en),1); d.h-=en.h; d.st=yolla(d.st,son); d.yol=yolT(d.st); } }
+      if(!d.yt) son=d.st[d.st.length-1]; var t=0;
       var klk=function(x){ var cy=x.she||x.sh||C.en||city; return 'https://tp.media/r?campaign_id=137&marker=820708&p=4110&trs=616871&u='+encodeURIComponent('https://www.klook.com/search/result/?query='+encodeURIComponent(x.kq||((x.en||x.n)+' '+cy))); };
-      var zs=Object.keys(d.z); var dt=D0?tarih(D0,j):null; h+='<div class="vzr-d"><h3>'+(j+1)+'. gün'+(dt?' · '+dt.getDate()+' '+AY[dt.getMonth()]+' '+GUN[dt.getDay()]:'')+(d.yt?' · günübirlik gezi: '+e(d.yt.n):(d.trip?' · günübirlik gezi':(zs.length?' · '+e(zs.slice(0,2).join(', ')):'')))+'</h3><span class="note">Yaklaşık '+String(Math.round(d.h*2)/2).replace('.',',')+' saat gezi (yol ve mola hariç)</span>';
+      var zs=Object.keys(d.z); var dt=D0?tarih(D0,j):null; h+='<div class="vzr-d"><h3>'+(j+1)+'. gün'+(dt?' · '+dt.getDate()+' '+AY[dt.getMonth()]+' '+GUN[dt.getDay()]:'')+(d.yt?' · günübirlik gezi: '+e(d.yt.n):(d.trip?' · günübirlik gezi':(zs.length?' · '+e(zs.slice(0,2).join(', ')):'')))+'</h3><span class="note">Yaklaşık '+String(Math.round(d.h*2)/2).replace('.',',')+' saat gezi'+(d.yol>=0.25?' ve '+String(Math.max(0.5,Math.round(d.yol*2)/2)).replace('.',',')+' saat yol':'')+' (mola hariç)</span>';
       if(dt&&TTU[iso(dt)]) h+='<p class="vzr-tt">📅 '+e($('rtU').value)+' resmî tatil: '+e(TTU[iso(dt)])+'. Bazı müze ve dükkânlar kapalı ya da kısa saatli olabilir.</p>';
       if(d.yt){ var Y0=d.yt, rl=rayl(ISO0); h+='<p class="vzr-ul">🚆 '+e(city)+' ile '+e(Y0.n)+' arası kuş uçuşu yaklaşık '+Math.round(Y0.km/10)*10+' km. Sabah erken çıkıp akşam dönmeyi planla; yol süresini gitmeden kontrol et.<br>'+(rl?'Tren: '+rl+' · ':'')+'Otobüs: <a href="'+FLIX+'" target="_blank" rel="noopener">FlixBus ↗</a> · <a href="https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(city+', '+$('rtU').value)+'&destination='+encodeURIComponent(Y0.n+', '+$('rtU').value)+'&travelmode=transit" target="_blank" rel="noopener">Toplu taşıma yolu ↗</a></p>'; }
       h+='<ol>';
-      d.st.forEach(function(x){ var sl=x.k.indexOf('gece')>=0?'Akşam':(t<3?'Sabah':(t<6?'Öğlen':'Akşam')); t+=x.h; var mp2=x.sh?function(q){ return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+', '+x.sh); }:mp;
+      var onc=null; d.st.forEach(function(x){ if(!d.yt) t+=yolS(onc,x); onc=x; var sl=x.k.indexOf('gece')>=0?'Akşam':(t<3?'Sabah':(t<6?'Öğlen':'Akşam')); t+=x.h; var mp2=x.sh?function(q){ return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+', '+x.sh); }:mp;
         var kn=[]; if(x.kg&&x.kg.length) kn.push(x.kg.map(function(g){ return GUN[g]; }).join(', ')+' kapalı'); if(x.kay) kn.push('<span class="vzr-kay">'+(x.kay.n==='g'?GUN[tarih(D0,x.kay.g).getDay()]:tarih(D0,x.kay.g).getDate()+' '+AY[tarih(D0,x.kay.g).getMonth()])+' kapalı olduğu için bu güne alındı</span>'); if(x.kap) kn.push('<span class="vzr-kap">Rotandaki günlerde kapalı görünüyor; gitmeden saatlerine bak</span>');
         h+='<li><span class="sl">'+sl+'</span><div><b>'+e(x.n)+'</b>'+(x.b?'<span class="tg">bilet/rezervasyon</span>':'')+(x.yn&&x.yn!==x.n?'<span class="yn">'+e(x.yn)+'</span>':'')+'<div class="note">'+x.k.map(function(k){return IL[k];}).join(' · ')+' · tahmini '+String(x.h).replace('.',',')+' sa'+(x.t?' · '+e(x.t):'')+(kn.length?' · '+kn.join(' · '):'')+'</div><div class="note"><a href="'+x.u+'" target="_blank" rel="noopener">'+(C.osm&&!x.r?'Bilgi ↗':'Resmî site ↗')+'</a> · <a href="'+mp2(x.yn||x.n)+'" target="_blank" rel="noopener">Haritada aç ↗</a>'+((x.b||x.w>=5)?' · <a href="'+klk(x)+'" target="_blank" rel="sponsored noopener">Bilet ara (Klook) ↗</a>':'')+'</div></div><span class="vzr-phs" data-en="'+e(x.en||'')+'" data-tr="'+e(x.n)+'"'+(x.f?' data-f="'+e(x.f)+'"':'')+(x.en2?' data-en2="'+e(x.en2)+'" data-tr2="'+e(x.tr2||x.en2)+'"':'')+(x.la!=null?' data-ll="'+x.la+','+x.lo+'"':'')+(x.sh?' data-sh="'+e(x.sh)+'"':'')+'></span></li>'; });
       h+='</ol>'+(d.trip?'':ymk(d.st,zs[0]))+'</div>'; });

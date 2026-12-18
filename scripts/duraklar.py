@@ -24,6 +24,31 @@ CIKIS = VERI / "duraklar"
 SEHIR_SAYISI = int(os.getenv("DURAK_SEHIR", "15"))
 # Wikidata'da "takson" sınıfları: tür, cins vb. Bunlara bağlı OSM noktaları hayvanat bahçesindeki bölümlerdir.
 TAKSON = {"Q16521", "Q7432", "Q55983715", "Q23038290", "Q310890", "Q4886", "Q34740", "Q35409"}
+# Kişi, anlam ayrımı ve liste sayfaları: OSM'de bir anma plaketi ya da mezar yanlışlıkla kişinin kendisine bağlanmış olabiliyor.
+KISI = {"Q5", "Q4167410", "Q13406463"}
+
+
+def zayif(t: dict) -> int:
+    """Gezi yeri olarak zayıf kayıtlar: çok ünlü değilse (Wikipedia'da en az bu kadar dilde maddesi yoksa) rotaya girmez.
+    0 = sorun yok; 99 = hiç girmez."""
+    hi, me = t.get("historic"), t.get("memorial")
+    if me in ("plaque", "blue_plaque", "stolperstein", "bust", "stele", "ghost_bike") or hi in ("wayside_cross", "wayside_shrine", "boundary_stone", "milestone", "marker", "stone"):
+        return 99
+    if hi in ("tomb", "grave") and t.get("tomb") not in ("pyramid", "mausoleum", "hypogeum", "rock-cut", "tumulus", "crypt"):
+        return 30
+    if t.get("tourism") == "hotel" or t.get("building") == "hotel":
+        return 30
+    if t.get("office") or t.get("government") or t.get("amenity") in ("embassy", "police", "courthouse") or t.get("diplomatic"):
+        return 30
+    if (t.get("amenity") in ("university", "college", "school") or t.get("building") in ("university", "school", "college")) and t.get("tourism") not in ("museum", "gallery"):
+        return 25
+    if t.get("railway") == "station" or t.get("public_transport") == "station" or t.get("building") == "train_station":
+        return 20
+    if hi == "memorial":
+        return 8
+    if t.get("amenity") == "marketplace" and not t.get("wikidata"):
+        return 99 if not t.get("name:en") else 0
+    return 0
 OP = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
 
 
@@ -159,6 +184,9 @@ def isle(j: dict, lat: float, lon: float, c: httpx.Client | None = None) -> dict
         if not n or n in gor:
             continue
         gor.add(n)
+        zy = zayif(t)
+        if zy >= 99:
+            continue
         k, h, b = tur(t)
         # Ünlülük: kaç dilde adı olduğu (name:xx etiketi sayısı) iyi bir göstergedir; Eyfel gibi yerlerin 100'den fazla dilde adı vardır.
         dil = sum(1 for a in t if a.startswith("name:") and len(a) <= 8)
@@ -168,7 +196,7 @@ def isle(j: dict, lat: float, lon: float, c: httpx.Client | None = None) -> dict
         u = site or ("https://tr.wikipedia.org/wiki/" + urllib.parse.quote(wp[3:].replace(" ", "_")) if wp.startswith("tr:") else f"https://www.openstreetmap.org/{x['type']}/{x['id']}")
         q = t.get("wikidata", "")
         d = {"q": q if re.fullmatch(r"Q\d+", q) else "", "n": n, "yn": yerel, "en": t.get("name:en") or t.get("name"), "la": round(la, 5), "lo": round(lo, 5), "k": k, "h": h, "b": b,
-             "m": 1 if (t.get("wikipedia") and trosm) else 0, "w": w, "u": u, "r": 1 if site else 0}
+             "m": 1 if (t.get("wikipedia") and trosm) else 0, "w": w, "u": u, "r": 1 if site else 0, "zy": zy}
         d.update(acilis(t.get("opening_hours")))
         st.append(d)
     st.sort(key=lambda s: -s["w"])
@@ -182,6 +210,10 @@ def isle(j: dict, lat: float, lon: float, c: httpx.Client | None = None) -> dict
             if v is not None:
                 if set(v["p31"]) & TAKSON:
                     continue  # bir hayvan ya da bitki türü (hayvanat bahçesindeki bölüm), gezi yeri değil
+                if set(v["p31"]) & KISI:
+                    continue  # kayıt bir kişiye bağlanmış (ör. bir şairin anma plaketi), gezi yeri değil
+                if s["zy"] and v["sl"] < s["zy"]:
+                    continue  # otel, bakanlık, istasyon, mezar gibi kayıtlar yalnızca çok ünlüyse kalır
                 # Türkçe ad: Türkçe Vikipedi madde adı, yoksa Wikidata'daki Türkçe etiket
                 tr = v["trw"] or v["tr"]
                 if tr:
@@ -195,6 +227,8 @@ def isle(j: dict, lat: float, lon: float, c: httpx.Client | None = None) -> dict
                     s["f"] = v["f"]  # Wikimedia Commons fotoğrafı (Wikidata P18)
                 s["w"] = round(min(v["sl"], 120) / 8 + (1 if s["m"] else 0), 2)
             else:
+                if s["zy"]:
+                    continue
                 s["w"] = round(s["w"] / 3, 2)  # Wikidata'da bulunamayan yer arkaya
             temiz.append(s)
         temiz.sort(key=lambda s: -s["w"])
@@ -203,6 +237,7 @@ def isle(j: dict, lat: float, lon: float, c: httpx.Client | None = None) -> dict
     son = []
     for s in st:
         s.pop("q", None)
+        s.pop("zy", None)
         if s["n"] in gor2:
             continue  # Türkçe adı aynı çıkan iki kayıt (ör. aynı yerin iki parçası)
         gor2.add(s["n"])
