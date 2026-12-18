@@ -3568,7 +3568,7 @@ setInterval(guncelle,700); guncelle();
     var ndE=nd; if(nd>=2&&used<nd*cap*0.45) ndE=Math.max(1,Math.min(nd,Math.ceil(used/(cap*0.75))));
     var hedef=used/ndE, di=0; sel.forEach(function(x){ while(di<ndE-1&&(D[di].h+x.h+yp(D[di],x)>cap||D[di].h+x.h/2>hedef)) di++; var d=D[di], y=yp(d,x); if(d.h+x.h+y>cap+0.5&&d.st.length) return; d.st.push(x); d.h+=x.h+y; d.z[x.z]=1; });
     D.forEach(function(d){ d.h=d.st.reduce(function(t,x){ return t+x.h; },0); });
-    var bm=function(x){ return x.k.indexOf('muze')>=0&&x.h>=2; }, bms=function(d){ return d.st.filter(bm).length; };
+    var bm=function(x){ return x.k.indexOf('muze')>=0&&x.h>=1.5; }, bms=function(d){ return d.st.filter(bm).length; };
     D.forEach(function(d,j){ if(j>=nd) return; while(bms(d)>2){ var fz=d.st.filter(bm).sort(function(a,b){ return (SC0.get(a)||0)-(SC0.get(b)||0); })[0], hd=-1;
         for(var t=0;t<nd;t++) if(t!==j&&bms(D[t])<2&&D[t].h+fz.h<=cap+0.5&&(hd<0||D[t].h<D[hd].h)) hd=t;
         d.st.splice(d.st.indexOf(fz),1); d.h-=fz.h; if(hd>=0){ D[hd].st.push(fz); D[hd].h+=fz.h; } } });
@@ -3580,6 +3580,10 @@ setInterval(guncelle,700); guncelle();
         D[j].st.splice(D[j].st.indexOf(x),1); D[j].h-=x.h; D[hd].st.push(x); D[hd].h+=x.h; x.kay={g:j,n:neden};
         if(D[hd].h>cap+0.5||bms(D[hd])>2){ var geri=null; D[hd].st.forEach(function(y){ if(y===x||y.kay||kapali(y,dj)) return; if(bms(D[hd])>2&&!bm(y)) return; if(!geri||Math.abs(y.h-x.h)<Math.abs(geri.h-x.h)) geri=y; });
           if(geri){ D[hd].st.splice(D[hd].st.indexOf(geri),1); D[hd].h-=geri.h; D[j].st.push(geri); D[j].h+=geri.h; } } }); }
+    /* Kapalı gün kaydırması bir günü yine 2'den fazla büyük müzeyle doldurduysa: puanı en düşük olanı açık olduğu başka bir güne al, yer yoksa çıkar */
+    for(var j4=0;j4<nd;j4++){ var d4=D[j4]; while(bms(d4)>2){ var fz4=d4.st.filter(bm).sort(function(a,b){ return (SC0.get(a)||0)-(SC0.get(b)||0); })[0], hd4=-1;
+        for(var t4=0;t4<nd;t4++) if(t4!==j4&&bms(D[t4])<2&&D[t4].h+fz4.h<=cap+0.5&&!(D0&&kapali(fz4,tarih(D0,t4)))&&(hd4<0||D[t4].h<D[hd4].h)) hd4=t4;
+        d4.st.splice(d4.st.indexOf(fz4),1); d4.h-=fz4.h; if(hd4>=0){ D[hd4].st.push(fz4); D[hd4].h+=fz4.h; if(fz4.kay&&fz4.kay.g===hd4) delete fz4.kay; } } }
     D.forEach(function(d,j){ if(j<nd){ d.z={}; d.st.forEach(function(x){ d.z[x.z]=1; }); } });
     if(trip&&trip.st){ var td=D[G-1]; td.st=trip.st; td.h=trip.x.h; td.trip=1; td.yt=YT; td.z[YT.n]=1; }
     else if(trip){ var td=D[G-1]; td.st.push(trip.x); td.h=trip.x.h; td.trip=1; td.z[trip.x.z]=1; }
