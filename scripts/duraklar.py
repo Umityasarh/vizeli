@@ -22,6 +22,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 VERI = ROOT / "site" / "veri"
 CIKIS = VERI / "duraklar"
 SEHIR_SAYISI = int(os.getenv("DURAK_SEHIR", "15"))
+# Bir ülkenin işi bu kadar dakikayı geçince sunucu hatalarında uzun uzun beklenmez (iş zaman aşımına düşmesin).
+BITIS = time.time() + 60 * float(os.getenv("DURAK_SURE_DK", "32"))
 # Wikidata'da "takson" sınıfları: tür, cins vb. Bunlara bağlı OSM noktaları hayvanat bahçesindeki bölümlerdir.
 TAKSON = {"Q16521", "Q7432", "Q55983715", "Q23038290", "Q310890", "Q4886", "Q34740", "Q35409"}
 # Kişi, anlam ayrımı ve liste sayfaları: OSM'de bir anma plaketi ya da mezar yanlışlıkla kişinin kendisine bağlanmış olabiliyor.
@@ -49,7 +51,55 @@ def zayif(t: dict) -> int:
     if t.get("amenity") == "marketplace" and not t.get("wikidata"):
         return 99 if not t.get("name:en") else 0
     return 0
-OP = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
+OP = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter",
+      "https://overpass.private.coffee/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter"]
+SPARQL = "https://query.wikidata.org/sparql"
+
+# Wikidata "tür" (P31) sınıfları. OSM her ünlü yeri bulamıyor (ör. Lizbon'da Belém Kulesi, Dubai'de Burj Khalifa,
+# semtler, caddeler, köprüler); bu yüzden şehir çevresindeki ünlü Wikidata kayıtları ikinci kaynak olarak eklenir.
+# Her sınıf: (ilgi türleri, süre saat, bilet). Liste dışındaki kayıtlar yalnızca koruma altındaki tarihî yerse alınır.
+WD_TUR = {
+    # müzeler
+    **{q: (["muze"], 2, 1) for q in ("Q33506", "Q207694", "Q17431399", "Q3329412", "Q1007870", "Q2772772", "Q588140",
+                                     "Q1595639", "Q15206070", "Q2087181", "Q148319", "Q756102")},
+    # dinî yapılar
+    **{q: (["tarih"], 0.75, 0) for q in ("Q16970", "Q2977", "Q163687", "Q120560", "Q56242215", "Q317557", "Q1088552",
+                                         "Q32815", "Q34627", "Q44539", "Q842402", "Q5393308", "Q845945", "Q697295",
+                                         "Q44613", "Q160742", "Q108325")},
+    # kale, saray
+    **{q: (["tarih", "manzara"], 1.5, 1) for q in ("Q23413", "Q57821", "Q1785071", "Q16560", "Q53536964", "Q751876", "Q88291")},
+    # anıt, tarihî yer, ören yeri
+    **{q: (["tarih"], 0.5, 0) for q in ("Q4989906", "Q575759", "Q5003624", "Q143912", "Q179700", "Q1081138", "Q12516",
+                                        "Q2319498", "Q358", "Q9259")},
+    **{q: (["tarih"], 1.5, 1) for q in ("Q839954", "Q109607", "Q15661340")},
+    # meydan, cadde, semt, tarihî çarşı bölgesi
+    **{q: (["sokak"], 0.5, 0) for q in ("Q174782", "Q54114", "Q79007", "Q7543083", "Q12280", "Q12570", "Q12284", "Q537127")},
+    **{q: (["sokak", "tarih"], 1.5, 0) for q in ("Q123705", "Q2983893", "Q15243209", "Q16837104", "Q5327369")},
+    # park, bahçe, plaj, doğa
+    **{q: (["doga"], 1, 0) for q in ("Q22698", "Q22746", "Q1107656", "Q167346", "Q40080", "Q54050", "Q8502")},
+    **{q: (["doga"], 3, 1) for q in ("Q2281788", "Q43501", "Q194195")},
+    # kule, gökdelen, seyir noktası
+    **{q: (["manzara"], 1, 1) for q in ("Q12518", "Q11303", "Q1440300", "Q11166728")},
+    **{q: (["manzara", "sokak"], 0.5, 0) for q in ("Q483453",)},  # çeşme / gösteri çeşmesi
+    # tiyatro, opera (binası da görülür)
+    **{q: (["tarih", "gece"], 0.5, 0) for q in ("Q24354", "Q153562", "Q1060829")},
+    # pazar, çarşı, AVM
+    **{q: (["yemek", "sokak", "alis"], 1, 0) for q in ("Q330284", "Q11315", "Q31374404")},
+}
+# Koruma altındaki tarihî yer işaretleri (kültürel miras, tescilli yapı): sınıfı listede olmasa da alınır.
+# Kule ve gökdelenlerin çoğu gezi yeri değildir: yalnızca çok ünlüyse ya da "simge yapı"/seyir kulesiyse alınır.
+WD_ZAYIF = {"Q12518", "Q11303", "Q11166728"}
+WD_SIMGE = {"Q2319498", "Q1440300"}
+WD_MIRAS = {"Q210272", "Q2065736", "Q1516079", "Q811165", "Q35112127"}
+# Gezi yeri olmayanlar: ülke, şehir, idari bölge, istasyon, havalimanı, üniversite, kurum, olay vb.
+WD_RED = {"Q6256", "Q3624078", "Q515", "Q1549591", "Q486972", "Q5119", "Q56061", "Q1131296", "Q56046844", "Q13217644",
+          "Q15284", "Q2074737", "Q484170", "Q262166", "Q747074", "Q1637706", "Q3957", "Q532", "Q5084",
+          "Q55488", "Q928830", "Q22808403", "Q55485", "Q1567913", "Q1248784", "Q644371", "Q94993988", "Q1793804",
+          "Q3918", "Q38723", "Q1187811", "Q3914", "Q9842", "Q875538", "Q43229", "Q4830453", "Q783794", "Q891723",
+          "Q16917", "Q27686", "Q1664720", "Q7278", "Q327333", "Q2659904", "Q5", "Q4022", "Q23397", "Q3455656",
+          "Q2363637", "Q3775649", "Q3032141", "Q192611", "Q37002670", "Q1802801", "Q66344", "Q11691", "Q5503",
+          "Q1076486", "Q483110", "Q1154710", "Q2338524", "Q641226", "Q18674739", "Q1331380", "Q177716", "Q188055",
+          "Q178561", "Q1190554", "Q13406463", "Q4167410"}
 
 
 def tur(t: dict) -> tuple[list[str], float, int]:
@@ -91,7 +141,7 @@ def sorgu(lat: float, lon: float, nufus: int) -> str:
 
 
 def cek(c: httpx.Client, q: str) -> dict:
-    for deneme in range(4):
+    for deneme in range(8 if time.time() < BITIS else 2):
         url = OP[deneme % len(OP)]
         try:
             r = c.post(url, data={"data": q})
@@ -105,9 +155,9 @@ def cek(c: httpx.Client, q: str) -> dict:
                 continue
             return j
         except (httpx.HTTPError, ValueError) as ex:
-            print(f"  hata ({type(ex).__name__}), tekrar", flush=True)
-            time.sleep(10 * (deneme + 1))
-    return {"elements": []}
+            print(f"  hata ({type(ex).__name__}, {url.split('/')[2]}), tekrar", flush=True)
+            time.sleep(min(10 * (deneme + 1), 45))
+    return {"elements": [], "hata": 1}
 
 
 def unluluk(c: httpx.Client, qids: list[str]) -> dict[str, dict]:
@@ -158,7 +208,100 @@ def unluluk(c: httpx.Client, qids: list[str]) -> dict[str, dict]:
     return sonuc
 
 
-def isle(j: dict, lat: float, lon: float, c: httpx.Client | None = None) -> dict:
+def wd_sorgu(lat: float, lon: float, nufus: int) -> str:
+    """Şehir çevresinde, en az belirli sayıda dilde Wikipedia maddesi olan Wikidata kayıtları."""
+    km, esik = (15, 15) if nufus > 2000000 else (10, 12) if nufus > 500000 else (6, 8) if nufus > 100000 else (4, 5)
+    return ("SELECT ?item ?sl (SAMPLE(?loc) AS ?ll) (SAMPLE(?en0) AS ?en) (SAMPLE(?tr0) AS ?tr) (SAMPLE(?trw0) AS ?trw) "
+            "(SAMPLE(?img0) AS ?img) (GROUP_CONCAT(DISTINCT STRAFTER(STR(?c),\"entity/\");separator=\",\") AS ?tur) "
+            "(COUNT(?h) AS ?miras) WHERE { SERVICE wikibase:around { ?item wdt:P625 ?loc . "
+            f'bd:serviceParam wikibase:center "Point({lon} {lat})"^^geo:wktLiteral . bd:serviceParam wikibase:radius "{km}" . }} '
+            f"?item wikibase:sitelinks ?sl . FILTER(?sl >= {esik}) OPTIONAL {{ ?item wdt:P31 ?c }} OPTIONAL {{ ?item wdt:P1435 ?h }} "
+            'OPTIONAL { ?item rdfs:label ?en0 FILTER(LANG(?en0)="en") } OPTIONAL { ?item rdfs:label ?tr0 FILTER(LANG(?tr0)="tr") } '
+            "OPTIONAL { ?a schema:about ?item ; schema:isPartOf <https://tr.wikipedia.org/> ; schema:name ?trw0 } "
+            "OPTIONAL { ?item wdt:P18 ?img0 } } GROUP BY ?item ?sl ORDER BY DESC(?sl) LIMIT 300")
+
+
+def wd_cek(c: httpx.Client, q: str) -> list[dict]:
+    for deneme in range(4):
+        try:
+            r = c.get(SPARQL, params={"query": q, "format": "json"})
+            if r.status_code in (429, 500, 502, 503, 504):
+                time.sleep(15 * (deneme + 1))
+                continue
+            r.raise_for_status()
+            return r.json()["results"]["bindings"]
+        except (httpx.HTTPError, ValueError, KeyError) as ex:
+            print(f"  sparql tekrar ({type(ex).__name__})", flush=True)
+            time.sleep(10 * (deneme + 1))
+    return []
+
+
+def wd_isle(satirlar: list[dict]) -> list[dict]:
+    """SPARQL satırlarını durak kaydına çevirir; gezi yeri olmayan sınıfları eler."""
+    out = []
+    for b in satirlar:
+        def v(k):
+            return (b.get(k) or {}).get("value", "")
+        q = v("item").rsplit("/", 1)[-1]
+        m = re.match(r"Point\(([-\d.]+) ([-\d.]+)\)", v("ll"))
+        en = v("en")
+        if not m or not en or not re.fullmatch(r"Q\d+", q):
+            continue
+        tur_ = set(filter(None, v("tur").split(",")))
+        sl = int(v("sl") or 0)
+        es = [WD_TUR[t] for t in tur_ if t in WD_TUR]
+        if tur_ & (TAKSON | KISI):
+            continue
+        # istasyon, otel gibi sınıflar elenir; ama gezi yeri sınıfı da taşıyan çok ünlüler kalır (Burj Al Arab, Grand Central)
+        red = tur_ & WD_RED
+        if red and not (es and sl >= 40) and not (red <= {"Q27686"} and sl >= 60):
+            continue
+        miras = bool(tur_ & WD_MIRAS or int(v("miras") or 0))
+        if es and set(t for t in tur_ if t in WD_TUR) <= WD_ZAYIF and not tur_ & WD_SIMGE and not miras and sl < 100:
+            continue
+        if not es and red:
+            es = [(["manzara"], 0.5, 0)]  # çok ünlü otel binası (ör. Burj Al Arab): dışarıdan görülür
+        if es:
+            # birden çok sınıf varsa en uzun süreli olanı (ör. hem kilise hem müze ise müze)
+            k, h, bl = max(es, key=lambda e: e[1])
+        elif miras:
+            k, h, bl = ["tarih"], 0.75, 0
+        else:
+            continue
+        trw = re.sub(r"\s*\([^)]*\)$", "", v("trw"))
+        n = trw or v("tr") or en
+        img = v("img")
+        f = urllib.parse.unquote(img.rsplit("/", 1)[-1]).replace("_", " ") if "Special:FilePath/" in img else ""
+        d = {"q": q, "n": n, "yn": en, "en": en, "la": round(float(m.group(2)), 5), "lo": round(float(m.group(1)), 5),
+             "k": list(k), "h": h, "b": bl, "m": 1 if trw else 0, "w": round(min(sl, 120) / 8 + (1 if trw else 0), 2),
+             "u": ("https://tr.wikipedia.org/wiki/" + urllib.parse.quote(v("trw").replace(" ", "_"))) if trw else f"https://www.wikidata.org/wiki/{q}",
+             "r": 0, "sl": sl}
+        if f:
+            d["f"] = f
+        out.append(d)
+    return out
+
+
+def birlestir(osm: list[dict], wd: list[dict]) -> list[dict]:
+    """OSM ve Wikidata adaylarını birleştirir: aynı Wikidata kaydı ya da 200 m içinde aynı ad bir kez girer.
+    OSM kaydı önceliklidir (açılış saatleri, resmî site); Wikidata'dan yalnızca eksik fotoğraf ve ünlülük alınır."""
+    qs = {s.get("q"): s for s in osm if s.get("q")}
+    sonuc = list(osm)
+    for d in wd:
+        o = qs.get(d["q"])
+        if o is None:
+            o = next((s for s in osm if abs(s["la"] - d["la"]) < 0.002 and abs(s["lo"] - d["lo"]) < 0.0025
+                      and (s.get("en") or "").lower() == d["en"].lower()), None)
+        if o is not None:
+            if d.get("f") and not o.get("f"):
+                o["f"] = d["f"]
+            o["w"] = max(o["w"], d["w"])
+            continue
+        sonuc.append(d)
+    return sonuc
+
+
+def isle(j: dict, lat: float, lon: float, c: httpx.Client | None = None, wd: list[dict] | None = None) -> dict:
     st, ap, gor = [], [], set()
     for x in j.get("elements", []):
         t = x.get("tags") or {}
@@ -233,11 +376,15 @@ def isle(j: dict, lat: float, lon: float, c: httpx.Client | None = None) -> dict
             temiz.append(s)
         temiz.sort(key=lambda s: -s["w"])
         st = temiz
+    if wd:
+        st = birlestir(st, wd)
+        st.sort(key=lambda s: -s["w"])
     gor2 = set()
     son = []
     for s in st:
         s.pop("q", None)
         s.pop("zy", None)
+        s.pop("sl", None)
         if s["n"] in gor2:
             continue  # Türkçe adı aynı çıkan iki kayıt (ör. aynı yerin iki parçası)
         gor2.add(s["n"])
@@ -246,7 +393,14 @@ def isle(j: dict, lat: float, lon: float, c: httpx.Client | None = None) -> dict
         son.append(s)
     st = son
     ap.sort()
-    return {"iata": ap[0][2] if ap else "", "s": st[:45]}
+    return {"iata": ap[0][2] if ap else "", "s": st[:50]}
+
+
+def sehir(c: httpx.Client, lat: float, lon: float, nufus: int) -> tuple[dict, bool]:
+    """Bir şehrin duraklarını iki kaynaktan hazırlar. İkinci değer: OSM okunabildi mi."""
+    j = cek(c, sorgu(lat, lon, nufus))
+    wd = wd_isle(wd_cek(c, wd_sorgu(lat, lon, nufus)))
+    return isle(j, lat, lon, c, wd), not j.get("hata")
 
 
 def main():
@@ -259,16 +413,27 @@ def main():
                 continue
             dosya = CIKIS / f"{iso}.json"
             eski = json.loads(dosya.read_text(encoding="utf-8")) if dosya.exists() else {}
-            out = {}
+            out, yarim = {}, []
             for ad, en, lat, lon, nufus in liste[:SEHIR_SAYISI]:
-                v = isle(cek(c, sorgu(lat, lon, nufus)), lat, lon, c)
+                v, tam = sehir(c, lat, lon, nufus)
+                if not tam:
+                    yarim.append((ad, lat, lon, nufus))
                 if len(v["s"]) < 3 and ad in eski:
                     v = eski[ad]  # bu sefer okunamadıysa eski veriyi koru
                 out[ad] = v
-                print(f"{iso} {ad}: {len(v['s'])} durak, havalimanı {v['iata'] or '-'}", flush=True)
+                print(f"{iso} {ad}: {len(v['s'])} durak, havalimanı {v['iata'] or '-'}{'' if tam else ' (OSM okunamadı)'}", flush=True)
                 # Her şehirden sonra kaydet: iş zaman aşımına uğrasa bile o ana kadar çekilenler kalır.
                 dosya.write_text(json.dumps({**eski, **out}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
                 time.sleep(2)
+            # OSM okunamayan şehirleri sonda bir kez daha dene (sunucular çoğu zaman bir süre sonra düzelir).
+            for ad, lat, lon, nufus in yarim:
+                if time.time() > BITIS:
+                    break
+                time.sleep(30)
+                v, tam = sehir(c, lat, lon, nufus)
+                if tam and len(v["s"]) >= len(out[ad]["s"]) * 0.6:
+                    out[ad] = v
+                    print(f"{iso} {ad}: ikinci denemede {len(v['s'])} durak", flush=True)
             dosya.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
