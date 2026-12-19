@@ -71,3 +71,17 @@ def test_birlestir_ayni_kayit_bir_kez():
     out = birlestir(osm, wd)
     assert [s["en"] for s in out] == ["Belém Tower", "Jerónimos Monastery"]
     assert out[0]["f"] == "a.jpg" and out[0]["w"] > 3
+
+
+def test_osm_okunamazsa_eski_duraklar_korunur():
+    from scripts.duraklar import eskiyle
+    eski = {"iata": "ZAZ", "s": [{"n": "Aljafería", "en": "Aljafería", "la": 41.656, "lo": -0.897, "w": 5, "k": ["tarih"]},
+                                  {"n": "Pilar", "en": "Basilica del Pilar", "la": 41.657, "lo": -0.878, "w": 6, "k": ["tarih"]}]}
+    yeni = {"iata": "", "s": [{"n": "Pilar Bazilikası", "en": "Basilica del Pilar", "la": 41.6571, "lo": -0.8781, "w": 9, "f": "P.jpg", "k": ["tarih"]},
+                              {"n": "Goya Müzesi", "en": "Goya Museum", "la": 41.653, "lo": -0.880, "w": 4, "k": ["muze"]}]}
+    v = eskiyle(eski, yeni)
+    assert v["iata"] == "ZAZ"
+    adlar = [x["n"] for x in v["s"]]
+    assert "Aljafería" in adlar and "Goya Müzesi" in adlar and len(adlar) == 3
+    pilar = next(x for x in v["s"] if x["n"] == "Pilar")
+    assert pilar["f"] == "P.jpg" and pilar["w"] == 9

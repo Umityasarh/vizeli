@@ -396,6 +396,27 @@ def isle(j: dict, lat: float, lon: float, c: httpx.Client | None = None, wd: lis
     return {"iata": ap[0][2] if ap else "", "s": st[:50]}
 
 
+def eskiyle(eski: dict, yeni: dict) -> dict:
+    """OSM okunamadığında yeni veri yalnızca Wikidata'dan gelir; o zaman eski (OSM'li) durakları ve havalimanını koru,
+    Wikidata'dan gelen yeni yerleri (aynı adla 250 m içinde olanlar hariç) üstüne ekle."""
+    es = [dict(x) for x in eski.get("s", [])]
+    if not es:
+        return yeni
+    ad = lambda x: (x.get("en") or x.get("n") or "").strip().lower()
+    for d in yeni.get("s", []):
+        o = next((x for x in es if x.get("la") is not None and d.get("la") is not None
+                  and abs(x["la"] - d["la"]) < 0.0025 and abs(x["lo"] - d["lo"]) < 0.003
+                  and (ad(x) == ad(d) or x.get("n") == d.get("n"))), None)
+        if o is not None:
+            if d.get("f") and not o.get("f"):
+                o["f"] = d["f"]
+            o["w"] = max(o.get("w") or 0, d.get("w") or 0)
+            continue
+        es.append(d)
+    es.sort(key=lambda x: -(x.get("w") or 0))
+    return {**yeni, "s": es[:50], "iata": yeni.get("iata") or eski.get("iata", "")}
+
+
 def sehir(c: httpx.Client, lat: float, lon: float, nufus: int) -> tuple[dict, bool]:
     """Bir şehrin duraklarını iki kaynaktan hazırlar. İkinci değer: OSM okunabildi mi."""
     j = cek(c, sorgu(lat, lon, nufus))
@@ -418,8 +439,10 @@ def main():
                 v, tam = sehir(c, lat, lon, nufus)
                 if not tam:
                     yarim.append((ad, lat, lon, nufus))
-                if len(v["s"]) < 3 and ad in eski:
-                    v = eski[ad]  # bu sefer okunamadıysa eski veriyi koru
+                if not tam and ad in eski:
+                    v = eskiyle(eski[ad], v)  # OSM okunamadıysa eski durakları ve havalimanını koru, Wikidata'yı ekle
+                elif len(v["s"]) < 3 and ad in eski:
+                    v = eski[ad]
                 out[ad] = v
                 print(f"{iso} {ad}: {len(v['s'])} durak, havalimanı {v['iata'] or '-'}{'' if tam else ' (OSM okunamadı)'}", flush=True)
                 # Her şehirden sonra kaydet: iş zaman aşımına uğrasa bile o ana kadar çekilenler kalır.
