@@ -1884,7 +1884,7 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
     <div class="vzr-f">
       <label>Ülke<select id="rtU"></select></label>
       <label>Şehir<select id="rtS"></select></label>
-      <label>Kaç gün?<select id="rtG"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
+      <label>Kaç gün?<select id="rtG"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>12</option><option>14</option></select></label>
       <label>Gidiş tarihi<input type="date" id="rtD"></label>
       <label>Kişi<select id="rtK"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
       <label>Kalkış<select id="rtF" data-kalkis></select></label>
@@ -3410,7 +3410,11 @@ setInterval(guncelle,700); guncelle();
   /* Önce önceden hazırlanmış dosya (site/veri/duraklar/<ÜLKE>.json, ayda bir GitHub'da üretilir); yoksa canlı sorgu */
   var DS={};
   function hazirDosya(iso){ if(DS[iso]) return Promise.resolve(DS[iso]); return fetch('veri/duraklar/'+iso+'.json').then(function(r){ return r.ok?r.json():{}; }).catch(function(){ return {}; }).then(function(j){ DS[iso]=j||{}; return DS[iso]; }); }
-  function duraklar(c,ulke){ return hazirDosya(UL[ulke]).then(function(H){ var h=H[c.n]; if(h&&h.s&&h.s.length>=3) return {ulke:ulke,iata:h.iata||'',t:'OpenStreetMap',osm:1,lat:c.lat,lon:c.lon,s:JSON.parse(JSON.stringify(h.s))}; return canli(c,ulke); }); }
+  /* Ada ve bölge rotaları (Bali gibi): gezilecek yerler şehir merkezinden çok uzakta, bölgelere yayılmış; elle derlenmiş bölge durakları site/veri/bolgeler.json'dan eklenir ve 12 km sınırına takılmaz */
+  var BG=null; function bolgeY(){ if(BG) return Promise.resolve(BG); return fetch('veri/bolgeler.json').then(function(r){ return r.ok?r.json():{}; }).catch(function(){ return {}; }).then(function(j){ BG=j||{}; return BG; }); }
+  function bolgeEkle(c,ulke,C){ return bolgeY().then(function(B){ var b=B[(UL[ulke]||'')+'/'+c.n]; if(!b||!C) return C; C.bnot=b.not||''; C.bkap=b.kapali||null; var ad={}; C.s.forEach(function(x){ ad[(x.en||x.n||'').toLowerCase()]=x; });
+      b.s.forEach(function(x){ var y=JSON.parse(JSON.stringify(x)); y.bg=1; y.m=1; var v=ad[(x.en||'').toLowerCase()]; if(v){ var f=v.f; Object.assign(v,y); if(f) v.f=f; return; } C.s.push(y); }); return C; }); }
+  function duraklar(c,ulke){ return hazirDosya(UL[ulke]).then(function(H){ var h=H[c.n]; if(h&&h.s&&h.s.length>=3) return {ulke:ulke,iata:h.iata||'',t:'OpenStreetMap',osm:1,lat:c.lat,lon:c.lon,s:JSON.parse(JSON.stringify(h.s))}; return canli(c,ulke); }).then(function(C){ return bolgeEkle(c,ulke,C); }); }
   function canli(c,ulke){ var k='vzDur-'+c.lat.toFixed(3)+','+c.lon.toFixed(3), v=sk(k); if(v) return Promise.resolve(v);
     var a='(around:'+(c.p>500000?6000:c.p>100000?4000:2500)+','+c.lat+','+c.lon+')';
     var q='[out:json][timeout:60];(nwr'+a+'[tourism~"^(museum|gallery|attraction|viewpoint|zoo|aquarium|theme_park)$"][wikidata];nwr'+a+'[historic][wikidata][name];nwr'+a+'[leisure~"^(park|garden)$"][wikidata];nwr'+a+'[amenity=marketplace][name];nwr'+a+'[place=square][wikidata];nwr'+a+'[building~"^(cathedral|basilica)$"][wikidata];nwr'+a+'[shop~"^(mall|department_store)$"][wikidata];);out center tags;'
@@ -3426,13 +3430,13 @@ setInterval(guncelle,700); guncelle();
       ap.sort(function(a,b){return a.s-b.s||a.d-b.d;});
       var v={ulke:ulke,iata:ap.length?ap[0].i:'',t:'OpenStreetMap',osm:1,lat:c.lat,lon:c.lon,s:st}; if(st.length>=3) sw(k,v); return v; }); }
   /* Durakları yakınlığa göre bölgelere ayır (basit k-ortalama), bölgeye en bilinen durağın adı verilir */
-  function bolgele(C,G){ var S=C.s, kk=Math.max(2,Math.min(G+1,6,S.length)); if(!S.length) return;
+  function bolgele(C,G){ var BGS=C.s.filter(function(x){ return x.bg; }), S=C.s.filter(function(x){ return !x.bg; }), kk=Math.max(2,Math.min(G+1,6,S.length)); if(!S.length) return;
     var M=S.slice(0,kk).map(function(x){return [x.la,x.lo];});
     for(var it=0;it<8;it++){ var T=M.map(function(){return [0,0,0];});
       S.forEach(function(x){ var b=0,bd=1e9; M.forEach(function(m,i){ var d=Math.hypot(x.la-m[0],(x.lo-m[1])*Math.cos(x.la*Math.PI/180)); if(d<bd){bd=d;b=i;} }); x.c=b; T[b][0]+=x.la;T[b][1]+=x.lo;T[b][2]++; });
       M=M.map(function(m,i){ return T[i][2]?[T[i][0]/T[i][2],T[i][1]/T[i][2]]:m; }); }
     var ad=M.map(function(m,i){ var e2=S.filter(function(x){return x.c===i;}).sort(function(a,b){return b.w-a.w;})[0]; return e2?e2.n+' çevresi':''; });
-    S.forEach(function(x){ x.z=ad[x.c]; }); C.zo=ad.filter(Boolean); }
+    S.forEach(function(x){ x.z=ad[x.c]; }); C.zo=ad.filter(Boolean); BGS.forEach(function(x){ if(C.zo.indexOf(x.z)<0) C.zo.push(x.z); }); }
   var ILE={tarih:'🏛️',muze:'🖼️',sokak:'🏘️',yemek:'🍝',manzara:'🌅',alis:'🛍️',gece:'🌙',doga:'🌳'};
   $('rtI').innerHTML=Object.keys(IL).map(function(k){return '<label><input type="checkbox" value="'+k+'"'+(DEF.indexOf(k)>=0?' checked':'')+'><span><i aria-hidden="true">'+ILE[k]+'</i>'+IL[k]+'</span></label>';}).join('');
   $('rtTp').addEventListener('change',function(ev){ if(ev.target.name==='rtTp') $('rtT').value=ev.target.value; });
@@ -3560,6 +3564,7 @@ setInterval(guncelle,700); guncelle();
     el.innerHTML='<h3>🧭 Bilmen gerekenler: '+e(sh)+'</h3>'+bl('Pratik bilgiler',P)+bl('🎟️ Ücretsiz müze günleri',S.f)+bl('⚠️ Dikkat',S.t)+bl('🛍️ Ne alınır',S.a)+
       '<p class="note" style="margin:8px 0 0">Ücretsiz günler ve kurallar değişebilir; gitmeden müzenin kendi sitesinden kontrol et.'+(RH._kontrol?' Son kontrol: '+RH._kontrol.split('-').reverse().join('.')+'.':'')+'</p>';
     el.hidden=false;
+    if(S.gun&&D0) S.gun.forEach(function(g){ for(var j=0;j<G;j++){ var tj=tarih(D0,j), ts=tj.getFullYear()+'-'+('0'+(tj.getMonth()+1)).slice(-2)+'-'+('0'+tj.getDate()).slice(-2); if(ts!==g.t) continue; var dv=o.querySelector('.vzr-d[data-j="'+j+'"]'); if(!dv) continue; var q=document.createElement('p'); q.className='note vzr-hv yg'; q.textContent='⚠️ '+g.n+'.'; var h3=dv.querySelector('h3'); if(h3) h3.insertAdjacentElement('afterend',q); } });
     var fp=S.fp; if(fp&&fp.tip==='ilk-pazar'&&D0) for(var j=0;j<G;j++){ var t=tarih(D0,j); if(t.getDay()!==0||t.getDate()>7) continue; if(fp.ay&&fp.ay.indexOf(t.getMonth()+1)<0) continue;
       var dv=o.querySelector('.vzr-d[data-j="'+j+'"]'); if(!dv||dv.querySelector('.vzr-fp')) continue; var q=document.createElement('p'); q.className='note vzr-hv vzr-fp'; q.textContent='🎟️ '+fp.n+'. Kuyruk uzun olabilir; erken git.'; var h3=dv.querySelector('h3'); if(h3) h3.insertAdjacentElement('afterend',q); } }
   function ymk(L,z){ var P=L.filter(function(x){return x.la!=null;}), sh=s.value; if(!P.length) P=L.map(function(x){return {n:x.n,q:1};}); if(!P.length) return '';
@@ -3582,7 +3587,7 @@ setInterval(guncelle,700); guncelle();
     /* Şehir koordinatı bazen merkezden kayık (ör. GeoNames'te Dubai); en ünlü 10 yerin orta noktası ikinci merkez sayılır */
     var MK=(function(){ var a=C.s.filter(function(x){ return x.la!=null; }).sort(function(p,q){ return (q.w||0)-(p.w||0); }).slice(0,10); if(a.length<4) return null;
       var md=function(v){ v.sort(function(p,q){ return p-q; }); return v[v.length>>1]; }; return [md(a.map(function(x){ return x.la; })),md(a.map(function(x){ return x.lo; }))]; })();
-    var gezme=function(x){ if(gzd(x)) return false; if(C.lat!=null&&x.la!=null&&hkm(C.lat,C.lon,x.la,x.lo)>12&&!(MK&&hkm(MK[0],MK[1],x.la,x.lo)<=12)) return false;
+    var gezme=function(x){ if(x.bg) return true; if(gzd(x)) return false; if(C.lat!=null&&x.la!=null&&hkm(C.lat,C.lon,x.la,x.lo)>12&&!(MK&&hkm(MK[0],MK[1],x.la,x.lo)<=12)) return false;
       if(x.w!=null&&x.w<0.5&&!x.r&&x.k.indexOf('yemek')>=0) return false; return true; };
     var L=C.s.map(function(x,i){ var sc=x.k.filter(function(k){return I.indexOf(k)>=0;}).length; return {x:x,i:i,ok:sc,sc:(x.w||0)+(x.m?1.5:0)+sc*0.6+(C.osm?0:(C.s.length-i)*0.2)+bp(x)}; })
       .filter(function(o){return o.ok>=1&&!(o.x.k[0]==='muze'&&I.indexOf('muze')<0)&&gezme(o.x);}).sort(function(a,b){return b.sc-a.sc||a.i-b.i;});
@@ -3590,7 +3595,7 @@ setInterval(guncelle,700); guncelle();
     var gU={}; L=L.filter(function(o){ var u=o.x.r&&o.x.k.indexOf('muze')>=0&&o.x.u; if(!u) return true; u=u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''); if(gU[u]) return false; gU[u]=1; return true; });
     /* Aynı yerin iki kaydı (ör. Sant Pau Recinte Modernista ile Hospital de Sant Pau): 350 m içinde ve adlarındaki özel kelimelerin en az yarısı ortaksa (Pinkas Sinagogu ile Eski-Yeni Sinagog ayrı kalır), ya da İngilizce adı aynıysa (Berlin Duvarı / Berliner Mauer) yalnızca biri */
     var SW=ayniSW(city,C.en), AL=[]; L=L.filter(function(o){ var x=o.x, tk=adK(x,SW); if(x.la==null||!tk.length){ AL.push({x:x,tk:tk,o:o}); return true; }
-      var ex=sade(x.en), es=AL.filter(function(a){ return a.x.la!=null&&((ex.length>=6&&sade(a.x.en)===ex)||(hkm(a.x.la,a.x.lo,x.la,x.lo)<0.35&&a.tk.filter(function(t){ return tk.indexOf(t)>=0; }).length*2>=Math.min(a.tk.length,tk.length))); })[0];
+      var ex=sade(x.en), es=AL.filter(function(a){ return a.x.la!=null&&!(x.bg||a.x.bg)&&((ex.length>=6&&sade(a.x.en)===ex)||(hkm(a.x.la,a.x.lo,x.la,x.lo)<0.35&&a.tk.filter(function(t){ return tk.indexOf(t)>=0; }).length*2>=Math.min(a.tk.length,tk.length))); })[0];
       if(es){ if(!es.kp){ var kp=Object.assign({},es.x); kp.k=es.x.k.slice(); es.o.x=kp; es.x=kp; es.kp=1; } var k=es.x; if(x.h>k.h) k.h=x.h; if(x.b&&!k.b) k.b=1; if(!k.f&&x.f) k.f=x.f; x.k.forEach(function(t){ if(k.k.indexOf(t)<0) k.k.push(t); }); return false; }
       AL.push({x:x,tk:tk,o:o}); return true; });
     var D=[]; for(var i=0;i<G;i++) D.push({st:[],h:0,z:{}});
@@ -3630,6 +3635,24 @@ setInterval(guncelle,700); guncelle();
     for(var j4=0;j4<nd;j4++){ var d4=D[j4]; while(bms(d4)>2){ var fz4=d4.st.filter(bm).sort(function(a,b){ return (SC0.get(a)||0)-(SC0.get(b)||0); })[0], hd4=-1;
         for(var t4=0;t4<nd;t4++) if(t4!==j4&&bms(D[t4])<2&&D[t4].h+fz4.h<=cap+0.5&&!(D0&&kapali(fz4,tarih(D0,t4)))&&(hd4<0||D[t4].h<D[hd4].h)) hd4=t4;
         d4.st.splice(d4.st.indexOf(fz4),1); d4.h-=fz4.h; if(hd4>=0){ D[hd4].st.push(fz4); D[hd4].h+=fz4.h; if(fz4.kay&&fz4.kay.g===hd4) delete fz4.kay; } } }
+    /* Ada ve bölge rotası (Bali gibi): günleri bölgelere dağıt. Her bölge önce bir gün alır (puanı yüksek bölgeden başlayarak),
+       kalan günler gezilecek yeri en çok kalan bölgeye verilir; bölgenin durakları kendi günlerine sığdığı kadar yerleşir. */
+    if(L.some(function(o){ return o.x.bg; })){ trip=null; YT=null; nd=G;
+      var RG={}, RO=[]; L.forEach(function(o){ if(!o.x.bg) return; var z=o.x.z; if(!RG[z]){ RG[z]={z:z,L:[],sc:0,h:0,g:0}; RO.push(RG[z]); } var r=RG[z]; r.L.push(o); r.h+=o.x.h; if(r.L.length<=3) r.sc+=o.sc; });
+      var tsf=function(j){ var t=tarih(D0,j); return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2); }, AC=[]; for(var q0=0;q0<G;q0++) if(!(D0&&C.bkap&&C.bkap.indexOf(tsf(q0))>=0)) AC.push(q0);
+      RO.sort(function(a,b){ return b.sc-a.sc; }); var kg=AC.length;
+      RO.forEach(function(r){ if(kg>0){ r.g=1; kg--; } });
+      while(kg>0){ var en=null; RO.forEach(function(r){ if(!r.g) return; var kal=r.h-r.g*cap*0.85; if(kal>1.5&&r.g<4&&(!en||kal/r.g>en.k)) en={r:r,k:kal/r.g}; }); if(!en) break; en.r.g++; kg--; }
+      /* Bölgeleri coğrafi sıraya koy: en yüksek puanlı bölgeden başlayıp hep en yakın bölgeye geç */
+      RO.forEach(function(r){ var P=r.L.map(function(o){ return o.x; }); r.la=P.reduce(function(t,x){ return t+x.la; },0)/P.length; r.lo=P.reduce(function(t,x){ return t+x.lo; },0)/P.length; });
+      var RS=[], RK=RO.filter(function(r){ return r.g; }), rc=RK.shift(); while(rc){ RS.push(rc); if(!RK.length) break; var nx=RK[0]; RK.forEach(function(r){ if(hkm(rc.la,rc.lo,r.la,r.lo)<hkm(rc.la,rc.lo,nx.la,nx.lo)) nx=r; }); RK.splice(RK.indexOf(nx),1); rc=nx; } RO=RS;
+      for(var q=0;q<G;q++) D[q]={st:[],h:0,z:{}};
+      var gi=0; RO.forEach(function(r){ if(!r.g) return; var GD=AC.slice(gi,gi+r.g).map(function(j){ return D[j]; }); gi+=r.g;
+        r.L.forEach(function(o){ var x=o.x; for(var t=0;t<GD.length;t++){ var d=GD[t], y=yp(d,x); if(d.h+(d.yp||0)+x.h+y<=cap+0.5){ d.st.push(x); d.h+=x.h; d.yp=(d.yp||0)+y; break; } } }); });
+      /* Boş kalan günlere bölge dışındaki şehir durakları (Denpasar, Sanur) */
+      var bos=AC.map(function(j){ return D[j]; }).filter(function(d){ return !d.st.length; }), sh=L.filter(function(o){ return !o.x.bg; });
+      bos.forEach(function(d){ sh.slice().forEach(function(o){ var y=yp(d,o.x); if(d.h+(d.yp||0)+o.x.h+y<=cap){ d.st.push(o.x); d.h+=o.x.h; d.yp=(d.yp||0)+y; sh.splice(sh.indexOf(o),1); } }); });
+      ndE=D.filter(function(d){ return d.st.length; }).length; if(ndE<G&&!(C.bkap&&AC.length<G)){ var dolu=D.filter(function(d){ return d.st.length; }), bs=D.filter(function(d){ return !d.st.length; }); D.length=0; Array.prototype.push.apply(D,dolu.concat(bs)); } }
     D.forEach(function(d,j){ if(j<nd){ d.z={}; d.st.forEach(function(x){ d.z[x.z]=1; }); } });
     if(trip&&trip.st){ var td=D[G-1]; td.st=trip.st; td.h=trip.x.h; td.trip=1; td.yt=YT; td.z[YT.n]=1; }
     else if(trip){ var td=D[G-1]; td.st.push(trip.x); td.h=trip.x.h; td.trip=1; td.z[trip.x.z]=1; }
@@ -3647,9 +3670,10 @@ setInterval(guncelle,700); guncelle();
       return '<details class="ymk vzr-ygm" data-g="'+j+'"><summary>☔ Hava bozarsa</summary><p class="note" style="margin:4px 0 0">Açık havadaki duraklar: '+ac.map(function(x){ return e(x.n); }).join(', ')+'. Yağmurda yakındaki kapalı yerler:</p><ul>'+
         A.map(function(x){ return '<li><b>'+e(x.n)+'</b> · '+x.k.map(function(k){ return IL[k]; }).join(' · ')+' · tahmini '+String(x.h).replace('.',',')+' sa · <a href="'+mp(x.yn||x.n)+'" target="_blank" rel="noopener">Haritada aç ↗</a></li>'; }).join('')+'</ul></details>'; };
 
-    var yolla=function(L,bas){ if(L.length<3||L.some(function(x){return x.la==null;})) return L.sort(function(a,b){return ord(a)-ord(b);});
+    var yolla=function(L,bas){ if(L.length<3||L.some(function(x){return x.la==null;})) return L.sort(function(a,b){return (b.sb?1:0)-(a.sb?1:0)||ord(a)-ord(b);});
       var gece=L.filter(function(x){return x.k.indexOf('gece')>=0;}), gun=L.filter(function(x){return x.k.indexOf('gece')<0;}), o=[], c=bas||gun[0];
       if(bas){ var b0=gun[0]; gun.forEach(function(x){ if(km(bas,x)<km(bas,b0)) b0=x; }); c=b0; }
+      var sb=gun.filter(function(x){ return x.sb; })[0]; if(sb) c=sb; /* gün doğumu turu günün ilk durağı */
       while(gun.length){ var i=gun.indexOf(c); o.push(gun.splice(i,1)[0]); if(!gun.length) break; var nx=gun[0]; gun.forEach(function(x){ if(km(c,x)<km(c,nx)) nx=x; }); c=nx; }
       return o.concat(gece); };
     var son=null;
@@ -3658,6 +3682,7 @@ setInterval(guncelle,700); guncelle();
     var SCM=new Map(); L.forEach(function(o){ SCM.set(o.x,o.sc); });
     var yolT=function(st){ var t=0; for(var i=1;i<st.length;i++) t+=yolS(st[i-1],st[i]); return t; };
     var bosG=0;
+    if(C.bnot) h+='<p class="note vzr-bn">🗺️ '+e(C.bnot)+'</p>';
     D.forEach(function(d,j){ if(!d.st.length){ if(j<nd&&ndE<nd){ var dt0=D0?tarih(D0,j):null; bosG++; h+='<div class="vzr-d vzr-bos" data-j="'+j+'"><h3>'+(j+1)+'. gün'+(dt0?' · '+dt0.getDate()+' '+AY[dt0.getMonth()]+' '+GUN[dt0.getDay()]:'')+' · serbest gün</h3><p class="note">Bu şehrin öne çıkan yerleri önceki günlere sığdı. Bu günü dinlenmeye ya da aşağıdaki yakın şehirlerden birine ayırabilirsin.</p></div>'; } return; }
       d.st=d.yt?d.st:yolla(d.st,son);
       if(!d.yt&&!d.trip){ d.yol=yolT(d.st); while(d.st.length>2&&d.h+d.yol>cap+0.5){ var en=null; d.st.forEach(function(x){ if(x.kay) return; if(!en||(SCM.get(x)||0)<(SCM.get(en)||0)) en=x; }); if(!en) break; d.st.splice(d.st.indexOf(en),1); d.h-=en.h; d.st=yolla(d.st,son); d.yol=yolT(d.st); } }

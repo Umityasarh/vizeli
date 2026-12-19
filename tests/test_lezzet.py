@@ -34,4 +34,4 @@ def test_rehber_sehirleri_gecerli():
             continue
         iso, ad = k.split("/", 1)
         assert any(c[0] == ad for c in sv.get(iso, [])), k
-        assert set(v) <= {"f", "fp", "t", "a", "ul"}, k
+        assert set(v) <= {"f", "fp", "t", "a", "ul", "gun"}, k
