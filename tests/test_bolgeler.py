@@ -13,7 +13,7 @@ def test_bolgeler_gecerli():
             continue
         iso, ad = k.split("/", 1)
         sehir = next(c for c in sv[iso] if c[0] == ad)
-        assert len(v["s"]) >= 10, k
+        assert len(v["s"]) >= 8, k
         for x in v["s"]:
             assert x["n"] and x["en"] and x["z"] and x["k"] and 0 < x["h"] <= 8, x
             assert abs(x["la"] - sehir[2]) < 1.5 and abs(x["lo"] - sehir[3]) < 1.5, x

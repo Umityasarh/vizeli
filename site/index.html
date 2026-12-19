@@ -3412,9 +3412,9 @@ setInterval(guncelle,700); guncelle();
   function hazirDosya(iso){ if(DS[iso]) return Promise.resolve(DS[iso]); return fetch('veri/duraklar/'+iso+'.json').then(function(r){ return r.ok?r.json():{}; }).catch(function(){ return {}; }).then(function(j){ DS[iso]=j||{}; return DS[iso]; }); }
   /* Ada ve bölge rotaları (Bali gibi): gezilecek yerler şehir merkezinden çok uzakta, bölgelere yayılmış; elle derlenmiş bölge durakları site/veri/bolgeler.json'dan eklenir ve 12 km sınırına takılmaz */
   var BG=null; function bolgeY(){ if(BG) return Promise.resolve(BG); return fetch('veri/bolgeler.json').then(function(r){ return r.ok?r.json():{}; }).catch(function(){ return {}; }).then(function(j){ BG=j||{}; return BG; }); }
-  function bolgeEkle(c,ulke,C){ return bolgeY().then(function(B){ var b=B[(UL[ulke]||'')+'/'+c.n]; if(!b||!C) return C; C.bnot=b.not||''; C.bkap=b.kapali||null; var ad={}; C.s.forEach(function(x){ ad[(x.en||x.n||'').toLowerCase()]=x; });
+  function bolgeEkle(c,ulke,C){ return bolgeY().then(function(B){ var b=B[(UL[ulke]||'')+'/'+c.n]; if(!b||!C) return C; C.bnot=b.not||''; C.bkap=b.kapali||null; C.s=C.s.filter(function(x){ return /[A-Za-zÀ-ɏ]/.test(x.n||''); }); /* bölge rotasında okunamayan (Latin harfi olmayan) şehir durakları gösterilmez */ var ad={}; C.s.forEach(function(x){ ad[(x.en||x.n||'').toLowerCase()]=x; });
       b.s.forEach(function(x){ var y=JSON.parse(JSON.stringify(x)); y.bg=1; y.m=1; var v=ad[(x.en||'').toLowerCase()]; if(v){ var f=v.f; Object.assign(v,y); if(f) v.f=f; return; } C.s.push(y); }); return C; }); }
-  function duraklar(c,ulke){ return hazirDosya(UL[ulke]).then(function(H){ var h=H[c.n]; if(h&&h.s&&h.s.length>=3) return {ulke:ulke,iata:h.iata||'',t:'OpenStreetMap',osm:1,lat:c.lat,lon:c.lon,s:JSON.parse(JSON.stringify(h.s))}; return canli(c,ulke); }).then(function(C){ return bolgeEkle(c,ulke,C); }); }
+  function duraklar(c,ulke){ return Promise.all([hazirDosya(UL[ulke]),bolgeY()]).then(function(R2){ var H=R2[0], h=H[c.n], bv=R2[1][(UL[ulke]||'')+'/'+c.n]; if((h&&h.s&&h.s.length>=3)||bv) return {ulke:ulke,iata:(h&&h.iata)||'',t:'OpenStreetMap',osm:1,lat:c.lat,lon:c.lon,s:JSON.parse(JSON.stringify((h&&h.s)||[]))}; return canli(c,ulke); }).then(function(C){ return bolgeEkle(c,ulke,C); }); }
   function canli(c,ulke){ var k='vzDur-'+c.lat.toFixed(3)+','+c.lon.toFixed(3), v=sk(k); if(v) return Promise.resolve(v);
     var a='(around:'+(c.p>500000?6000:c.p>100000?4000:2500)+','+c.lat+','+c.lon+')';
     var q='[out:json][timeout:60];(nwr'+a+'[tourism~"^(museum|gallery|attraction|viewpoint|zoo|aquarium|theme_park)$"][wikidata];nwr'+a+'[historic][wikidata][name];nwr'+a+'[leisure~"^(park|garden)$"][wikidata];nwr'+a+'[amenity=marketplace][name];nwr'+a+'[place=square][wikidata];nwr'+a+'[building~"^(cathedral|basilica)$"][wikidata];nwr'+a+'[shop~"^(mall|department_store)$"][wikidata];);out center tags;'
@@ -3587,7 +3587,7 @@ setInterval(guncelle,700); guncelle();
     /* Şehir koordinatı bazen merkezden kayık (ör. GeoNames'te Dubai); en ünlü 10 yerin orta noktası ikinci merkez sayılır */
     var MK=(function(){ var a=C.s.filter(function(x){ return x.la!=null; }).sort(function(p,q){ return (q.w||0)-(p.w||0); }).slice(0,10); if(a.length<4) return null;
       var md=function(v){ v.sort(function(p,q){ return p-q; }); return v[v.length>>1]; }; return [md(a.map(function(x){ return x.la; })),md(a.map(function(x){ return x.lo; }))]; })();
-    var gezme=function(x){ if(x.bg) return true; if(gzd(x)) return false; if(C.lat!=null&&x.la!=null&&hkm(C.lat,C.lon,x.la,x.lo)>12&&!(MK&&hkm(MK[0],MK[1],x.la,x.lo)<=12)) return false;
+    var gezme=function(x){ if(x.bg) return !(x.ay&&D0&&x.ay.indexOf(+D0.slice(5,7))<0); /* mevsimlik yerler (ör. Similan) yalnızca açık aylarda */ if(gzd(x)) return false; if(C.lat!=null&&x.la!=null&&hkm(C.lat,C.lon,x.la,x.lo)>12&&!(MK&&hkm(MK[0],MK[1],x.la,x.lo)<=12)) return false;
       if(x.w!=null&&x.w<0.5&&!x.r&&x.k.indexOf('yemek')>=0) return false; return true; };
     var L=C.s.map(function(x,i){ var sc=x.k.filter(function(k){return I.indexOf(k)>=0;}).length; return {x:x,i:i,ok:sc,sc:(x.w||0)+(x.m?1.5:0)+sc*0.6+(C.osm?0:(C.s.length-i)*0.2)+bp(x)}; })
       .filter(function(o){return o.ok>=1&&!(o.x.k[0]==='muze'&&I.indexOf('muze')<0)&&gezme(o.x);}).sort(function(a,b){return b.sc-a.sc||a.i-b.i;});
@@ -3638,7 +3638,7 @@ setInterval(guncelle,700); guncelle();
     /* Ada ve bölge rotası (Bali gibi): günleri bölgelere dağıt. Her bölge önce bir gün alır (puanı yüksek bölgeden başlayarak),
        kalan günler gezilecek yeri en çok kalan bölgeye verilir; bölgenin durakları kendi günlerine sığdığı kadar yerleşir. */
     if(L.some(function(o){ return o.x.bg; })){ trip=null; YT=null; nd=G;
-      var RG={}, RO=[]; L.forEach(function(o){ if(!o.x.bg) return; var z=o.x.z; if(!RG[z]){ RG[z]={z:z,L:[],sc:0,h:0,g:0}; RO.push(RG[z]); } var r=RG[z]; r.L.push(o); r.h+=o.x.h; if(r.L.length<=3) r.sc+=o.sc; });
+      var RG={}, RO=[]; L.forEach(function(o){ if(!o.x.bg) return; var z=o.x.z; if(!RG[z]){ RG[z]={z:z,L:[],sc:0,h:0,g:0}; RO.push(RG[z]); } var r=RG[z]; r.L.push(o); r.h+=o.x.h; if(r.L.length<=2) r.sc+=o.sc; });
       var tsf=function(j){ var t=tarih(D0,j); return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2); }, AC=[]; for(var q0=0;q0<G;q0++) if(!(D0&&C.bkap&&C.bkap.indexOf(tsf(q0))>=0)) AC.push(q0);
       RO.sort(function(a,b){ return b.sc-a.sc; }); var kg=AC.length;
       RO.forEach(function(r){ if(kg>0){ r.g=1; kg--; } });
@@ -3648,7 +3648,7 @@ setInterval(guncelle,700); guncelle();
       var RS=[], RK=RO.filter(function(r){ return r.g; }), rc=RK.shift(); while(rc){ RS.push(rc); if(!RK.length) break; var nx=RK[0]; RK.forEach(function(r){ if(hkm(rc.la,rc.lo,r.la,r.lo)<hkm(rc.la,rc.lo,nx.la,nx.lo)) nx=r; }); RK.splice(RK.indexOf(nx),1); rc=nx; } RO=RS;
       for(var q=0;q<G;q++) D[q]={st:[],h:0,z:{}};
       var gi=0; RO.forEach(function(r){ if(!r.g) return; var GD=AC.slice(gi,gi+r.g).map(function(j){ return D[j]; }); gi+=r.g;
-        r.L.forEach(function(o){ var x=o.x; for(var t=0;t<GD.length;t++){ var d=GD[t], y=yp(d,x); if(d.h+(d.yp||0)+x.h+y<=cap+0.5){ d.st.push(x); d.h+=x.h; d.yp=(d.yp||0)+y; break; } } }); });
+        r.L.forEach(function(o){ var x=o.x; for(var t=0;t<GD.length;t++){ var d=GD[t], y=yp(d,x); if(!d.st.length||d.h+(d.yp||0)+x.h+y<=cap+0.5){ d.st.push(x); d.h+=x.h; d.yp=(d.yp||0)+y; break; } } }); });
       /* Boş kalan günlere bölge dışındaki şehir durakları (Denpasar, Sanur) */
       var bos=AC.map(function(j){ return D[j]; }).filter(function(d){ return !d.st.length; }), sh=L.filter(function(o){ return !o.x.bg; });
       bos.forEach(function(d){ sh.slice().forEach(function(o){ var y=yp(d,o.x); if(d.h+(d.yp||0)+o.x.h+y<=cap){ d.st.push(o.x); d.h+=o.x.h; d.yp=(d.yp||0)+y; sh.splice(sh.indexOf(o),1); } }); });
