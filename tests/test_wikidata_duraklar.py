@@ -85,3 +85,16 @@ def test_osm_okunamazsa_eski_duraklar_korunur():
     assert "Aljafería" in adlar and "Goya Müzesi" in adlar and len(adlar) == 3
     pilar = next(x for x in v["s"] if x["n"] == "Pilar")
     assert pilar["f"] == "P.jpg" and pilar["w"] == 9
+
+
+def test_wikidata_okunamazsa_bos_degil_none_doner(monkeypatch):
+    """Wikidata dört denemede de okunamazsa None döner; böylece şehir 'yarım' sayılır ve eski duraklar korunur."""
+    import httpx
+    from scripts import duraklar
+
+    class C:
+        def get(self, *a, **k):
+            raise httpx.ConnectError("yok")
+
+    monkeypatch.setattr(duraklar.time, "sleep", lambda *_: None)
+    assert duraklar.wd_cek(C(), "q") is None

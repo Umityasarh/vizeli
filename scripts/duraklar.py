@@ -233,7 +233,7 @@ def wd_cek(c: httpx.Client, q: str) -> list[dict]:
         except (httpx.HTTPError, ValueError, KeyError) as ex:
             print(f"  sparql tekrar ({type(ex).__name__})", flush=True)
             time.sleep(10 * (deneme + 1))
-    return []
+    return None  # dört denemede de okunamadı (boş sonuçtan ayrı tutulur)
 
 
 def wd_isle(satirlar: list[dict]) -> list[dict]:
@@ -397,8 +397,8 @@ def isle(j: dict, lat: float, lon: float, c: httpx.Client | None = None, wd: lis
 
 
 def eskiyle(eski: dict, yeni: dict) -> dict:
-    """OSM okunamadığında yeni veri yalnızca Wikidata'dan gelir; o zaman eski (OSM'li) durakları ve havalimanını koru,
-    Wikidata'dan gelen yeni yerleri (aynı adla 250 m içinde olanlar hariç) üstüne ekle."""
+    """OSM ya da Wikidata okunamadığında yeni veri eksik kalır; o zaman eski durakları ve havalimanını koru,
+    yeni gelen yerleri (aynı adla 250 m içinde olanlar hariç) üstüne ekle."""
     es = [dict(x) for x in eski.get("s", [])]
     if not es:
         return yeni
@@ -420,8 +420,9 @@ def eskiyle(eski: dict, yeni: dict) -> dict:
 def sehir(c: httpx.Client, lat: float, lon: float, nufus: int) -> tuple[dict, bool]:
     """Bir şehrin duraklarını iki kaynaktan hazırlar. İkinci değer: OSM okunabildi mi."""
     j = cek(c, sorgu(lat, lon, nufus))
-    wd = wd_isle(wd_cek(c, wd_sorgu(lat, lon, nufus)))
-    return isle(j, lat, lon, c, wd), not j.get("hata")
+    ham = wd_cek(c, wd_sorgu(lat, lon, nufus))
+    wd = wd_isle(ham or [])
+    return isle(j, lat, lon, c, wd), not j.get("hata") and ham is not None
 
 
 def main():
@@ -443,6 +444,8 @@ def main():
                     v = eskiyle(eski[ad], v)  # OSM okunamadıysa eski durakları ve havalimanını koru, Wikidata'yı ekle
                 elif len(v["s"]) < 3 and ad in eski:
                     v = eski[ad]
+                if ad in eski and not v.get("iata") and eski[ad].get("iata"):
+                    v = {**v, "iata": eski[ad]["iata"]}  # havalimanı sorgusu boş döndüyse eski kodu koru
                 out[ad] = v
                 print(f"{iso} {ad}: {len(v['s'])} durak, havalimanı {v['iata'] or '-'}{'' if tam else ' (OSM okunamadı)'}", flush=True)
                 # Her şehirden sonra kaydet: iş zaman aşımına uğrasa bile o ana kadar çekilenler kalır.
