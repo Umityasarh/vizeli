@@ -444,6 +444,8 @@ def main():
                     v = eskiyle(eski[ad], v)  # OSM okunamadıysa eski durakları ve havalimanını koru, Wikidata'yı ekle
                 elif len(v["s"]) < 3 and ad in eski:
                     v = eski[ad]
+                elif ad in eski and len(v["s"]) < 0.7 * len(eski[ad].get("s", [])):
+                    v = eskiyle(eski[ad], v)  # kaynaklardan biri yarım döndüyse (yer sayısı %30'dan fazla düştü) eski yerleri koru
                 if ad in eski and not v.get("iata") and eski[ad].get("iata"):
                     v = {**v, "iata": eski[ad]["iata"]}  # havalimanı sorgusu boş döndüyse eski kodu koru
                 out[ad] = v
