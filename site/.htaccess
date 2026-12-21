@@ -6,12 +6,23 @@ Options -Indexes
   Require all denied
 </FilesMatch>
 
-# Her zaman HTTPS
 <IfModule mod_rewrite.c>
   RewriteEngine On
+
+  # Tek adres: www.vizeli.online her zaman vizeli.online'a gider.
+  # (www de aynı sayfaları gösterince Google iki kopya görüp standart sayfayı kendisi seçiyordu.)
+  RewriteCond %{HTTP_HOST} ^www\.vizeli\.online$ [NC]
+  RewriteRule ^ https://vizeli.online%{REQUEST_URI} [L,R=301]
+
+  # Her zaman HTTPS
   RewriteCond %{HTTPS} off
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Sonu index.html ile biten adresler klasör adresine gider (/index.html -> /, /almanya-vizesi/index.html -> /almanya-vizesi/).
+  # Yalnızca tarayıcının istediği adrese bakılır; sunucunun kendi iç yönlendirmesi döngüye girmez.
+  RewriteCond %{THE_REQUEST} ^[A-Z]+\s/+(\S*/)?index\.html[\s?] [NC]
+  RewriteRule ^(.*/)?index\.html$ https://%{HTTP_HOST}/$1 [L,R=301,NC]
 </IfModule>
 
 <IfModule mod_headers.c>
