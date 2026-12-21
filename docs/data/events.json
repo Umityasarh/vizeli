@@ -2161,5 +2161,18 @@
   "visa_type": null,
   "dates": [],
   "kind": "waitlist"
+ },
+ {
+  "id": "schengenradar/364#0",
+  "posted_at": "2026-12-21T12:56:14+03:00",
+  "country": "ispanya",
+  "cities": [
+   "İstanbul"
+  ],
+  "visa_type": "Turistik",
+  "dates": [
+   "2026-12-24"
+  ],
+  "kind": "open"
  }
 ]
