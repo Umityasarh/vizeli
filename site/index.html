@@ -932,7 +932,7 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
   <section class="panel" id="p-plan" role="tabpanel" aria-labelledby="t-plan">
     <div class="card rdr" id="radar">
       <div class="tkh"><div><p class="kick2 urun">Randevu Radarı <span class="betab">Beta</span></p><h2 class="s" style="margin:0">Tahmini randevu açılma dönemi</h2></div>
-        <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap"><label class="tksel">Ülke<select id="rdU"></select></label><button type="button" class="mini" id="rdHaber" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>Haber ver</span></button><button type="button" class="mini" id="rdGordum" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"/></svg><span>Boş randevu bildir</span></button></div></div>
+        <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap"><label class="tksel">Ülke<select id="rdU"></select></label><label class="tksel">Randevu türü<select id="rdK"></select></label><button type="button" class="mini" id="rdHaber" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>Haber ver</span></button><button type="button" class="mini" id="rdGordum" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"/></svg><span>Boş randevu bildir</span></button></div></div>
       <div class="tkst" id="rdSt"></div>
       <details class="thg" id="rdTg" hidden></details>
       <p id="rdTxt" style="margin:0;font-size:.9rem;line-height:1.5"></p>
@@ -2882,11 +2882,18 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
 (function(){
   function $(i){return document.getElementById(i);}
   function e(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  // Randevu türleri: yöneticinin radar işaretinde seçilir; türü olmayan eski işaretler, Telegram duyuruları ve kullanıcı bildirimleri turistik sayılır
+  VZ.RKAT=[['tur','Turistik / iş (kısa süreli)'],['ogr','Öğrenci'],['cal','Çalışma'],['aile','Aile birleşimi'],['vip','Premium / VIP'],['dig','Diğer']];
+  if(!VZ.rdKat){ try{ VZ.rdKat=localStorage.getItem('vz_radar_kat')||''; }catch(x){} if(!VZ.RKAT.some(function(k){ return k[0]===VZ.rdKat; })) VZ.rdKat='tur'; }
   VZ.radarRun=function(D){ if(!D||!$('rdU')) return;
+  var RK0=VZ.rdKat||'tur', TURK=RK0==='tur', KAD=(VZ.RKAT.filter(function(k){ return k[0]===RK0; })[0]||['','Turistik / iş (kısa süreli)'])[1], katOk=function(g){ return (g.kat||'tur')===RK0; };
+  (function(){ var k=$('rdK'); if(!k) return; if(!k.options.length) k.innerHTML=VZ.RKAT.map(function(x){ return '<option value="'+x[0]+'">'+x[1]+'</option>'; }).join(''); k.value=RK0;
+    k.onchange=function(){ VZ.rdKat=this.value; try{ localStorage.setItem('vz_radar_kat',this.value); }catch(x){} VZ.radarRun(VZ.RADAR); }; })();
   // Vizeli ekibinin (yönetici) resmî sitede gördüğü açılışlar: duyurularla aynı takvime işlenir, 5. alan 'v' ile ayrılır
   (function(){ function lt(z){ var d=new Date(z*1e3), p=function(x){return ('0'+x).slice(-2);}; return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes()); }
-    D.c.forEach(function(c){ c.e=c.e.filter(function(x){ return !x[4]; }); });
-    (VZ.VG||[]).forEach(function(g){ if(g.tur==='t') return; var c=D.c.filter(function(q){ return q.n===g.ulke; })[0]; if(!c){ c={n:g.ulke,op:'',e:[]}; D.c.push(c); }
+    // Telegram duyuruları (türü yok, turistik sayılır) e0'da saklanır; seçilen türe göre takvim yeniden kurulur
+    D.c.forEach(function(c){ if(!c.e0) c.e0=c.e.filter(function(x){ return !x[4]; }); c.e=TURK?c.e0.slice():[]; });
+    (VZ.VG||[]).forEach(function(g){ if(g.tur==='t'||!katOk(g)) return; var c=D.c.filter(function(q){ return q.n===g.ulke; })[0]; if(!c){ c={n:g.ulke,op:'',e:[]}; D.c.push(c); }
       c.e.push([lt(g.zaman),g.tur,(g.sehirler||[]).join('|'),(g.aylar||[]).join('|'),'v']); });
     D.c.forEach(function(c){ c.e.sort(function(a,b){ return a[0]<b[0]?-1:(a[0]>b[0]?1:0); }); }); })();
   var AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],AYK=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
@@ -2909,8 +2916,8 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
     c.w=[0,0,0,0,0,0,0]; c.h=new Array(24).fill(0); A.forEach(function(o){ c.w[(o.t.getDay()+6)%7]++; c.h[o.t.getHours()]++; });
     var n=c.days.length; c.gap=n>=5?(day(pt(c.days[n-1]))-day(pt(c.days[0])))/864e5/(n-1):null;
     c.last=A[A.length-1]; c.c30=A.filter(function(o){ return (today-day(o.t))/864e5<30; }).length; });
-  var L=D.c.filter(function(c){return c.A.length;}).sort(function(a,b){ return a.n.localeCompare(b.n,'tr'); });
-  var R0=L.reduce(function(p,c){ return c.last.t>p.last.t?c:p; },L[0]);
+  var L=D.c.filter(function(c){return c.A.length||(c.e0&&c.e0.length);}).sort(function(a,b){ return a.n.localeCompare(b.n,'tr'); });
+  var R0=L.reduce(function(p,c){ return c.last&&(!p.last||c.last.t>p.last.t)?c:p; },L[0]);
   $('rdU').innerHTML=L.map(function(c,i){ return '<option value="'+i+'">'+e(c.n)+'</option>'; }).join('');
   var sp=D.start.split('-'), M0=new Date(+sp[0],+sp[1]-1,1), MN=new Date(today.getFullYear(),today.getMonth(),1);
   var AG=VZ.ecAgg?VZ.ecAgg(''):{}, big=L.filter(function(c){return AG[c.n];}).sort(function(a,b){return AG[b.n].a-AG[a.n].a;})[0]; if(big) R0=big;
@@ -2922,11 +2929,11 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
   function gtxt(g){ var r=Math.round(g); return r<=1?'neredeyse her gün':'ortalama '+r+' günde bir'; }
   function thAl(n){
     // Yöneticinin girdiği tahmin (en yenisi, bugün ya da sonrasına gün içeren) haftalık dosyadaki tahminden önce gelir
-    var vt=(VZ.VG||[]).filter(function(g){ return g.tur==='t'&&g.ulke===n&&(g.aylar||[]).some(function(q){ return q.length===10&&new Date(q+'T23:59:59')>=today; }); }).sort(function(a,b){ return b.zaman-a.zaman; })[0];
+    var vt=(VZ.VG||[]).filter(function(g){ return g.tur==='t'&&katOk(g)&&g.ulke===n&&(g.aylar||[]).some(function(q){ return q.length===10&&new Date(q+'T23:59:59')>=today; }); }).sort(function(a,b){ return b.zaman-a.zaman; })[0];
     if(vt){ var gd=vt.aylar.filter(function(q){ return q.length===10; }).sort(), a=pt(gd[0]), z=pt(gd[gd.length-1]);
       return {g:gd,lbl:'Vizeli tahmini',m:(gd.length>1?a.getDate()+(a.getMonth()!==z.getMonth()?' '+AY[a.getMonth()]:'')+'–'+z.getDate()+' '+AY[z.getMonth()]:a.getDate()+' '+AY[a.getMonth()])+((vt.sehirler||[]).length?'; '+vt.sehirler.join(', '):'')}; }
     // Haftalık tahmin: hafta bitmediyse ve günlerinden en az biri bugün ya da sonrasındaysa (gün yazılmamışsa hafta boyunca) geçerli
-    var T=VZ.TH, t=T&&T.ulkeler&&T.ulkeler[n]; if(!t||new Date(T.bit+'T23:59:59')<today) return null;
+    var T=VZ.TH, t=TURK&&T&&T.ulkeler&&T.ulkeler[n]; if(!t||new Date(T.bit+'T23:59:59')<today) return null;
     if((t.g||[]).length&&!t.g.some(function(q){ return new Date(q+'T23:59:59')>=today; })) return null;
     return {g:t.g||[],m:t.m,lbl:'Vizeli tahmini · '+T.hafta}; }
   // Geçmiş tahminler ve gerçekte ne oldu: günleri geçmiş haftalık ve yönetici tahminleri, kayıtlı açılışlarla (tahmin günlerinin bir gün öncesi ve sonrası dahil) karşılaştırılır
@@ -2936,9 +2943,9 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
       var a=pt(g[0]); a.setDate(a.getDate()-1); var z=pt(g[g.length-1]); z.setDate(z.getDate()+1); var ak=ky(a), zk=ky(z);
       var hit=c.days.filter(function(d){ return d>=ak&&d<=zk; }), bek=!hit.length&&day(z)>=day(today);
       L.push({son:g[g.length-1],h:h,g:g,m:m,hit:hit,bek:bek}); }
-    var H=((VZ.THG&&VZ.THG.haftalar)||[]).slice(); if(VZ.TH) H.push(VZ.TH);
+    var H=TURK?((VZ.THG&&VZ.THG.haftalar)||[]).slice():[]; if(TURK&&VZ.TH) H.push(VZ.TH);
     H.forEach(function(w){ var t=w.ulkeler&&w.ulkeler[c.n]; if(t) ekle(t.g,t.m,w.hafta); });
-    (VZ.VG||[]).forEach(function(v){ if(v.tur==='t'&&v.ulke===c.n) ekle(v.aylar,(v.sehirler||[]).join(', '),''); });
+    (VZ.VG||[]).forEach(function(v){ if(v.tur==='t'&&katOk(v)&&v.ulke===c.n) ekle(v.aylar,(v.sehirler||[]).join(', '),''); });
     return L.sort(function(a,b){ return a.son<b.son?1:-1; }); }
   function gk(g){ var a=pt(g[0]), z=pt(g[g.length-1]); return g.length>1?a.getDate()+(a.getMonth()!==z.getMonth()?' '+AY[a.getMonth()]:'')+'–'+z.getDate()+' '+AY[z.getMonth()]:a.getDate()+' '+AY[a.getMonth()]; }
   function tgCiz(c){ var el=$('rdTg'); if(!el) return; var L=thGecmis(c); if(!L.length){ el.hidden=true; el.innerHTML=''; return; }
@@ -2964,7 +2971,7 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
   }
   function drawCal(){
     var c=cur, set={}, x=est(c), y=vm.getFullYear(), m=vm.getMonth();
-    c.days.forEach(function(s){ set[s]=1; }); var TT=thAl(c.n), tg={}; if(TT) TT.g.forEach(function(q){ tg[q]=1; }); var kg={}; (KB||[]).forEach(function(q){ if(q.ulke===c.n) kg[ky(new Date(q.zaman*1e3))]=1; });
+    c.days.forEach(function(s){ set[s]=1; }); var TT=thAl(c.n), tg={}; if(TT) TT.g.forEach(function(q){ tg[q]=1; }); var kg={}; (TURK?KB||[]:[]).forEach(function(q){ if(q.ulke===c.n) kg[ky(new Date(q.zaman*1e3))]=1; });
     $('rdAy').textContent=AY[m]+' '+y;
     var MX=new Date(MN.getFullYear(),MN.getMonth()+1,1); if(x){ var ma=new Date(x.getFullYear(),x.getMonth(),1); if(ma>MX) MX=ma; }
     $('rdP').disabled=vm<=M0; $('rdN').disabled=vm>=MX;
@@ -2982,6 +2989,10 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
       return '<button type="button" data-m="'+q[0].getFullYear()+'-'+q[0].getMonth()+'" class="'+(on?'on':'')+'" aria-label="'+AY[q[0].getMonth()]+': '+q[1]+' açılış"><em>'+(q[1]||'')+'</em><i class="'+(q[1]?'':'z')+'" style="height:'+(q[1]?Math.max(6,q[1]/mx*64):2)+'px">'+q[2]+'</i>'+AYK[q[0].getMonth()]+'</button>'; }).join('');
   }
   function draw(){
+    if(!cur.A.length){ var KA=KAD, TT0=thAl(cur.n);
+      $('rdSt').innerHTML=(TT0&&TT0.g&&TT0.g.length?'<div class="thv"><i>Vizeli tahmini</i><b>'+gk(TT0.g)+'</b><span>'+e(TT0.m)+'</span></div>':'')+'<div><i>'+e(KA)+'</i><b>Kayıt yok</b><span>'+e(cur.n)+' için bu türde açılış kaydı henüz yok</span></div>';
+      tgCiz(cur); $('rdTxt').innerHTML='Radar şu an <b>'+e(KA)+'</b> randevularını gösteriyor. Telegram duyuruları ve kullanıcı bildirimleri türsüz geldiği için “Turistik / iş” altında sayılır; diğer türlerde yalnızca Vizeli ekibinin resmî sitede gördükleri görünür.';
+      $('rdGun').innerHTML=''; $('rdSez').innerHTML=''; $('rdSrc').innerHTML=''; drawCal(); return; }
     var c=cur, n=c.A.length, lo=c.last, x=est(c), tw=n>=5?top(c.w):-1, th=n>=5?top(c.h):-1;
     var st='<div><i>Son hareket</i><b>'+fd(lo.t)+'</b><span>'+e(KIND[lo.k]||'duyuru').replace(/^./,function(a){return a.toLocaleUpperCase('tr');})+(lo.c.length?', '+e(lo.c.join(', ')):'')+' · '+ago(lo.t)+'</span></div>';
     st+='<div><i>Son 30 gün</i><b>'+c.c30+' açılış</b><span>'+(c.c30?'Kayıtlı duyurulara göre':'Bu sürede açılış görülmedi')+'</span></div>';
@@ -2990,7 +3001,7 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
       st+=x<today?'<div class="thv"><i>Sonraki açılış</i><b>Her an</b><span>'+gtxt(c.gap).charAt(0).toUpperCase()+gtxt(c.gap).slice(1)+' açılıyor; son açılıştan beri '+k+' gün geçti</span></div>':'<div class="thv"><i>Sonraki açılış</i><b>≈ '+fd(x)+'</b><span>Tahmini sonraki açılış · '+gtxt(c.gap)+' açılıyor</span></div>'; }
     else if(!TT) st+='<div class="thv"><i>Sonraki açılış</i><b>Veri az</b><span>Tahmin için en az 5 farklı günde açılış gerekiyor ('+c.days.length+' var)</span></div>';
     $('rdSt').innerHTML=st; tgCiz(c);
-    var t='<b>'+e(c.n)+'</b>'+(c.op?' ('+e(c.op)+')':'')+' için Şubat 2026\'dan beri <b>'+n+' açılış</b> kaydı var.';
+    var t='<b>'+e(c.n)+'</b>'+(c.op?' ('+e(c.op)+')':'')+(TURK?'':', <b>'+e(KAD)+'</b> randevuları')+' için Şubat 2026\'dan beri <b>'+n+' açılış</b> kaydı var.';
     if(tw>=0) t+=' En sık <b>'+GUNL[tw]+'</b> günleri'+(th>=0?', duyurular çoğunlukla <b>'+('0'+th).slice(-2)+':00</b> civarında':'')+'.';
     else if(n>=5) t+=' Belirgin bir gün öne çıkmıyor.';
     if(lo.d.length){ var full=lo.d.filter(function(q){return q.length===10;}), mon=lo.d.filter(function(q){return q.length===7;});
@@ -3014,7 +3025,7 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
   $('rdU').onchange=function(){ cur=L[+this.value]; VZ.rdSel=cur.n; try{ localStorage.setItem('vz_radar',cur.n); VZ.rdKay=true; }catch(x){} vm=new Date(MN); draw(); kbCiz(); evCiz(); };
   /* Onaylı "Randevu gördüm" kullanıcı bildirimleri (kim bildirdiği gösterilmez) */
   var KB=null;
-  function kbCiz(){ try{ drawCal(); }catch(x){} var el=$('rdKb'); if(!el) return; var l=(KB||[]).filter(function(x){return x.ulke===cur.n;}).slice(0,3);
+  function kbCiz(){ try{ drawCal(); }catch(x){} var el=$('rdKb'); if(!el) return; var l=(TURK?KB||[]:[]).filter(function(x){return x.ulke===cur.n;}).slice(0,3);
     if(!l.length){ el.hidden=true; return; } el.hidden=false;
     el.innerHTML='<h3>Kullanıcıların gördükleri</h3><ul>'+l.map(function(x){ var d=new Date(x.zaman*1e3); return '<li><span class="tg">kullanıcı bildirimi</span><b>'+e(x.sehir)+'</b> · '+d.getDate()+' '+AY[d.getMonth()]+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+' · '+ago(d)+(x.acik?'<div class="note" style="margin:2px 0 0">Açık tarihler: '+e(x.acik)+'</div>':'')+(x.not?'<div class="note" style="margin:2px 0 0">'+e(x.not)+'</div>':'')+'</li>'; }).join('')+'</ul><p class="note" style="margin:6px 0 0">Üyelerin bildirdiği, kontrol edilip onaylanan görülmeler; resmî kaynak değildir. Randevu o sırada dolmuş olabilir.</p>'; }
   // Son alınan cevap VZ.KBJ'de tutulur; radar yeniden çizilince eski (önbellekteki) cevap yeni girişleri ezmesin diye yeniden istenmez.
@@ -3918,6 +3929,7 @@ setInterval(guncelle,700); guncelle();
       '<form data-f="vgir">'+
       '<section class="rb-s"><h3>Nerede gördün?</h3><div class="rb-l"><label>Ülke<select name="vulke" required>'+ul.map(function(x){ return '<option'+(x===cu?' selected':'')+'>'+e(x)+'</option>'; }).join('')+'</select></label></div>'+
       '<div class="rb-ch" id="vgSh">'+vgSehirHtml(cu&&ul.indexOf(cu)>=0?cu:ul[0],false)+'</div></section>'+
+      '<section class="rb-s"><h3>Randevu türü</h3><div class="rb-l"><label>Hangi randevu?<select name="vkat">'+VZ.RKAT.map(function(k){ return '<option value="'+k[0]+'"'+(k[0]===(VZ.uyelik._vk||'tur')?' selected':'')+'>'+k[1]+'</option>'; }).join('')+'</select></label></div><p class="rb-oz">Radarda bu türü seçenler görür. Ek bilgiyi nota yazabilirsin.</p></section>'+
       '<fieldset class="rb-s"><legend>Hangi aylar açık? <span>İsteğe bağlı</span></legend>'+vgHfHtml()+'<div class="rb-c c3">'+ay.map(function(a){ return '<label><input type="checkbox" name="vay" value="'+a[0]+'"><span>'+a[1]+'</span></label>'; }).join('')+'</div><div id="vgGun"></div></fieldset>'+
       '<fieldset class="rb-s"><legend>Ne gördün?</legend><div class="rb-c c2">'+['o','w','s','t'].map(function(k,i){ return '<label><input type="radio" name="vtur" value="'+k+'"'+(i?'':' checked')+'><span>'+TUR[k]+'</span></label>'; }).join('')+'</div>'+
       '<p class="rb-oz">Tahmini açılış: duyuruda gördüğün beklenen açılış. Haftayı (ör. “Bu hafta”) ya da ayı, sonra günleri seç; takvimde kesik çizgili “Vizeli tahmini” olarak görünür, açılış sayılmaz, e-posta gitmez.</p></fieldset>'+
@@ -3925,7 +3937,7 @@ setInterval(guncelle,700); guncelle();
       '<section class="rb-s"><h3>Not <span>İsteğe bağlı, sitede görünmez</span></h3><input type="text" name="notu" maxlength="200" aria-label="Not"></section>'+
       '<button class="ana">Radara işle</button></form>'+
       (L.length?'<hr><b style="font-size:.95rem">Son işaretlerin</b><ul class="yl">'+L.map(function(r){ var d=new Date(r.zaman*1e3);
-        return '<li><b>'+e(r.ulke)+' · '+e(r.sehirler.join(', '))+'</b> <span class="note">'+d.toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' · '+(TUR[r.tur]||'')+(r.aylar.length?' · açık: '+vgKisa(r.aylar):'')+'</span><div class="k"><button type="button" class="mini" data-vsil="'+r.id+'">Sil</button></div></li>'; }).join('')+'</ul>':'')+
+        return '<li><b>'+e(r.ulke)+' · '+e(r.sehirler.join(', '))+'</b> <span class="note">'+d.toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' · '+(TUR[r.tur]||'')+(r.kat&&r.kat!=='tur'?' · '+(VZ.RKAT.filter(function(k){ return k[0]===r.kat; })[0]||['',r.kat])[1]:'')+(r.aylar.length?' · açık: '+vgKisa(r.aylar):'')+'</span><div class="k"><button type="button" class="mini" data-vsil="'+r.id+'">Sil</button></div></li>'; }).join('')+'</ul>':'')+
       '<div class="alt"><button type="button" class="lnk" data-v="hesap">Hesabıma dön</button></div>'; },
     yonetim:function(m){ var L=VZ.uyelik._yl||[];
       return '<h2 id="vzgH">Bekleyen bildirimler</h2>'+(m||'')+(L.length?'<ul class="yl">'+L.map(function(r){ var d=new Date(r.gorulme*1e3);
@@ -4040,10 +4052,10 @@ setInterval(guncelle,700); guncelle();
     d.is={giris:'giris',kayit:'kayit',unuttum:'sifre_unuttum',yenile:'sifre_yenile',tercih:'tercih',sil:'sil',gordum:'randevu_bildir'}[t];
     if(t==='vgir'){ var sc=function(nm){ return [].slice.call(f.querySelectorAll('input[name='+nm+']:checked')).map(function(x){ return x.value; }); };
       if(!sc('vsehir').length) return goster('vgir',msj('En az bir şehir seç.'));
-      d={is:'vizeli_ekle',ulke:f.elements.vulke.value,sehirler:sc('vsehir'),aylar:sc('vay'),gunler:sc('vgun'),tur:(sc('vtur')[0]||'o'),gorulme:Math.round(new Date(f.elements.zaman.value).getTime()/1e3),notu:f.elements.notu.value}; }
+      d={is:'vizeli_ekle',ulke:f.elements.vulke.value,sehirler:sc('vsehir'),aylar:sc('vay'),gunler:sc('vgun'),tur:(sc('vtur')[0]||'o'),kat:f.elements.vkat.value,gorulme:Math.round(new Date(f.elements.zaman.value).getTime()/1e3),notu:f.elements.notu.value}; }
     b.disabled=true;
     api(d).then(function(j){ b.disabled=false; if(j.hata) return t==='vgir'?vgirAc(msj(j.hata)):goster(t==='tercih'?'hesap':t,msj(j.hata));
-      if(t==='vgir'){ VZ.uyelik._vu=d.ulke; VZ.rdKb&&VZ.rdKb(1); return vgirAc(msj(d.tur==='t'?'Tahmin takvime işlendi: '+d.ulke+' · '+d.gunler.length+' gün.':'Radara işlendi: '+d.ulke+' · '+d.sehirler.join(', ')+'. '+(j.gonderilen?j.gonderilen+' üyeye e-posta gitti.':'E-posta gitmedi: bu ülkeyi takip eden (ya da son 3 saatte haber almamış) üye yok.'),1)); }
+      if(t==='vgir'){ VZ.uyelik._vu=d.ulke; VZ.uyelik._vk=d.kat; VZ.rdKb&&VZ.rdKb(1); return vgirAc(msj(d.tur==='t'?'Tahmin takvime işlendi: '+d.ulke+' · '+d.gunler.length+' gün.':'Radara işlendi: '+d.ulke+' · '+d.sehirler.join(', ')+'. '+(j.gonderilen?j.gonderilen+' üyeye e-posta gitti.':'E-posta gitmedi: bu ülkeyi takip eden (ya da son 3 saatte haber almamış) üye yok.'),1)); }
       if(t==='giris'||t==='yenile') yenile(function(){ goster('hesap',msj('Hoş geldin! Giriş yaptın.',1)); if(VZ.uyelik.bekleyen){ var c=VZ.uyelik.bekleyen; VZ.uyelik.bekleyen=null; c(); } });
       else if(t==='kayit') goster('bilgi',msj('Neredeyse tamam! '+d.eposta+' adresine bir onay bağlantısı gönderdik. Bağlantıya tıklayınca üyeliğin açılır. Gelen kutunda yoksa istenmeyen klasörüne bak.',1));
       else if(t==='unuttum') goster('bilgi',msj('Bu adresle bir hesap varsa şifre yenileme bağlantısı gönderdik. Bağlantı 1 saat geçerli.',1));

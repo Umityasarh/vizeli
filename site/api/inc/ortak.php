@@ -7,6 +7,8 @@ $A = require $AYAR_DOSYA;
 date_default_timezone_set('Europe/Istanbul');
 const METIN_SURUM = '1.3';
 const ULKE_SINIR = 5;
+// Randevu türü (yöneticinin radar işaretleri). Türü olmayan eski işaretler 'tur' sayılır.
+const RANDEVU_TURLERI = ['tur' => 'Turistik / iş (kısa süreli)', 'ogr' => 'Öğrenci', 'cal' => 'Çalışma', 'aile' => 'Aile birleşimi', 'vip' => 'Premium / VIP', 'dig' => 'Diğer'];
 
 function cevap(array $v, int $kod = 200): never {
   http_response_code($kod);
@@ -46,6 +48,7 @@ function sema(PDO $p): void {
   $p->exec("CREATE TABLE IF NOT EXISTS hgonder (uye_id INT NOT NULL, ulke VARCHAR(40) NOT NULL, zaman INT NOT NULL)$son");
   // Eski kurulumlara sonradan eklenen sütunlar
   try { $p->query('SELECT gunler FROM vgiris LIMIT 0'); } catch (Throwable $e) { $p->exec('ALTER TABLE vgiris ADD COLUMN gunler TEXT NULL'); }
+  try { $p->query('SELECT kat FROM vgiris LIMIT 0'); } catch (Throwable $e) { $p->exec('ALTER TABLE vgiris ADD COLUMN kat VARCHAR(8) NULL'); }
   try { $p->query('SELECT gonderen FROM rbildir LIMIT 0'); } catch (Throwable $e) { $p->exec('ALTER TABLE rbildir ADD COLUMN gonderen CHAR(64) NULL'); }
   try { $p->query('SELECT tarihler FROM rbildir LIMIT 0'); } catch (Throwable $e) { $p->exec('ALTER TABLE rbildir ADD COLUMN tarihler VARCHAR(400) NULL'); }
 }

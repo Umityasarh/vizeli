@@ -225,13 +225,14 @@ case 'vizeli_ekle': {
   // Takvim tahmini yalnızca günlerle gösterir, bu yüzden tür, gün kontrolünden önce belirlenir.
   $tur = in_array($G['tur'] ?? '', ['o', 'w', 's', 't'], true) ? $G['tur'] : 'o';
   if ($tur === 't' && !$gn) hata('Tahmini açılış için en az bir gün seç.');
+  $kat = array_key_exists((string)($G['kat'] ?? ''), RANDEVU_TURLERI) ? (string)$G['kat'] : 'tur';
   $t = (int)($G['gorulme'] ?? 0); if ($t < time() - 30 * 86400 || $t > time() + 600) hata('Görme zamanı son 30 gün içinde olmalı.');
   $not = $temiz($G['notu'] ?? '', 200);
-  $p->prepare('INSERT INTO vgiris (ulke, sehirler, aylar, gunler, tur, gorulme, notu, olusma) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')->execute([$ulke, implode('|', $sh), implode('|', $ay), $gn ? implode('|', $gn) : null, $tur, $t, $not ?: null, time()]);
+  $p->prepare('INSERT INTO vgiris (ulke, sehirler, aylar, gunler, tur, kat, gorulme, notu, olusma) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')->execute([$ulke, implode('|', $sh), implode('|', $ay), $gn ? implode('|', $gn) : null, $tur, $kat, $t, $not ?: null, time()]);
   @unlink(__DIR__ . '/inc/bildirimler.json');
   // Gün seçilen aylar tek tek günlerle, gün seçilmeyenler ay olarak yazılır
   $tar = vg_tarihler(['aylar' => implode('|', $ay), 'gunler' => implode('|', $gn)]);
-  $n = ($tur !== 't' && $t > time() - 86400) ? uyelere_haber($p, $ulke, ['tur' => $tur, 'sehirler' => $sh, 'tarihler' => $tar, 'kaynak' => 'Vizeli ekibi resmî randevu sitesinde gördü']) : 0;
+  $n = ($tur !== 't' && $t > time() - 86400) ? uyelere_haber($p, $ulke, ['tur' => $tur, 'sehirler' => $sh, 'tarihler' => $tar, 'kaynak' => 'Vizeli ekibi resmî randevu sitesinde gördü' . ($kat !== 'tur' ? ' (' . RANDEVU_TURLERI[$kat] . ' randevusu)' : '')]) : 0;
   cevap(['tamam' => true, 'gonderilen' => $n]);
 }
 
@@ -249,8 +250,8 @@ case 'merkez_kaydet': {
 
 case 'vizeli_liste': {
   $u = uye_sart(); if (!yonetici($u)) hata('Yetkin yok.', 403);
-  $s = $p->query('SELECT id, ulke, sehirler, aylar, gunler, tur, gorulme, notu FROM vgiris ORDER BY gorulme DESC LIMIT 40');
-  cevap(['liste' => array_map(fn($r) => ['id' => (int)$r['id'], 'ulke' => $r['ulke'], 'sehirler' => explode('|', $r['sehirler']), 'aylar' => vg_tarihler($r), 'tur' => $r['tur'], 'zaman' => (int)$r['gorulme'], 'not' => $r['notu']], $s->fetchAll())]);
+  $s = $p->query('SELECT id, ulke, sehirler, aylar, gunler, tur, kat, gorulme, notu FROM vgiris ORDER BY gorulme DESC LIMIT 40');
+  cevap(['liste' => array_map(fn($r) => ['id' => (int)$r['id'], 'ulke' => $r['ulke'], 'sehirler' => explode('|', $r['sehirler']), 'aylar' => vg_tarihler($r), 'tur' => $r['tur'], 'kat' => $r['kat'] ?: 'tur', 'zaman' => (int)$r['gorulme'], 'not' => $r['notu']], $s->fetchAll())]);
 }
 
 case 'vizeli_sil': {
