@@ -1943,6 +1943,11 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
     ['Belgrad','BEG','Sırbistan','belgrade beograd'],['Üsküp','SKP','Kuzey Makedonya','skopje'],['Tiran','TIA','Arnavutluk','tirana'],['Podgorica','TGD','Karadağ',''],['Marakeş','RAK','Fas','marrakech'],['Kazablanka','CAS','Fas','casablanca'],['Maldivler (Male)','MLE','Maldivler','male'],
     ['Toronto','YTO','Kanada',''],['Los Angeles','LAX','ABD',''],['Miami','MIA','ABD',''],['Ercan (KKTC)','ECN','KKTC','lefkosa kibris'],['Moskova','MOW','Rusya','moscow']];
   var POP=['ROM','PAR','LON','AMS','BCN','DXB','TBS','BER'];
+  /* Rota verisindeki havalimanı kodu en yakın havalimanıdır; çok havalimanlı şehirlerde Aviasales şehir koduna, hatalı kodlarda doğrusuna çevrilir (rota paketindeki bilet bağlantısı). */
+  var KOD={LCY:'LON',LHR:'LON',LGW:'LON',STN:'LON',LTN:'LON',SEN:'LON',OXF:'LON',ORY:'PAR',CDG:'PAR',BVA:'PAR',CIA:'ROM',FCO:'ROM',LIN:'MIL',MXP:'MIL',BGY:'MIL',LGA:'NYC',JFK:'NYC',EWR:'NYC',HHR:'LAX',MDW:'CHI',ORD:'CHI',IAD:'WAS',DCA:'WAS',BFI:'SEA',
+    HND:'TYO',NRT:'TYO',ITM:'OSA',KIX:'OSA',UKB:'OSA',OKD:'SPK',NKM:'NGO',IWK:'HIJ',SSN:'SEL',GMP:'SEL',ICN:'SEL',XSP:'SIN',DMK:'BKK',BMA:'STO',ARN:'STO',BBU:'BUH',OTP:'BUH',RKV:'REK',KEF:'REK',CBP2:'YYC',YYZ:'YTO',YTZ:'YTO',YUL:'YMQ',CGK:'JKT',CMN:'CAS',
+    MHG:'FRA',EML:'ZRH',VIP:'GVA',KJK:'BRU',LEY:'AMS','İzlanda:SEL':'REK'};
+  VZ.ucKod=function(k,ulke){ k=String(k||'').toUpperCase().split(/[^A-Z0-9]/)[0]; return KOD[(ulke||'')+':'+k]||KOD[k]||(/^[A-Z]{3}$/.test(k)?k:''); };
   function nz(x){ return String(x||'').replace(/İ/g,'i').replace(/I/g,'ı').toLowerCase().replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim(); }
   function e(x){ return String(x).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   var L=[], LK={};
@@ -3871,7 +3876,7 @@ setInterval(guncelle,700); guncelle();
           (G>=2?(on?'<button type="button" class="mini vzr-ykb" data-yk="">✓ Rotanda · Çıkar</button>':'<button type="button" class="mini vzr-ykb" data-yk="'+e(y.n)+'">Rotama ekle</button>'):'')+'</li>'; }).join('')+'</ul></div>'; }
     var P=(window.VZ&&VZ.PART)||{}, aid=VZ.AID?VZ.AID():'', uU='', bU='', uT='Önce gidiş tarihini seç', bT=uT;
     if(D0){ var gd=D0, dn=iso(tarih(D0,G)), dm=function(x){ return x.slice(8,10)+x.slice(5,7); }, kt=function(x){ return tarih(x,0).getDate()+' '+AY[tarih(x,0).getMonth()]; };
-      uU=C.iata?'https://www.aviasales.com/search/'+VZ.klk()+dm(gd)+C.iata+dm(dn)+K+'?currency=try&locale=tr&marker=820708':'https://www.aviasales.com/?currency=try&locale=tr&marker=820708'; uT=VZ.klkAd()+' → '+city+', '+kt(gd)+' – '+kt(dn)+', '+K+' kişi';
+      var ik=VZ.ucKod?VZ.ucKod(C.iata,C.ulke):C.iata; uU=ik?'https://www.aviasales.com/search/'+VZ.klk()+dm(gd)+ik+dm(dn)+K+'?currency=try&locale=tr&marker=820708':'https://www.aviasales.com/?currency=try&locale=tr&marker=820708'; uT=VZ.klkAd()+' → '+city+', '+kt(gd)+' – '+kt(dn)+', '+K+' kişi';
       var q={ss:(C.en||city)+', '+C.ulke,checkin:gd,checkout:dn,group_adults:K,no_rooms:1,group_children:0,lang:'tr',selected_currency:'TRY'}; [['checkin',gd],['checkout',dn]].forEach(function(x){ var p=String(x[1]||'').split('-'); if(p.length===3){ q[x[0]+'_year']=p[0]; q[x[0]+'_month']=String(+p[1]); q[x[0]+'_monthday']=String(+p[2]); } }); if(aid) q.aid=aid;
       bU='https://www.booking.com/searchresults.tr.html?'+Object.keys(q).map(function(k){return k+'='+encodeURIComponent(q[k]);}).join('&'); bT=city+', '+G+' gece, '+K+' kişi'; }
     var ISO=UL[$('rtU').value]||'', AVR=/^(AT|BE|BG|CH|CZ|DE|DK|EE|ES|FI|FR|GB|GR|HR|HU|IS|IT|LT|LU|LV|MT|NL|NO|PL|PT|RO|SE|SI|SK)$/.test(ISO), AB=AVR&&!/^(CH|GB|IS|NO)$/.test(ISO);
