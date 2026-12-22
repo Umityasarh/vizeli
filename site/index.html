@@ -4828,6 +4828,56 @@ fieldset.adm{border:0;margin:0;padding:0;min-width:0}.sr{position:absolute;width
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(tur);
 })();
 </script>
+<style id="vz-satir">
+/* Form satırları: radar özet kartındaki gibi tek çerçeve, alt alta satırlar; solda gri ad, sağda kalın değer */
+.vz-row>label{color:var(--muted)!important}
+.vz-row select{font:800 1rem var(--f-display)!important;text-align:right;text-align-last:right;padding-left:var(--lw,40%)!important}
+.vz-row-in{position:relative}
+.vz-row-in>input[type=number]{flex:1;min-width:0;max-width:62%;width:auto!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;text-align:right;font:800 16px var(--f-display)!important;color:var(--ink)!important;-moz-appearance:textfield}
+.vz-row-in>input[type=number]::-webkit-inner-spin-button,.vz-row-in>input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.vz-row-in>input[type=number]::placeholder{font:400 .9rem var(--f-body);color:var(--muted)}
+.vz-row-in>input[type=number]:focus{outline:none}
+.vz-row-in:focus-within{box-shadow:inset 0 0 0 2px var(--brand)}
+.vz-row-in.vz-sayi::after{display:none}
+.vz-row-in .vzt-btn{flex:1;min-width:0;width:auto!important;min-height:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;justify-content:flex-end;font:800 1rem var(--f-display)!important;color:var(--ink)!important}
+.vz-row-in .vzt-btn svg{display:none}
+.vz-row-in .vzt-btn .ph{font:400 .9rem var(--f-body)}
+.vz-row-in .vzt-btn::before{content:"";position:absolute;inset:0}
+.vz-grp{display:flex!important;flex-direction:column!important;gap:0!important;grid-template-columns:none!important;padding:0!important;border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+.vz-grp>*{margin:0!important}
+.vz-grp>.vz-row{border:0!important;border-radius:0!important;background:transparent!important}
+.vz-grp>*+*{border-top:1px solid var(--line)!important}
+.vz-grp>.fld:not(.vz-row){padding:12px 14px;gap:2px}
+.vz-grp>.fld:not(.vz-row)>label{font:400 .9375rem var(--f-body);color:var(--muted)}
+</style>
+<script>
+(function(){
+  /* Sayı ve tarih alanlarını da satır yapar; yalnızca satırlardan oluşan kutuları tek çerçevede toplar */
+  function yap(){
+    try{
+      document.querySelectorAll('.fld').forEach(function(f){
+        if(f.classList.contains('vz-row')||f.closest('.rb-l'))return;
+        var c=[].filter.call(f.children,function(x){return x.tagName!=='SCRIPT';});
+        if(c.length===2&&c[0].tagName==='LABEL'&&c[1].matches('input[type=number]')){f.classList.add('vz-row','vz-row-in','vz-sayi');return;}
+        if(c.length===3&&c[0].tagName==='LABEL'&&c[1].matches('input[type=date]')&&c[2].classList.contains('vzt-btn'))f.classList.add('vz-row','vz-row-in');
+      });
+      document.querySelectorAll('.vz-row').forEach(function(r){
+        var p=r.parentElement; if(!p||p.classList.contains('vz-grp')||p.classList.contains('card')||p===document.body)return;
+        var k=[].filter.call(p.children,function(x){return x.tagName!=='SCRIPT'&&x.tagName!=='TEMPLATE';});
+        if(k.length<2)return;
+        var tamam=k.every(function(x){
+          if(x.classList.contains('vz-row'))return true;
+          return x.classList.contains('fld')&&!x.querySelector('select,textarea,button,input:not([hidden]):not([type=hidden])');
+        });
+        if(tamam)p.classList.add('vz-grp');
+      });
+    }catch(e){}
+  }
+  var z=0; function tur(){clearTimeout(z);z=setTimeout(yap,60);}
+  yap(); document.addEventListener('DOMContentLoaded',tur); addEventListener('load',tur);
+  new MutationObserver(tur).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 <script>(function(){try{var r=document.referrer,k='';if(r){var h=new URL(r).hostname;if(h!==location.hostname)k=h;}fetch('/api/sayac.php?s='+encodeURIComponent(location.pathname)+'&k='+encodeURIComponent(k),{keepalive:true,credentials:'omit'}).catch(function(){});}catch(e){}})();</script>
 <script src="/olcum.js" defer></script>
 </body></html>
