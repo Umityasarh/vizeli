@@ -4846,7 +4846,7 @@ fieldset.adm{border:0;margin:0;padding:0;min-width:0}.sr{position:absolute;width
 .vz-grp{display:flex!important;flex-direction:column!important;gap:0!important;grid-template-columns:none!important;padding:0!important;border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
 .vz-grp>*{margin:0!important}
 .vz-grp>.vz-row{border:0!important;border-radius:0!important;background:transparent!important}
-.vz-grp>*+*{border-top:1px solid var(--line)!important}
+.vz-grp>*+*,.vz-grp>.vz-row:not(:first-child),.vz-grp>.fld:not(:first-child){border-top:1px solid var(--line)!important}
 .vz-grp>.fld:not(.vz-row){padding:12px 14px;gap:2px}
 .vz-grp>.fld:not(.vz-row)>label{font:400 .9375rem var(--f-body);color:var(--muted)}
 </style>
