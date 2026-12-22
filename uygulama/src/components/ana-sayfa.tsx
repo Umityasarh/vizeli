@@ -23,19 +23,31 @@ import { ulkeAdi } from '@/veri/ulkeler';
 const POPULER = ['İtalya', 'Almanya', 'Fransa'];
 
 /* Arka plan geçişi (sitedeki gibi); Svg ile çizilir, ek paket gerekmez */
+/* Svg kutunun sonradan uzamasını izlemeyebiliyor; kutu ölçülüp boy açıkça verilir */
 function Gecis({ renkler, yuvarlak, aci = 'capraz' }: { renkler: readonly string[]; yuvarlak: number; aci?: 'capraz' | 'yatay' }) {
   const id = `g${renkler.join('').replace(/#/g, '')}`;
+  const [boyut, setBoyut] = useState({ w: 0, h: 0 });
   return (
-    <Svg style={StyleSheet.absoluteFill} pointerEvents="none">
-      <Defs>
-        <LinearGradient id={id} x1="0" y1="0" x2="1" y2={aci === 'capraz' ? '1' : '0'}>
-          {renkler.map((r, i) => (
-            <Stop key={r + i} offset={renkler.length === 1 ? 0 : i / (renkler.length - 1)} stopColor={r} />
-          ))}
-        </LinearGradient>
-      </Defs>
-      <Rect width="100%" height="100%" rx={yuvarlak} ry={yuvarlak} fill={`url(#${id})`} />
-    </Svg>
+    <View
+      style={StyleSheet.absoluteFill}
+      pointerEvents="none"
+      onLayout={(e) => {
+        const { width: w, height: h } = e.nativeEvent.layout;
+        setBoyut((b) => (b.w === w && b.h === h ? b : { w, h }));
+      }}>
+      {boyut.w ? (
+        <Svg key={`${boyut.w}x${boyut.h}`} width={boyut.w} height={boyut.h}>
+          <Defs>
+            <LinearGradient id={id} x1="0" y1="0" x2="1" y2={aci === 'capraz' ? '1' : '0'}>
+              {renkler.map((r, i) => (
+                <Stop key={r + i} offset={renkler.length === 1 ? 0 : i / (renkler.length - 1)} stopColor={r} />
+              ))}
+            </LinearGradient>
+          </Defs>
+          <Rect width={boyut.w} height={boyut.h} rx={yuvarlak} ry={yuvarlak} fill={`url(#${id})`} />
+        </Svg>
+      ) : null}
+    </View>
   );
 }
 
