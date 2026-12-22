@@ -4861,6 +4861,12 @@ fieldset.adm{border:0;margin:0;padding:0;min-width:0}.sr{position:absolute;width
         if(c.length===2&&c[0].tagName==='LABEL'&&c[1].matches('input[type=number]')){f.classList.add('vz-row','vz-row-in','vz-sayi');return;}
         if(c.length===3&&c[0].tagName==='LABEL'&&c[1].matches('input[type=date]')&&c[2].classList.contains('vzt-btn'))f.classList.add('vz-row','vz-row-in');
       });
+      document.querySelectorAll('label').forEach(function(l){
+        if(l.classList.contains('vz-row')||l.closest('.rb-l,.fld,.seg,.hsw'))return;
+        var e=[].filter.call(l.children,function(x){return x.tagName!=='SCRIPT';});
+        var y=[].some.call(l.childNodes,function(n){return n.nodeType===3&&n.textContent.trim();});
+        if(y&&e.length===1&&e[0].matches('input[type=number]'))l.classList.add('vz-row','vz-row-in','vz-sayi');
+      });
       document.querySelectorAll('.vz-row').forEach(function(r){
         var p=r.parentElement; if(!p||p.classList.contains('vz-grp')||p.classList.contains('card')||p===document.body)return;
         var k=[].filter.call(p.children,function(x){return x.tagName!=='SCRIPT'&&x.tagName!=='TEMPLATE';});
