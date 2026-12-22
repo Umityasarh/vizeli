@@ -69,6 +69,10 @@ function Gezinme() {
             <Stack.Screen name="(sekmeler)" options={{ headerShown: false, title: 'Vizeli' }} />
             <Stack.Screen name="ulke/[slug]" options={{ title: '' }} />
             <Stack.Screen name="vizeli-oldum" options={{ title: t('sekme.vizeliOldum') }} />
+            <Stack.Screen name="takip" options={{ title: '' }} />
+            <Stack.Screen name="vizelerim" options={{ title: '' }} />
+            <Stack.Screen name="hesap" options={{ title: '' }} />
+            <Stack.Screen name="site/[bolum]" options={{ title: '' }} />
             <Stack.Screen name="giris" options={{ title: t('baslik.girisYap'), presentation: 'modal' }} />
             <Stack.Screen name="kayit" options={{ title: t('baslik.uyeOl'), presentation: 'modal' }} />
             <Stack.Screen name="sifre-unuttum" options={{ title: t('baslik.sifreUnuttum'), presentation: 'modal' }} />

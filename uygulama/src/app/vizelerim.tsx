@@ -32,7 +32,7 @@ export default function VizelerimEkrani() {
   const bosMu = !v.kalislar.length && !v.vizeler.length && v.kural.tur === 'schengen';
 
   return (
-    <Ekran baslik={t('sekme.vizelerim')} alt={t('vizelerim.alt')}>
+    <Ekran ustBosluk={false} baslik={t('sekme.vizelerim')} alt={t('vizelerim.alt')}>
       <Bilet oz={oz} kalisVar={v.kalislar.length > 0} />
       <KuralBolumu kural={v.kural} degis={v.kuralDegis} />
       <OzetNotlari oz={oz} />

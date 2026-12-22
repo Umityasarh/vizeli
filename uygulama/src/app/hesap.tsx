@@ -78,7 +78,7 @@ export default function HesapEkrani() {
 
   if (!uye)
     return (
-      <Ekran baslik={t('hesap.baslik')}>
+      <Ekran ustBosluk={false} baslik={t('hesap.baslik')}>
         <Kart>
           <ThemedText type="heading">{t('hesap.hesabin')}</ThemedText>
           <ThemedText type="small" themeColor="textSecondary" style={{ marginVertical: Spacing.two }}>
@@ -152,7 +152,7 @@ export default function HesapEkrani() {
   }
 
   return (
-    <Ekran baslik={t('hesap.baslik')} alt={uye.eposta} onYenile={yenile}>
+    <Ekran ustBosluk={false} baslik={t('hesap.baslik')} alt={uye.eposta} onYenile={yenile}>
       {cevrimdisi ? <Uyari metin={t('hesap.cevrimdisi')} /> : null}
       {mesaj ? <Uyari metin={mesaj.m} tur={mesaj.tur} /> : null}
 

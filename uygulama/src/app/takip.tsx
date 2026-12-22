@@ -2,7 +2,6 @@ import { router } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { UstHap } from '@/components/logo';
 import { TurRozeti } from '@/components/radar-parca';
 import { ThemedText } from '@/components/themed-text';
 import { Bolum, Dugme, Ekran, Kart, Uyari } from '@/components/ui';
@@ -57,7 +56,7 @@ export default function TakipEkrani() {
 
   if (hazir && !uye) {
     return (
-      <Ekran ustParca={<UstHap />} baslik={t('takip.baslik')} alt={t('takip.alt')}>
+      <Ekran ustBosluk={false} baslik={t('takip.baslik')} alt={t('takip.alt')}>
         <Kart>
           <ThemedText type="heading">{t('takip.girisBaslik')}</ThemedText>
           <ThemedText type="small" themeColor="textSecondary" style={{ marginVertical: Spacing.two }}>
@@ -73,7 +72,7 @@ export default function TakipEkrani() {
   }
 
   return (
-    <Ekran ustParca={<UstHap />} baslik={t('takip.baslik')} alt={t('takip.altSayi', { n: takip.liste.length, sinir: ULKE_SINIR })} onYenile={yenile}>
+    <Ekran ustBosluk={false} baslik={t('takip.baslik')} alt={t('takip.altSayi', { n: takip.liste.length, sinir: ULKE_SINIR })} onYenile={yenile}>
       {takiptekiler.map((u) => (
         <Kart key={u.slug} onPress={() => router.push({ pathname: '/ulke/[slug]', params: { slug: u.slug } })} erisimEtiketi={t('genel.ayrintilar', { ad: ulkeAdi(u.name) })}>
           <View style={styles.satir}>
