@@ -4498,7 +4498,7 @@ nav.tabs .tab{transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .
   var nav=document.querySelector('nav.tabs'); if(!nav) return;
   var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function ic(t){ var s=document.querySelector('#t-'+t+' .ic svg'); return s?s.outerHTML:''; }
-  var I=[['md:vize','🛂','Vize','#6a35c9'],['md:vizeli','😎','Vizeli','#f59e0b'],['tab:plan','📡','Radar','#6a35c9'],['tab:butce','💰','Bütçe','#16a34a'],
+  var I=[['md:vize','🛂','Vize','#6a35c9'],['md:vizeli','😎','Vizeli','#f59e0b'],['tab:ucak','✈️','Bilet','#2563eb'],['tab:plan','📡','Radar','#6a35c9'],['tab:butce','💰','Bütçe','#16a34a'],
     ['all','🗂️','Tümü','#1e1530']];
   var bar=document.createElement('nav'); bar.className='vz-bb'; bar.setAttribute('aria-label','Hızlı menü');
   var ind=document.createElement('span'); ind.className='vz-ind'; ind.setAttribute('aria-hidden','true'); bar.appendChild(ind);
@@ -4515,7 +4515,7 @@ nav.tabs .tab{transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .
   function sync(){
     var a='all';
     if(nav.classList.contains('open')) a='all';
-    else if(document.body.classList.contains('vz-sf')){ var s=nav.querySelector('.tab[aria-selected="true"]'); var n=s?s.getAttribute('data-tab'):location.hash.slice(1); a=(n==='plan'||n==='butce')?'tab:'+n:((n==='rota'||n==='ucak')?'md:vizeli':'all'); }
+    else if(document.body.classList.contains('vz-sf')){ var s=nav.querySelector('.tab[aria-selected="true"]'); var n=s?s.getAttribute('data-tab'):location.hash.slice(1); a=(n==='plan'||n==='butce'||n==='ucak')?'tab:'+n:(n==='rota'?'md:vizeli':'all'); }
     else a=document.body.classList.contains('mode-vizeli')?'md:vizeli':'md:vize';
     var on=bar.querySelector('[data-a="'+a+'"]');
     Array.prototype.forEach.call(bar.querySelectorAll('button'),function(b){ b.classList.toggle('on',b===on); });
