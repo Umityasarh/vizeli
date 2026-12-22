@@ -1,7 +1,8 @@
-/* Tarih alanı: dokununca ay takvimi açılır. Ek paket gerektirmez; ay ve gün adları seçili dilde. */
+/* Tarih alanı: bir form satırı (SatirGrubu içinde kullanılır); dokununca ay takvimi açılır. Ek paket gerektirmez; ay ve gün adları seçili dilde. */
 import { useState } from 'react';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
 
+import { Satir } from '@/components/satir';
 import { ThemedText } from '@/components/themed-text';
 import { Dugme } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
@@ -12,20 +13,10 @@ import { bugunIso, gunAd } from '@/lib/tarih';
 const iki = (n: number) => String(n).padStart(2, '0');
 
 export function TarihAlani({ etiket, deger, onDegis, enAz }: { etiket: string; deger: string | null; onDegis: (iso: string) => void; enAz?: string | null }) {
-  const tema = useTheme();
   const [acik, setAcik] = useState(false);
   return (
-    <View style={{ marginBottom: Spacing.three, flex: 1 }}>
-      <ThemedText type="smallBold" style={{ marginBottom: 6 }}>
-        {etiket}
-      </ThemedText>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={`${etiket}: ${deger ? gunAd(deger) : t('tarih.sec')}`}
-        onPress={() => setAcik(true)}
-        style={[styles.alan, { backgroundColor: tema.backgroundElement, borderColor: tema.line }]}>
-        <ThemedText style={{ color: deger ? tema.text : tema.textSecondary }}>{deger ? gunAd(deger) : t('tarih.sec')}</ThemedText>
-      </Pressable>
+    <>
+      <Satir etiket={etiket} deger={deger ? gunAd(deger) : null} bos={t('tarih.sec')} onPress={() => setAcik(true)} />
       {acik ? (
         <Takvim
           baslik={etiket}
@@ -38,7 +29,7 @@ export function TarihAlani({ etiket, deger, onDegis, enAz }: { etiket: string; d
           }}
         />
       ) : null}
-    </View>
+    </>
   );
 }
 
@@ -125,7 +116,6 @@ function Takvim({ baslik, deger, enAz, kapat, sec }: { baslik: string; deger: st
 }
 
 const styles = StyleSheet.create({
-  alan: { minHeight: 50, borderRadius: 12, borderWidth: 1, paddingHorizontal: 14, justifyContent: 'center' },
   perde: { flex: 1, backgroundColor: '#0008', justifyContent: 'center', padding: Spacing.three },
   kutu: { borderRadius: 18, borderWidth: StyleSheet.hairlineWidth, padding: Spacing.three, width: '100%', maxWidth: 400, alignSelf: 'center' },
   ust: { flexDirection: 'row', alignItems: 'center', marginBottom: Spacing.two },

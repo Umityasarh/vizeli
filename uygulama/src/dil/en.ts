@@ -69,6 +69,7 @@ export const en: Sozluk = {
     bolumler: 'Sections',
     not: 'Some sections open the website page for now; they will move into the app one by one.',
   },
+  satir: { azalt: '{ad}: one less', artir: '{ad}: one more' },
   site: {
     hata: "The page couldn't open. Check your internet connection and try again.",
     yeniden: 'Try again',

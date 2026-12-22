@@ -1,8 +1,9 @@
-/* Açılır liste yerine: dokununca tam ekran, aranabilir, bölümlü bir seçim listesi açılır (sitedeki <select> karşılığı). */
+/* Açılır liste yerine: bir form satırı (SatirGrubu içinde kullanılır); dokununca tam ekran, aranabilir, bölümlü bir seçim listesi açılır (sitedeki <select> karşılığı). */
 import { useMemo, useState } from 'react';
 import { Modal, Pressable, SectionList, StyleSheet, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Satir } from '@/components/satir';
 import { ThemedText } from '@/components/themed-text';
 import { Spacing, Yazi } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
@@ -43,27 +44,8 @@ export function SeciciAlan({
   }, [bolumler, ara]);
 
   return (
-    <View style={{ flex: 1, minWidth: 140 }}>
-      <ThemedText type="smallBold" style={{ marginBottom: 6 }}>
-        {etiket}
-      </ThemedText>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={`${etiket}: ${gorunen ?? deger ?? bos}`}
-        accessibilityState={{ disabled: devreDisi }}
-        disabled={devreDisi}
-        onPress={() => setAcik(true)}
-        style={({ pressed }) => [styles.alan, { backgroundColor: tema.backgroundElement, borderColor: tema.line, opacity: devreDisi ? 0.5 : pressed ? 0.7 : 1 }]}>
-        <ThemedText numberOfLines={1} style={{ flex: 1, color: deger ? tema.text : tema.textSecondary }}>
-          {gorunen ?? deger ?? bos}
-        </ThemedText>
-        <ThemedText themeColor="textSecondary">⌄</ThemedText>
-      </Pressable>
-      {not ? (
-        <ThemedText type="tiny" themeColor="textSecondary" style={{ marginTop: 4 }}>
-          {not}
-        </ThemedText>
-      ) : null}
+    <>
+      <Satir etiket={etiket} deger={gorunen ?? deger} bos={bos} alt={not} devreDisi={devreDisi} onPress={() => setAcik(true)} />
       <Modal visible={acik} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setAcik(false)}>
         <View style={{ flex: 1, backgroundColor: tema.background, paddingTop: Spacing.three }}>
           <View style={styles.bas}>
@@ -115,12 +97,11 @@ export function SeciciAlan({
           />
         </View>
       </Modal>
-    </View>
+    </>
   );
 }
 
 const styles = StyleSheet.create({
-  alan: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 48, paddingHorizontal: 14, borderRadius: 12, borderWidth: 1 },
   bas: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: Spacing.three, marginBottom: Spacing.two },
   ara: { marginHorizontal: Spacing.three, minHeight: 46, borderWidth: 1, borderRadius: 12, paddingHorizontal: 14, fontFamily: Yazi.govde[400], fontSize: 16 },
   satir: { flexDirection: 'row', alignItems: 'center', paddingVertical: 14, borderBottomWidth: StyleSheet.hairlineWidth },

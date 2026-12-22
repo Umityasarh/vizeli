@@ -7,6 +7,7 @@ import { Alert, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-nat
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
+import { Satir, SatirGrubu } from '@/components/satir';
 import { TarihAlani } from '@/components/tarih-sec';
 import { Bolum, Cipler, Dugme, Ekran, Girdi, Kart, Onay, Uyari, Yukleniyor } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
@@ -155,10 +156,10 @@ function KuralBolumu({ kural, degis }: { kural: Kural; degis: (k: Kural) => void
       </ThemedText>
       {kural.tur === 'vize' ? (
         <>
-          <View style={styles.yanyana}>
+          <SatirGrubu>
             <TarihAlani etiket={t('vizelerim.vizeBas')} deger={kural.bas || null} onDegis={(bas) => degis({ ...kural, bas })} />
             <TarihAlani etiket={t('vizelerim.vizeBit')} deger={kural.bit || null} enAz={kural.bas || null} onDegis={(bit) => degis({ ...kural, bit })} />
-          </View>
+          </SatirGrubu>
           <Girdi
             etiket={t('vizelerim.vizeGun')}
             keyboardType="number-pad"
@@ -238,9 +239,11 @@ function KalisBolumu({ kalislar, ekle, sil }: { kalislar: { giris: string; cikis
           onSil={() => sil(i)}
         />
       ))}
-      <View style={[styles.yanyana, { marginTop: Spacing.two }]}>
-        <TarihAlani etiket={t('vizelerim.giris')} deger={giris} onDegis={(d) => { setGiris(d); setHata(false); }} />
-        <TarihAlani etiket={t('vizelerim.cikis')} deger={cikis} enAz={giris} onDegis={(d) => { setCikis(d); setHata(false); }} />
+      <View style={{ marginTop: Spacing.two }}>
+        <SatirGrubu>
+          <TarihAlani etiket={t('vizelerim.giris')} deger={giris} onDegis={(d) => { setGiris(d); setHata(false); }} />
+          <TarihAlani etiket={t('vizelerim.cikis')} deger={cikis} enAz={giris} onDegis={(d) => { setCikis(d); setHata(false); }} />
+        </SatirGrubu>
       </View>
       {hata ? <Uyari metin={t('vizelerim.kalisHata')} tur="hata" /> : null}
       <Dugme
@@ -268,7 +271,9 @@ function PlanBolumu({ kalislar, kural }: { kalislar: { giris: string; cikis: str
   }
   return (
     <Bolum baslik={t('vizelerim.plan')}>
-      <TarihAlani etiket={t('vizelerim.planTarih')} deger={tarih} enAz={bugunIso()} onDegis={setTarih} />
+      <SatirGrubu>
+        <TarihAlani etiket={t('vizelerim.planTarih')} deger={tarih} enAz={bugunIso()} onDegis={setTarih} />
+      </SatirGrubu>
       {sonuc ? <Uyari metin={sonuc} tur={sonuc && tarih && enFazlaKalis(tarih, kalislar, kural) ? 'tamam' : 'hata'} /> : null}
     </Bolum>
   );
@@ -338,7 +343,6 @@ function KademeBolumu({ sonuc }: { sonuc: ReturnType<typeof kademe> }) {
 }
 
 function VizeBolumu({ vizeler, ekle, sil }: { vizeler: Vize[]; ekle: (v: Vize) => void; sil: (id: string) => void }) {
-  const tema = useTheme();
   const [form, setForm] = useState(false);
   const [ulke, setUlke] = useState<string | null>(null);
   const [tip, setTip] = useState<Vize['tip']>('tek');
@@ -378,16 +382,9 @@ function VizeBolumu({ vizeler, ekle, sil }: { vizeler: Vize[]; ekle: (v: Vize) =
         <Dugme baslik={t('vizelerim.vizeEkle')} tur="ikincil" style={{ marginTop: Spacing.two }} onPress={() => setForm(true)} />
       ) : (
         <Kart style={{ marginTop: Spacing.two }}>
-          <ThemedText type="smallBold" style={{ marginBottom: 6 }}>
-            {t('vizelerim.ulke')}
-          </ThemedText>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={`${t('vizelerim.ulke')}: ${ulke ? ulkeAdi(ulke) : t('vizelerim.ulkeSec')}`}
-            onPress={() => setUlkeAcik(true)}
-            style={[styles.alan, { backgroundColor: tema.background, borderColor: tema.line }]}>
-            <ThemedText style={{ color: ulke ? tema.text : tema.textSecondary }}>{ulke ? ulkeAdi(ulke) : t('vizelerim.ulkeSec')}</ThemedText>
-          </Pressable>
+          <SatirGrubu>
+            <Satir etiket={t('vizelerim.ulke')} deger={ulke ? ulkeAdi(ulke) : null} bos={t('vizelerim.ulkeSec')} onPress={() => setUlkeAcik(true)} />
+          </SatirGrubu>
           <ThemedText type="smallBold" style={{ marginBottom: 6 }}>
             {t('vizelerim.tip')}
           </ThemedText>
@@ -399,10 +396,10 @@ function VizeBolumu({ vizeler, ekle, sil }: { vizeler: Vize[]; ekle: (v: Vize) =
             deger={tip}
             onDegis={setTip}
           />
-          <View style={styles.yanyana}>
+          <SatirGrubu>
             <TarihAlani etiket={t('vizelerim.bas')} deger={bas} onDegis={setBas} />
             <TarihAlani etiket={t('vizelerim.bit')} deger={bit} enAz={bas} onDegis={setBit} />
-          </View>
+          </SatirGrubu>
           <Onay secili={uygun} onDegis={setUygun}>
             <ThemedText type="smallBold">{t('vizelerim.uygun')}</ThemedText>
             <ThemedText type="tiny" themeColor="textSecondary">
@@ -474,6 +471,5 @@ const styles = StyleSheet.create({
   durak: { flexDirection: 'row', gap: Spacing.two },
   nokta: { width: 14, height: 14, borderRadius: 7, borderWidth: 2, marginTop: 3 },
   cizgi: { width: 2, flex: 1, minHeight: 16, marginVertical: 2 },
-  alan: { minHeight: 50, borderRadius: 12, borderWidth: 1, paddingHorizontal: 14, justifyContent: 'center', marginBottom: Spacing.three },
   ulkeSatir: { paddingVertical: 14, borderBottomWidth: StyleSheet.hairlineWidth },
 });

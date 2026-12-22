@@ -8,6 +8,7 @@ import { openBrowserAsync } from 'expo-web-browser';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 
+import { SatirGrubu, SatirSayac } from '@/components/satir';
 import { SeciciAlan, type SeciciBolum } from '@/components/secici';
 import { TarihAlani } from '@/components/tarih-sec';
 import { ThemedText } from '@/components/themed-text';
@@ -179,7 +180,7 @@ export default function VizeliOldumEkrani() {
   return (
     <Ekran kaydirmaRef={kaydirma} ustBosluk={false} ust={t('vizeliYol.ust')} baslik={t('rota.baslik')} alt={t('rota.alt')}>
       <Kart>
-        <View style={styles.ikili}>
+        <SatirGrubu>
           <SeciciAlan
             etiket={t('rota.ulke')}
             deger={ulke}
@@ -208,19 +209,11 @@ export default function VizeliOldumEkrani() {
               setDurum(null);
             }}
           />
-        </View>
+          <TarihAlani etiket={t('rota.tarih')} deger={tarih} onDegis={setTarih} enAz={yarin} />
+          <SatirSayac etiket={t('rota.gun')} deger={gun} enAz={1} enCok={7} onDegis={setGun} />
+          <SatirSayac etiket={t('rota.kisi')} deger={kisi} enAz={1} enCok={6} onDegis={setKisi} />
+        </SatirGrubu>
 
-        <View style={{ height: Spacing.three }} />
-        <TarihAlani etiket={t('rota.tarih')} deger={tarih} onDegis={setTarih} enAz={yarin} />
-
-        <ThemedText type="smallBold" style={styles.etiket}>
-          {t('rota.gun')}
-        </ThemedText>
-        <Cipler<number> secenekler={[1, 2, 3, 4, 5, 6, 7].map((n) => [n, String(n)])} deger={gun} onDegis={setGun} />
-        <ThemedText type="smallBold" style={styles.etiket}>
-          {t('rota.kisi')}
-        </ThemedText>
-        <Cipler<number> secenekler={[1, 2, 3, 4, 5, 6].map((n) => [n, String(n)])} deger={kisi} onDegis={setKisi} />
         <ThemedText type="smallBold" style={styles.etiket}>
           {t('rota.tempo')}
         </ThemedText>
@@ -427,7 +420,6 @@ function PaketKarti({ p }: { p: Paket }) {
 }
 
 const styles = StyleSheet.create({
-  ikili: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.three },
   etiket: { marginBottom: 6 },
   ilgiler: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   ilgi: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, borderWidth: 1 },

@@ -71,6 +71,7 @@ export const tr = {
     bolumler: 'Bölümler',
     not: 'Bazı bölümler şimdilik sitenin kendi sayfasıyla açılır; sırayla uygulamaya taşınacak.',
   },
+  satir: { azalt: '{ad}: bir azalt', artir: '{ad}: bir artır' },
   site: {
     hata: 'Sayfa açılamadı. İnternet bağlantını kontrol edip yeniden dene.',
     yeniden: 'Yeniden dene',
