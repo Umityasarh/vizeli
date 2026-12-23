@@ -298,13 +298,13 @@ Object.keys(P).forEach(function(k){if(k!=='home') [].forEach.call(P[k].querySele
     var P2=D.map(function(t,i){var md=t.classList.contains('vz-md'),x=md?0:(i%2?7:-7);t.style.setProperty('--x',x+'px');return [33+x,t.offsetTop+t.offsetHeight/2];});
     cek(P2,function(a,p){var m=(a[1]+p[1])/2;return 'C'+a[0]+' '+m+' '+p[0]+' '+m+' '+p.join(' ');});}
   /* telefon: 4'lü sıralar, yol yılan gibi kıvrılır; yarım kalan sıranın boş köşesinden güneşin yanından geçer */
-  function tel(){var G=[],yon=1,ara={},bos=null;[].forEach.call(nav.children,function(c){if(c.classList.contains('vz-md')||c.classList.contains('vz-gh')) G.push({b:c,t:[]});else if(G.length&&D.indexOf(c)>=0) G[G.length-1].t.push(c);});
-    var sr=1;G.forEach(function(q){q.b.style.gridRow=String(++sr);q.t.forEach(function(t,i){var k=i%4;if(!k) sr++;t.style.gridRow=String(sr);t.style.gridColumn=String(yon>0?k+1:4-k);if(k===3||i===q.t.length-1){if(k<3){ara[D.indexOf(t)]=yon;if(!bos) bos=[t,yon];}yon=-yon;}});});
+  function tel(){D=D.filter(function(t){return !t.classList.contains('vz-md');});var G=[],yon=1,ara={},bos=null;[].forEach.call(nav.children,function(c){if(c.classList.contains('vz-md')||c.classList.contains('vz-gh')) G.push({b:c,t:[]});else if(G.length&&D.indexOf(c)>=0) G[G.length-1].t.push(c);});
+    var sr=1;G.forEach(function(q,gi){q.b.style.gridRow=String(++sr);q.t.forEach(function(t,i){var k=i%4;if(!k) sr++;t.style.gridRow=String(sr);t.style.setProperty('--gr',['#cdbcff','#8fd3ff','#ffc48f'][gi%3]);t.style.gridColumn=String(yon>0?k+1:4-k);if(k===3||i===q.t.length-1){if(k<3){ara[D.indexOf(t)]=yon;if(!bos) bos=[t,yon];}yon=-yon;}});});
     var w=nav.clientWidth-28,x=function(k){return 14+w*(k+.5)/4;},P2=D.map(function(t){var c=t.querySelector('.ic');return [t.offsetLeft+c.offsetLeft+c.offsetWidth/2,t.offsetTop+c.offsetTop+c.offsetHeight/2];});
-    if(bos){var by=P2[D.indexOf(bos[0])][1];gun.style.transform='translate('+(x(bos[1]>0?3:0)-27)+'px,'+(by-27)+'px)';}gun.style.display=bos?'':'none';
+    if(bos){var by=P2[D.indexOf(bos[0])][1];gun.style.transform='translate('+(x(bos[1]>0?3:0)-22)+'px,'+(by-22)+'px)';}gun.style.display=bos?'':'none';
     cek(P2,function(a,p,i){if(ara[i]){var e=x(ara[i]>0?3:0);return 'L'+e+' '+a[1]+(p[1]-a[1]>8?'C'+e+' '+(a[1]+40)+' '+p[0]+' '+(p[1]-40)+' '+p.join(' '):'');}
       if(Math.abs(a[1]-p[1])<8) return 'Q'+(a[0]+p[0])/2+' '+(a[1]-12)+' '+p.join(' ');
-      if(Math.abs(a[0]-p[0])<30){var s=(a[0]>innerWidth/2?1:-1)*(D[i].classList.contains('vz-md')||D[i+1].classList.contains('vz-md')?0:52);return 'C'+(a[0]+s)+' '+(a[1]+22)+' '+(p[0]+s)+' '+(p[1]-22)+' '+p.join(' ');}
+      if(Math.abs(a[0]-p[0])<30){var s=(a[0]>innerWidth/2?1:-1)*46;return 'C'+(a[0]+s)+' '+(a[1]+22)+' '+(p[0]+s)+' '+(p[1]-22)+' '+p.join(' ');}
       var m=(a[1]+p[1])/2;return 'C'+a[0]+' '+m+' '+p[0]+' '+m+' '+p.join(' ');});}
   function cek(P2,egri){var im=innerWidth+'|'+P2.join('|');if(im===imza) return;imza=im;
     var par=['M'+P2[0].join(' ')];P2.slice(1).forEach(function(p,i){par.push(egri(P2[i],p,i));});
@@ -315,7 +315,7 @@ Object.keys(P).forEach(function(k){if(k!=='home') [].forEach.call(P[k].querySele
     if(i===son) return;var T=YL[YL.length-1];
     if(ilkY){pil.style.transition=g.style.transition='none';}
     else if(!still){pil.className=innerWidth<641?'':i>son?'asagi':'yukari';clearTimeout(z);z=setTimeout(function(){pil.classList.remove('asagi','yukari');},760);}
-    pil.classList.toggle('kk',t.classList.contains('vz-md'));pil.style.offsetDistance=YL[i]+'px';g.style.strokeDasharray=T+' '+T;g.style.strokeDashoffset=T-YL[i];
+    pil.style.offsetDistance=YL[i]+'px';g.style.strokeDasharray=T+' '+T;g.style.strokeDashoffset=T-YL[i];
     if(ilkY){void pil.offsetWidth;pil.style.transition=g.style.transition='';ilkY=0;}son=i;
     var y=t.offsetTop;if(nav.scrollHeight>nav.clientHeight+4&&(y<nav.scrollTop||y>nav.scrollTop+nav.clientHeight-50)) nav.scrollTo({top:y-nav.clientHeight/2,behavior:still?'auto':'smooth'});}
   new MutationObserver(function(){requestAnimationFrame(function(){ciz();git2();});}).observe(nav,{subtree:true,attributes:true,attributeFilter:['aria-selected','class','hidden']});
