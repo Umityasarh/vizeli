@@ -243,3 +243,4 @@ body.uc #p-evrak .vz-row{margin-top:12px}
 /* Telefonda vizesiz listesi: açıklama ülke adının altına iner, üst üste binmez */
 @media(max-width:640px){body.uc #p-kapida .chip.has{grid-template-columns:62px 1fr!important}body.uc #p-kapida .chip.has .note{grid-column:2;text-align:left;justify-self:start;margin:2px 0 0}
 #radar .mini{padding-left:6px!important;padding-right:6px!important;font-size:.88rem!important}}
+@media(max-width:380px){#radar #rdGordum svg{display:none}}
