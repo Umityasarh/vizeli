@@ -246,7 +246,7 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:#6e48c4!import
       document.head.appendChild(script);
   })();
 </script>
-<link rel="stylesheet" href="ucus.css?v=5"></head><body class="uc">
+<link rel="stylesheet" href="ucus.css?v=6"></head><body class="uc">
 <title>Vizeli · Vize ücretleri, randevu radarı ve gezi planı</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:search" content="Vizeli: Schengen, İngiltere, ABD ve Kanada vizesi için resmî kaynaklı rehber. Başvuru merkezleri, ülke bazlı bütçe hesaplayıcı, Almanya iDATA bekleme listesi raporları, kendini güncelleyen randevu radarı, kapıda vize ve vizesiz ülkeler, Bali rehberi, evrak kontrol listesi.">
@@ -812,7 +812,7 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
 </script>
     <form class="pick" id="pick" role="search" autocomplete="off">
       <label for="pickIn" class="pl">Nereye gidiyorsun?</label>
-      <div class="pbox" data-k="İST">
+      <div class="pbox">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
         <input id="pickIn" list="pickList" placeholder="Ülke yaz: İtalya, Japonya, Vietnam…" enterkeyhint="search">
         <button class="pgo" type="submit">Göster</button>
@@ -1129,7 +1129,7 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
   VZ.klkAd=function(k){ k=k||VZ.klk(); var q=VZ.KALKIS.filter(function(x){ return x[0]===k; })[0]; return q?q[1]:'İstanbul'; };
   VZ.klkSec=function(k){ try{ localStorage.setItem('vz_kalkis',k); }catch(x){} VZ.klkIsle(); (VZ.klkDin||[]).forEach(function(f){ try{ f(k); }catch(x){} }); };
   VZ.klkOpt=function(){ var k=VZ.klk(); return VZ.KALKIS.map(function(q){ return '<option value="'+q[0]+'"'+(q[0]===k?' selected':'')+'>'+q[1]+'</option>'; }).join(''); };
-  VZ.klkIsle=function(){ var k=VZ.klk(); document.querySelectorAll('.pick .pbox').forEach(function(b){ b.setAttribute('data-k',k==='IST'?'İST':k); }); document.querySelectorAll('select[data-kalkis]').forEach(function(s){ if(s.value!==k) s.value=k; }); };
+  VZ.klkIsle=function(){ var k=VZ.klk(); document.querySelectorAll('select[data-kalkis]').forEach(function(s){ if(s.value!==k) s.value=k; }); };
   VZ.klkDin=VZ.klkDin||[];
   /* Konaklama verisi: API bağlanınca doldurulur. Biçim:
      VZ.KON={'İtalya':{src:'Kaynak adı',d:'2026-12-11',sehir:'Roma',o:{a:{1:[fiyatlar],2:[fiyatlar]},b:{...},c:{...}},h:{...},e:{...}}}
@@ -4474,7 +4474,7 @@ nav.tabs .tab{transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .
   [['vize','🛂','Vize yolculuğu','mVize'],['vizeli','😎','Vizeli oldum','mVizeli']].forEach(function(m){
     var b=document.createElement('button'); b.type='button'; b.className='tab vz-md'; b.setAttribute('data-md',m[0]); b.setAttribute('data-src',m[3]);
     b.innerHTML='<span class="ic" aria-hidden="true">'+m[1]+'</span><span class="lb">'+m[2]+'</span>';
-    b.addEventListener('click',function(){ var src=document.getElementById(m[3]); if(document.body.classList.contains('vz-sf')){ var br=document.querySelector('.brand'); if(br) br.click(); } setTimeout(function(){ if(src) src.click(); syncM(); window.scrollTo({top:0,behavior:'smooth'}); },30); if(!wide()) setTimeout(function(){set(false);},180); });
+    b.addEventListener('click',function(){ var src=document.getElementById(m[3]); if(document.body.classList.contains('vz-sf')){ var br=document.querySelector('.brand'); if(br) br.click(); } setTimeout(function(){ if(src) src.click(); syncM(); window.scrollTo({top:0,behavior:'smooth'}); },30); if(!wide()) setTimeout(function(){set(false);},innerWidth<641&&!rm?480:180); });
     nav.insertBefore(b,sep);
   });
   // Gruplar: mod düğmeleri kendi sekmelerinin başlığı olur
@@ -4485,7 +4485,7 @@ nav.tabs .tab{transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .
   var acc=document.createElement('button'); acc.type='button'; acc.className='tab vz-acc'; acc.hidden=true;
   acc.innerHTML='<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="lb">Hesabım</span>';
   acc.style.setProperty('--c','#6a35c9');
-  acc.addEventListener('click',function(){ var g=document.getElementById('vzGiris'); if(g) g.click(); if(!wide()) setTimeout(function(){set(false);},180); });
+  acc.addEventListener('click',function(){ var g=document.getElementById('vzGiris'); if(g) g.click(); if(!wide()) setTimeout(function(){set(false);},innerWidth<641&&!rm?480:180); });
   [mdV,'plan','merkez','atama','basvuru','evrak','sigorta','butce',mdL,'rota','ucak','arac','cascade',gh,'kapida','ukusa','rehber',sep3,acc].forEach(function(x){ var el=typeof x==='string'?tb(x):x; if(el) nav.appendChild(el); });
   Array.prototype.forEach.call(nav.querySelectorAll('.tab'),function(t,i){t.style.setProperty('--i',i+1);});
   var gb0=document.getElementById('vzGiris');
@@ -4506,7 +4506,7 @@ nav.tabs .tab{transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .
   nav.addEventListener('mouseleave',function(){ if(!wide())return; clearTimeout(tm); tm=setTimeout(function(){set(false);},120); });
   tog.addEventListener('click',function(){ if(wide()||!(window.matchMedia&&matchMedia('(max-width: 640px)').matches)){ set(false); var g=document.getElementById('vzGeri'); if(g&&document.body.classList.contains('vz-sf')) g.click(); else { var b=document.querySelector('.brand'); if(b) b.click(); } } else set(!nav.classList.contains('open')); });
   scrim.addEventListener('click',function(){set(false);});
-  Array.prototype.forEach.call(tabs,function(t){t.addEventListener('click',function(){ if(!wide()) setTimeout(function(){set(false);},180); });});
+  Array.prototype.forEach.call(tabs,function(t){t.addEventListener('click',function(){ if(!wide()) setTimeout(function(){set(false);},innerWidth<641&&!rm?480:180); });});
   var last=null;
   function place(){
     var t=nav.querySelector('.tab[aria-selected="true"]')||nav.querySelector('.vz-md.sel');
@@ -4759,8 +4759,6 @@ input[type=text],input[type=date],input[type=number],input[type=search],input[ty
 /* Merkez ücretleri: kapı tabelası */
 #mSelB .msg2 small{font:600 .66rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 /* Ana sayfa araması: biniş kartı */
-.pick .pbox>svg{display:none}
-.pick .pbox::before{content:attr(data-k) " →";flex:none;font:700 .8rem var(--f-mono);letter-spacing:.04em;color:#2a1850;padding-right:10px;border-right:2px dashed #d5cbe6}
 /* Yatay taşma olmasın: gizli radyo düğmeleri kaydırma alanında kalsın, sayfa yana kaymasın */
 .seg{position:relative}
 @media (max-width:640px){body.vz-sf .vzbar{margin-left:calc(-1*max(14px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(14px,env(safe-area-inset-right,0px)));padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}}
@@ -4919,5 +4917,5 @@ fieldset.adm{border:0;margin:0;padding:0;min-width:0}.sr{position:absolute;width
 </script>
 <script>(function(){try{var r=document.referrer,k='';if(r){var h=new URL(r).hostname;if(h!==location.hostname)k=h;}fetch('/api/sayac.php?s='+encodeURIComponent(location.pathname)+'&k='+encodeURIComponent(k),{keepalive:true,credentials:'omit'}).catch(function(){});}catch(e){}})();</script>
 <script src="/olcum.js" defer></script>
-<script src="ucus.js?v=3"></script>
+<script src="ucus.js?v=4"></script>
 </body></html>
