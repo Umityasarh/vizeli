@@ -5,7 +5,9 @@ $AYAR_DOSYA = __DIR__ . '/ayar.php';
 if (!is_file($AYAR_DOSYA)) { http_response_code(503); header('Content-Type: application/json; charset=utf-8'); echo '{"hata":"Üyelik henüz açık değil."}'; exit; }
 $A = require $AYAR_DOSYA;
 date_default_timezone_set('Europe/Istanbul');
-const METIN_SURUM = '1.3';
+const METIN_SURUM = '1.4';
+const KOD_SURE = 600;   // giriş kodu 10 dakika geçerli
+const KOD_DENEME = 5;   // bir kod için en fazla deneme
 const ULKE_SINIR = 5;
 // Randevu türü (yöneticinin radar işaretleri). Türü olmayan eski işaretler 'tur' sayılır.
 const RANDEVU_TURLERI = ['tur' => 'Turistik / iş (kısa süreli)', 'ogr' => 'Öğrenci', 'cal' => 'Çalışma', 'aile' => 'Aile birleşimi', 'vip' => 'Premium / VIP', 'dig' => 'Diğer'];
@@ -45,6 +47,8 @@ function sema(PDO $p): void {
   foreach ($t as $s) $p->exec("CREATE TABLE IF NOT EXISTS $s$son");
   // Yöneticinin resmî sitelerden girdiği merkez şehirleri (ülke başına)
   $p->exec("CREATE TABLE IF NOT EXISTS merkez (ulke VARCHAR(40) NOT NULL PRIMARY KEY, sehirler VARCHAR(600) NOT NULL, guncel INT NOT NULL)$son");
+  // E-postayla gelen 6 haneli giriş kodu. Adres ve kod yalnızca gizli tuzla karılmış özet olarak durur; bilet: kodu doğru giren yeni üyenin kayıt izni.
+  $p->exec("CREATE TABLE IF NOT EXISTS gkod (eposta_ozet CHAR(64) NOT NULL PRIMARY KEY, kod_ozet CHAR(64) NOT NULL, bilet_hash CHAR(64) NULL, bitis INT NOT NULL, deneme INT NOT NULL DEFAULT 0)$son");
   $p->exec("CREATE TABLE IF NOT EXISTS hgonder (uye_id INT NOT NULL, ulke VARCHAR(40) NOT NULL, zaman INT NOT NULL)$son");
   // Eski kurulumlara sonradan eklenen sütunlar
   try { $p->query('SELECT gunler FROM vgiris LIMIT 0'); } catch (Throwable $e) { $p->exec('ALTER TABLE vgiris ADD COLUMN gunler TEXT NULL'); }
@@ -91,9 +95,9 @@ function koken_kontrol(): void {
 }
 
 /* Hız sınırı: IP yalnızca karma halinde ve 24 saat tutulur */
-function hiz_sinir(string $is, int $adet, int $saniye): void {
+function hiz_sinir(string $is, int $adet, int $saniye, ?string $kim = null): void {
   global $A;
-  $ip = $_SERVER['REMOTE_ADDR'] ?? '';
+  $ip = $kim ?? ($_SERVER['REMOTE_ADDR'] ?? '');
   $k = hash('sha256', $A['tuz'] . '|' . $is . '|' . $ip);
   $p = db(); $simdi = time();
   $p->prepare('DELETE FROM hiz WHERE zaman < ?')->execute([$simdi - 86400]);
@@ -102,6 +106,7 @@ function hiz_sinir(string $is, int $adet, int $saniye): void {
   $p->prepare('INSERT INTO hiz (anahtar, zaman) VALUES (?, ?)')->execute([$k, $simdi]);
 }
 
+function ozet(string $s): string { global $A; return hash_hmac('sha256', $s, $A['tuz']); }
 function rastgele(): string { return rtrim(strtr(base64_encode(random_bytes(32)), '+/', '-_'), '='); }
 function karma(string $s): string { return hash('sha256', $s); }
 

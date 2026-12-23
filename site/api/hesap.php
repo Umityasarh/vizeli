@@ -1,6 +1,6 @@
 <?php
 /* Vizeli üyelik API'si. Site ve ileride mobil uygulamalar aynı uç noktayı kullanır.
-   POST /api/hesap.php  {"is":"kayit"|"giris"|"cikis"|"ben"|"sifre_unuttum"|"sifre_yenile"|"tercih"|"plan_kaydet"|"plan_sil"|"sifre_degistir"|"sil", ...}
+   POST /api/hesap.php  {"is":"kod_iste"|"kod_gir"|"kod_kayit"|"kayit"|"giris"|"cikis"|"ben"|"sifre_unuttum"|"sifre_yenile"|"tercih"|"plan_kaydet"|"plan_sil"|"sifre_degistir"|"sil", ...}
    GET  /api/hesap.php?is=onay&k=...   (e-postadaki onay bağlantısı)
    GET  /api/hesap.php?is=indir         (verilerimi indir) */
 declare(strict_types=1);
@@ -53,6 +53,59 @@ case 'onay': {
   $p->prepare('DELETE FROM oturum WHERE uye_id = ?')->execute([$id]);
   $sk = kod_uret($id, 'sifre', 3600);
   header('Location: ' . site_adresi() . '/#hesap=sifre&ilk=1&k=' . $sk, true, 302); exit;
+}
+
+/* ---- Şifresiz giriş: e-postaya 6 haneli kod ----
+   kod_iste -> kod_gir -> (hesap yoksa) kod_kayit. Hesabın olup olmadığı ancak kod doğru girilince belli olur. */
+case 'kod_iste': {
+  hiz_sinir('kodiste', 10, 3600);
+  $e = eposta_temiz((string)($G['eposta'] ?? ''));
+  hiz_sinir('kodeposta', 5, 3600, $e);
+  $k = str_pad((string)random_int(0, 999999), 6, '0', STR_PAD_LEFT); $o = ozet($e);
+  $p->prepare('DELETE FROM gkod WHERE eposta_ozet = ?')->execute([$o]);
+  $p->prepare('INSERT INTO gkod (eposta_ozet, kod_ozet, bitis, deneme) VALUES (?, ?, ?, 0)')->execute([$o, ozet($e . '|' . $k), time() + KOD_SURE]);
+  if (!eposta_gonder($e, "Vizeli giriş kodun: $k", "Merhaba,\n\nVizeli giriş kodun: $k\n\nKod 10 dakika geçerli. Bu kodu kimseyle paylaşma; Vizeli senden kodu telefonla ya da mesajla istemez.\n\nBu isteği sen yapmadıysan bu e-postayı yok sayabilirsin.")) hata('E-posta şu an gönderilemedi. Biraz sonra tekrar dene.', 503);
+  cevap(['tamam' => true]);
+}
+
+case 'kod_gir': {
+  hiz_sinir('kodgir', 30, 900);
+  $e = eposta_temiz((string)($G['eposta'] ?? '')); $o = ozet($e);
+  $k = preg_replace('/\D/', '', (string)($G['kod'] ?? ''));
+  /* Deneme hakkı karşılaştırmadan önce düşülür; aynı anda gelen istekler sınırı aşamaz. */
+  $s = $p->prepare('UPDATE gkod SET deneme = deneme + 1 WHERE eposta_ozet = ? AND bitis > ? AND deneme < ? AND bilet_hash IS NULL'); $s->execute([$o, time(), KOD_DENEME]);
+  if ($s->rowCount() !== 1) cevap(['hata' => 'Kodun süresi doldu ya da deneme hakkı bitti. Yeni kod iste.', 'yeni_kod' => true], 410);
+  $s = $p->prepare('SELECT kod_ozet FROM gkod WHERE eposta_ozet = ?'); $s->execute([$o]);
+  if (!hash_equals((string)$s->fetchColumn(), ozet($e . '|' . $k))) hata('Rakamlara bir daha bakıp yeniden dene.', 401);
+  $s = $p->prepare('SELECT id, ad FROM uye WHERE eposta = ? AND onay_at IS NOT NULL'); $s->execute([$e]); $v = $s->fetch();
+  if ($v) {
+    $s = $p->prepare('DELETE FROM gkod WHERE eposta_ozet = ?'); $s->execute([$o]);
+    if ($s->rowCount() !== 1) hata('Bu kod kullanıldı. Yeni kod iste.', 410);
+    $t = oturum_ac((int)$v['id'], true);
+    cevap(['tamam' => true, 'ad' => $v['ad']] + (!empty($G['uygulama']) ? ['oturum' => $t] : []));
+  }
+  $b = rastgele();
+  $p->prepare("UPDATE gkod SET bilet_hash = ?, kod_ozet = '', bitis = ? WHERE eposta_ozet = ?")->execute([karma($b), time() + 1800, $o]);
+  cevap(['tamam' => true, 'yeni' => true, 'bilet' => $b]);
+}
+
+case 'kod_kayit': {
+  hiz_sinir('kodkayit', 10, 3600);
+  $e = eposta_temiz((string)($G['eposta'] ?? ''));
+  if (empty($G['aydinlatma'])) hata('Devam etmek için aydınlatma metnini okuduğunu işaretle.');
+  $ad = trim(mb_substr(strip_tags((string)($G['ad'] ?? '')), 0, 60)) ?: null; $bulten = !empty($G['bulten']) ? 1 : 0;
+  $s = $p->prepare('DELETE FROM gkod WHERE eposta_ozet = ? AND bilet_hash = ? AND bitis > ?'); $s->execute([ozet($e), karma((string)($G['bilet'] ?? '')), time()]);
+  if ($s->rowCount() !== 1) cevap(['hata' => 'Süre doldu. Yeni kod iste.', 'yeni_kod' => true], 410);
+  $s = $p->prepare('SELECT id, onay_at FROM uye WHERE eposta = ?'); $s->execute([$e]); $v = $s->fetch();
+  if ($v && !$v['onay_at']) {
+    /* Onaylanmamış eski kaydı başkası açmış olabilir: oradaki şifre ve kodlar geçersiz kılınır. */
+    $id = (int)$v['id'];
+    foreach (['kod', 'oturum'] as $t) $p->prepare("DELETE FROM $t WHERE uye_id = ?")->execute([$id]);
+    $p->prepare('UPDATE uye SET sifre_hash = NULL, ad = ?, onay_at = ?, olusma = ?, bulten = ?, bulten_at = ?, metin_surum = ? WHERE id = ?')->execute([$ad, time(), time(), $bulten, $bulten ? time() : null, METIN_SURUM, $id]);
+  } elseif ($v) { $id = (int)$v['id']; }
+  else { $p->prepare('INSERT INTO uye (eposta, ad, onay_at, olusma, bulten, bulten_at, metin_surum) VALUES (?, ?, ?, ?, ?, ?, ?)')->execute([$e, $ad, time(), time(), $bulten, $bulten ? time() : null, METIN_SURUM]); $id = (int)$p->lastInsertId(); }
+  $t = oturum_ac($id, true);
+  cevap(['tamam' => true, 'ad' => $ad] + (!empty($G['uygulama']) ? ['oturum' => $t] : []));
 }
 
 case 'giris': {
