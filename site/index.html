@@ -246,7 +246,7 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:#6e48c4!import
       document.head.appendChild(script);
   })();
 </script>
-<link rel="stylesheet" href="ucus.css?v=2"></head><body class="uc">
+<link rel="stylesheet" href="ucus.css?v=5"></head><body class="uc">
 <title>Vizeli · Vize ücretleri, randevu radarı ve gezi planı</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:search" content="Vizeli: Schengen, İngiltere, ABD ve Kanada vizesi için resmî kaynaklı rehber. Başvuru merkezleri, ülke bazlı bütçe hesaplayıcı, Almanya iDATA bekleme listesi raporları, kendini güncelleyen randevu radarı, kapıda vize ve vizesiz ülkeler, Bali rehberi, evrak kontrol listesi.">
@@ -1246,7 +1246,7 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
   var GO=false, TGO=false; /* TGO: kullanıcı gidiş ve dönüşü seçince bilet takvimi tarihlerin altında hemen görünür */ $('tmGo').addEventListener('click',function(){ var b=this; b.disabled=true; b.textContent='Hesaplanıyor…';
     setTimeout(function(){ GO=true; b.disabled=false; b.textContent='Yeniden hesapla'; $('tmOut').hidden=false; bil(); hesap(); $('tmOut').scrollIntoView({behavior:'smooth',block:'center'}); },350); });
   $('tmU').addEventListener('change',function(){autoB=true;bil();}); $('tmG').addEventListener('change',function(){autoB=true;bil();});
-  getj('kur.json',VZ.KUR0).then(function(k){ var v=k.kurlar&&k.kurlar.EUR&&k.kurlar.EUR.doviz_satis; if(!v) throw 0; KUR=v;
+  getj('kur.json',VZ.KUR0).then(function(k){ var v=k.kurlar&&k.kurlar.EUR&&k.kurlar.EUR.doviz_satis; if(!v) throw 0; KUR=v; VZ.KURV=v; if(VZ.ucBil) VZ.ucBil();
     $('tmKurN').innerHTML='<b>1 € = '+v.toLocaleString('tr-TR')+' TL</b><br><small>TCMB döviz satış kuru, '+fd(k.tarih)+'</small>'; hesap();
   }).catch(function(){ $('tmKurN').textContent='TCMB kuru şu an okunamadı. Bugünkü kuru yaz:'; $('tmKur').hidden=false; });
   getj('bilet.json',VZ.BIL0).then(function(b){ BIL=b; VZ.BILV=b; if(VZ.ucBil) VZ.ucBil(); bil(); }).catch(function(){ BIL=false; bil(); });
@@ -2005,26 +2005,42 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
     if(VZ.THY_URL) $('ucThy').href=VZ.THY_URL; }
   $('ucGo').addEventListener('click',function(ev){ var x=eksik(); if(!x) return; ev.preventDefault(); ev.stopPropagation(); $('ucMsg').innerHTML='<b>'+e(x[1])+'</b>'; var f=$(x[0]); if(f){ f.focus(); if(x[0]!=='ucN'&&f.showPicker){ try{ f.showPicker(); }catch(z){} } } },true);
   $('ucG').addEventListener('change',function(){ var g=this.value, d=$('ucD').value; if(gd()&&g&&d&&d<g) $('ucD').value=''; guncel(); ucBil(); });
-  $('ucD').addEventListener('change',guncel); $('ucK').addEventListener('change',guncel);
+  $('ucD').addEventListener('change',function(){ guncel(); ucBil(); }); $('ucK').addEventListener('change',guncel);
   $('ucY').addEventListener('change',function(){ guncel(); ucBil(); });
   /* ucuz günler: Bütçe bölümünün yüklediği tahmini bilet verisi (İstanbul kalkış, gidiş-dönüş, kişi başı) */
   var AY='';
   function aylar(kod){ var B=VZ.BILV&&VZ.BILV.ulkeler; if(!B) return null; var r=null; Object.keys(B).some(function(u){ var U=B[u];
       if(U.sehirler){ var c=U.sehirler.filter(function(x){ return x.kod===kod; })[0]; if(c){ r=c.aylar; return true; } } else if(U.kod===kod){ r=U.aylar; return true; } return false; }); return r; }
-  function ucBil(){ var el=$('ucFy'); if(!SEL){ el.hidden=true; return; }
-    if(!VZ.BILV){ el.hidden=true; return; }
-    if(klk()!=='IST'){ el.hidden=true; return; }
-    var A=aylar(SEL.kod); if(!A){ el.hidden=true; return; }
-    var ks=Object.keys(A).filter(function(m){ return m>=bugun.slice(0,7)&&A[m]&&(A[m].en_ucuz_gunler||[]).length; }).sort(); if(!ks.length){ el.hidden=true; return; }
-    var g=$('ucG').value, m=g&&ks.indexOf(g.slice(0,7))>=0?g.slice(0,7):(ks.indexOf(AY)>=0?AY:ks[0]); AY=m; var M=A[m];
-    var E=(M.en_ucuz_gunler||[]).filter(function(x){ return x.tarih>=bugun; });
+  /* ucuz gün takvimi: şehir seçilmeden de örnek olarak Roma ile açık durur; renkler o ayın fiyatlarının alt, orta ve üst üçte biri */
+  var PB='TRY';
+  function para(p){ var k=VZ.KURV; return PB==='EUR'&&k?Math.round(p/k).toLocaleString('tr-TR')+'\u00a0€':Math.round(p).toLocaleString('tr-TR')+'\u00a0TL'; }
+  function ucBil(){ var el=$('ucFy'), H=function(t){ return '<h3 class="uct-b">Ucuz gün takvimi</h3>'+t; };
     el.hidden=false;
-    el.innerHTML='<p style="margin:0"><b>İstanbul – '+e(SEL.ad)+' en ucuz gidiş günleri</b></p><p class="note" style="margin:4px 0 0">Ay:<select id="ucAy" aria-label="Ay seç">'+ks.map(function(k){ return '<option value="'+k+'"'+(k===m?' selected':'')+'>'+AYN[+k.slice(5,7)-1]+' '+k.slice(0,4)+'</option>'; }).join('')+'</select></p>'+
-      (E.length?'<div class="uc-fy">'+E.map(function(x){ return '<button type="button" data-t="'+x.tarih+'"'+(x.tarih===g?' class="on"':'')+'>'+kisa(x.tarih)+'<small>'+tl(x.fiyat)+'</small></button>'; }).join('')+'</div>':'<p class="note" style="margin:6px 0 0">Bu ayda kalan gün için veri yok.</p>')+
-      '<p class="note" style="margin:8px 0 0">'+(M.ortalama?'Ay ortalaması '+tl(M.ortalama)+'. ':'')+'Fiyatlar gidiş-dönüş, kişi başı ve tahminidir'+(gd()?'':' (tek yön bilet farklı olabilir)')+'; dokununca gidiş tarihi o gün olur. Kaynak: Aviasales arama verisi'+(VZ.BILV.okundu?', '+kisa(String(VZ.BILV.okundu).slice(0,10)):'')+'.'+(M.veri_az?' <b>Veri az.</b>':'')+'</p>'; }
+    if(!VZ.BILV){ el.innerHTML=H('<p class="note" style="margin:0">Fiyatlar yükleniyor…</p>'); return; }
+    if(klk()!=='IST'){ el.innerHTML=H('<p class="note" style="margin:0">Fiyatları şimdilik yalnız İstanbul kalkışlı uçuşlar için topluyoruz. Takvimi görmek için Nereden kısmında İstanbul\'u seç.</p>'); return; }
+    var V=SEL||L.filter(function(x){ return x.kod==='ROM'; })[0], A=V&&aylar(V.kod);
+    if(!V||!A){ el.innerHTML=H('<p class="note" style="margin:0">'+(V?e(V.ad)+' için':'Bu şehir için')+' fiyat verimiz yok. Güncel fiyatlara Aviasales\'te bakabilirsin.</p>'); return; }
+    var ks=Object.keys(A).filter(function(m){ return m>=bugun.slice(0,7)&&A[m]&&Object.keys(gunF(A[m])).length; }).sort(); if(!ks.length){ el.innerHTML=H('<p class="note" style="margin:0">'+e(V.ad)+' için önümüzdeki aylarda veri yok.</p>'); return; }
+    var g=$('ucG').value, d=gd()?$('ucD').value:'', m=g&&ks.indexOf(g.slice(0,7))>=0?g.slice(0,7):(ks.indexOf(AY)>=0?AY:(ks[1]||ks[0])); AY=m;
+    var M=A[m], G=gunF(M), F=Object.keys(G).map(function(k){ return G[k]; }).sort(function(x,y){ return x-y; }), lo=F[Math.floor(F.length/3)], hi=F[Math.floor(2*F.length/3)], cok=F.length>=5, en=F[0];
+    var y=+m.slice(0,4), a=+m.slice(5,7), n=new Date(y,a,0).getDate(), off=(new Date(y,a-1,1).getDay()+6)%7, h='';
+    for(var i=0;i<off;i++) h+='<span></span>';
+    for(i=1;i<=n;i++){ var t=m+'-'+(i<10?'0':'')+i, p=G[t], se=t===g?' sec':(t===d?' don':(g&&d&&t>g&&t<d?' ara':''));
+      h+=p==null?'<span class="uct-0'+se+'">'+i+'</span>':'<button type="button" data-t="'+t+'" class="uct-'+(!M.gunler?'u':!cok?'o':p<=lo?'u':p>=hi?'p':'o')+(p===en?' en':'')+se+'" style="--i:'+i+'" aria-pressed="'+(t===g)+'" aria-label="'+kisa(t)+', '+para(p)+(p===en?', ayın en ucuzu':'')+'"><b>'+i+'</b><small>'+para(p).replace('\u00a0TL','')+'</small></button>'; }
+    var sp=g?G[g]:null, fk=sp!=null&&M.ortalama?M.ortalama-sp:0;
+    el.innerHTML='<div class="uct-h"><h3 class="uct-b">Ucuz gün takvimi</h3>'+(VZ.KURV?'<span class="uct-pb"><button type="button" data-pb="TRY" aria-pressed="'+(PB==='TRY')+'">TL</button><button type="button" data-pb="EUR" aria-pressed="'+(PB==='EUR')+'">€</button></span>':'')+'</div>'+
+      '<p class="uct-y"><b>İstanbul – '+e(V.ad)+'</b>'+(SEL?'':' <span>Örnek. Şehir seçince ona göre değişir.</span>')+'</p>'+
+      '<div class="uct-ay" role="group" aria-label="Ay seç">'+ks.map(function(k){ var q=gunF(A[k]), z=Math.min.apply(null,Object.keys(q).map(function(x){ return q[x]; })); return '<button type="button" data-ay="'+k+'" aria-pressed="'+(k===m)+'"><b>'+AYN[+k.slice(5,7)-1]+(k.slice(0,4)!==bugun.slice(0,4)&&k.slice(5)==='01'?' '+k.slice(0,4):'')+'</b><small>en az '+para(z)+'</small></button>'; }).join('')+'</div>'+
+      '<div class="uct-g">'+['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'].map(function(x){ return '<i>'+x+'</i>'; }).join('')+h+'</div>'+
+      '<p class="uct-l"><span class="uct-u"></span>ucuz <span class="uct-o"></span>orta <span class="uct-p"></span>pahalı <span class="uct-s">☀</span>ayın en ucuzu</p>'+
+      (sp!=null?'<p class="uct-r"><b>'+kisa(g)+' gidiş, kişi başı yaklaşık '+para(sp)+'</b>'+(fk>=1?' Ay ortalamasından '+para(fk)+' ucuz.':fk<=-1?' Ay ortalamasından '+para(-fk)+' pahalı.':'')+'</p>':'<p class="uct-r">Bir güne dokun, gidiş tarihin o gün olsun.</p>')+
+      '<p class="note" style="margin:8px 0 0">'+(!M.gunler?'Yalnız ayın en ucuz günleri gösteriliyor. ':M.veri_az||!cok?'<b>Veri az.</b> ':'')+(M.ortalama?'Ay ortalaması '+para(M.ortalama)+'. ':'')+'Fiyatlar gidiş-dönüş, kişi başı ve tahminidir'+(gd()?'':' (tek yön bilet farklı olabilir)')+'; boş günlerde veri yok. Kaynak: Aviasales arama verisi'+(VZ.BILV.okundu?', '+kisa(String(VZ.BILV.okundu).slice(0,10)):'')+'.</p>'; }
+  function gunF(M){ var o={}, G=M.gunler; if(G) Object.keys(G).forEach(function(k){ if(k>=bugun) o[k]=G[k]; }); else (M.en_ucuz_gunler||[]).forEach(function(x){ if(x.tarih>=bugun) o[x.tarih]=x.fiyat; }); return o; }
   VZ.ucBil=ucBil;
-  $('ucFy').addEventListener('change',function(ev){ if(ev.target.id==='ucAy'){ AY=ev.target.value; var g=$('ucG').value; if(g&&g.slice(0,7)!==AY){ $('ucG').value=''; guncel(); } ucBil(); } });
-  $('ucFy').addEventListener('click',function(ev){ var b=ev.target.closest('button[data-t]'); if(!b) return; var t=b.getAttribute('data-t'), g0=$('ucG').value, d0=$('ucD').value, n=7;
+  $('ucFy').addEventListener('click',function(ev){ var w=ev.target.closest('button[data-ay]'), c=ev.target.closest('button[data-pb]');
+    if(c){ PB=c.getAttribute('data-pb'); ucBil(); return; }
+    if(w){ AY=w.getAttribute('data-ay'); var gg=$('ucG').value; if(gg&&gg.slice(0,7)!==AY){ $('ucG').value=''; $('ucD').value=''; ['ucG','ucD'].forEach(function(i){ $(i).dispatchEvent(new Event('change',{bubbles:true})); }); } var kx=$('ucFy').querySelector('.uct-ay').scrollLeft; ucBil(); $('ucFy').querySelector('.uct-ay').scrollLeft=kx; return; }
+    var b=ev.target.closest('button[data-t]'); if(!b) return; if(!SEL){ var rm=L.filter(function(x){ return x.kod==='ROM'; })[0]; if(rm) sec(rm); } var t=b.getAttribute('data-t'), g0=$('ucG').value, d0=$('ucD').value, n=7;
     if(g0&&d0&&d0>g0) n=Math.round((gun(d0)-gun(g0))/864e5)||7;
     $('ucG').value=t; if(gd()){ var d=gun(t); d.setDate(d.getDate()+n); $('ucD').value=iso(d); } guncel(); ucBil(); });
   if(VZ.BILV){ L=[]; LK={}; liste(); populer(); }
@@ -4903,5 +4919,5 @@ fieldset.adm{border:0;margin:0;padding:0;min-width:0}.sr{position:absolute;width
 </script>
 <script>(function(){try{var r=document.referrer,k='';if(r){var h=new URL(r).hostname;if(h!==location.hostname)k=h;}fetch('/api/sayac.php?s='+encodeURIComponent(location.pathname)+'&k='+encodeURIComponent(k),{keepalive:true,credentials:'omit'}).catch(function(){});}catch(e){}})();</script>
 <script src="/olcum.js" defer></script>
-<script src="ucus.js?v=1"></script>
+<script src="ucus.js?v=3"></script>
 </body></html>
