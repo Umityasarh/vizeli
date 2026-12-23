@@ -4117,8 +4117,25 @@ setInterval(guncelle,700); guncelle();
     else if(t.name==='tgun'){ if(t.checked) RB.gs[t.value]=1; else delete RB.gs[t.value]; rbOzetCiz(); } });
   function rbOzetCiz(){ var o=document.getElementById('rbOz'), b=I.querySelector('[data-rbtemizle]'); if(o) o.textContent=rbOzet(); if(b) b.hidden=!rbSecili().length; }
   I.addEventListener('click',function(ev){ if(!ev.target.closest('[data-rbtemizle]')) return; RB.gs={}; document.getElementById('rbK').innerHTML=rbTakvim(); rbOzetCiz(); });
+  /* Animasyonlu giriş: giris.html tam ekran açılır; giriş bitince oturum buradan yenilenir. */
+  var GD=null, GF=null;
+  function girisAc(m){
+    if(typeof HTMLDialogElement==='undefined') return false;
+    if(GD) girisKapat();
+    if(D.open) D.close();
+    GD=document.createElement('dialog'); GD.setAttribute('aria-label','Giriş yap'); GD.style.cssText='border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#1c0f38;overflow:hidden';
+    GF=document.createElement('iframe'); GF.title='Vizeli giriş'; GF.style.cssText='display:block;border:0;width:100%;height:100%'; GF.src='giris.html';
+    GF.addEventListener('load',function(){ var x=document.createElement('div'); x.innerHTML=m||''; GF&&GF.contentWindow.postMessage({vz:'ac',tema:document.documentElement.getAttribute('data-theme')||'',not:x.textContent.split('. ')[0]},'*'); });
+    GD.appendChild(GF); document.body.appendChild(GD); GD.addEventListener('close',function(){ if(GD){ VZ.uyelik.bekleyen=null; girisKapat(); } }); GD.showModal(); GF.focus(); return true; }
+  function girisKapat(){ var d=GD; GD=GF=null; if(d){ if(d.open) d.close(); d.remove(); } }
+  window.addEventListener('message',function(ev){ if(!GF||ev.source!==GF.contentWindow||!ev.data) return; var t=ev.data.vz;
+    if(t==='kapat'){ VZ.uyelik.bekleyen=null; girisKapat(); }
+    else if(t==='bitti'){ var c=VZ.uyelik.bekleyen; VZ.uyelik.bekleyen=null; girisKapat();
+      if(ev.data.deneme) return bildir('Giriş denemesi tamam. Taslakta gerçek hesap açılmaz.');
+      yenile(function(){ if(!BEN) return goster('bilgi',msj('Oturum açılamadı, tekrar dene.')); bildir('Hoş geldin'+(BEN.ad?' '+BEN.ad:'')+'!'); if(c) c(); }); } });
   function goster(v,m){
     if(window.__vzEm&&v!=='bilgi'){ try{ sessionStorage.setItem('vzGuvenli','1'); history.replaceState(null,'',location.pathname+location.search+'#hesap=ac-'+v); }catch(x){} location.reload(); return; }
+    if((v==='giris'||v==='kayit')&&girisAc(m)) return;
     D.classList.toggle('alt',v==='gordum'||v==='vgir'); I.innerHTML=V[v](m); ac(); var f=I.querySelector('input'); if(f&&v!=='hesap') setTimeout(function(){ f.focus(); },50); }
   function yenile(cb){ return api({is:'ben'}).then(function(j){ BEN=j.uye||null; B.textContent=BEN?(BEN.ad?BEN.ad:'Hesabım'):'Giriş'; rhGuncel(); if(cb) cb(); return BEN; }); }
   B.addEventListener('click',function(){ BEN?goster('hesap'):goster('giris'); });
