@@ -244,3 +244,6 @@ body.uc #p-evrak .vz-row{margin-top:12px}
 @media(max-width:640px){body.uc #p-kapida .chip.has{grid-template-columns:62px 1fr!important}body.uc #p-kapida .chip.has .note{grid-column:2;text-align:left;justify-self:start;margin:2px 0 0}
 #radar .mini{padding-left:6px!important;padding-right:6px!important;font-size:.88rem!important}}
 @media(max-width:380px){#radar #rdGordum svg{display:none}}
+/* Telefonda alt menü: iPhone'un alt çizgisi için ayrılan pay menünün içine değil altına bırakılır, menü simge ve yazı kadar kalır */
+@media(max-width:640px){body.uc .vz-bb{left:10px;right:10px;bottom:max(8px,calc(env(safe-area-inset-bottom,0px) - 12px));padding:4px}
+body.uc .vz-ind{top:4px;bottom:4px}}
