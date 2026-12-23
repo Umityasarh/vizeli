@@ -284,6 +284,31 @@ Object.keys(P).forEach(function(k){if(k!=='home') [].forEach.call(P[k].querySele
   Object.keys(I).forEach(function(k){var s='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[k]+'</svg>';
     [].forEach.call(document.querySelectorAll('.vz-bb [data-a="md:'+k+'"] .bi,.vz-md[data-md="'+k+'"] .ic,.vzm-b[data-mode="'+k+'"] .vzm-i'),function(e){e.innerHTML=s;});});})();
 
+/* ---- sol menü: duraklardan geçen yol, uçak seçili durağa yoldan uçar ---- */
+(function(){
+  var nav=document.querySelector('nav.tabs');if(!nav||!nav.querySelector('.vz-md')) return;
+  var yol=el('<svg id="us-yol" aria-hidden="true"><path class="n"/><path class="g"/></svg>'),pil=el('<span id="us-pil" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 3 2 11l6.500 2.500z" fill="#fff"/><path d="M22 3 8.500 13.500 11 21z" fill="#ffc93c"/></svg></span>');
+  nav.insertBefore(yol,nav.firstChild);nav.appendChild(pil);
+  var D=[],YL=null,n=yol.firstChild,g=yol.lastChild,son=-1,z=0,ilkY=1,imza='';
+  [].forEach.call(nav.querySelectorAll('.tab'),function(t){var k=t.getAttribute('data-tab'),r=k&&W[k]?W[k][0]:t.getAttribute('data-md')?'#ffc93c':'#fff';t.style.setProperty('--d',r);var l=t.querySelector('.lb');if(l) t.setAttribute('title',l.textContent);});
+  function ciz(){D=[].filter.call(nav.querySelectorAll('.tab'),function(t){return !t.hidden&&t.offsetHeight;});if(!D.length||innerWidth<641) return;
+    var P2=D.map(function(t,i){var md=t.classList.contains('vz-md'),x=md?0:(i%2?7:-7);t.style.setProperty('--x',x+'px');return [33+x,t.offsetTop+t.offsetHeight/2];});
+    var im=P2.join('|');if(im===imza) return;imza=im;
+    var par=['M'+P2[0].join(' ')];P2.slice(1).forEach(function(p,i){var a=P2[i],m=(a[1]+p[1])/2;par.push('C'+a[0]+' '+m+' '+p[0]+' '+m+' '+p.join(' '));});
+    var d=par.join('');yol.setAttribute('height',P2[P2.length-1][1]+20);n.setAttribute('d',d);
+    var L=[0];for(var i=1;i<par.length;i++){g.setAttribute('d','M'+P2[i-1].join(' ')+par[i]);L.push(L[i-1]+g.getTotalLength());}
+    g.setAttribute('d',d);YL=L;pil.style.offsetPath='path("'+d+'")';son=-1;ilkY=1;git2();}
+  function git2(){if(!YL) return;var t=nav.querySelector('.tab[aria-selected="true"]')||nav.querySelector('.vz-md.sel'),i=D.indexOf(t);pil.style.visibility=i<0?'hidden':'';if(i<0){g.style.strokeDasharray='0 9999';son=-1;ilkY=1;return;}
+    if(i===son) return;var T=YL[YL.length-1];
+    if(ilkY){pil.style.transition=g.style.transition='none';}
+    else if(!still){pil.className=i>son?'asagi':'yukari';clearTimeout(z);z=setTimeout(function(){pil.className='';},760);}
+    pil.style.offsetDistance=YL[i]+'px';g.style.strokeDasharray=T+' '+T;g.style.strokeDashoffset=T-YL[i];
+    if(ilkY){void pil.offsetWidth;pil.style.transition=g.style.transition='';ilkY=0;}son=i;
+    var y=t.offsetTop;if(nav.scrollHeight>nav.clientHeight+4&&(y<nav.scrollTop||y>nav.scrollTop+nav.clientHeight-50)) nav.scrollTo({top:y-nav.clientHeight/2,behavior:still?'auto':'smooth'});}
+  new MutationObserver(function(){requestAnimationFrame(function(){ciz();git2();});}).observe(nav,{subtree:true,attributes:true,attributeFilter:['aria-selected','class','hidden']});
+  if(window.ResizeObserver) new ResizeObserver(ciz).observe(nav);addEventListener('resize',ciz);setTimeout(ciz,120);
+})();
+
 /* ---- güneş: her ekranda kendi yuvasına yaylanarak uçar ---- */
 function kare(t){var dt=Math.min(2,(t-son)/16.7||1);son=t;requestAnimationFrame(kare);if(document.hidden) return;
   var y=(ek==='home'?hero:P[ek]).querySelector('.us-sl');if(!y) return;var b=y.getBoundingClientRect(),H={x:b.left+b.width/2,y:b.top+b.height/2,r:b.width};if(!b.width) return;
