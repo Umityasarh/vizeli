@@ -253,7 +253,7 @@ body.uc .panel{--kart:#fff}
 #p-merkez{--kart:#dcf8d2}#p-atama{--kart:#ffcfc4}#p-basvuru{--kart:#efe6ff}#p-evrak{--kart:#ffdde7}#p-butce{--kart:#cff3fa}
 #p-cascade{--kart:#cdf6e2}#p-ukusa{--kart:#ffe0d6}#p-rehber{--kart:#fff3d9}#p-kvp{--kart:#e8f8bd}#p-ucak{--kart:#d6eeff}
 #p-plan{--kart:#eaf0ff}#p-arac{--kart:#d5f8f3}#p-sigorta{--kart:#dcecff}#p-kapida{--kart:#ffe8d4}
-body.uc :is(#p-plan,#p-arac,#p-sigorta,#p-kapida,#p-merkez,#p-atama,#p-basvuru,#p-evrak,#p-butce,#p-cascade,#p-ukusa,#p-rehber,#p-kvp,#p-ucak) :is(.card,.kzb,.out,.us-kagit){--bg:rgba(255,255,255,.72);--brand-soft:rgba(255,255,255,.8);--surface:rgba(255,255,255,.55);--line:rgba(42,20,84,.14);--muted:#4a3d66}
+body.uc :is(#p-plan,#p-arac,#p-sigorta,#p-kapida,#p-merkez,#p-atama,#p-basvuru,#p-evrak,#p-butce,#p-cascade,#p-ukusa,#p-rehber,#p-kvp,#p-ucak) :is(.card,.kzb,.out,.us-kagit){--bg:color-mix(in srgb,var(--kart) 28%,#fff);--brand-soft:color-mix(in srgb,var(--kart) 20%,#fff);--surface:color-mix(in srgb,var(--kart) 45%,#fff);--line:rgba(42,20,84,.14);--muted:#4a3d66}
 body.uc .panel :is(.card,.kzb),body.uc .panel>details:not(.evok){background:var(--kart)}
 body.uc .panel>*>.card{background:var(--kart)}
 /* radar: ekranın devamı, soluk halkalar */
@@ -296,7 +296,7 @@ body.uc #p-rehber>details:nth-of-type(3n){--kart:#ffc4b3}
 /* plan: kronometre çizgileri */
 body.uc #p-kvp .card{padding-top:46px;background:repeating-linear-gradient(90deg,#2a1454 0 3px,transparent 3px 15px) 22px 14px/calc(100% - 44px) 12px no-repeat,var(--kart)}
 /* bilet */
-body.uc #p-ucak>.card{padding-bottom:84px;-webkit-mask:radial-gradient(circle 13px at 0 calc(100% - 66px),transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% calc(100% - 66px),transparent 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 13px at 0 calc(100% - 66px),transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% calc(100% - 66px),transparent 98%,#000) right/51% 100% no-repeat}
+body.uc #p-ucak>.card{padding-bottom:84px;background:radial-gradient(circle 13px at 0 calc(100% - 66px),#8fd3ff 96%,transparent),radial-gradient(circle 13px at 100% calc(100% - 66px),#8fd3ff 96%,transparent),var(--kart)}
 body.uc #p-ucak>.card::after{content:"";position:absolute;left:20px;right:20px;bottom:18px;height:47px;border-top:3px dotted #7fb2d8;background:repeating-linear-gradient(90deg,#2a1454 0 2px,transparent 2px 5px,#2a1454 5px 9px,transparent 9px 11px,#2a1454 11px 12px,transparent 12px 17px) 0 100%/100% 32px no-repeat;pointer-events:none}
 
 /* ==== Rotamı Çıkar: kutu yok; form gökyüzünde, aşağı indikçe balon yere yaklaşır, günler yol üstünde duraklar ==== */
@@ -343,7 +343,7 @@ body.uc #rota #rtGo.ucuyor svg{animation:usFir .9s cubic-bezier(.5,-.3,.7,1)}@ke
 body.uc #rtOut{padding-top:34px}
 body.uc #rota .vzr-ozet{background:#2a1454;color:#fff;border-radius:28px;padding:18px 20px;font-size:1rem;margin:0}
 body.uc #rota .vzr-ozet b{display:block;font:800 1.9rem/1.05 var(--f-display);letter-spacing:-.03em;color:#ffc93c;margin-bottom:4px}
-body.uc #rota .vzr-d{border:0;border-radius:30px;padding:22px 18px;margin-top:64px;background:var(--c);position:relative;--line:rgba(42,20,84,.2);--brand:#3d1c94;--brand-soft:rgba(255,255,255,.6);--surface:rgba(255,255,255,.55);--bg:rgba(255,255,255,.55);--muted:#3a2c5c}
+body.uc #rota .vzr-d{border:0;border-radius:30px;padding:22px 18px;margin-top:64px;background:var(--c);position:relative;--line:rgba(42,20,84,.2);--brand:#3d1c94;--brand-soft:color-mix(in srgb,var(--c) 40%,#fff);--surface:color-mix(in srgb,var(--c) 45%,#fff);--bg:color-mix(in srgb,var(--c) 45%,#fff);--muted:#3a2c5c}
 body.uc #rota .vzr-d{--c:#ffdd85}body.uc #rota .vzr-d.us-r1{--c:#ffb9ad}body.uc #rota .vzr-d.us-r2{--c:#b9f0d5}body.uc #rota .vzr-d.us-r3{--c:#d9c8ff}
 body.uc #rota .vzr-d::before{content:"";position:absolute;left:44px;top:-60px;height:56px;border-left:5px dotted #2a1454}
 body.uc #rota .vzr-d.us-t::before{left:auto;right:44px}
@@ -390,3 +390,7 @@ body.uc.uc.uc.uc.uc .vz-row.vz-row-in input{background:none!important;flex:0 0 a
 /* yere inince yazılar manzaranın üstünde değil, açık zeminde okunur */
 body.uc[data-ekran=rota] footer,body.uc #rota #rtOut>:is(.note,.src){background:#e9f9e4;border-radius:22px;padding:14px 16px!important;border:0}
 body.uc[data-ekran=rota] footer{margin-top:20px}
+
+/* açılır liste sonraki kartın altında kalmaz */
+body.uc .panel>*:focus-within{z-index:6}
+body.uc.uc .pbox input:focus-visible{box-shadow:none!important}
