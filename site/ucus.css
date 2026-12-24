@@ -469,3 +469,15 @@ body.uc .uct-b{font:800 clamp(1.5rem,6.4vw,2.1rem)/1.05 var(--f-display)!importa
  #us-gun{display:block;position:absolute;left:0;top:0;width:54px;height:54px;z-index:1;pointer-events:none}#us-gun svg{width:54px;height:54px}
 }
 @media(prefers-reduced-motion:reduce){#us-yol .g,#us-pil,#us-pil svg{transition:none!important}}
+
+/* ---- Vizeli oldum sekmesi: ana sayfa akşamüstüne döner, güneş gözlük takar ---- */
+#us-bg i.us-vg{visibility:inherit;opacity:0;background:radial-gradient(1.6px 1.6px at 11% 8%,#fff 60%,transparent 70%),radial-gradient(1.3px 1.3px at 27% 18%,#fff 60%,transparent 70%),radial-gradient(1.8px 1.8px at 46% 6%,#fff 60%,transparent 70%),radial-gradient(1.2px 1.2px at 63% 15%,#fff 60%,transparent 70%),radial-gradient(1.6px 1.6px at 82% 9%,#fff 60%,transparent 70%),radial-gradient(1.3px 1.3px at 93% 22%,#fff 60%,transparent 70%),radial-gradient(1.2px 1.2px at 36% 27%,#ffe9c7 60%,transparent 70%),linear-gradient(#3d1f8f,#6a35c9 24%,#b267d6 42%,#ff8fa0 56%,#ffb877 70%)}
+.us-h1{transition:color .6s,text-shadow .6s}
+body.uc.mode-vizeli .us-h1{color:#fff!important;text-shadow:0 4px 24px rgba(42,20,84,.35)}
+body.uc.mode-vizeli .hero>.us-sl{top:46svh}
+body.mode-vizeli .us-kes::before,body.mode-vizeli .us-kes::after{background:#ff9c88}
+#us-gunes stop{transition:stop-color .8s}
+body.mode-vizeli #usSg stop:first-child{stop-color:#ffd56b}body.mode-vizeli #usSg stop:last-child{stop-color:#ff8a3d}
+.us-gz{opacity:0;transform:translateY(-18px) rotate(-10deg);transform-box:view-box;transform-origin:50px 44px;transition:opacity .3s,transform .6s cubic-bezier(.3,1.6,.5,1)}
+body.mode-vizeli .us-gz{opacity:1;transform:none}
+@media(min-width:900px){body.uc.mode-vizeli .hero>.us-sl{top:40svh}}
