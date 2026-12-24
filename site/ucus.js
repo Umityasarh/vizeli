@@ -22,8 +22,10 @@ var W={
 var bg=el('<div id="us-bg" aria-hidden="true"></div>'),BG={};
 Object.keys(W).forEach(function(k){var i=document.createElement('i');i.style.background=W[k][0];bg.appendChild(i);BG[k]=i;});
 B.insertBefore(bg,B.firstChild);
+/* Vizeli oldum sekmesinin ana sayfası: akşamüstü göğü, güneşten açılır */
+var gV=document.createElement('i');gV.className='us-vg';BG.home.appendChild(gV);
 var isin='';for(var q=0;q<12;q++) isin+='<rect x="47.2" y="-3" width="5.6" height="12.5" rx="2.8" fill="#ffc93c" transform="rotate('+q*30+' 50 50)"/>';
-var sun=el('<svg id="us-gunes" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="usSg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe07a"/><stop offset="1" stop-color="#ffb52e"/></linearGradient></defs><g>'+isin+'</g><circle cx="50" cy="50" r="36" fill="url(#usSg)"/><g fill="#ff8a5c" opacity=".55"><ellipse cx="29" cy="58" rx="5.5" ry="3.6"/><ellipse cx="71" cy="58" rx="5.5" ry="3.6"/></g><g fill="#2a1454"><ellipse cx="38.5" cy="45" rx="4.5" ry="5"/><ellipse cx="61.5" cy="45" rx="4.5" ry="5"/></g><path fill="none" stroke="#2a1454" stroke-width="4.6" stroke-linecap="round"/></svg>');
+var sun=el('<svg id="us-gunes" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="usSg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe07a"/><stop offset="1" stop-color="#ffb52e"/></linearGradient></defs><g>'+isin+'</g><circle cx="50" cy="50" r="36" fill="url(#usSg)"/><g fill="#ff8a5c" opacity=".55"><ellipse cx="29" cy="58" rx="5.5" ry="3.6"/><ellipse cx="71" cy="58" rx="5.5" ry="3.6"/></g><g fill="#2a1454"><ellipse cx="38.5" cy="45" rx="4.5" ry="5"/><ellipse cx="61.5" cy="45" rx="4.5" ry="5"/><g class="us-gz"><path d="M22 42.5h56" stroke="#1c0f38" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M28.5 39h20v5c0 5-3.6 8.5-9.6 8.5s-10.4-3.5-10.4-8.5ZM51.5 39h20v5c0 5-4.4 8.5-10.4 8.5s-9.6-3.5-9.6-8.5Z" fill="#1c0f38"/><path d="M32 42.5l5-2.2M55 42.5l5-2.2" stroke="#8f63e0" stroke-width="1.6" stroke-linecap="round"/></g></g><path fill="none" stroke="#2a1454" stroke-width="4.6" stroke-linecap="round"/></svg>');
 B.insertBefore(sun,bg.nextSibling);
 var gI=sun.querySelectorAll('g')[0],gG=sun.querySelectorAll('g')[2],eG=gG.children,pA=sun.lastElementChild;
 B.classList.add('uc');
@@ -59,17 +61,40 @@ var hero=document.querySelector('.hero'),cv=el('<canvas id="us-tepe" aria-hidden
   hero.insertBefore(el('<p class="us-h1" role="heading" aria-level="1">Nereye uçuyoruz?</p>'),hero.firstChild);
   hero.insertBefore(el('<i class="us-sl"></i>'),hero.firstChild);
   pick.parentNode.insertBefore(kart,pick);kart.appendChild(pick);
-  var K=$('usKod'),A='ABCDEFGHIKLMNOPRSTUVYZ',L=['İtalya','Yunanistan','Japonya','Almanya','Fransa','Tayland'],i=0,sec='',N=$('usNer'),SH=['İstanbul','Ankara','İzmir','Antalya','Trabzon','Adana','Bodrum'],zs={};
+  var K=$('usKod'),A='ABCDEFGHIKLMNOPRSTUVYZ',L=['İtalya','Yunanistan','Japonya','Almanya','Fransa','Tayland','İspanya','Hollanda','İngiltere'],i=0,ci=0,sec='',N=$('usNer'),SH=['İstanbul','Ankara','İzmir','Antalya','Trabzon','Adana','Bodrum'],zs={};
+  /* Tabelada yalnız gerçekten direkt uçuşu olan şehir > ülke çiftleri görünür.
+     Kaynak: İngilizce Vikipedi'deki havalimanı sayfalarının "Airlines and destinations" tabloları
+     (İstanbul ve Sabiha Gökçen, Esenboğa, Adnan Menderes, Antalya, Çukurova, Milas-Bodrum: Aralık 2026; Trabzon: Ekim 2026).
+     y: en az bir hattı yıl boyu (tabloda "Seasonal" yazmıyor), s: yalnız mevsimlik. Dönen tabela yalnız y'yi kullanır.
+     Adana'nın uçuşları 11 Ağustos 2024'ten beri Çukurova Havalimanı'ndan. */
+  var DU={
+   'İstanbul':{y:'Afganistan,Arnavutluk,Cezayir,Angola,Arjantin,Ermenistan,Avustralya,Avusturya,Azerbaycan,Bahreyn,Bangladeş,Belarus,Belçika,Benin,Bosna-Hersek,Brezilya,Bulgaristan,Burkina Faso,Kamboçya,Kamerun,Kanada,Çad,Şili,Çin,Hong Kong,Kolombiya,Fildişi Sahili,Hırvatistan,Küba,KKTC,Çekya,Kongo DC,Danimarka,Cibuti,Mısır,Eritre,Estonya,Etiyopya,Finlandiya,Fransa,Gabon,Gambiya,Gürcistan,Almanya,Gana,Yunanistan,Gine,Gine-Bissau,Macaristan,Hindistan,Endonezya (Bali),İran,Irak,İrlanda,İtalya,Japonya,Ürdün,Kazakistan,Kenya,Kosova,Kuveyt,Kırgızistan,Letonya,Lübnan,Liberya,Libya,Litvanya,Lüksemburg,Madagaskar,Malezya,Maldivler,Mali,Malta,Moritanya,Mauritius,Meksika,Moldova,Moğolistan,Karadağ,Fas,Mozambik,Nepal,Hollanda,Nijer,Nijerya,Kuzey Makedonya,Norveç,Umman,Pakistan,Panama,Filipinler,Polonya,Portekiz,Katar,Kongo,Romanya,Rusya,Ruanda,Suudi Arabistan,Senegal,Sırbistan,Seyşeller,Sierra Leone,Singapur,Slovakya,Slovenya,Somali,Güney Afrika,Güney Kore,Güney Sudan,İspanya,Sri Lanka,Sudan,İsveç,İsviçre,Suriye,Tayvan,Tacikistan,Tanzanya,Tayland,Tunus,Türkmenistan,Uganda,BAE,İngiltere,ABD,Özbekistan,Venezuela,Vietnam,Zambiya',s:'Komorlar Birliği,İzlanda'},
+   'Ankara':{y:'Afganistan,Arnavutluk,Avusturya,Azerbaycan,Bosna-Hersek,Fransa,Gürcistan,Almanya,Irak,Ürdün,Kazakistan,Kırgızistan,Lübnan,Hollanda,Kuzey Makedonya,KKTC,Polonya,Katar,Romanya,Rusya,Suudi Arabistan,Sırbistan,İspanya,İsveç,Suriye,BAE,İngiltere,Özbekistan,Macaristan,Mısır',s:'Belçika,Danimarka,Portekiz,İsviçre'},
+   'İzmir':{y:'Yunanistan,İrlanda,İngiltere,Almanya,Hollanda,Belçika,İsviçre,Avusturya,İspanya,İtalya,Polonya,Karadağ,Kuzey Makedonya,Azerbaycan,Özbekistan,Kazakistan,İran,Suriye,Suudi Arabistan,Mısır,BAE,KKTC',s:'Fransa,Lüksemburg,Portekiz,Danimarka,İsveç,Finlandiya,Norveç,Çekya,Macaristan,Bulgaristan,Moldova,Belarus,Litvanya,Rusya,Sırbistan,Bosna-Hersek,Kosova,Arnavutluk,Gürcistan,İsrail,Lübnan,Ürdün'},
+   'Antalya':{y:'Arnavutluk,Avusturya,Azerbaycan,Belçika,Bulgaristan,Çekya,Danimarka,Fransa,Almanya,Macaristan,İrlanda,Ürdün,Kazakistan,Kuveyt,Hollanda,KKTC,Norveç,Polonya,Rusya,İsveç,İsviçre,Suriye,BAE,İngiltere,Özbekistan',s:'Belarus,Bosna-Hersek,Mısır,Estonya,Finlandiya,Gürcistan,İtalya,Kosova,Letonya,Lübnan,Litvanya,Lüksemburg,Moldova,Karadağ,Kuzey Makedonya,Romanya,Suudi Arabistan,Slovakya'},
+   'Trabzon':{y:'Almanya,Azerbaycan,Özbekistan,Tacikistan,KKTC,Umman,BAE',s:'Suudi Arabistan,Bahreyn,Kuveyt,Katar,Ürdün'},
+   'Adana':{y:'Almanya,Irak,Lübnan,KKTC,Rusya,Suriye,İngiltere',s:'Azerbaycan,Belçika,Hollanda,Kuzey Makedonya'},
+   'Bodrum':{y:'Bahreyn,İrlanda,Rusya,İngiltere',s:'Arnavutluk,Avusturya,Azerbaycan,Belarus,Belçika,Bosna-Hersek,Bulgaristan,Çekya,Danimarka,Fransa,Almanya,Macaristan,Kazakistan,Kosova,Kuveyt,Lübnan,Litvanya,Moldova,Kuzey Makedonya,Hollanda,KKTC,Norveç,Polonya,Katar,Romanya,Suudi Arabistan,Sırbistan,İsveç,İsviçre,BAE,Özbekistan'}};
+  Object.keys(DU).forEach(function(k){DU[k].y=DU[k].y.split(',');DU[k].s=DU[k].s.split(',');});
+  var direkt=function(c,u,yil){var d=DU[c];return !!d&&(d.y.indexOf(u)>=0||(!yil&&d.s.indexOf(u)>=0));};VZ.direktUcus=direkt;
+  /* dönen tabela: kalkış şehirleri sırayla gelir; her şehir, oradan yıl boyu direkt uçuşu olan ülkelerden en uzun süredir gösterilmeyeni alır (art arda aynı ülke yok) */
+  var gos={'İtalya':0},once='İtalya';
+  function sonraki(){for(var j=0;j<SH.length;j++){ci=(ci+1)%SH.length;var c=SH[ci],a=L.filter(function(u){return u!==once&&direkt(c,u,1);});if(!a.length) continue;
+    a.sort(function(x,y){return (gos[x]==null?-1:gos[x])-(gos[y]==null?-1:gos[y]);});once=a[0];gos[once]=++i;return [once,c];}return ['İtalya','İstanbul'];}
+
   /* kalkış da varışla birlikte döner; ülke seçilince kişinin kendi kalkış şehrinde durur */
   function cevir(k,n,son){clearInterval(zs[son]);var a=0,c=function(){k.innerHTML=n.split('').map(function(h,j){return '<b>'+(a>=4+j*2||still?h:A[Math.random()*A.length|0])+'</b>';}).join('');if(a++>4+n.length*2||still) clearInterval(zs[son]);};zs[son]=setInterval(c,50);c();}
   function yaz(n,ner){n=n.toLocaleUpperCase('tr');if(n.length>10) n=n.split(/[\s,]/)[0].slice(0,10);ner=ner.toLocaleUpperCase('tr');K.setAttribute('aria-label',n);
     var w=kart.clientWidth-36,g=Math.min(40,Math.floor(w/Math.max(n.length,7))-3);K.parentNode.style.setProperty('--h',g+'px');N.parentNode.style.setProperty('--h',Math.min(28,Math.floor((w-40)/Math.max(ner.length,8))-3)+'px');
-    cevir(N,ner,'n');cevir(K,n,'k');}
-  setTimeout(function(){yaz(L[0],SH[0]);},50);
-  setInterval(function(){if(!sec&&ek==='home'&&!document.hidden&&scrollY<innerHeight&&!still) yaz(L[++i%L.length],SH[i%SH.length]);},3600);
-  izle($('pickRes'),function(){var h=$('pickRes').querySelector('h3'),n=h&&h.firstChild&&h.firstChild.textContent.trim();if(n&&n!==sec){sec=n;yaz(n,VZ.klkAd?VZ.klkAd():SH[0]);S.tx=-.4;S.ty=1;}});
+    N.parentNode.style.display=ner?'':'none';cevir(N,ner,'n');cevir(K,n,'k');}
+  setTimeout(function(){yaz(L[0],'İstanbul');},50);
+  setInterval(function(){if(!sec&&ek==='home'&&!document.hidden&&scrollY<innerHeight&&!still) {var q=sonraki();yaz(q[0],q[1]);}},3600);
+  izle($('pickRes'),function(){var h=$('pickRes').querySelector('h3'),n=h&&h.firstChild&&h.firstChild.textContent.trim();if(n&&n!==sec){sec=n;var k=VZ.klkAd?VZ.klkAd():'İstanbul';yaz(n,direkt(k,n)?k:direkt('İstanbul',n)?'İstanbul':'');S.tx=-.4;S.ty=1;}});
 })();
 var bant=[['#ffc79a',.50,.040,1.3,.0007],['#ffa48f',.545,.040,1.1,-.0008],['#ff8494',.60,.040,1.25,.0009],['#ffb35c',.665,.036,1,-.0007],['#ffd27a',.73,.030,1.2,.0006],['#fff1d3',.86,.02,.9,-.0005]];
+/* Vizeli oldum: aynı tepeler akşamüstü renginde; yapılar mor siluet */
+var bantV=['#c98ad6','#a978dc','#8b62d6','#ff8f86','#ffb98a','#fff1d3'],yapV={k:'#5b2bb8',g:'#4a2296',e:'#4a2296',p:'#d2607e'},mv=-1;
+var hx=function(c){return [parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)];},karis=function(a,b,t){if(t<=0) return a;if(t>=1) return b;var x=hx(a),y=hx(b);return 'rgb('+x.map(function(v,i){return Math.round(lerp(v,y[i],t));}).join(',')+')';};
 function yapi(k,x,y,s,f){var c=cx;c.save();c.translate(x,y);c.scale(s,s);c.fillStyle=f;c.beginPath();
  if(k==='g'){c.rect(-13,-74,26,90);c.rect(-17,-78,34,6);c.rect(-15,-92,30,14);c.moveTo(-18,-92);c.lineTo(0,-130);c.lineTo(18,-92);c.closePath();c.rect(-1,-142,2,14);c.fill();c.fillStyle='#ffd678';c.beginPath();[-9,-2,5].forEach(function(X){c.rect(X,-88,4,7);});c.rect(-2,-58,4,9);c.rect(-2,-36,4,9);c.fill();}
  if(k==='e'){c.moveTo(-34,16);c.quadraticCurveTo(-9,-46,-3,-150);c.lineTo(3,-150);c.quadraticCurveTo(9,-46,34,16);c.lineTo(20,16);c.quadraticCurveTo(0,-26,-20,16);c.closePath();c.rect(-20,-36,40,5);c.rect(-12,-74,24,4);c.rect(-1,-164,2,16);c.fill();}
@@ -78,9 +103,10 @@ function yapi(k,x,y,s,f){var c=cx;c.save();c.translate(x,y);c.scale(s,s);c.fillS
  c.restore();}
 function tepe(t){var w=document.documentElement.clientWidth,h=Math.max(620,innerHeight),d=Math.min(2,window.devicePixelRatio||1);
   if(w!==HW||Math.abs(h-HH)>120){HW=w;HH=h;cv.width=w*d;cv.height=h*d;cv.style.width=w+'px';cv.style.height=h+'px';}yer.style.top=HH-2+'px';
+  var hv=B.classList.contains('mode-vizeli')?1:0;mv=mv<0||still?hv:Math.abs(mv-hv)<.01?hv:lerp(mv,hv,.08);
   if(scrollY>HH) return;h=HH;cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,w,h);if(still) t=0;var u=cl(h/820,.7,1.4),L=w>900?1.5:1;
-  bant.forEach(function(b,n){var y=b[1],a=b[2],k=b[3],v=b[4];if(n===2) yapi('k',w*.42,h*.60,u*.8,'#ee5f7b');if(n===3){yapi('g',w*.13,h*.645,u,'#e8604f');yapi('e',w*.88,h*.65,u*1.05,'#e8604f');}if(n===4) yapi('p',w*(L>1?.62:.6),h*.70,u*.7,'#ef9a3c');
-    cx.fillStyle=b[0];cx.beginPath();cx.moveTo(0,h);for(var x=0;x<=w+12;x+=12) cx.lineTo(x,h*(y+a*Math.sin(x/w*6.283*k*L+t*v+n*1.9)+a*.4*Math.sin(x/w*13.2*k-t*v*.7+n)));cx.lineTo(w,h);cx.fill();});}
+  bant.forEach(function(b,n){var y=b[1],a=b[2],k=b[3],v=b[4];if(n===2) yapi('k',w*.42,h*.60,u*.8,karis('#ee5f7b',yapV.k,mv));if(n===3){yapi('g',w*.13,h*.645,u,karis('#e8604f',yapV.g,mv));yapi('e',w*.88,h*.65,u*1.05,karis('#e8604f',yapV.e,mv));}if(n===4) yapi('p',w*(L>1?.62:.6),h*.70,u*.7,karis('#ef9a3c',yapV.p,mv));
+    cx.fillStyle=karis(b[0],bantV[n],mv);cx.beginPath();cx.moveTo(0,h);for(var x=0;x<=w+12;x+=12) cx.lineTo(x,h*(y+a*Math.sin(x/w*6.283*k*L+t*v+n*1.9)+a*.4*Math.sin(x/w*13.2*k-t*v*.7+n)));cx.lineTo(w,h);cx.fill();});}
 /* rota: durakların içinden geçen yol ve kâğıt uçak */
 var YOL=[].map.call(document.querySelectorAll('.vzt-ol'),function(o,i){
   var s=el('<svg aria-hidden="true"><path fill="none" stroke="#e3b27c" stroke-width="4" stroke-dasharray="1 13" stroke-linecap="round"/><path fill="none" stroke="#ff6a55" stroke-width="5" stroke-linecap="round"/><g class="us-uc"><path d="M22 0-18-19-8-3z" fill="#fff"/><path d="M22 0-18 19-8 3z" fill="#d3bdf8"/><path d="M22 0-8-3-14 0-8 3z" fill="#8f63e0"/></g></svg>');
@@ -344,5 +370,12 @@ function git(i){if(i===ek||!BG[i]) return;var b=BG[i];Object.keys(BG).forEach(fu
   cv.style.display=i==='home'?'':'none';yer.style.display=i==='home'||i==='ukusa'?'':'none';yer.style.background=i==='home'?'#fff1d3':'#a9dcff';if(!basla&&P[i]&&i!=='home') requestAnimationFrame(function(){scrollTo(0,0);});basla=0;if(i!=='evrak'&&i!=='arac') S.mood=1;}
 function bak(){var k='home';Object.keys(P).forEach(function(q){if(q!=='home'&&!P[q].hidden) k=q;});git(k);}
 Object.keys(P).forEach(function(k){new MutationObserver(bak).observe(P[k],{attributes:true,attributeFilter:['hidden']});});
+/* Vize yolculuğu ↔ Vizeli oldum: ana sayfanın göğü güneşten açılır, geri dönünce güneşe kapanır */
+(function(){var v=B.classList.contains('mode-vizeli'),an=null;gV.style.opacity=v?1:0;
+  new MutationObserver(function(){var y=B.classList.contains('mode-vizeli');if(y===v) return;v=y;if(an){an.cancel();an=null;}
+    if(still||!gV.animate||ek!=='home'){gV.style.opacity=y?1:0;return;}
+    var x=cl(S.x,0,innerWidth),q=cl(S.y,0,innerHeight),R=Math.hypot(innerWidth,innerHeight)*1.15,k0='circle(0px at '+x+'px '+q+'px)',k1='circle('+R+'px at '+x+'px '+q+'px)';
+    gV.style.opacity=1;an=gV.animate([{clipPath:y?k0:k1},{clipPath:y?k1:k0}],{duration:900,easing:'cubic-bezier(.6,0,.2,1)'});
+    an.onfinish=function(){an=null;gV.style.opacity=v?1:0;};S.uc=performance.now()+1100;}).observe(B,{attributes:true,attributeFilter:['class']});})();
 bak();requestAnimationFrame(kare);if(ek!=='home'){var bas0=function(){setTimeout(function(){scrollTo(0,0);},80);};if(document.readyState==='complete') bas0();else addEventListener('load',bas0);}if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){YOL.forEach(function(y){y.ciz();});});
 })();
