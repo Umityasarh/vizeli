@@ -2174,34 +2174,5 @@
    "2026-12-24"
   ],
   "kind": "open"
- },
- {
-  "id": "schengenradar/365#0",
-  "posted_at": "2026-12-21T14:18:24+03:00",
-  "country": "polonya",
-  "cities": [],
-  "visa_type": null,
-  "dates": [],
-  "kind": "open"
- },
- {
-  "id": "schengenradar/365#1",
-  "posted_at": "2026-12-21T14:18:24+03:00",
-  "country": "ispanya",
-  "cities": [],
-  "visa_type": null,
-  "dates": [],
-  "kind": "open"
- },
- {
-  "id": "schengenradar/365#2",
-  "posted_at": "2026-12-21T14:18:24+03:00",
-  "country": "polonya",
-  "cities": [],
-  "visa_type": null,
-  "dates": [
-   "2026-12-21"
-  ],
-  "kind": "open"
  }
 ]
