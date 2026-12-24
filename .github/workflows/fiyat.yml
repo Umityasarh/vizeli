@@ -2,7 +2,7 @@ name: Günlük kur ve bilet fiyatı
 
 # Her gün 04:10, 10:10, 16:10 ve 22:10 (TSİ) çalışır. TCMB kurları hafta içi 15:30.da yayımlar.
 # Bilet fiyatları yalnızca TRAVELPAYOUTS_TOKEN sırrı tanımlıysa güncellenir.
-# Sonuçlar docs/data/kur.json ve docs/data/bilet.json dosyalarına yazılır.
+# Sonuçlar docs/data/kur.json, docs/data/bilet.json (İstanbul) ve docs/data/bilet-<KOD>.json (diğer kalkışlar) dosyalarına yazılır.
 
 on:
   schedule:
@@ -31,7 +31,7 @@ jobs:
         run: |
           git config user.name "vizeli-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in kur.json bilet.json; do [ -f "docs/data/$f" ] && git add "docs/data/$f"; done
+          for f in docs/data/kur.json docs/data/bilet.json docs/data/bilet-*.json; do [ -f "$f" ] && git add "$f"; done
           if git diff --cached --quiet; then echo "değişiklik yok"; exit 0; fi
           git commit -q -m "Kur ve bilet fiyatı güncellendi"
           for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && break; sleep 10; done

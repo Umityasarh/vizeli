@@ -1197,6 +1197,11 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
   function fd(s){ var p=String(s||'').split('-'); return p.length<3?s:(+p[2])+' '+AYN[+p[1]-1]+' '+p[0]; }
   function getj(f,fb){ return fetch(BASE+f,{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).catch(function(){ if(fb) return fb; throw 0; }); }
   function rw(a,b){ return '<div><span>'+a+'</span><b>'+b+'</b></div>'; }
+  /* İstanbul dışı kalkışların tahmini fiyatları (bilet-<KOD>.json, bilet.json ile aynı biçim); ilk seçilişte bir kez indirilir.
+     Dönüş: veri, yükleniyorsa null, yoksa false. Yüklenince Bütçe ve Uçak bileti takvimi yenilenir. */
+  VZ.BILK=VZ.BILK||{};
+  VZ.bilK=function(k){ if(!k||k==='IST') return BIL; if(k in VZ.BILK) return VZ.BILK[k]; VZ.BILK[k]=null;
+    getj('bilet-'+k+'.json').then(function(b){ VZ.BILK[k]=b&&b.ulkeler?b:false; },function(){ VZ.BILK[k]=false; }).then(function(){ if(VZ.ucBil) VZ.ucBil(); bil(); }); return null; };
   function sehirSec(UL){ var s=$('tmC'), u=$('tmU').value; if(s.getAttribute('data-u')===u+(UL?'1':'0')) return; s.setAttribute('data-u',u+(UL?'1':'0'));
     if(!UL){ s.innerHTML='<option value="">'+(BIL===null?'Yükleniyor…':'Veri yok')+'</option>'; return; }
     function o(x){return '<option value="'+x.kod+'">'+x.ad+'</option>';}
@@ -1221,11 +1226,15 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
     if(BIL===null){ el.innerHTML='<p class="note" style="margin:0">Tahmini bilet fiyatları yükleniyor…</p>'; return; }
     var UL=BIL&&BIL.ulkeler&&BIL.ulkeler[u], U=UL; sehirSec(UL);
     if(UL&&UL.sehirler){ var c=$('tmC').value, S=UL.sehirler.filter(function(x){return x.kod===c;})[0]||UL.sehirler[0]; U={sehir:S.ad,kod:S.kod,aylar:S.aylar}; }
-    if(VZ.klk()!=='IST'){ el.innerHTML='<p class="note" style="margin:0">Tahmini bilet fiyatlarını şimdilik yalnız İstanbul kalkışlı uçuşlar için topluyoruz. '+VZ.klkAd()+(U?' – '+U.sehir:'')+' için güncel fiyatlara Aviasales\'te bakabilir, bulduğun fiyatı aşağıya yazabilirsin.</p>'+(U?vzAvia(U,g):''); if(autoB) $('tmB').value=''; hesap(); return; }
+    var K=VZ.klk(), KA=VZ.klkAd(), SRC=BIL;
+    if(K!=='IST'){ SRC=VZ.bilK(K);
+      if(SRC===null){ el.innerHTML='<p class="note" style="margin:0">'+KA+' kalkışlı tahmini bilet fiyatları yükleniyor…</p>'; return; }
+      if(!SRC){ el.innerHTML='<p class="note" style="margin:0">'+KA+' kalkışlı tahmini fiyatlara şu an ulaşamadık. '+(U?U.sehir+' için ':'')+'güncel fiyatlara Aviasales\'te bakabilir, bulduğun fiyatı aşağıya yazabilirsin.</p>'+(U?vzAvia(U,g):''); if(autoB) $('tmB').value=''; hesap(); return; }
+      if(U){ var KU=SRC.ulkeler&&SRC.ulkeler[u], KS=KU&&(KU.sehirler||[]).filter(function(x){ return x.kod===U.kod; })[0]; U={sehir:U.sehir,kod:U.kod,aylar:(KS&&KS.aylar)||{}}; } }
     var A=U&&g&&U.aylar&&U.aylar[g.slice(0,7)];
-    if(!A){ el.innerHTML='<p class="note" style="margin:0">'+(BIL?(U?'İstanbul – '+U.sehir+' için bu ayda bilet verisi yok, <b>veri az</b>.':'Bu ülke için bilet verisi yok.'):'Tahmini bilet verisi henüz bağlı değil.')+' Bulduğun fiyatı yaz.</p>'; if(autoB){ $('tmB').value=''; } hesap(); return; }
+    if(!A){ el.innerHTML='<p class="note" style="margin:0">'+(SRC?(U?KA+' – '+U.sehir+' için bu ayda bilet verisi yok, <b>veri az</b>.'+(K!=='IST'?' Bu kalkıştan daha az arama yapılıyor; güncel fiyata Aviasales\'te bakabilirsin.':''):'Bu ülke için bilet verisi yok.'):'Tahmini bilet verisi henüz bağlı değil.')+' Bulduğun fiyatı yaz.</p>'+(SRC&&U&&K!=='IST'?vzAvia(U,g):''); if(autoB){ $('tmB').value=''; } hesap(); return; }
     var wd=(new Date(g+'T12:00:00').getDay()+6)%7, W=A.hafta_gunu.filter(function(h){return h.gun===GN[wd];})[0], E=A.en_ucuz_gunler||[];
-    el.innerHTML='<b>İstanbul – '+U.sehir+', gidiş-dönüş, kişi başı</b><div class="rows" style="margin-top:6px">'+
+    el.innerHTML='<b>'+KA+' – '+U.sehir+', gidiş-dönüş, kişi başı</b><div class="rows" style="margin-top:6px">'+
       (E[0]?rw('Ayın en ucuz günü',fd(E[0].tarih)+' · '+tl(E[0].fiyat)):'')+
       rw(GN[wd]+' kalkış ortalaması',W?tl(W.ortalama)+' <small class="note">('+W.n+' gün)</small>':'veri yok')+
       rw('Ay ortalaması',tl(A.ortalama)+' <small class="note">('+A.gun_sayisi+' gün)</small>')+'</div>'+
@@ -1235,7 +1244,7 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
       vzIsi(A,g)+
       ((A.en_pahali_gunler||[]).length?'<p class="note" style="margin:8px 0 4px">En pahalı günler, bu tarihlerden kaçın:</p><div class="chips">'+A.en_pahali_gunler.map(function(x){return '<button type="button" class="chip vzpah" data-tg="'+x.tarih+'"><b>'+fd(x.tarih)+'</b> '+tl(x.fiyat)+'</button>';}).join('')+'</div>':'')+
       vzAvia(U,g)+
-      '<p class="note" style="margin:8px 0 0">'+(A.veri_az?'<b>Veri az.</b> ':'')+'Tahmini, resmî değil. Kaynak: Aviasales arama verisi, '+fd(String(BIL.okundu).slice(0,10))+'. Ortalamalar aritmetik ortalamadır.</p>';
+      '<p class="note" style="margin:8px 0 0">'+(A.veri_az?'<b>Veri az.</b> ':'')+'Tahmini, resmî değil. Kaynak: Aviasales arama verisi, '+fd(String(SRC.okundu).slice(0,10))+'. Ortalamalar aritmetik ortalamadır.</p>';
     var X=E.filter(function(x){return x.tarih===g;})[0]; if(autoB) $('tmB').value=X?X.fiyat:(W?W.ortalama:A.ortalama); hesap(); }
   $('tmBN').addEventListener('click',function(ev){ var cb=ev.target.closest('[data-cur]'); if(cb){ CAL_CUR=cb.getAttribute('data-cur'); bil(); return; } var b=ev.target.closest('[data-tg]'); if(!b) return; var g0=$('tmG').value, d0=$('tmD').value, n=b.getAttribute('data-tg'), gun=5;
     if(g0&&d0){ gun=Math.round((new Date(d0+'T12:00:00')-new Date(g0+'T12:00:00'))/864e5)||5; }
@@ -2009,9 +2018,9 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
   $('ucG').addEventListener('change',function(){ var g=this.value, d=$('ucD').value; if(gd()&&g&&d&&d<g) $('ucD').value=''; guncel(); ucBil(); });
   $('ucD').addEventListener('change',function(){ guncel(); ucBil(); }); $('ucK').addEventListener('change',guncel);
   $('ucY').addEventListener('change',function(){ guncel(); ucBil(); });
-  /* ucuz günler: Bütçe bölümünün yüklediği tahmini bilet verisi (İstanbul kalkış, gidiş-dönüş, kişi başı) */
+  /* ucuz günler: Bütçe bölümünün yüklediği tahmini bilet verisi (seçili kalkış, gidiş-dönüş, kişi başı; İstanbul dışı VZ.bilK) */
   var AY='';
-  function aylar(kod){ var B=VZ.BILV&&VZ.BILV.ulkeler; if(!B) return null; var r=null; Object.keys(B).some(function(u){ var U=B[u];
+  function aylar(kod,D){ var B=(D||VZ.BILV)&&(D||VZ.BILV).ulkeler; if(!B) return null; var r=null; Object.keys(B).some(function(u){ var U=B[u];
       if(U.sehirler){ var c=U.sehirler.filter(function(x){ return x.kod===kod; })[0]; if(c){ r=c.aylar; return true; } } else if(U.kod===kod){ r=U.aylar; return true; } return false; }); return r; }
   /* ucuz gün takvimi: şehir seçilmeden de örnek olarak Roma ile açık durur; renkler o ayın fiyatlarının alt, orta ve üst üçte biri */
   var PB='TRY';
@@ -2019,9 +2028,11 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
   function ucBil(){ var el=$('ucFy'), H=function(t){ return '<h3 class="uct-b">Ucuz gün takvimi</h3>'+t; };
     el.hidden=false;
     if(!VZ.BILV){ el.innerHTML=H('<p class="note" style="margin:0">Fiyatlar yükleniyor…</p>'); return; }
-    if(klk()!=='IST'){ el.innerHTML=H('<p class="note" style="margin:0">Fiyatları şimdilik yalnız İstanbul kalkışlı uçuşlar için topluyoruz. Takvimi görmek için Nereden kısmında İstanbul\'u seç.</p>'); return; }
-    var V=SEL||L.filter(function(x){ return x.kod==='ROM'; })[0], A=V&&aylar(V.kod);
-    if(!V||!A){ el.innerHTML=H('<p class="note" style="margin:0">'+(V?e(V.ad)+' için':'Bu şehir için')+' fiyat verimiz yok. Güncel fiyatlara Aviasales\'te bakabilirsin.</p>'); return; }
+    var KK=klk(), KA=VZ.klkAd?VZ.klkAd():'İstanbul', DV=KK==='IST'?VZ.BILV:(VZ.bilK?VZ.bilK(KK):false);
+    if(DV===null){ el.innerHTML=H('<p class="note" style="margin:0">'+e(KA)+' kalkışlı fiyatlar yükleniyor…</p>'); return; }
+    if(!DV){ el.innerHTML=H('<p class="note" style="margin:0">'+e(KA)+' kalkışlı fiyatlara şu an ulaşamadık. Güncel fiyatlara Aviasales\'te bakabilirsin.</p>'); return; }
+    var V=SEL||L.filter(function(x){ return x.kod==='ROM'; })[0], A=V&&aylar(V.kod,DV);
+    if(!V||!A||!Object.keys(A).length){ el.innerHTML=H('<p class="note" style="margin:0">'+e(KA)+' – '+(V?e(V.ad):'bu şehir')+' için fiyat verimiz yok'+(KK!=='IST'?', bu kalkıştan daha az arama yapılıyor':'')+'. Güncel fiyatlara Aviasales\'te bakabilirsin.</p>'); return; }
     var ks=Object.keys(A).filter(function(m){ return m>=bugun.slice(0,7)&&A[m]&&Object.keys(gunF(A[m])).length; }).sort(); if(!ks.length){ el.innerHTML=H('<p class="note" style="margin:0">'+e(V.ad)+' için önümüzdeki aylarda veri yok.</p>'); return; }
     var g=$('ucG').value, d=gd()?$('ucD').value:'', m=g&&ks.indexOf(g.slice(0,7))>=0?g.slice(0,7):(ks.indexOf(AY)>=0?AY:(ks[1]||ks[0])); AY=m;
     var M=A[m], G=gunF(M), F=Object.keys(G).map(function(k){ return G[k]; }).sort(function(x,y){ return x-y; }), lo=F[Math.floor(F.length/3)], hi=F[Math.floor(2*F.length/3)], cok=F.length>=5, en=F[0];
@@ -2031,12 +2042,12 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
       h+=p==null?'<span class="uct-0'+se+'">'+i+'</span>':'<button type="button" data-t="'+t+'" class="uct-'+(!M.gunler?'u':!cok?'o':p<=lo?'u':p>=hi?'p':'o')+(p===en?' en':'')+se+'" style="--i:'+i+'" aria-pressed="'+(t===g)+'" aria-label="'+kisa(t)+', '+para(p)+(p===en?', ayın en ucuzu':'')+'"><b>'+i+'</b><small>'+para(p).replace('\u00a0TL','')+'</small></button>'; }
     var sp=g?G[g]:null, fk=sp!=null&&M.ortalama?M.ortalama-sp:0;
     el.innerHTML='<div class="uct-h"><h3 class="uct-b">Ucuz gün takvimi</h3>'+(VZ.KURV?'<span class="uct-pb"><button type="button" data-pb="TRY" aria-pressed="'+(PB==='TRY')+'">TL</button><button type="button" data-pb="EUR" aria-pressed="'+(PB==='EUR')+'">€</button></span>':'')+'</div>'+
-      '<p class="uct-y"><b>İstanbul – '+e(V.ad)+'</b>'+(SEL?'':' <span>Örnek. Şehir seçince ona göre değişir.</span>')+'</p>'+
+      '<p class="uct-y"><b>'+e(KA)+' – '+e(V.ad)+'</b>'+(SEL?'':' <span>Örnek. Şehir seçince ona göre değişir.</span>')+'</p>'+
       '<div class="uct-ay" role="group" aria-label="Ay seç">'+ks.map(function(k){ var q=gunF(A[k]), z=Math.min.apply(null,Object.keys(q).map(function(x){ return q[x]; })); return '<button type="button" data-ay="'+k+'" aria-pressed="'+(k===m)+'"><b>'+AYN[+k.slice(5,7)-1]+(k.slice(0,4)!==bugun.slice(0,4)&&k.slice(5)==='01'?' '+k.slice(0,4):'')+'</b><small>en az '+para(z)+'</small></button>'; }).join('')+'</div>'+
       '<div class="uct-g">'+['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'].map(function(x){ return '<i>'+x+'</i>'; }).join('')+h+'</div>'+
       '<p class="uct-l"><span class="uct-u"></span>ucuz <span class="uct-o"></span>orta <span class="uct-p"></span>pahalı <span class="uct-s">☀</span>ayın en ucuzu</p>'+
       (sp!=null?'<p class="uct-r"><b>'+kisa(g)+' gidiş, kişi başı yaklaşık '+para(sp)+'</b>'+(fk>=1?' Ay ortalamasından '+para(fk)+' ucuz.':fk<=-1?' Ay ortalamasından '+para(-fk)+' pahalı.':'')+'</p>':'<p class="uct-r">Bir güne dokun, gidiş tarihin o gün olsun.</p>')+
-      '<p class="note" style="margin:8px 0 0">'+(!M.gunler?'Yalnız ayın en ucuz günleri gösteriliyor. ':M.veri_az||!cok?'<b>Veri az.</b> ':'')+(M.ortalama?'Ay ortalaması '+para(M.ortalama)+'. ':'')+'Fiyatlar gidiş-dönüş, kişi başı ve tahminidir'+(gd()?'':' (tek yön bilet farklı olabilir)')+'; boş günlerde veri yok. Kaynak: Aviasales arama verisi'+(VZ.BILV.okundu?', '+kisa(String(VZ.BILV.okundu).slice(0,10)):'')+'.</p>'; }
+      '<p class="note" style="margin:8px 0 0">'+(!M.gunler?'Yalnız ayın en ucuz günleri gösteriliyor. ':M.veri_az||!cok?'<b>Veri az.</b> ':'')+(M.ortalama?'Ay ortalaması '+para(M.ortalama)+'. ':'')+'Fiyatlar gidiş-dönüş, kişi başı ve tahminidir'+(gd()?'':' (tek yön bilet farklı olabilir)')+'; boş günlerde veri yok. Kaynak: Aviasales arama verisi'+(DV.okundu?', '+kisa(String(DV.okundu).slice(0,10)):'')+'.</p>'; }
   function gunF(M){ var o={}, G=M.gunler; if(G) Object.keys(G).forEach(function(k){ if(k>=bugun) o[k]=G[k]; }); else (M.en_ucuz_gunler||[]).forEach(function(x){ if(x.tarih>=bugun) o[x.tarih]=x.fiyat; }); return o; }
   VZ.ucBil=ucBil;
   $('ucFy').addEventListener('click',function(ev){ var w=ev.target.closest('button[data-ay]'), c=ev.target.closest('button[data-pb]');

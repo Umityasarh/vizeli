@@ -1,0 +1,687 @@
+{
+ "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
+ "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
+ "kalkis": "VAN",
+ "okundu": "2026-12-24T22:09+03:00",
+ "ulkeler": {
+  "Almanya": {
+   "sehir": "Berlin",
+   "kod": "BER",
+   "aylar": {
+    "2027-03": {
+     "gun_sayisi": 1,
+     "veri_az": true,
+     "ortalama": 13313,
+     "en_ucuz": 13313,
+     "en_ucuz_gunler": [
+      {
+       "tarih": "2027-03-20",
+       "fiyat": 13313
+      }
+     ],
+     "en_pahali_gunler": [
+      {
+       "tarih": "2027-03-20",
+       "fiyat": 13313
+      }
+     ],
+     "gunler": {
+      "2027-03-20": 13313
+     },
+     "hafta_gunu": [
+      {
+       "gun": "Cumartesi",
+       "ortalama": 13313,
+       "n": 1
+      }
+     ]
+    }
+   },
+   "sehirler": [
+    {
+     "ad": "Berlin",
+     "kod": "BER",
+     "populer": true,
+     "aylar": {
+      "2027-03": {
+       "gun_sayisi": 1,
+       "veri_az": true,
+       "ortalama": 13313,
+       "en_ucuz": 13313,
+       "en_ucuz_gunler": [
+        {
+         "tarih": "2027-03-20",
+         "fiyat": 13313
+        }
+       ],
+       "en_pahali_gunler": [
+        {
+         "tarih": "2027-03-20",
+         "fiyat": 13313
+        }
+       ],
+       "gunler": {
+        "2027-03-20": 13313
+       },
+       "hafta_gunu": [
+        {
+         "gun": "Cumartesi",
+         "ortalama": 13313,
+         "n": 1
+        }
+       ]
+      }
+     }
+    },
+    {
+     "ad": "Münih",
+     "kod": "MUC",
+     "populer": true,
+     "aylar": {}
+    },
+    {
+     "ad": "Frankfurt",
+     "kod": "FRA",
+     "populer": true,
+     "aylar": {}
+    },
+    {
+     "ad": "Düsseldorf",
+     "kod": "DUS",
+     "populer": false,
+     "aylar": {}
+    },
+    {
+     "ad": "Hamburg",
+     "kod": "HAM",
+     "populer": false,
+     "aylar": {}
+    },
+    {
+     "ad": "Köln",
+     "kod": "CGN",
+     "populer": false,
+     "aylar": {}
+    },
+    {
+     "ad": "Stuttgart",
+     "kod": "STR",
+     "populer": false,
+     "aylar": {}
+    },
+    {
+     "ad": "Hannover",
+     "kod": "HAJ",
+     "populer": false,
+     "aylar": {}
+    },
+    {
+     "ad": "Nürnberg",
+     "kod": "NUE",
+     "populer": false,
+     "aylar": {}
+    }
+   ]
+  },
+  "Avusturya": {
+   "sehir": "Viyana",
+   "kod": "VIE",
+   "aylar": {},
+   "sehirler": [
+    {
+     "ad": "Viyana",
+     "kod": "VIE",
+     "populer": true,
+     "aylar": {}
+    },
+    {
+     "ad": "Salzburg",
+     "kod": "SZG",
+     "populer": true,
+     "aylar": {}
+    },
+    {
+     "ad": "Innsbruck",
+     "kod": "INN",
+     "populer": true,
+     "aylar": {}
+    }
+   ]
+  },
+  "Belçika": {
+   "sehir": "Brüksel",
+   "kod": "BRU",
+   "aylar": {},
+   "sehirler": [
+    {
+     "ad": "Brüksel",
+     "kod": "BRU",
+     "populer": true,
+     "aylar": {}
+    }
+   ]
+  },
+  "Bulgaristan": {
+   "sehir": "Sofya",
+   "kod": "SOF",
+   "aylar": {},
+   "sehirler": [
+    {
+     "ad": "Sofya",
+     "kod": "SOF",
+     "populer": true,
+     "aylar": {}
+    },
+    {
+     "ad": "Varna",
+     "kod": "VAR",
+     "populer": true,
+     "aylar": {}
+    }
+   ]
+  },
+  "Çekya": {
+   "sehir": "Prag",
+   "kod": "PRG",
+   "aylar": {},
+   "sehirler": [
+    {
+     "ad": "Prag",
+     "kod": "PRG",
+     "populer": true,
+     "aylar": {}
+    }
+   ]
+  },
+  "Danimarka": {
+   "sehir": "Kopenhag",
+   "kod": "CPH",
+   "aylar": {},
+   "sehirler": [
+    {
+     "ad": "Kopenhag",
+     "kod": "CPH",
+     "populer": true,
+     "aylar": {}
+    },
+    {
+     "ad": "Billund",
+     "kod": "BLL",
+     "populer": true,
+     "aylar": {}
+    }
+   ]
+  },
+  "Estonya": {
+   "sehir": "Tallinn",
+   "kod": "TLL",
+   "aylar": {},
+   "sehirler": [
+    {
+     "ad": "Tallinn",
+     "kod": "TLL",
+     "populer": true,
+     "aylar": {}
+    }
+   ]
+  },
+  "Finlandiya": {
+   "sehir": "Helsinki",
+   "kod": "HEL",
+   "aylar": {},
+   "sehirler": [
+    {
+     "ad": "Helsinki",
+     "kod": "HEL",
+     "populer": true,
+     "aylar": {}
+    }
+   ]
+  },
+  "Fransa": {
+   "sehir": "Paris",
+   "kod": "PAR",
+   "aylar": {},
+   "sehirler": [
+    {
+     "ad": "Paris",
+     "kod": "PAR",
+     "populer": true,
+     "aylar": {}
+    },
+    {
+     "ad": "Nice",
+     "kod": "NCE",
+     "populer": true,
+     "aylar": {}
+    },
+    {
+     "ad": "Lyon",
+     "kod": "LYS",
+     "populer": true,
+     "aylar": {}
+    },
+    {
+     "ad": "Marsilya",
+     "kod": "MRS",
+     "populer": false,
+     "aylar": {}
+    },
+    {
+     "ad": "Strazburg",
+     "kod": "SXB",
+     "populer": false,
+     "aylar": {}
+    }
+   ]
+  },
+  "Hırvatistan": {
+   "sehir": "Zagreb",
+   "kod": "ZAG",
+   "aylar": {},
+   "sehirler": [
+    {
+     "ad": "Zagreb",
+     "kod": "ZAG",
+     "populer": true,
+     "aylar": {}
+    },
+    {
+     "ad": "Dubrovnik",
+     "kod": "DBV",
+     "populer": true,
+     "aylar": {}
+    },
+    {
+     "ad": "Split",
+     "kod": "SPU",
+     "populer": true,
+     "aylar": {}
+    }
+   ]
+  },
+  "Hollanda": {
+   "sehir": "Amsterdam",
+   "kod": "AMS",
+   "aylar": {},
+   "sehirler": [
+    {
+     "ad": "Amsterdam",
+     "kod": "AMS",
+     "populer": true,
+     "aylar": {}
+    },
+    {
+     "ad": "Rotterdam",
+     "kod": "RTM",
+     "populer": true,
+     "aylar": {}
+    },
+    {
+     "ad": "Eindhoven",
+     "kod": "EIN",
+     "populer": true,
+     "aylar": {}
+    }
+   ]
+  },
+  "İspanya": {
+   "sehir": "Madrid",
+   "kod": "MAD",
+   "aylar": {},
+   "sehirler": [
+    {
+     "ad": "Madrid",
+     "kod": "MAD",
+     "populer": true,
+     "aylar": {}
+    },
+    {
+     "ad": "Barselona",
+     "kod": "BCN",
+     "populer": true,
+     "aylar": {}
+    },
+    {
+     "ad": "Valensiya",
+     "kod": "VLC",
+     "populer": true,
+     "aylar": {}
+    },
+    {
+     "ad": "Malaga",
+     "kod": "AGP",
+     "populer": false,
+     "aylar": {}
+    },
+    {
+     "ad": "Palma",
+     "kod": "PMI",
+     "populer": false,
+     "aylar": {}
+    }
+   ]
+  },
+  "İsveç": {
+   "sehir": "Stokholm",
+   "kod": "STO",
+   "aylar": {},
+   "sehirler": [
+    {
+     "ad": "Stokholm",
+     "kod": "STO",
+     "populer": true,
+     "aylar": {}
+    },
+    {
+     "ad": "Göteborg",
+     "kod": "GOT",
+     "populer": true,
+     "aylar": {
+      "2027-01": {
+       "gun_sayisi": 1,
+       "veri_az": true,
+       "ortalama": 27772,
+       "en_ucuz": 27772,
+       "en_ucuz_gunler": [
+        {
+         "tarih": "2027-01-10",
+         "fiyat": 27772
+        }
+       ],
+       "en_pahali_gunler": [
+        {
+         "tarih": "2027-01-10",
+         "fiyat": 27772
+        }
+       ],
+       "gunler": {
+        "2027-01-10": 27772
+       },
+       "hafta_gunu": [
+        {
+         "gun": "Pazar",
+         "ortalama": 27772,
+         "n": 1
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "İsviçre": {
+   "sehir": "Zürih",
+   "kod": "ZRH",
+   "aylar": {},
+   "sehirler": [
+    {
+     "ad": "Zürih",
+     "kod": "ZRH",
+     "populer": true,
+     "aylar": {}
+    },
+    {
+     "ad": "Cenevre",
+     "kod": "GVA",
+     "populer": true,
+     "aylar": {}
+    },
+    {
+     "ad": "Basel",
+     "kod": "BSL",
+     "populer": true,
+     "aylar": {}
+    }
+   ]
+  },
+  "İtalya": {
+   "sehir": "Roma",
+   "kod": "ROM",
+   "aylar": {},
+   "sehirler": [
+    {
+     "ad": "Roma",
+     "kod": "ROM",
+     "populer": true,
+     "aylar": {}
+    },
+    {
+     "ad": "Milano",
+     "kod": "MIL",
+     "populer": true,
+     "aylar": {}
+    },
+    {
+     "ad": "Venedik",
+     "kod": "VCE",
+     "populer": true,
+     "aylar": {}
+    },
+    {
+     "ad": "Napoli",
+     "kod": "NAP",
+     "populer": false,
+     "aylar": {}
+    },
+    {
+     "ad": "Bolonya",
+     "kod": "BLQ",
+     "populer": false,
+     "aylar": {}
+    },
+    {
+     "ad": "Floransa",
+     "kod": "FLR",
+     "populer": false,
+     "aylar": {}
+    },
+    {
+     "ad": "Pisa",
+     "kod": "PSA",
+     "populer": false,
+     "aylar": {}
+    }
+   ]
+  },
+  "İzlanda": {
+   "sehir": "Reykjavik",
+   "kod": "REK",
+   "aylar": {},
+   "sehirler": [
+    {
+     "ad": "Reykjavik",
+     "kod": "REK",
+     "populer": true,
+     "aylar": {}
+    }
+   ]
+  },
+  "Letonya": {
+   "sehir": "Riga",
+   "kod": "RIX",
+   "aylar": {},
+   "sehirler": [
+    {
+     "ad": "Riga",
+     "kod": "RIX",
+     "populer": true,
+     "aylar": {}
+    }
+   ]
+  },
+  "Litvanya": {
+   "sehir": "Vilnius",
+   "kod": "VNO",
+   "aylar": {},
+   "sehirler": [
+    {
+     "ad": "Vilnius",
+     "kod": "VNO",
+     "populer": true,
+     "aylar": {}
+    }
+   ]
+  },
+  "Lüksemburg": {
+   "sehir": "Lüksemburg",
+   "kod": "LUX",
+   "aylar": {},
+   "sehirler": [
+    {
+     "ad": "Lüksemburg",
+     "kod": "LUX",
+     "populer": true,
+     "aylar": {}
+    }
+   ]
+  },
+  "Macaristan": {
+   "sehir": "Budapeşte",
+   "kod": "BUD",
+   "aylar": {},
+   "sehirler": [
+    {
+     "ad": "Budapeşte",
+     "kod": "BUD",
+     "populer": true,
+     "aylar": {}
+    }
+   ]
+  },
+  "Malta": {
+   "sehir": "Malta",
+   "kod": "MLA",
+   "aylar": {},
+   "sehirler": [
+    {
+     "ad": "Malta",
+     "kod": "MLA",
+     "populer": true,
+     "aylar": {}
+    }
+   ]
+  },
+  "Norveç": {
+   "sehir": "Oslo",
+   "kod": "OSL",
+   "aylar": {},
+   "sehirler": [
+    {
+     "ad": "Oslo",
+     "kod": "OSL",
+     "populer": true,
+     "aylar": {}
+    },
+    {
+     "ad": "Bergen",
+     "kod": "BGO",
+     "populer": true,
+     "aylar": {}
+    }
+   ]
+  },
+  "Polonya": {
+   "sehir": "Varşova",
+   "kod": "WAW",
+   "aylar": {},
+   "sehirler": [
+    {
+     "ad": "Varşova",
+     "kod": "WAW",
+     "populer": true,
+     "aylar": {}
+    },
+    {
+     "ad": "Krakov",
+     "kod": "KRK",
+     "populer": true,
+     "aylar": {}
+    }
+   ]
+  },
+  "Portekiz": {
+   "sehir": "Lizbon",
+   "kod": "LIS",
+   "aylar": {},
+   "sehirler": [
+    {
+     "ad": "Lizbon",
+     "kod": "LIS",
+     "populer": true,
+     "aylar": {}
+    },
+    {
+     "ad": "Porto",
+     "kod": "OPO",
+     "populer": true,
+     "aylar": {}
+    }
+   ]
+  },
+  "Romanya": {
+   "sehir": "Bükreş",
+   "kod": "BUH",
+   "aylar": {},
+   "sehirler": [
+    {
+     "ad": "Bükreş",
+     "kod": "BUH",
+     "populer": true,
+     "aylar": {}
+    },
+    {
+     "ad": "Kluj",
+     "kod": "CLJ",
+     "populer": true,
+     "aylar": {}
+    }
+   ]
+  },
+  "Slovakya": {
+   "sehir": "Bratislava",
+   "kod": "BTS",
+   "aylar": {},
+   "sehirler": [
+    {
+     "ad": "Bratislava",
+     "kod": "BTS",
+     "populer": true,
+     "aylar": {}
+    }
+   ]
+  },
+  "Slovenya": {
+   "sehir": "Ljubljana",
+   "kod": "LJU",
+   "aylar": {},
+   "sehirler": [
+    {
+     "ad": "Ljubljana",
+     "kod": "LJU",
+     "populer": true,
+     "aylar": {}
+    }
+   ]
+  },
+  "Yunanistan": {
+   "sehir": "Atina",
+   "kod": "ATH",
+   "aylar": {},
+   "sehirler": [
+    {
+     "ad": "Atina",
+     "kod": "ATH",
+     "populer": true,
+     "aylar": {}
+    },
+    {
+     "ad": "Selanik",
+     "kod": "SKG",
+     "populer": true,
+     "aylar": {}
+    }
+   ]
+  }
+ }
+}
