@@ -12,8 +12,15 @@ from .parser import _SALE_RE, APPOINTMENT_WORDS, NEGATIVE_WORDS, extract_dates, 
 
 RECAP_RE = re.compile(r"takip raporu|son (görülen|gorulen|tespit)|güncel (değil|degil)|müsait olmayabilir|musait olmayabilir|"
                       r"şu an (açık|acik|müsait|musait) olmayabilir|haftalık|haftalik|özet|ozet", re.I)
-WAITLIST_RE = re.compile(r"bekleme listesi|waiting ?list", re.I)
+WAITLIST_RE = re.compile(r"bekleme liste|waiting ?list", re.I)
 HANDLE_RE = re.compile(r"@\w{4,}")
+# Kanal imzası ("Schengen Radar | Anlık Randevu Bildirimi", "Schengen Radar | 21.12.2026"): içindeki
+# "randevu" kelimesi ve imza tarihi duyuruyu açılış sanmasın diye atılır.
+SIGNATURE_RE = re.compile(r"^\W*schengen\s*radar\b", re.I)
+# Açılış / bekleme listesi / tespit anlatan sözcükler. Sadece "randevu" geçmesi yetmez
+# (ör. "randevu alma aşamasında yüz tanıma sistemine geçti" bir haberdir, açılış değil).
+OPEN_RE = re.compile(r"açıl|acil|açık|acik|müsait|musait|boş tarih|bos tarih|boş yer|slot|bekleme listesi|waiting ?list|"
+                     r"available|bildirimi geldi|randevu tarih|en erken randevu|hareketlil|tespit|görüldü|goruldu", re.I)
 
 
 def clean_lines(text: str) -> list[str]:
@@ -22,7 +29,7 @@ def clean_lines(text: str) -> list[str]:
         l = line.strip()
         if not l:
             continue
-        if _SALE_RE.search(tr_lower(l)) or HANDLE_RE.search(l):
+        if _SALE_RE.search(tr_lower(l)) or HANDLE_RE.search(l) or SIGNATURE_RE.search(tr_lower(l)):
             continue
         out.append(l)
     return out
@@ -64,6 +71,8 @@ def extract_events(text: str, posted: date) -> list[dict]:
     if not whole.countries or whole.is_closed:
         return []
     if not (APPOINTMENT_WORDS.search(tr_lower(full)) or whole.dates):
+        return []
+    if not (OPEN_RE.search(tr_lower(full)) or RECAP_RE.search(full) or (whole.dates and APPOINTMENT_WORDS.search(tr_lower(full)))):
         return []
     recap = bool(RECAP_RE.search(full)) or len(whole.countries) >= 3
 

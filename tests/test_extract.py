@@ -47,3 +47,17 @@ def test_seen_year_rollback():
 
 def test_closed():
     assert extract_events("Çekya randevuları doldu", D) == []
+
+
+def test_haber_acilis_sayilmaz():
+    # Kanal imzasındaki tarih ve "randevu" kelimesi tek başına açılış sayılmaz
+    t = ("🇵🇱 POLONYA VİZE RANDEVULARINDA YENİ DÖNEM!\n"
+         "İspanya’nın ardından Polonya da vize randevusu alma aşamasında yüz tanıma sistemine geçti.\n"
+         "Schengen Radar | 21.12.2026")
+    assert extract_events(t, date(2026, 12, 21)) == []
+
+
+def test_bekleme_listeleri_cogul():
+    t = "🚨 ÇEKYA VİZE RANDEVU DUYURUSU 🇨🇿\nBekleme listeleri aşağıdaki başvuru merkezlerinde AÇILDI!\n📍 İzmir"
+    ev = extract_events(t, date(2026, 12, 7))
+    assert [e["kind"] for e in ev] == ["waitlist"]
