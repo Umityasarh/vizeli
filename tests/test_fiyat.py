@@ -60,6 +60,9 @@ class _Sahte:
 
     def get(self, url, params):
         self.istekler.append(params)
+        if "destination" in params:  # varışlı ayrıntı sorgusu: daha çok gün
+            return _Yanit([{"destination": "ROM", "departure_at": f"2027-01-{g:02d}T08:00:00+03:00", "price": 6000 + g}
+                           for g in (10, 12, 14)])
         if params["departure_at"] != "2027-01" or params["page"] != 1:
             return _Yanit([])
         return _Yanit([{"destination": "ROM", "departure_at": "2027-01-10T08:00:00+03:00", "price": 7000},
@@ -75,8 +78,9 @@ def test_kalkis_guncelle(tmp_path, monkeypatch):
     fiyat.kalkis_guncelle(c, "x", date(2027, 1, 1))
     import json
     d = json.loads((tmp_path / "bilet-ESB.json").read_text(encoding="utf-8"))
-    assert d["kalkis"] == "ESB" and all(p["origin"] == "ANK" and "destination" not in p for p in c.istekler)
+    assert d["kalkis"] == "ESB" and all(p["origin"] == "ANK" for p in c.istekler)
     roma = [s for s in d["ulkeler"]["İtalya"]["sehirler"] if s["kod"] == "ROM"][0]
-    assert roma["aylar"]["2027-01"]["en_ucuz"] == 6500 and roma["aylar"]["2027-01"]["gun_sayisi"] == 2
+    assert roma["aylar"]["2027-01"]["en_ucuz"] == 6010 and roma["aylar"]["2027-01"]["gun_sayisi"] == 3
     assert d["ulkeler"]["Almanya"]["sehirler"][0]["aylar"] == {}  # veri yoksa boş, uydurma yok
-    assert len(c.istekler) == 12  # ay başına bir istek
+    assert len(c.istekler) == 13  # ay başına bir varışsız + yalnız dolu şehir-ay için bir varışlı istek
+    assert [p["destination"] for p in c.istekler if "destination" in p] == ["ROM"]  # Schengen dışı DXB sorulmaz

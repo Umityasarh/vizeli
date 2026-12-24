@@ -65,8 +65,9 @@ VARIS = {
 
 
 # İstanbul dışı kalkışlar (sitedeki VZ.KALKIS ile aynı kodlar). Değer: API'ye sorulan kod (şehir kodu
-# bir şehrin tüm havalimanlarını kapsar). Her kalkış için ay başına tek istek atılır (varış verilmeden,
-# o kalkıştan önbellekteki tüm gidiş-dönüş biletler), sonuç VARIS şehirlerine süzülür.
+# bir şehrin tüm havalimanlarını kapsar). Önce her kalkış için ay başına bir varışsız istek (o kalkıştan
+# önbellekteki gidiş-dönüş biletler, VARIS şehirlerine süzülür), sonra yalnız verisi görünen şehir-ay
+# çiftleri için varışlı istek (daha çok gün). Toplam birkaç yüz istek.
 KALKIS = {"ESB": "ANK", "ADB": "IZM", "AYT": "AYT", "ADA": "ADA", "GZT": "GZT", "TZX": "TZX", "ASR": "ASR",
           "KYA": "KYA", "SZF": "SZF", "DIY": "DIY", "ERZ": "ERZ", "VAN": "VAN", "EZS": "EZS", "DLM": "DLM", "BJV": "BJV"}
 SAYFA_EN_COK = 3  # 1000'lik sayfa; küçük kalkışlarda tek sayfa yetiyor
@@ -214,6 +215,16 @@ def kalkis_guncelle(client, token, bugun=None):
                 k = b.get("destination")
                 if k in hedef:
                     varis.setdefault(k, {}).setdefault(ay, []).append(b)
+        # Varışsız sorgu her şehir için ayda bir-iki gün döndürüyor; verisi görünen şehir-ay için
+        # varışlı sorgu daha çok gün getiriyor (az istekle, yalnız dolu çiftler).
+        for k, ay_bl in varis.items():
+            for ay in list(ay_bl):
+                r = client.get(TP_URL, params={"origin": api_kod, "destination": k, "departure_at": ay, "one_way": "false",
+                                               "currency": "try", "sorting": "price", "limit": 1000, "token": token})
+                time.sleep(0.2)
+                d = (r.json() or {}).get("data") or [] if r.status_code == 200 else []
+                if len(d) > len(ay_bl[ay]):
+                    ay_bl[ay] = d
         ulkeler = {}
         for ulke, sehirler in VARIS.items():
             liste = []
