@@ -474,7 +474,7 @@ body.uc .uct-b{font:800 clamp(1.5rem,6.4vw,2.1rem)/1.05 var(--f-display)!importa
 #us-bg i.us-vg{visibility:inherit;opacity:0;background:radial-gradient(1.6px 1.6px at 11% 8%,#fff 60%,transparent 70%),radial-gradient(1.3px 1.3px at 27% 18%,#fff 60%,transparent 70%),radial-gradient(1.8px 1.8px at 46% 6%,#fff 60%,transparent 70%),radial-gradient(1.2px 1.2px at 63% 15%,#fff 60%,transparent 70%),radial-gradient(1.6px 1.6px at 82% 9%,#fff 60%,transparent 70%),radial-gradient(1.3px 1.3px at 93% 22%,#fff 60%,transparent 70%),radial-gradient(1.2px 1.2px at 36% 27%,#ffe9c7 60%,transparent 70%),linear-gradient(#3d1f8f,#6a35c9 24%,#b267d6 42%,#ff8fa0 56%,#ffb877 70%)}
 .us-h1{transition:color .6s,text-shadow .6s}
 body.uc.mode-vizeli .us-h1{color:#fff!important;text-shadow:0 4px 24px rgba(42,20,84,.35)}
-body.uc.mode-vizeli .hero>.us-sl{top:46svh}
+body.uc.mode-vizeli .hero>.us-sl{top:43svh}
 body.mode-vizeli .us-kes::before,body.mode-vizeli .us-kes::after{background:#ff9c88}
 #us-gunes stop{transition:stop-color .8s}
 body.mode-vizeli #usSg stop:first-child{stop-color:#ffd56b}body.mode-vizeli #usSg stop:last-child{stop-color:#ff8a3d}
