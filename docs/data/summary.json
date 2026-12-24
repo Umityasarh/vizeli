@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T20:59:35+00:00",
+ "generated_at": "2026-12-24T21:09:37+00:00",
  "countries": [
   {
    "slug": "ispanya",
@@ -582,7 +582,7 @@
    "open_count": 4,
    "last_30_days": 3,
    "mean_gap_days": 3.7,
-   "next_estimate": "2026-12-24",
+   "next_estimate": "2026-12-28",
    "by_weekday": [
     2,
     1,
@@ -1013,7 +1013,7 @@
     "2026-11-26"
    ],
    "open_count": 10,
-   "last_30_days": 2,
+   "last_30_days": 1,
    "mean_gap_days": 32.4,
    "next_estimate": "2026-12-28",
    "by_weekday": [
