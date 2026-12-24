@@ -64,6 +64,14 @@ VARIS = {
 }
 
 
+# İstanbul dışı kalkışlar (sitedeki VZ.KALKIS ile aynı kodlar). Değer: API'ye sorulan kod (şehir kodu
+# bir şehrin tüm havalimanlarını kapsar). Her kalkış için ay başına tek istek atılır (varış verilmeden,
+# o kalkıştan önbellekteki tüm gidiş-dönüş biletler), sonuç VARIS şehirlerine süzülür.
+KALKIS = {"ESB": "ANK", "ADB": "IZM", "AYT": "AYT", "ADA": "ADA", "GZT": "GZT", "TZX": "TZX", "ASR": "ASR",
+          "KYA": "KYA", "SZF": "SZF", "DIY": "DIY", "ERZ": "ERZ", "VAN": "VAN", "EZS": "EZS", "DLM": "DLM", "BJV": "BJV"}
+SAYFA_EN_COK = 3  # 1000'lik sayfa; küçük kalkışlarda tek sayfa yetiyor
+
+
 def save(name, obj):
     DATA.mkdir(parents=True, exist_ok=True)
     (DATA / name).write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -177,6 +185,51 @@ def bilet_guncelle(client, token, bugun=None):
     })
 
 
+def kalkis_aylik(client, token, origin, ay):
+    """Bir kalkıştan bir ayda önbellekteki tüm gidiş-dönüş biletler (varış belirtilmeden)."""
+    rows = []
+    for sayfa in range(1, SAYFA_EN_COK + 1):
+        r = client.get(TP_URL, params={"origin": origin, "departure_at": ay, "one_way": "false", "currency": "try",
+                                       "sorting": "price", "limit": 1000, "page": sayfa, "token": token})
+        time.sleep(0.2)
+        if r.status_code != 200:
+            break
+        d = (r.json() or {}).get("data") or []
+        rows += d
+        if len(d) < 1000:
+            break
+    return rows
+
+
+def kalkis_guncelle(client, token, bugun=None):
+    """Her İstanbul dışı kalkış için docs/data/bilet-<KOD>.json (bilet.json ile aynı biçim)."""
+    bugun = bugun or datetime.now(IST).date()
+    okundu = datetime.now(timezone.utc).astimezone(IST).isoformat(timespec="minutes")
+    hedef = {kod for sehirler in VARIS.values() for _, kod in sehirler}
+    ozet = {}
+    for site_kod, api_kod in KALKIS.items():
+        varis = {}  # şehir kodu -> ay -> bilet listesi
+        for ay in aylar(bugun):
+            for b in kalkis_aylik(client, token, api_kod, ay):
+                k = b.get("destination")
+                if k in hedef:
+                    varis.setdefault(k, {}).setdefault(ay, []).append(b)
+        ulkeler = {}
+        for ulke, sehirler in VARIS.items():
+            liste = []
+            for i, (ad, kod) in enumerate(sehirler):
+                a = {ay: o for ay, bl in sorted(varis.get(kod, {}).items()) if (o := ozetle(bl))}
+                liste.append({"ad": ad, "kod": kod, "populer": i < POPULER, "aylar": a})
+            ulkeler[ulke] = {"sehir": liste[0]["ad"], "kod": liste[0]["kod"], "aylar": liste[0]["aylar"], "sehirler": liste}
+        save(f"bilet-{site_kod}.json", {
+            "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
+            "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
+            "kalkis": site_kod, "okundu": okundu, "ulkeler": ulkeler,
+        })
+        ozet[site_kod] = len(varis)
+    print("İstanbul dışı kalkışlar (verisi olan varış şehri sayısı):", ozet)
+
+
 def main():
     hata = 0
     with httpx.Client(timeout=30, headers={"Accept-Encoding": "gzip"}) as c:
@@ -191,6 +244,7 @@ def main():
             try:
                 bilet_guncelle(c, token)
                 print("Bilet fiyatları güncellendi")
+                kalkis_guncelle(c, token)
             except Exception as e:  # noqa: BLE001
                 print("Bilet verisi alınamadı:", e)
                 hata = 1

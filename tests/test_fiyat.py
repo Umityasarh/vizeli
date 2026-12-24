@@ -43,3 +43,40 @@ def test_varis_listesi():
     kodlar = [k for v in fiyat.VARIS.values() for _, k in v]
     assert len(kodlar) == len(set(kodlar))
     assert fiyat.VARIS["İtalya"][0] == ("Roma", "ROM")
+
+
+class _Yanit:
+    def __init__(self, data, status=200):
+        self.status_code, self._d = status, data
+
+    def json(self):
+        return {"data": self._d}
+
+
+class _Sahte:
+    """İstanbul dışı kalkış: varış verilmeden gelen biletler; Schengen dışı varış süzülmeli."""
+    def __init__(self):
+        self.istekler = []
+
+    def get(self, url, params):
+        self.istekler.append(params)
+        if params["departure_at"] != "2027-01" or params["page"] != 1:
+            return _Yanit([])
+        return _Yanit([{"destination": "ROM", "departure_at": "2027-01-10T08:00:00+03:00", "price": 7000},
+                       {"destination": "ROM", "departure_at": "2027-01-12T08:00:00+03:00", "price": 6500},
+                       {"destination": "DXB", "departure_at": "2027-01-10T08:00:00+03:00", "price": 4000}])
+
+
+def test_kalkis_guncelle(tmp_path, monkeypatch):
+    monkeypatch.setattr(fiyat, "DATA", tmp_path)
+    monkeypatch.setattr(fiyat, "KALKIS", {"ESB": "ANK"})
+    monkeypatch.setattr(fiyat.time, "sleep", lambda s: None)
+    c = _Sahte()
+    fiyat.kalkis_guncelle(c, "x", date(2027, 1, 1))
+    import json
+    d = json.loads((tmp_path / "bilet-ESB.json").read_text(encoding="utf-8"))
+    assert d["kalkis"] == "ESB" and all(p["origin"] == "ANK" and "destination" not in p for p in c.istekler)
+    roma = [s for s in d["ulkeler"]["İtalya"]["sehirler"] if s["kod"] == "ROM"][0]
+    assert roma["aylar"]["2027-01"]["en_ucuz"] == 6500 and roma["aylar"]["2027-01"]["gun_sayisi"] == 2
+    assert d["ulkeler"]["Almanya"]["sehirler"][0]["aylar"] == {}  # veri yoksa boş, uydurma yok
+    assert len(c.istekler) == 12  # ay başına bir istek
