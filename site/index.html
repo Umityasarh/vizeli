@@ -1124,8 +1124,8 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
   function $(i){return document.getElementById(i);}
   window.VZ=window.VZ||{};
   /* Kalkış şehri: bütçe ve rota aynı seçimi kullanır, tarayıcıda saklanır. Kodlar Aviasales şehir kodudur (IST, İstanbul'un iki havalimanını da kapsar). */
-  VZ.KALKIS=[['IST','İstanbul'],['ESB','Ankara'],['ADB','İzmir'],['AYT','Antalya'],['ADA','Adana'],['GZT','Gaziantep'],['TZX','Trabzon'],['ASR','Kayseri'],['KYA','Konya'],['SZF','Samsun'],['DIY','Diyarbakır'],['ERZ','Erzurum'],['VAN','Van'],['EZS','Elazığ'],['DLM','Dalaman'],['BJV','Bodrum']];
-  VZ.klk=function(){ var k=''; try{ k=localStorage.getItem('vz_kalkis')||''; }catch(x){} return VZ.KALKIS.some(function(q){ return q[0]===k; })?k:'IST'; };
+  VZ.KALKIS=[['IST','İstanbul'],['ESB','Ankara'],['ADB','İzmir'],['AYT','Antalya'],['COV','Adana'],['GZT','Gaziantep'],['TZX','Trabzon'],['ASR','Kayseri'],['KYA','Konya'],['SZF','Samsun'],['DIY','Diyarbakır'],['ERZ','Erzurum'],['VAN','Van'],['EZS','Elazığ'],['DLM','Dalaman'],['BJV','Bodrum']];
+  VZ.klk=function(){ var k=''; try{ k=localStorage.getItem('vz_kalkis')||''; }catch(x){} if(k==='ADA') k='COV'; /* Adana uçuşları 11 Ağu 2024'ten beri Çukurova'dan (COV) */ return VZ.KALKIS.some(function(q){ return q[0]===k; })?k:'IST'; };
   VZ.klkAd=function(k){ k=k||VZ.klk(); var q=VZ.KALKIS.filter(function(x){ return x[0]===k; })[0]; return q?q[1]:'İstanbul'; };
   VZ.klkSec=function(k){ try{ localStorage.setItem('vz_kalkis',k); }catch(x){} VZ.klkIsle(); (VZ.klkDin||[]).forEach(function(f){ try{ f(k); }catch(x){} }); };
   VZ.klkOpt=function(){ var k=VZ.klk(); return VZ.KALKIS.map(function(q){ return '<option value="'+q[0]+'"'+(q[0]===k?' selected':'')+'>'+q[1]+'</option>'; }).join(''); };
