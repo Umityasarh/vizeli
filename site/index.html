@@ -1607,7 +1607,7 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
       <div class="adimlar" role="tablist" aria-label="Adımlar"><button type="button" role="tab" data-adim="1">1 Seyahat</button><button type="button" role="tab" data-adim="2">2 Sen ve bağların</button><button type="button" role="tab" data-adim="3">3 İş ve masraf</button></div>
       <fieldset class="adm" data-adim="1"><legend class="sr">1. adım: Seyahat</legend>
       <div class="grid2">
-        <div class="fld"><label for="nmUlke">Gidilecek ülke</label><input id="nmUlke" list="nmUlkeL" autocomplete="off" placeholder="Yazmaya başla: İtalya, Kanada…"><datalist id="nmUlkeL"></datalist></div>
+        <div class="fld"><label for="nmUlke">Gidilecek ülke</label><select id="nmUlke"><option value="">Seç</option><optgroup label="Schengen"><option>Almanya</option><option>Avusturya</option><option>Belçika</option><option>Bulgaristan</option><option>Çekya</option><option>Danimarka</option><option>Estonya</option><option>Finlandiya</option><option>Fransa</option><option>Hırvatistan</option><option>Hollanda</option><option>İspanya</option><option>İsveç</option><option>İsviçre</option><option>İtalya</option><option>İzlanda</option><option>Letonya</option><option>Lihtenştayn</option><option>Litvanya</option><option>Lüksemburg</option><option>Macaristan</option><option>Malta</option><option>Norveç</option><option>Polonya</option><option>Portekiz</option><option>Romanya</option><option>Slovakya</option><option>Slovenya</option><option>Yunanistan</option></optgroup><optgroup label="Diğer ülkeler"><option>İngiltere</option><option>ABD</option><option>Kanada</option><option>Avustralya</option><option>Yeni Zelanda</option><option>Japonya</option><option>Güney Kore</option><option>Çin</option></optgroup></select></div>
         <div class="fld"><label for="nmAmac">Seyahat amacı</label><select id="nmAmac"><option value="t">Turizm</option><option value="v">Aile / arkadaş ziyareti</option><option value="b">İş görüşmesi / fuar</option><option value="e">Kısa süreli kurs / etkinlik</option></select></div>
         <div class="fld"><label for="nmDet">Amaç ayrıntısı (isteğe bağlı)</label><input id="nmDet" placeholder="Örn. kuzenim Ayşe Yılmaz / Toronto fuarı"></div>
         <div class="fld"><label for="nmBas">Gidiş</label><input id="nmBas" type="date"></div>
@@ -1672,10 +1672,11 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
   window.VZSP=window.VZSP||function(ad,y,en){ var T={anne:'annem',baba:'babam',es:'eşim',abi:'ağabeyim',abla:'ablam',kardes:'kardeşim',ogul:'oğlum',kiz:'kızım',akraba:'akrabam',isveren:'işverenim',davet:'beni davet eden'},
       E={anne:'my mother',baba:'my father',es:'my spouse',abi:'my elder brother',abla:'my elder sister',kardes:'my sibling',ogul:'my son',kiz:'my daughter',akraba:'my relative',isveren:'my employer',davet:'my host'};
     if(en){ ad=ad||'[sponsor name]'; return E[y]?E[y]+', '+ad:'my sponsor, '+ad; } ad=ad||'[sponsorun adı]'; return T[y]?T[y]+' '+ad:'sponsorum '+ad; };
+  var UE={'Almanya':'Germany','Avusturya':'Austria','Belçika':'Belgium','Bulgaristan':'Bulgaria','Çekya':'Czechia','Danimarka':'Denmark','Estonya':'Estonia','Finlandiya':'Finland','Fransa':'France','Hırvatistan':'Croatia','Hollanda':'the Netherlands','İspanya':'Spain','İsveç':'Sweden','İsviçre':'Switzerland','İtalya':'Italy','İzlanda':'Iceland','Letonya':'Latvia','Lihtenştayn':'Liechtenstein','Litvanya':'Lithuania','Lüksemburg':'Luxembourg','Macaristan':'Hungary','Malta':'Malta','Norveç':'Norway','Polonya':'Poland','Portekiz':'Portugal','Romanya':'Romania','Slovakya':'Slovakia','Slovenya':'Slovenia','Yunanistan':'Greece','İngiltere':'the United Kingdom','ABD':'the United States','Kanada':'Canada','Avustralya':'Australia','Yeni Zelanda':'New Zealand','Japonya':'Japan','Güney Kore':'South Korea','Çin':'China'};
   var AT={t:'turistik bir gezi',v:'aile ve arkadaş ziyareti',b:'iş görüşmeleri',e:'kısa süreli bir kurs / etkinlik'};
   var AE={t:'tourism',v:'visiting family and friends',b:'business meetings',e:'a short-term course / event'};
   $('nmYap').addEventListener('click',function nmOlustur(){ if(window.VZ&&VZ.belgeKontrol&&!VZ.belgeKontrol('nmk',nmOlustur)) return;
-    var ad=v('nmAd')||'[Ad Soyad]', ul=v('nmUlke')||'[Ülke]', a=$('nmAmac').value, det=v('nmDet'), sh=v('nmSeh'), kon=v('nmKon');
+    var ad=v('nmAd')||'[Ad Soyad]', ul=v('nmUlke')||'[Ülke]', ulE=UE[v('nmUlke')]||'[country]', a=$('nmAmac').value, det=v('nmDet'), sh=v('nmSeh'), kon=v('nmKon');
     var b=v('nmBas'), e=v('nmBit'), miss=[];
     if(!v('nmAd')) miss.push('ad soyad'); if(!v('nmUlke')) miss.push('ülke'); if(!b||!e) miss.push('tarihler');
     var bT='[gidiş]',eT='[dönüş]',bE='[departure]',eE='[return]',gun='';
@@ -1683,9 +1684,9 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
     var dur=$('nmDur').value, is=v('nmIs'), fir=v('nmFir'), yil=v('nmYil'), gel=v('nmGel'), sp=v('nmSp'), gec=v('nmGec'), ek=v('nmEk');
     var bug=new Date(), T=[], E=[];
     T.push('Tarih: '+ft(bug)); T.push('Konu: '+ul+' ziyaret vizesi başvurusu – niyet mektubu'); T.push(''); T.push('Sayın Yetkili,'); T.push('');
-    E.push('Date: '+fe(bug)); E.push('Subject: Letter of intent – visitor visa application for '+ul); E.push(''); E.push('Dear Sir or Madam,'); E.push('');
+    E.push('Date: '+fe(bug)); E.push('Subject: Letter of intent – visitor visa application for '+ulE); E.push(''); E.push('Dear Sir or Madam,'); E.push('');
     T.push('Ben '+ad+', '+bT+' ile '+eT+' tarihleri arasında'+(gun?' ('+gun+' gün)':'')+' '+AT[a]+' amacıyla yapacağım seyahat için '+ul+' vizesi başvurusunda bulunuyorum.'+(det?' Ayrıntı: '+det+'.':'')+(sh?' Ziyaret etmeyi planladığım yerler: '+sh+'.':'')+(kon?' Konaklamam: '+kon+'.':''));
-    E.push('My name is '+ad+' and I am applying for a visa to travel to '+ul+' for '+AE[a]+' between '+bE+' and '+eE+(gun?' ('+gun+' days)':'')+'.'+(det?' Details: '+det+'.':'')+(sh?' I plan to visit '+sh+'.':'')+(kon?' I will stay at '+kon+'.':''));
+    E.push('My name is '+ad+' and I am applying for a visa to travel to '+ulE+' for '+AE[a]+' between '+bE+' and '+eE+(gun?' ('+gun+' days)':'')+'.'+(det?' Details: '+det+'.':'')+(sh?' I plan to visit '+sh+'.':'')+(kon?' I will stay at '+kon+'.':''));
     T.push(''); E.push('');
     var y=yil?(' '+yil+' yıldır'):'', yE=yil?(' for '+yil+' years'):'';
     if(dur==='w'){T.push((fir||'[Şirket]')+' bünyesinde'+y+' '+(is||'[unvan]')+' olarak çalışıyorum. Seyahat süresince yıllık izinliyim ve izin bitiminde işime döneceğim.');E.push('I have been working as '+(is||'[position]')+' at '+(fir||'[company]')+yE+'. I have been granted leave for this trip and will resume my duties when it ends.');}
@@ -4820,10 +4821,8 @@ document.addEventListener('click',function(e){ var b=e.target.closest('[data-bs]
   if(navigator.share){ navigator.share({text:metin}).catch(function(){}); }
   else window.open('https://wa.me/?text='+encodeURIComponent(metin),'_blank','noopener'); });
 window.addEventListener('afterprint',function(){ document.body.classList.remove('vz-baski'); });
-/* --- Pasaport no büyük harf; niyet mektubu ülke listesi --- */
+/* --- Pasaport no büyük harf --- */
 var pas=$('dPas'); if(pas) pas.addEventListener('input',function(){ var s=pas.selectionStart, u=pas.value.toLocaleUpperCase('tr-TR').replace(/\s+/g,''); if(u!==pas.value){ pas.value=u; try{pas.setSelectionRange(s,s);}catch(_){} } });
-var dl=$('nmUlkeL'), du=$('dUlke'); if(dl){ var L=['Almanya','Avusturya','Belçika','Bulgaristan','Çekya','Danimarka','Estonya','Finlandiya','Fransa','Hırvatistan','Hollanda','İspanya','İsveç','İsviçre','İtalya','İzlanda','Letonya','Lihtenştayn','Litvanya','Lüksemburg','Macaristan','Malta','Norveç','Polonya','Portekiz','Romanya','Slovakya','Slovenya','Yunanistan','İngiltere','ABD','Kanada','Avustralya','Yeni Zelanda','Japonya','Güney Kore','Çin'];
-  dl.innerHTML=L.map(function(x){return '<option value="'+x+'">';}).join(''); }
 function basla(){ if(!$('dlk')||$('dlk')._kuruldu) return; $('dlk')._kuruldu=1; hatirlaKutu('dlk'); hatirlaKutu('nmk'); aktarKutu(); kur('dlk'); kur('nmk'); ciktiDugmeleri(); geriYukle(); hatirlaGuncelle(); }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',basla); else setTimeout(basla,0);
 })();</script>
