@@ -3063,14 +3063,14 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
   function insCiz(){ var box=$('insBox'); if(!box||!INS_WA) return;
     var UL=['Almanya','Avusturya','Belçika','Bulgaristan','Çekya','Danimarka','Estonya','Finlandiya','Fransa','Hırvatistan','Hollanda','İspanya','İsveç','İsviçre','İtalya','İzlanda','Letonya','Lihtenştayn','Litvanya','Lüksemburg','Macaristan','Malta','Norveç','Polonya','Portekiz','Romanya','Slovakya','Slovenya','Yunanistan','Birden fazla ülke'];
     var on=(VZ.rdSel&&UL.indexOf(VZ.rdSel)>=0)?VZ.rdSel:'';
-    var GO=[];for(var i=1;i<=90;i++)GO.push(i);GO.push(120,180,365);
+    var GO=[];for(var i=1;i<=30;i++)GO.push(i);GO.push(90,180,365);function gl(g){return g===90?'3 ay':g===180?'6 ay':g===365?'1 yıl':g+' gün';}
     var KO='';for(var j=1;j<=10;j++)KO+='<option value="'+j+'">'+j+' kişi'+'</option>';
     box.innerHTML='<p style="margin:0 0 10px">Teklifi ve poliçeyi lisanslı (SEDDK kayıtlı) bir sigorta acentesi verir. Seçimlerin hazır bir mesaja dönüşür, WhatsApp\'ta acenteye sen gönderirsin.</p>'+
       '<p class="insh">Ne için teklif istiyorsun?</p><div class="seg inst"><label><input type="checkbox" id="insS" checked><span>Seyahat sağlık sigortası</span></label><label><input type="checkbox" id="insY"><span>Yeşil Kart, araçla gidiyorum</span></label></div>'+
       '<div class="insf"><label>Gideceğin ülke<select id="insU"><option value="">Seç</option>'+UL.map(function(u){ return '<option'+(u===on?' selected':'')+'>'+u+'</option>'; }).join('')+'</select></label>'+
       '<label>Gidiş<input type="date" id="insA"></label>'+
       '<label>Dönüş<input type="date" id="insB"></label>'+
-      '<label>Kaç gün?<select id="insG"></select></label>'+
+      '<label>Sigorta süresi<select id="insG"></select></label>'+
       '<label>Kaç kişi?<select id="insK">'+KO+'</select></label>'+
       '<label id="insVl" hidden>Araç<select id="insV"><option>Otomobil</option><option>Motosiklet</option><option>Karavan</option><option>Kamyonet / minibüs</option></select></label></div>'+
       '<p class="note" id="insYn" hidden style="margin:-4px 0 12px">Türkiye plakalı araçla AB ülkelerine girerken geçerli bir Yeşil Kart ya da sınır sigortası gerekir. Kaynak: AB Direktifi 2009/103, madde 8.</p>'+
@@ -3078,10 +3078,11 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
       '<p class="note" style="margin:8px 0 0">Mesajda yalnızca istediğin sigorta, ülke, tarihler, gün, kişi sayısı, araç türü ve <b>'+INS_KOD+'</b> kodu yazar. Kimlik, plaka ve ruhsat gibi bilgileri yalnızca acenteyle paylaşırsın; Vizeli bunları görmez ve saklamaz.</p>';
     function tf(v){ var p=String(v||'').split('-'); return p.length===3?p[2]+'.'+p[1]+'.'+p[0]:''; }
     function kal(){ var a=$('insA').value, b=$('insB').value; if(!a||!b) return 0; var d=Math.round((Date.parse(b)-Date.parse(a))/86400000)+1; return d>0&&d<=365?d:0; }
-    function gunOp(sec){ var d=kal(), L=GO.slice(); if(d&&L.indexOf(d)<0){L.push(d);L.sort(function(x,y){return x-y;});}
-      $('insG').innerHTML='<option value="">'+(d?'Seç':'Tarih seç ya da gün seç')+'</option>'+L.map(function(g){ return '<option value="'+g+'"'+(d&&g<d?' disabled':'')+(g===sec?' selected':'')+'>'+g+' gün'+(d&&g===d?' (kalış süren)':'')+'</option>'; }).join(''); }
-    function tarih(){ var d=kal(), cur=+$('insG').value; gunOp(d?(cur>=d?cur:d):cur||0); }
-    function msg(){ var S=$('insS').checked, Y=$('insY').checked, u=$('insU').value||'henüz karar vermedim', ta=tf($('insA').value), tb=tf($('insB').value), g0=+$('insG').value, g=g0>0?g0+' gün':'henüz belli değil', k=+$('insK').value||1;
+    function ilk(d){ for(var i=0;i<GO.length;i++) if(GO[i]>=d) return GO[i]; return 0; }
+    function gunOp(sec){ var d=kal();
+      $('insG').innerHTML='<option value="">'+(d?'Seç':'Tarih seç ya da süre seç')+'</option>'+GO.map(function(g){ return '<option value="'+g+'"'+(d&&g<d?' disabled':'')+(g===sec?' selected':'')+'>'+gl(g)+(d&&g===d?' (kalış süren)':'')+'</option>'; }).join(''); }
+    function tarih(){ var d=kal(), cur=+$('insG').value; gunOp(d?(cur>=d?cur:ilk(d)):cur||0); }
+    function msg(){ var S=$('insS').checked, Y=$('insY').checked, u=$('insU').value||'henüz karar vermedim', ta=tf($('insA').value), tb=tf($('insB').value), g0=+$('insG').value, g=g0>0?gl(g0):'henüz belli değil', k=+$('insK').value||1;
       var ne=S&&Y?'seyahat sağlık sigortası ve aracım için Yeşil Kart sigortası':Y?'aracım için Yeşil Kart sigortası':'Schengen vizesi için seyahat sağlık sigortası';
       return 'Merhaba, Vizeli\'den geliyorum. '+ne.charAt(0).toUpperCase()+ne.slice(1)+' teklifi almak istiyorum.\nÜlke: '+u+(ta||tb?'\nTarihler: '+(ta||'?')+' – '+(tb||'?'):'')+'\nSüre: '+g+'\nKişi: '+k+(Y?'\nAraç: '+$('insV').value:'')+'\nKod: '+INS_KOD; }
     function gun(){ var Y=$('insY').checked; $('insVl').hidden=!Y; $('insYn').hidden=!Y; $('insGo').href='https://wa.me/'+INS_WA+'?text='+encodeURIComponent(msg()); }
