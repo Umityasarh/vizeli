@@ -1238,7 +1238,7 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
     if(BIL!==null) bil(); else sehirSec(null); }
   function ulke(){ var n=$('tmU').value, C=(VZ.C||{})[n], v=C&&parse(C.v), sv=C&&parse(C.s), miss=[];
     cur.v=v?v.c:'EUR'; cur.s=sv?sv.c:'EUR';
-    $('tmV').value=v?v.n:''; $('tmS').value=sv?sv.n:''; $('tmV').readOnly=!!v; $('tmS').readOnly=!!sv;
+    $('tmV').value=v?v.n:''; $('tmS').value=sv?sv.n:''; $('tmV').disabled=!!v; $('tmS').disabled=!!sv;
     $('tmVL').textContent='Konsolosluk vize ücreti, kişi başı ('+(cur.v==='EUR'?'€':'TL')+')';
     $('tmSL').textContent='Merkez hizmet bedeli'+(C&&C.m?' ('+C.m+')':'')+', kişi başı ('+(cur.s==='EUR'?'€':'TL')+')';
     if(!v) miss.push('vize ücreti'); if(!sv) miss.push('merkez bedeli');
@@ -4938,7 +4938,7 @@ input[type=text],input[type=date],input[type=number],input[type=search],input[ty
 /* Damga: resmî, tahmini, kullanıcı bildirimi */
 .eg,.tg,.pill.ok,.pill.warn,.pill.bad{background:transparent!important;border:1.5px solid currentColor;border-radius:4px!important;transform:rotate(-2deg);display:inline-block;font:600 .62rem var(--f-mono)!important;letter-spacing:.08em;text-transform:uppercase;padding:1px 6px!important}
 /* Fiş: bütçe toplamı */
-#bsonuc{padding:4px 16px 20px}#tmV[readonly],#tmS[readonly]{background:transparent;border-color:transparent;box-shadow:none;cursor:default;font-weight:700;pointer-events:none}
+#bsonuc{padding:4px 16px 20px}#tmV:disabled,#tmS:disabled{background:transparent!important;border-color:transparent!important;box-shadow:none!important;outline:0!important;cursor:default;font-weight:700;opacity:1;color:inherit;-webkit-text-fill-color:currentColor}.fld:has(#tmV:disabled),.fld:has(#tmS:disabled){cursor:default}.fld:has(#tmV:disabled) label,.fld:has(#tmS:disabled) label{cursor:default}
 #tmOut,#bsonuc{background:var(--surface);border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;padding-bottom:20px;position:relative;margin-bottom:14px}
 #tmOut::after,#bsonuc::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-10px;height:10px;background:linear-gradient(-45deg,transparent 7px,var(--surface) 0) 0 0/14px 10px repeat-x,linear-gradient(45deg,transparent 7px,var(--surface) 0) 0 0/14px 10px repeat-x;filter:drop-shadow(0 1px 0 var(--line))}
 #tmOut .rows>div,#bsonuc .rows>div{border-bottom:1px dashed var(--line)}
