@@ -54,7 +54,7 @@ class _Yanit:
 
 
 class _Sahte:
-    """İstanbul dışı kalkış: varış verilmeden gelen biletler; Schengen dışı varış süzülmeli."""
+    """İstanbul dışı kalkış: varış verilmeden gelen biletler; listede olmayan varış (Delhi) süzülmeli."""
     def __init__(self):
         self.istekler = []
 
@@ -67,7 +67,7 @@ class _Sahte:
             return _Yanit([])
         return _Yanit([{"destination": "ROM", "departure_at": "2027-01-10T08:00:00+03:00", "price": 7000},
                        {"destination": "ROM", "departure_at": "2027-01-12T08:00:00+03:00", "price": 6500},
-                       {"destination": "DXB", "departure_at": "2027-01-10T08:00:00+03:00", "price": 4000}])
+                       {"destination": "DEL", "departure_at": "2027-01-10T08:00:00+03:00", "price": 4000}])
 
 
 def test_kalkis_guncelle(tmp_path, monkeypatch):
