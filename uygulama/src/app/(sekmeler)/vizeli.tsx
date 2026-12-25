@@ -1,6 +1,6 @@
-/* Alt menüdeki "Vizeli": ana sayfa, Vizeli oldum adımlarıyla (sitedeki gibi) */
-import { AnaSayfa } from '@/components/ana-sayfa';
+/* Alt menüdeki "Vizeli": sitenin ana sayfası, Vizeli oldum seçili. */
+import { SiteSekme } from '@/components/site-sekme';
 
 export default function VizeliSekmesi() {
-  return <AnaSayfa mod="vizeli" />;
+  return <SiteSekme acilis="vizeli" />;
 }

@@ -16,7 +16,7 @@ export const tr = {
     ayrintilar: '{ad}, ayrıntılar',
     resmiUyari: 'Vizeli randevu satmaz. Randevuyu yalnızca resmî siteden al.',
   },
-  sekme: { ana: 'Ana sayfa', vize: 'Vize', vizeli: 'Vizeli', butce: 'Bütçe', tumu: 'Tümü', radar: 'Radar', takip: 'Takibim', vizelerim: 'Vizelerim', vizeliOldum: 'Vizeli oldum', hesap: 'Hesabım' },
+  sekme: { bilet: 'Bilet', ana: 'Ana sayfa', vize: 'Vize', vizeli: 'Vizeli', butce: 'Bütçe', tumu: 'Tümü', radar: 'Radar', takip: 'Takibim', vizelerim: 'Vizelerim', vizeliOldum: 'Vizeli oldum', hesap: 'Hesabım' },
   anasayfa: {
     logo: 'Vizeli ana sayfa',
     giris: 'Giriş',
@@ -47,6 +47,7 @@ export const tr = {
     radar: { ust: 'Randevu Radarı', baslik: 'Randevular ne zaman açılıyor?', alt: 'Ülkeni seç; herkese açık duyurulardan derlenen açılışları ve başvuru zamanını gör.', dugme: 'Radara bak' },
   },
   bolum: {
+    ucak: 'Uçak Bileti',
     plan: 'Randevu Radarı',
     merkez: 'Randevu Merkezleri',
     atama: 'Bekleme listesi',
@@ -63,6 +64,9 @@ export const tr = {
     kvp: 'Kişisel plan',
   },
   tumu: {
+    grupVize: 'Vize yolculuğu',
+    grupVizeli: 'Vizeli oldum',
+    grupDiger: 'Diğer ülkeler',
     baslik: 'Tümü',
     senin: 'Senin için',
     takipAlt: 'Haber vereceğim ülkeler',

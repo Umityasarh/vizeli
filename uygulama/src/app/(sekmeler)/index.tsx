@@ -1,6 +1,6 @@
-/* Alt menüdeki "Vize": ana sayfa, Vize yolculuğu adımlarıyla */
-import { AnaSayfa } from '@/components/ana-sayfa';
+/* Alt menüdeki "Vize": sitenin ana sayfası, Vize yolculuğu seçili. */
+import { SiteSekme } from '@/components/site-sekme';
 
 export default function VizeSekmesi() {
-  return <AnaSayfa mod="vize" />;
+  return <SiteSekme acilis="vize" />;
 }

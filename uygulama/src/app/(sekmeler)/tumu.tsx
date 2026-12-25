@@ -7,7 +7,7 @@ import { router, type Href } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
-import { bolumAc } from '@/components/ana-sayfa';
+
 import { UstHap } from '@/components/logo';
 import { ThemedText } from '@/components/themed-text';
 import { Ekran, Kart } from '@/components/ui';
@@ -15,7 +15,7 @@ import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useOturum } from '@/lib/oturum';
 import { t, type Anahtar } from '@/dil';
-import { BOLUMLER } from '@/veri/bolumler';
+import { BOLUMLER, bolumAc, type BolumAnahtar } from '@/veri/bolumler';
 
 function Satir({ ikon, emoji, renk, ad, alt, onPress, son }: { ikon?: string; emoji?: string; renk: string; ad: string; alt?: string; onPress: () => void; son?: boolean }) {
   const tema = useTheme();
@@ -44,6 +44,13 @@ function Satir({ ikon, emoji, renk, ad, alt, onPress, son }: { ikon?: string; em
   );
 }
 
+/* Sitedeki menünün grupları ve sırası */
+const GRUPLAR: { ad: Anahtar; k: BolumAnahtar[] }[] = [
+  { ad: 'tumu.grupVize', k: ['plan', 'merkez', 'atama', 'basvuru', 'evrak', 'sigorta', 'butce'] },
+  { ad: 'tumu.grupVizeli', k: ['rota', 'ucak', 'arac', 'cascade'] },
+  { ad: 'tumu.grupDiger', k: ['kapida', 'ukusa', 'rehber'] },
+];
+
 export default function Tumu() {
   const { uye } = useOturum();
   const senin: { emoji: string; renk: string; ad: string; alt: string; yol: Href }[] = [
@@ -62,14 +69,21 @@ export default function Tumu() {
         ))}
       </Kart>
 
-      <ThemedText type="eyebrow" themeColor="brand" style={[styles.grup, { marginTop: Spacing.four }]}>
-        {t('tumu.bolumler')}
-      </ThemedText>
-      <Kart style={styles.kart}>
-        {BOLUMLER.map((b, i) => (
-          <Satir key={b.k} ikon={b.ikon} renk={b.renk} ad={t(`bolum.${b.k}` as Anahtar)} son={i === BOLUMLER.length - 1} onPress={() => bolumAc(b.k)} />
-        ))}
-      </Kart>
+      {GRUPLAR.map((g) => {
+        const liste = BOLUMLER.filter((b) => g.k.includes(b.k));
+        return (
+          <View key={g.ad}>
+            <ThemedText type="eyebrow" themeColor="brand" style={[styles.grup, { marginTop: Spacing.four }]}>
+              {t(g.ad)}
+            </ThemedText>
+            <Kart style={styles.kart}>
+              {liste.map((b, i) => (
+                <Satir key={b.k} ikon={b.ikon} renk={b.renk} ad={t(`bolum.${b.k}` as Anahtar)} son={i === liste.length - 1} onPress={() => bolumAc(b.k)} />
+              ))}
+            </Kart>
+          </View>
+        );
+      })}
       <ThemedText type="tiny" themeColor="textSecondary" style={{ textAlign: 'center', marginTop: Spacing.three }}>
         {t('tumu.not')}
       </ThemedText>

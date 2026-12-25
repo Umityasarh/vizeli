@@ -14,7 +14,7 @@ export const en: Sozluk = {
     ayrintilar: '{ad}, details',
     resmiUyari: "Vizeli doesn't sell appointments. Only book on the official website.",
   },
-  sekme: { ana: 'Home', vize: 'Visa', vizeli: 'Got visa', butce: 'Budget', tumu: 'All', radar: 'Radar', takip: 'Watching', vizelerim: 'My visas', vizeliOldum: 'Got my visa', hesap: 'Account' },
+  sekme: { bilet: 'Flights', ana: 'Home', vize: 'Visa', vizeli: 'Got visa', butce: 'Budget', tumu: 'All', radar: 'Radar', takip: 'Watching', vizelerim: 'My visas', vizeliOldum: 'Got my visa', hesap: 'Account' },
   anasayfa: {
     logo: 'Vizeli home',
     giris: 'Sign in',
@@ -45,6 +45,7 @@ export const en: Sozluk = {
     radar: { ust: 'Appointment Radar', baslik: 'When do appointments open?', alt: 'Pick your country; see openings gathered from public announcements and when to apply.', dugme: 'Open the radar' },
   },
   bolum: {
+    ucak: 'Flight tickets',
     plan: 'Appointment Radar',
     merkez: 'Application centres',
     atama: 'Waiting list',
@@ -61,6 +62,9 @@ export const en: Sozluk = {
     kvp: 'Personal plan',
   },
   tumu: {
+    grupVize: 'Visa journey',
+    grupVizeli: 'Got my visa',
+    grupDiger: 'Other countries',
     baslik: 'All',
     senin: 'For you',
     takipAlt: 'Countries I alert you about',
