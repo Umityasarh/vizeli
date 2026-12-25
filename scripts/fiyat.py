@@ -144,6 +144,42 @@ def ozetle(biletler):
     }
 
 
+DONUS_EN_COK = 10  # her gidiş günü için en ucuz kaç dönüş günü saklanır
+
+
+def donus_ozeti(biletler, gunler=None):
+    """Gidiş-dönüş biletler -> {gidiş günü: {dönüş günü: en düşük fiyat}}; gidiş başına en ucuz DONUS_EN_COK dönüş."""
+    gunler = {} if gunler is None else gunler
+    for b in biletler:
+        g, d, p = (b.get("departure_at") or "")[:10], (b.get("return_at") or "")[:10], b.get("price")
+        if len(g) == 10 and len(d) == 10 and d > g and isinstance(p, (int, float)) and p > 0:
+            x = gunler.setdefault(g, {})
+            x[d] = round(min(p, x.get(d, p)))
+    for g, x in gunler.items():
+        if len(x) > DONUS_EN_COK:
+            gunler[g] = dict(sorted(x.items(), key=lambda kv: kv[1])[:DONUS_EN_COK])
+    return gunler
+
+
+def donus_kaydet(kalkis, kod, gunler, okundu):
+    """docs/data/donus/<KALKIŞ>-<VARIŞ>.json: bir gidiş günü seçilince takvimin dönüş fiyatları için."""
+    if not gunler:
+        return
+    (DATA / "donus").mkdir(parents=True, exist_ok=True)
+    (DATA / "donus" / f"{kalkis}-{kod}.json").write_text(json.dumps(
+        {"okundu": okundu, "not": "Gidiş-dönüş, kişi başı, TL, tahmini. Anahtar gidiş günü, içindeki anahtar dönüş günü.",
+         "gunler": {g: dict(sorted(x.items())) for g, x in sorted(gunler.items())}},
+        ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+def donus_temizle(kalkis):
+    """Bu kalkışın eski dönüş dosyalarını siler (yalnız docs/data/donus/<KALKIŞ>-*.json)."""
+    d = DATA / "donus"
+    if d.is_dir():
+        for f in d.glob(f"{kalkis}-*.json"):
+            f.unlink()
+
+
 def aylar(bugun, n=AY_SAYISI):
     y, m = bugun.year, bugun.month
     out = []
@@ -155,7 +191,7 @@ def aylar(bugun, n=AY_SAYISI):
     return out
 
 
-def sehir_ozeti(client, token, kod, bugun):
+def sehir_ozeti(client, token, kod, bugun, donus=None):
     aylar_ = {}
     for ay in aylar(bugun):
         r = client.get(TP_URL, params={"origin": "IST", "destination": kod, "departure_at": ay,
@@ -164,24 +200,32 @@ def sehir_ozeti(client, token, kod, bugun):
         time.sleep(0.2)  # API'yi yormamak için
         if r.status_code != 200:
             continue
-        o = ozetle((r.json() or {}).get("data") or [])
+        rows = (r.json() or {}).get("data") or []
+        o = ozetle(rows)
         if o:
             aylar_[ay] = o
+        if donus is not None:
+            donus_ozeti(rows, donus)
     return aylar_
 
 
 def bilet_guncelle(client, token, bugun=None):
     bugun = bugun or datetime.now(IST).date()
+    okundu = datetime.now(timezone.utc).astimezone(IST).isoformat(timespec="minutes")
     sonuc = {}
+    donus_temizle("IST")
     for ulke, sehirler in VARIS.items():
-        liste = [{"ad": ad, "kod": kod, "populer": i < POPULER, "aylar": sehir_ozeti(client, token, kod, bugun)}
-                 for i, (ad, kod) in enumerate(sehirler)]
+        liste = []
+        for i, (ad, kod) in enumerate(sehirler):
+            dn = {}
+            liste.append({"ad": ad, "kod": kod, "populer": i < POPULER, "aylar": sehir_ozeti(client, token, kod, bugun, dn)})
+            donus_kaydet("IST", kod, dn, okundu)
         # Eski biçimle uyum: ülke düzeyinde ilk şehir (başkent) de durur.
         sonuc[ulke] = {"sehir": liste[0]["ad"], "kod": liste[0]["kod"], "aylar": liste[0]["aylar"], "sehirler": liste}
     save("bilet.json", {
         "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
         "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, İstanbul çıkışlı, TL.",
-        "okundu": datetime.now(timezone.utc).astimezone(IST).isoformat(timespec="minutes"),
+        "okundu": okundu,
         "ulkeler": sonuc,
     })
 
@@ -226,6 +270,12 @@ def kalkis_guncelle(client, token, bugun=None):
                 if len(d) > len(ay_bl[ay]):
                     ay_bl[ay] = d
         ulkeler = {}
+        donus_temizle(site_kod)
+        for k, ay_bl in varis.items():
+            dn = {}
+            for bl in ay_bl.values():
+                donus_ozeti(bl, dn)
+            donus_kaydet(site_kod, k, dn, okundu)
         for ulke, sehirler in VARIS.items():
             liste = []
             for i, (ad, kod) in enumerate(sehirler):
