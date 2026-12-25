@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "BJV",
- "okundu": "2026-12-24T22:09+03:00",
+ "okundu": "2026-12-25T10:22+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -596,36 +596,7 @@
      "ad": "Barselona",
      "kod": "BCN",
      "populer": true,
-     "aylar": {
-      "2026-12": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 14509,
-       "en_ucuz": 14509,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2026-12-30",
-         "fiyat": 14509
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2026-12-30",
-         "fiyat": 14509
-        }
-       ],
-       "gunler": {
-        "2026-12-30": 14509
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Çarşamba",
-         "ortalama": 14509,
-         "n": 1
-        }
-       ]
-      }
-     }
+     "aylar": {}
     },
     {
      "ad": "Valensiya",

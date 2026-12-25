@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "EZS",
- "okundu": "2026-12-24T22:09+03:00",
+ "okundu": "2026-12-25T10:22+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -31,36 +31,7 @@
      "ad": "Düsseldorf",
      "kod": "DUS",
      "populer": false,
-     "aylar": {
-      "2027-01": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 9608,
-       "en_ucuz": 9608,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2027-01-15",
-         "fiyat": 9608
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2027-01-15",
-         "fiyat": 9608
-        }
-       ],
-       "gunler": {
-        "2027-01-15": 9608
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Cuma",
-         "ortalama": 9608,
-         "n": 1
-        }
-       ]
-      }
-     }
+     "aylar": {}
     },
     {
      "ad": "Hamburg",
