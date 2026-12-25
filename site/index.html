@@ -2574,6 +2574,12 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
   }
   bu.addEventListener('change',fill); bs.addEventListener('change',calcB);
   [gunE,ki,kur].forEach(function(e){ e.addEventListener('input',calcB); });
+  /* Yukarıdaki maliyet hesabında seçilen tarihler ve kişi sayısı buraya kendiliğinden akar; elle değiştirilebilir. */
+  function aktar(){ var g=document.getElementById('tmG'), d=document.getElementById('tmD'), k=document.getElementById('tmK');
+    if(g&&d&&g.value&&d.value){ var n=Math.round((Date.parse(d.value)-Date.parse(g.value))/864e5)+1; if(n>0) gunE.value=Math.min(90,n); }
+    if(k&&+k.value>=1) ki.value=Math.min(10,Math.round(+k.value));
+    calcB(); }
+  ['tmG','tmD','tmK'].forEach(function(i){ var e=document.getElementById(i); if(e){ e.addEventListener('change',aktar); if(i==='tmK') e.addEventListener('input',aktar); } });
   fill();
 
   /* ---------- Kapıda vize / vizesiz (T.C. Dışişleri) ---------- */
