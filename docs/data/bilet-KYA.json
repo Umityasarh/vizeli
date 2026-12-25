@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "KYA",
- "okundu": "2026-12-25T10:53+03:00",
+ "okundu": "2026-12-25T12:18+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -185,14 +185,18 @@
    "kod": "VIE",
    "aylar": {
     "2027-01": {
-     "gun_sayisi": 2,
+     "gun_sayisi": 3,
      "veri_az": true,
-     "ortalama": 11320,
+     "ortalama": 11413,
      "en_ucuz": 10381,
      "en_ucuz_gunler": [
       {
        "tarih": "2027-01-12",
        "fiyat": 10381
+      },
+      {
+       "tarih": "2027-01-15",
+       "fiyat": 11598
       },
       {
        "tarih": "2027-01-11",
@@ -205,13 +209,18 @@
        "fiyat": 12259
       },
       {
+       "tarih": "2027-01-15",
+       "fiyat": 11598
+      },
+      {
        "tarih": "2027-01-12",
        "fiyat": 10381
       }
      ],
      "gunler": {
       "2027-01-11": 12259,
-      "2027-01-12": 10381
+      "2027-01-12": 10381,
+      "2027-01-15": 11598
      },
      "hafta_gunu": [
       {
@@ -222,6 +231,11 @@
       {
        "gun": "Salı",
        "ortalama": 10381,
+       "n": 1
+      },
+      {
+       "gun": "Cuma",
+       "ortalama": 11598,
        "n": 1
       }
      ]
@@ -234,14 +248,18 @@
      "populer": true,
      "aylar": {
       "2027-01": {
-       "gun_sayisi": 2,
+       "gun_sayisi": 3,
        "veri_az": true,
-       "ortalama": 11320,
+       "ortalama": 11413,
        "en_ucuz": 10381,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-01-12",
          "fiyat": 10381
+        },
+        {
+         "tarih": "2027-01-15",
+         "fiyat": 11598
         },
         {
          "tarih": "2027-01-11",
@@ -254,13 +272,18 @@
          "fiyat": 12259
         },
         {
+         "tarih": "2027-01-15",
+         "fiyat": 11598
+        },
+        {
          "tarih": "2027-01-12",
          "fiyat": 10381
         }
        ],
        "gunler": {
         "2027-01-11": 12259,
-        "2027-01-12": 10381
+        "2027-01-12": 10381,
+        "2027-01-15": 11598
        },
        "hafta_gunu": [
         {
@@ -271,6 +294,11 @@
         {
          "gun": "Salı",
          "ortalama": 10381,
+         "n": 1
+        },
+        {
+         "gun": "Cuma",
+         "ortalama": 11598,
          "n": 1
         }
        ]

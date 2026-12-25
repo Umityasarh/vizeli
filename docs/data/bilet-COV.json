@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "COV",
- "okundu": "2026-12-25T10:53+03:00",
+ "okundu": "2026-12-25T12:18+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -1084,43 +1084,29 @@
      ]
     },
     "2027-04": {
-     "gun_sayisi": 2,
+     "gun_sayisi": 1,
      "veri_az": true,
-     "ortalama": 16782,
+     "ortalama": 16401,
      "en_ucuz": 16401,
      "en_ucuz_gunler": [
       {
        "tarih": "2027-04-01",
        "fiyat": 16401
-      },
-      {
-       "tarih": "2027-04-24",
-       "fiyat": 17164
       }
      ],
      "en_pahali_gunler": [
-      {
-       "tarih": "2027-04-24",
-       "fiyat": 17164
-      },
       {
        "tarih": "2027-04-01",
        "fiyat": 16401
       }
      ],
      "gunler": {
-      "2027-04-01": 16401,
-      "2027-04-24": 17164
+      "2027-04-01": 16401
      },
      "hafta_gunu": [
       {
        "gun": "Perşembe",
        "ortalama": 16401,
-       "n": 1
-      },
-      {
-       "gun": "Cumartesi",
-       "ortalama": 17164,
        "n": 1
       }
      ]
@@ -1296,43 +1282,29 @@
        ]
       },
       "2027-04": {
-       "gun_sayisi": 2,
+       "gun_sayisi": 1,
        "veri_az": true,
-       "ortalama": 16782,
+       "ortalama": 16401,
        "en_ucuz": 16401,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-04-01",
          "fiyat": 16401
-        },
-        {
-         "tarih": "2027-04-24",
-         "fiyat": 17164
         }
        ],
        "en_pahali_gunler": [
-        {
-         "tarih": "2027-04-24",
-         "fiyat": 17164
-        },
         {
          "tarih": "2027-04-01",
          "fiyat": 16401
         }
        ],
        "gunler": {
-        "2027-04-01": 16401,
-        "2027-04-24": 17164
+        "2027-04-01": 16401
        },
        "hafta_gunu": [
         {
          "gun": "Perşembe",
          "ortalama": 16401,
-         "n": 1
-        },
-        {
-         "gun": "Cumartesi",
-         "ortalama": 17164,
          "n": 1
         }
        ]
@@ -2491,13 +2463,71 @@
   "Portekiz": {
    "sehir": "Lizbon",
    "kod": "LIS",
-   "aylar": {},
+   "aylar": {
+    "2027-04": {
+     "gun_sayisi": 1,
+     "veri_az": true,
+     "ortalama": 20805,
+     "en_ucuz": 20805,
+     "en_ucuz_gunler": [
+      {
+       "tarih": "2027-04-09",
+       "fiyat": 20805
+      }
+     ],
+     "en_pahali_gunler": [
+      {
+       "tarih": "2027-04-09",
+       "fiyat": 20805
+      }
+     ],
+     "gunler": {
+      "2027-04-09": 20805
+     },
+     "hafta_gunu": [
+      {
+       "gun": "Cuma",
+       "ortalama": 20805,
+       "n": 1
+      }
+     ]
+    }
+   },
    "sehirler": [
     {
      "ad": "Lizbon",
      "kod": "LIS",
      "populer": true,
-     "aylar": {}
+     "aylar": {
+      "2027-04": {
+       "gun_sayisi": 1,
+       "veri_az": true,
+       "ortalama": 20805,
+       "en_ucuz": 20805,
+       "en_ucuz_gunler": [
+        {
+         "tarih": "2027-04-09",
+         "fiyat": 20805
+        }
+       ],
+       "en_pahali_gunler": [
+        {
+         "tarih": "2027-04-09",
+         "fiyat": 20805
+        }
+       ],
+       "gunler": {
+        "2027-04-09": 20805
+       },
+       "hafta_gunu": [
+        {
+         "gun": "Cuma",
+         "ortalama": 20805,
+         "n": 1
+        }
+       ]
+      }
+     }
     },
     {
      "ad": "Porto",

@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "DLM",
- "okundu": "2026-12-25T10:53+03:00",
+ "okundu": "2026-12-25T12:18+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -757,6 +757,48 @@
      "kod": "BCN",
      "populer": true,
      "aylar": {
+      "2027-01": {
+       "gun_sayisi": 2,
+       "veri_az": true,
+       "ortalama": 13370,
+       "en_ucuz": 13360,
+       "en_ucuz_gunler": [
+        {
+         "tarih": "2027-01-12",
+         "fiyat": 13360
+        },
+        {
+         "tarih": "2027-01-16",
+         "fiyat": 13379
+        }
+       ],
+       "en_pahali_gunler": [
+        {
+         "tarih": "2027-01-16",
+         "fiyat": 13379
+        },
+        {
+         "tarih": "2027-01-12",
+         "fiyat": 13360
+        }
+       ],
+       "gunler": {
+        "2027-01-12": 13360,
+        "2027-01-16": 13379
+       },
+       "hafta_gunu": [
+        {
+         "gun": "Salı",
+         "ortalama": 13360,
+         "n": 1
+        },
+        {
+         "gun": "Cumartesi",
+         "ortalama": 13379,
+         "n": 1
+        }
+       ]
+      },
       "2027-03": {
        "gun_sayisi": 1,
        "veri_az": true,
@@ -1328,71 +1370,13 @@
   "Yunanistan": {
    "sehir": "Atina",
    "kod": "ATH",
-   "aylar": {
-    "2027-06": {
-     "gun_sayisi": 1,
-     "veri_az": true,
-     "ortalama": 10640,
-     "en_ucuz": 10640,
-     "en_ucuz_gunler": [
-      {
-       "tarih": "2027-06-09",
-       "fiyat": 10640
-      }
-     ],
-     "en_pahali_gunler": [
-      {
-       "tarih": "2027-06-09",
-       "fiyat": 10640
-      }
-     ],
-     "gunler": {
-      "2027-06-09": 10640
-     },
-     "hafta_gunu": [
-      {
-       "gun": "Çarşamba",
-       "ortalama": 10640,
-       "n": 1
-      }
-     ]
-    }
-   },
+   "aylar": {},
    "sehirler": [
     {
      "ad": "Atina",
      "kod": "ATH",
      "populer": true,
-     "aylar": {
-      "2027-06": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 10640,
-       "en_ucuz": 10640,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2027-06-09",
-         "fiyat": 10640
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2027-06-09",
-         "fiyat": 10640
-        }
-       ],
-       "gunler": {
-        "2027-06-09": 10640
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Çarşamba",
-         "ortalama": 10640,
-         "n": 1
-        }
-       ]
-      }
-     }
+     "aylar": {}
     },
     {
      "ad": "Selanik",
