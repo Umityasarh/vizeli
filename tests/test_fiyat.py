@@ -84,3 +84,24 @@ def test_kalkis_guncelle(tmp_path, monkeypatch):
     assert d["ulkeler"]["Almanya"]["sehirler"][0]["aylar"] == {}  # veri yoksa boş, uydurma yok
     assert len(c.istekler) == 13  # ay başına bir varışsız + yalnız dolu şehir-ay için bir varışlı istek
     assert [p["destination"] for p in c.istekler if "destination" in p] == ["ROM"]  # Schengen dışı DXB sorulmaz
+
+
+def test_donus_ozeti():
+    b = [{"departure_at": "2027-01-10T08:00:00+03:00", "return_at": "2027-01-15T10:00:00+01:00", "price": 7000},
+         {"departure_at": "2027-01-10T18:00:00+03:00", "return_at": "2027-01-15T20:00:00+01:00", "price": 6500},
+         {"departure_at": "2027-01-10T08:00:00+03:00", "return_at": "2027-01-17T10:00:00+01:00", "price": 8000},
+         {"departure_at": "2027-01-11T08:00:00+03:00", "price": 5000},  # dönüşsüz satır sayılmaz
+         {"departure_at": "2027-01-12T08:00:00+03:00", "return_at": "2027-01-11T08:00:00+03:00", "price": 100}]  # ters tarih
+    d = fiyat.donus_ozeti(b)
+    assert d == {"2027-01-10": {"2027-01-15": 6500, "2027-01-17": 8000}}
+
+
+def test_donus_kaydet_ve_temizle(tmp_path, monkeypatch):
+    import json
+    monkeypatch.setattr(fiyat, "DATA", tmp_path)
+    fiyat.donus_kaydet("IST", "PAR", {"2027-01-10": {"2027-01-15": 6500}}, "x")
+    fiyat.donus_kaydet("ESB", "PAR", {"2027-01-10": {"2027-01-15": 9000}}, "x")
+    f = tmp_path / "donus" / "IST-PAR.json"
+    assert json.loads(f.read_text(encoding="utf-8"))["gunler"]["2027-01-10"]["2027-01-15"] == 6500
+    fiyat.donus_temizle("IST")
+    assert not f.exists() and (tmp_path / "donus" / "ESB-PAR.json").exists()

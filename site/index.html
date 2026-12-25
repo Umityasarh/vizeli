@@ -1199,7 +1199,7 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
   function rw(a,b){ return '<div><span>'+a+'</span><b>'+b+'</b></div>'; }
   /* İstanbul dışı kalkışların tahmini fiyatları (bilet-<KOD>.json, bilet.json ile aynı biçim); ilk seçilişte bir kez indirilir.
      Dönüş: veri, yükleniyorsa null, yoksa false. Yüklenince Bütçe ve Uçak bileti takvimi yenilenir. */
-  VZ.BILK=VZ.BILK||{};
+  VZ.BILK=VZ.BILK||{}; VZ.getj=getj;
   VZ.bilK=function(k){ if(!k||k==='IST') return BIL; if(k in VZ.BILK) return VZ.BILK[k]; VZ.BILK[k]=null;
     getj('bilet-'+k+'.json').then(function(b){ VZ.BILK[k]=b&&b.ulkeler?b:false; },function(){ VZ.BILK[k]=false; }).then(function(){ if(VZ.ucBil) VZ.ucBil(); bil(); }); return null; };
   function sehirSec(UL){ var s=$('tmC'), u=$('tmU').value; if(s.getAttribute('data-u')===u+(UL?'1':'0')) return; s.setAttribute('data-u',u+(UL?'1':'0'));
@@ -1916,7 +1916,7 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
     <div class="uc-p" id="ucP" aria-label="Popüler şehirler"></div>
     <p class="note" id="ucMsg" aria-live="polite" style="margin:8px 0 0"></p>
     <div id="ucFy" aria-live="polite" hidden></div>
-    <p style="margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px"><a id="ucGo" class="btn" href="https://www.aviasales.com/?currency=try&amp;locale=tr&amp;marker=820708" target="_blank" rel="sponsored noopener" style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;background:var(--brand);color:var(--surface);font-weight:700;text-decoration:none">Bileti ara ↗</a><a id="ucThy" class="btn" href="https://www.turkishairlines.com/tr-tr/" target="_blank" rel="noopener" data-tk="thy" style="display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;border:1.5px solid var(--brand);color:var(--brand);font-weight:700;text-decoration:none">Turkish Airlines'ta ara ↗</a></p>
+    <p style="margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px"><button type="button" id="ucGo" class="btn" style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border:0;border-radius:999px;background:var(--brand);color:var(--surface);font:inherit;font-weight:700;cursor:pointer">Bileti ara ↗</button><a id="ucThy" class="btn" href="https://www.turkishairlines.com/tr-tr/" target="_blank" rel="noopener" data-tk="thy" style="display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;border:1.5px solid var(--brand);color:var(--brand);font-weight:700;text-decoration:none">Turkish Airlines'ta ara ↗</a></p>
     <p class="note" style="margin:8px 0 0">"Bileti ara" Aviasales'i seçtiğin şehir, tarihler ve kişi sayısıyla açar, fiyatları TL olarak karşılaştırır; son kararı orada verirsin. Bu bir ortaklık bağlantısıdır; oradan bilet alırsan Vizeli küçük bir pay alır, sana ek ücret çıkmaz. Turkish Airlines kendi sitesinde açılır; tarihleri orada seçersin.</p>
     <p class="note" style="margin:10px 0 0">Otel ve toplam maliyet için <button type="button" class="uc-a" data-go="butce">Bütçe</button>, gün gün gezi planı için <button type="button" class="uc-a" data-go="rota" data-to="rota">Rotamı Çıkar</button>.</p>
   </section>
@@ -1990,7 +1990,7 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
         (j||[]).forEach(function(r){ if(!r||!r.code||!r.name||v[r.code]) return; var n=nz(r.name); if(n.indexOf(k)!==0&&(' '+n).indexOf(' '+k)<0) return; v[r.code]=1; a.push({ad:r.name,kod:String(r.code).toUpperCase(),ulke:r.country_name||''}); });
         a=a.slice(0,8); ciz(a,a.length?'':'Bu adla bir şehir bulamadık. Başka bir yazımla dene, ör. İngilizce adı.');
       }).catch(function(){ if(nz(N.value)===k&&!SON.length) ciz([],'Listede yok. İngilizce adını ya da havalimanı kodunu dene.'); }); },250); }
-  function sec(x){ SEL=x; N.value=x.ad; ciz([]); $('ucMsg').textContent=''; populer(); guncel(); ucBil(); }
+  function sec(x){ SEL=x; MOD=''; N.value=x.ad; ciz([]); $('ucMsg').textContent=''; populer(); guncel(); ucBil(); }
   N.addEventListener('input',function(){ SEL=null; var a=yerel(N.value); ciz(a); if(a.length<5) uzak(N.value); populer(); guncel(); ucBil(); });
   N.addEventListener('focus',function(){ if(!SEL&&N.value.trim()) ciz(yerel(N.value)); });
   N.addEventListener('keydown',function(ev){ var bs=UL.querySelectorAll('button');
@@ -2011,20 +2011,44 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
     if(SEL.kod===klk()) return ['ucN','Kalkış ve varış aynı şehir.']; return null; }
   function url(){ var g=$('ucG').value, d=$('ucD').value, k=$('ucK').value||'1';
     return 'https://www.aviasales.com/search/'+klk()+dm(g)+SEL.kod+(gd()?dm(d):'')+k+'?currency=try&locale=tr&marker='+MARKER; }
-  /* Travelpayouts Drive betiği bağlantıyı sayfa açılırken bir kez sarıyor ve sonradan değişen href'i geri alıyor; bu yüzden
-     adres değişince düğme yeni bir öğeyle değiştirilir (Bütçe'deki gibi), betik yeni öğeyi güncel aramayla sarar. */
-  function ucGoAyarla(h,kapali){ var a=$('ucGo'); if(a.getAttribute('data-vz')===h){ if(kapali) a.setAttribute('aria-disabled','true'); else a.removeAttribute('aria-disabled'); return; }
-    var n=document.createElement('a'); ['id','class','target','rel','style'].forEach(function(k){ var v=a.getAttribute(k); if(v!=null) n.setAttribute(k,v); });
-    n.innerHTML=a.innerHTML; n.href=h; n.setAttribute('data-vz',h); if(kapali) n.setAttribute('aria-disabled','true'); a.parentNode.replaceChild(n,a); }
-  function guncel(){ $('ucDw').hidden=!gd(); if(gd()&&$('ucG').value) $('ucD').min=$('ucG').value;
-    if(!eksik()){ ucGoAyarla(url(),false); $('ucMsg').textContent=''; } else { ucGoAyarla('https://www.aviasales.com/?currency=try&locale=tr&marker='+MARKER,true); }
+  /* "Bileti ara" bir bağlantı değil, düğme: Travelpayouts Drive betiği sayfadaki Aviasales bağlantısını açılışta bir kez
+     ana sayfa olarak sarıyor ve sonradan değişen adresi geri alıyordu. Düğme, seçilen arama adresini Travelpayouts ortaklık
+     bağlantısıyla (marker 820708) tıklanınca açar; tıklama sayacına da kendisi yazar (olcum.js yalnız bağlantıları sayar). */
+  function ortak(u){ return 'https://tp.media/r?campaign_id=100&marker='+MARKER+'&p=4114&trs=616871&u='+encodeURIComponent(u); }
+  function guncel(){ $('ucDw').hidden=!gd(); if(gd()&&$('ucG').value) $('ucD').min=$('ucG').value; var a=$('ucGo');
+    if(!eksik()){ a.removeAttribute('aria-disabled'); $('ucMsg').textContent=''; } else a.setAttribute('aria-disabled','true');
     if(VZ.THY_URL) $('ucThy').href=VZ.THY_URL; }
-  $('ucGo').parentNode.addEventListener('click',function(ev){ if(!ev.target.closest||!ev.target.closest('#ucGo')) return; var x=eksik(); if(!x) return; ev.preventDefault(); ev.stopPropagation(); $('ucMsg').innerHTML='<b>'+e(x[1])+'</b>'; var f=$(x[0]); if(f){ f.focus(); if(x[0]!=='ucN'&&f.showPicker){ try{ f.showPicker(); }catch(z){} } } },true);
+  $('ucGo').addEventListener('click',function(ev){ var x=eksik();
+    if(x){ $('ucMsg').innerHTML='<b>'+e(x[1])+'</b>'; var f=$(x[0]); if(f){ f.focus(); if(x[0]!=='ucN'&&f.showPicker){ try{ f.showPicker(); }catch(z){} } } return; }
+    var u=ortak(url());
+    try{ fetch('/api/sayac.php?t=aviasales&y=ucak',{keepalive:true,credentials:'omit'}).catch(function(){}); }catch(z){}
+    var w=null; try{ w=window.open(u,'_blank'); }catch(z){} if(w){ try{ w.opener=null; }catch(z){} } else location.href=u; });
   $('ucG').addEventListener('change',function(){ var g=this.value, d=$('ucD').value; if(gd()&&g&&d&&d<g) $('ucD').value=''; guncel(); ucBil(); });
   $('ucD').addEventListener('change',function(){ guncel(); ucBil(); }); $('ucK').addEventListener('change',guncel);
   $('ucY').addEventListener('change',function(){ guncel(); ucBil(); });
   /* ucuz günler: Bütçe bölümünün yüklediği tahmini bilet verisi (seçili kalkış, gidiş-dönüş, kişi başı; İstanbul dışı VZ.bilK) */
-  var AY='';
+  var AY='', MOD='', DM='', DONC={};
+  /* gidiş seçilince dönüş takvimi: donus/<KALKIŞ>-<VARIŞ>.json, gidiş gününe göre dönüş günleri ve gidiş-dönüş fiyatı */
+  function donusVeri(k,kod){ var y=k+'-'+kod; if(y in DONC) return DONC[y]; DONC[y]=null;
+    (VZ.getj?VZ.getj('donus/'+y+'.json'):Promise.reject(0)).then(function(b){ DONC[y]=b&&b.gunler?b:false; },function(){ DONC[y]=false; }).then(function(){ if(MOD==='donus') ucBil(); }); return null; }
+  function ayEkle(m,n){ var y=+m.slice(0,4), a=+m.slice(5,7)-1+n; y+=Math.floor(a/12); a=((a%12)+12)%12; return y+'-'+(a<9?'0':'')+(a+1); }
+  function ucDonus(el,KK,KA,V,g,d,DV){ var D=donusVeri(KK,V.kod), P=(D&&D.gunler&&D.gunler[g])||{}, m0=g.slice(0,7), m1=ayEkle(m0,1);
+    var m=DM===m0||DM===m1?DM:(d&&d.slice(0,7)===m1?m1:m0); DM=m;
+    var F=Object.keys(P).map(function(k){ return P[k]; }).sort(function(x,y){ return x-y; }), lo=F[Math.floor(F.length/3)], hi=F[Math.floor(2*F.length/3)], en=F[0], cok=F.length>=3;
+    var y=+m.slice(0,4), a=+m.slice(5,7), n=new Date(y,a,0).getDate(), off=(new Date(y,a-1,1).getDay()+6)%7, h='';
+    for(var i=0;i<off;i++) h+='<span></span>';
+    for(i=1;i<=n;i++){ var t=m+'-'+(i<10?'0':'')+i, p=P[t], se=t===g?' sec':(t===d?' don':(d&&t>g&&t<d?' ara':''));
+      if(t<=g){ h+='<span class="uct-0'+se+'"'+(t===g?' aria-label="'+kisa(t)+', gidiş"':'')+'>'+i+(t===g?'<small>gidiş</small>':'')+'</span>'; continue; }
+      h+='<button type="button" data-r="'+t+'" class="'+(p==null?'uct-0':'uct-'+(!cok?'o':p<=lo?'u':p>=hi?'p':'o'))+(p!=null&&p===en?' en':'')+se+'" style="--i:'+i+'" aria-pressed="'+(t===d)+'" aria-label="'+kisa(t)+' dönüş'+(p!=null?', gidiş-dönüş '+para(p):'')+'"><b>'+i+'</b>'+(p!=null?'<small>'+para(p).replace('\u00a0TL','')+'</small>':'')+'</button>'; }
+    var sp=d&&P[d]!=null?P[d]:null;
+    el.innerHTML='<div class="uct-h"><h3 class="uct-b">Dönüş gününü seç</h3>'+(VZ.KURV?'<span class="uct-pb"><button type="button" data-pb="TRY" aria-pressed="'+(PB==='TRY')+'">TL</button><button type="button" data-pb="EUR" aria-pressed="'+(PB==='EUR')+'">€</button></span>':'')+'</div>'+
+      '<p class="uct-y"><b>'+e(KA)+' – '+e(V.ad)+'</b> <span>'+kisa(g)+' gidişli biletler</span></p>'+
+      '<div class="uct-ay" role="group" aria-label="Dönüş ayı seç">'+[m0,m1].map(function(k){ return '<button type="button" data-dm="'+k+'" aria-pressed="'+(k===m)+'"><b>'+AYN[+k.slice(5,7)-1]+(k.slice(0,4)!==bugun.slice(0,4)&&k.slice(5)==='01'?' '+k.slice(0,4):'')+'</b><small>dönüş</small></button>'; }).join('')+
+        '<button type="button" data-geri="1" aria-pressed="false"><b>← Gidiş</b><small>değiştir</small></button></div>'+
+      '<div class="uct-g">'+['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'].map(function(x){ return '<i>'+x+'</i>'; }).join('')+h+'</div>'+
+      (F.length?'<p class="uct-l"><span class="uct-u"></span>ucuz <span class="uct-o"></span>orta <span class="uct-p"></span>pahalı <span class="uct-s">☀</span>en ucuz dönüş</p>':'')+
+      (sp!=null?'<p class="uct-r"><b>'+kisa(g)+' – '+kisa(d)+', kişi başı yaklaşık '+para(sp)+'</b> gidiş-dönüş.</p>':d?'<p class="uct-r"><b>'+kisa(g)+' – '+kisa(d)+'</b> seçildi. Bu ikili için fiyat verimiz yok, güncel fiyatı Aviasales\'te görürsün.</p>':'<p class="uct-r">Bir güne dokun, dönüş tarihin o gün olsun.</p>')+
+      '<p class="note" style="margin:8px 0 0">'+(D===null?'Dönüş fiyatları yükleniyor… ':!F.length?'Bu gidiş günü için dönüş fiyatı verimiz yok; dönüş gününü yine seçebilirsin. ':'Günlerdeki fiyatlar bu gidişle birlikte gidiş-dönüş toplamıdır, kişi başı ve tahminidir; boş günlerde veri yok. ')+'Kaynak: Aviasales arama verisi'+(D&&D.okundu?', '+kisa(String(D.okundu).slice(0,10)):DV.okundu?', '+kisa(String(DV.okundu).slice(0,10)):'')+'.</p>'; }
   function aylar(kod,D){ var B=(D||VZ.BILV)&&(D||VZ.BILV).ulkeler; if(!B) return null; var r=null; Object.keys(B).some(function(u){ var U=B[u];
       if(U.sehirler){ var c=U.sehirler.filter(function(x){ return x.kod===kod; })[0]; if(c){ r=c.aylar; return true; } } else if(U.kod===kod){ r=U.aylar; return true; } return false; }); return r; }
   /* ucuz gün takvimi: şehir seçilmeden de örnek olarak Roma ile açık durur; renkler o ayın fiyatlarının alt, orta ve üst üçte biri */
@@ -2039,7 +2063,9 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
     var V=SEL||L.filter(function(x){ return x.kod==='ROM'; })[0], A=V&&aylar(V.kod,DV);
     if(!V||!A||!Object.keys(A).length){ el.innerHTML=H('<p class="note" style="margin:0">'+e(KA)+' – '+(V?e(V.ad):'bu şehir')+' için fiyat verimiz yok'+(KK!=='IST'?', bu kalkıştan daha az arama yapılıyor':'')+'. Güncel fiyatlara Aviasales\'te bakabilirsin.</p>'); return; }
     var ks=Object.keys(A).filter(function(m){ return m>=bugun.slice(0,7)&&A[m]&&Object.keys(gunF(A[m])).length; }).sort(); if(!ks.length){ el.innerHTML=H('<p class="note" style="margin:0">'+e(V.ad)+' için önümüzdeki aylarda veri yok.</p>'); return; }
-    var g=$('ucG').value, d=gd()?$('ucD').value:'', m=g&&ks.indexOf(g.slice(0,7))>=0?g.slice(0,7):(ks.indexOf(AY)>=0?AY:(ks[1]||ks[0])); AY=m;
+    var g=$('ucG').value, d=gd()?$('ucD').value:'';
+    if(MOD==='donus'&&gd()&&g&&SEL) return ucDonus(el,KK,KA,V,g,d,DV);
+    var m=g&&ks.indexOf(g.slice(0,7))>=0?g.slice(0,7):(ks.indexOf(AY)>=0?AY:(ks[1]||ks[0])); AY=m;
     var M=A[m], G=gunF(M), F=Object.keys(G).map(function(k){ return G[k]; }).sort(function(x,y){ return x-y; }), lo=F[Math.floor(F.length/3)], hi=F[Math.floor(2*F.length/3)], cok=F.length>=5, en=F[0];
     var y=+m.slice(0,4), a=+m.slice(5,7), n=new Date(y,a,0).getDate(), off=(new Date(y,a-1,1).getDay()+6)%7, h='';
     for(var i=0;i<off;i++) h+='<span></span>';
@@ -2057,10 +2083,13 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
   VZ.ucBil=ucBil;
   $('ucFy').addEventListener('click',function(ev){ var w=ev.target.closest('button[data-ay]'), c=ev.target.closest('button[data-pb]');
     if(c){ PB=c.getAttribute('data-pb'); ucBil(); return; }
+    var r=ev.target.closest('button[data-r]'); if(r){ $('ucD').value=r.getAttribute('data-r'); guncel(); ucBil(); return; }
+    var dm=ev.target.closest('button[data-dm]'); if(dm){ DM=dm.getAttribute('data-dm'); ucBil(); return; }
+    if(ev.target.closest('button[data-geri]')){ MOD=''; ucBil(); return; }
     if(w){ AY=w.getAttribute('data-ay'); var gg=$('ucG').value; if(gg&&gg.slice(0,7)!==AY){ $('ucG').value=''; $('ucD').value=''; ['ucG','ucD'].forEach(function(i){ $(i).dispatchEvent(new Event('change',{bubbles:true})); }); } var kx=$('ucFy').querySelector('.uct-ay').scrollLeft; ucBil(); $('ucFy').querySelector('.uct-ay').scrollLeft=kx; return; }
     var b=ev.target.closest('button[data-t]'); if(!b) return; if(!SEL){ var rm=L.filter(function(x){ return x.kod==='ROM'; })[0]; if(rm) sec(rm); } var t=b.getAttribute('data-t'), g0=$('ucG').value, d0=$('ucD').value, n=7;
     if(g0&&d0&&d0>g0) n=Math.round((gun(d0)-gun(g0))/864e5)||7;
-    $('ucG').value=t; if(gd()){ var d=gun(t); d.setDate(d.getDate()+n); $('ucD').value=iso(d); } guncel(); ucBil(); });
+    $('ucG').value=t; if(gd()){ var d=gun(t); d.setDate(d.getDate()+n); $('ucD').value=iso(d); MOD='donus'; DM=''; } guncel(); ucBil(); });
   if(VZ.BILV){ L=[]; LK={}; liste(); populer(); }
   var ilk=VZ.ucBil; VZ.ucBil=function(){ L=[]; LK={}; liste(); populer(); ilk(); };
   guncel();
