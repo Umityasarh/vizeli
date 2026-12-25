@@ -1590,7 +1590,8 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
         <div class="fld" data-dur="w o s"><label for="dIs" id="dIsL">Unvan / bölüm</label><input id="dIs" placeholder="Muhasebe uzmanı"></div>
         <div class="fld" data-dur="w o s"><label for="dFir" id="dFirL">Şirket / okul</label><input id="dFir" placeholder="ABC A.Ş."></div>
         <div class="fld"><label for="dMas">Masrafları kim karşılıyor?</label><select id="dMas"><option value="me">Kendim</option><option value="sp">Sponsor</option></select></div>
-        <div class="fld" data-mas="sp"><label for="dSp">Sponsorun adı ve yakınlığı</label><input id="dSp" placeholder="Ayşe Yılmaz, annem"></div>
+        <div class="fld" data-mas="sp"><label for="dSp">Sponsorun adı soyadı</label><input id="dSp" placeholder="Ayşe Yılmaz"></div>
+        <div class="fld" data-mas="sp"><label for="dSpY">Sponsor senin neyin?</label><select id="dSpY"><option value="">Seç</option><option value="anne">Annem</option><option value="baba">Babam</option><option value="es">Eşim</option><option value="abi">Abim / ağabeyim</option><option value="abla">Ablam</option><option value="kardes">Kardeşim</option><option value="ogul">Oğlum</option><option value="kiz">Kızım</option><option value="akraba">Bir akrabam</option><option value="isveren">İşverenim</option><option value="davet">Davet eden kişi</option></select></div>
       </div>
       <div class="chk"><input type="checkbox" id="dOnc"><label for="dOnc">Daha önce Schengen vizesi aldım ve kurallara uygun kullandım</label></div>
       </fieldset>
@@ -1635,7 +1636,8 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
         <div class="fld" data-nm="w o f"><label for="nmYil">Kaç yıldır?</label><input id="nmYil" type="number" min="0" max="60" placeholder="5"></div>
         <div class="fld"><label for="nmGel">Aylık gelir (isteğe bağlı)</label><input id="nmGel" placeholder="60.000 TL"></div>
         <div class="fld"><label for="nmMas">Masrafları kim karşılıyor?</label><select id="nmMas"><option value="me">Kendim</option><option value="sp">Sponsor</option></select></div>
-        <div class="fld" data-nmm="sp"><label for="nmSp">Sponsorun adı ve yakınlığı</label><input id="nmSp" placeholder="Ayşe Yılmaz, annem"></div>
+        <div class="fld" data-nmm="sp"><label for="nmSp">Sponsorun adı soyadı</label><input id="nmSp" placeholder="Ayşe Yılmaz"></div>
+        <div class="fld" data-nmm="sp"><label for="nmSpY">Sponsor senin neyin?</label><select id="nmSpY"><option value="">Seç</option><option value="anne">Annem</option><option value="baba">Babam</option><option value="es">Eşim</option><option value="abi">Abim / ağabeyim</option><option value="abla">Ablam</option><option value="kardes">Kardeşim</option><option value="ogul">Oğlum</option><option value="kiz">Kızım</option><option value="akraba">Bir akrabam</option><option value="isveren">İşverenim</option><option value="davet">Davet eden kişi</option></select></div>
       </div>
       </fieldset>
       <button type="button" class="mini p" id="nmYap" style="width:100%;margin-top:10px">Niyet mektubumu oluştur</button>
@@ -1666,6 +1668,10 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
     $('nmIs').previousElementSibling.textContent=d==='s'?'Bölüm / sınıf':'Unvan / meslek';
   }
   $('nmDur').addEventListener('change',sync); $('nmMas').addEventListener('change',sync); sync();
+  /* Sponsor yakınlığı listeden seçilir; dilekçe ve mektup diline göre yazılır, yarı Türkçe yarı İngilizce metin çıkmaz. */
+  window.VZSP=window.VZSP||function(ad,y,en){ var T={anne:'annem',baba:'babam',es:'eşim',abi:'ağabeyim',abla:'ablam',kardes:'kardeşim',ogul:'oğlum',kiz:'kızım',akraba:'akrabam',isveren:'işverenim',davet:'beni davet eden'},
+      E={anne:'my mother',baba:'my father',es:'my spouse',abi:'my elder brother',abla:'my elder sister',kardes:'my sibling',ogul:'my son',kiz:'my daughter',akraba:'my relative',isveren:'my employer',davet:'my host'};
+    if(en){ ad=ad||'[sponsor name]'; return E[y]?E[y]+', '+ad:'my sponsor, '+ad; } ad=ad||'[sponsorun adı]'; return T[y]?T[y]+' '+ad:'sponsorum '+ad; };
   var AT={t:'turistik bir gezi',v:'aile ve arkadaş ziyareti',b:'iş görüşmeleri',e:'kısa süreli bir kurs / etkinlik'};
   var AE={t:'tourism',v:'visiting family and friends',b:'business meetings',e:'a short-term course / event'};
   $('nmYap').addEventListener('click',function nmOlustur(){ if(window.VZ&&VZ.belgeKontrol&&!VZ.belgeKontrol('nmk',nmOlustur)) return;
@@ -1689,7 +1695,7 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
     else {T.push('Emekliyim.');E.push('I am retired.');}
     if(gel){T[T.length-1]+=' Aylık gelirim '+gel+'.';E[E.length-1]+=' My monthly income is '+gel+'.';}
     T.push(''); E.push('');
-    if($('nmMas').value==='sp'){T.push('Seyahat masraflarım '+(sp||'[sponsor]')+' tarafından karşılanacaktır; sponsorluk taahhüdü ve gelir belgeleri ektedir.');E.push('My travel expenses will be covered by '+(sp||'[sponsor]')+'; the sponsorship letter and proof of income are attached.');}
+    if($('nmMas').value==='sp'){T.push('Seyahat masraflarım '+VZSP(sp,$('nmSpY').value,0)+' tarafından karşılanacaktır; sponsorluk taahhüdü ve gelir belgeleri ektedir.');E.push('My travel expenses will be covered by '+VZSP(sp,$('nmSpY').value,1)+'; the sponsorship letter and proof of income are attached.');}
     else {T.push('Seyahat masraflarımı kendim karşılayacağım; banka hesap dökümlerim ektedir.');E.push('I will cover all my travel expenses myself; my bank statements are attached.');}
     var bt=[],be=[];
     if($('nmB1').checked){bt.push('eşim ve/veya çocuklarım Türkiye\'de yaşıyor');be.push('my spouse and/or children live in Türkiye');}
@@ -3433,7 +3439,7 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
       if(dur==='o') x.push('I am the owner of '+(fir||'[company]')+' and will continue to manage my business upon my return.');
       if(dur==='s') x.push('I am a student at '+(fir||'[school]')+(is?' ('+is+')':'')+' and will continue my studies upon my return.');
       if(dur==='r') x.push('I am retired and receive a regular pension in Türkiye.');
-      x.push(mas==='me'?'I will cover all travel and accommodation expenses myself.':'All my travel expenses will be covered by my sponsor, '+(sp||'[name, relationship]')+'.');
+      x.push(mas==='me'?'I will cover all travel and accommodation expenses myself.':'All my travel expenses will be covered by '+VZSP(sp,v('dSpY'),1)+'.');
       if(onc) x.push('I have previously held Schengen visas and have always complied with their conditions.');
       x.push('I will return to Türkiye on '+bit+'. Please find the supporting documents enclosed.','','Thank you for your consideration.','','Yours faithfully,','',ad,(adr||'[Address]'),(tel||'[Phone · E-mail]'),'','Enclosures:');
       var en=['Passport and copies of previous visas','Visa application form','Travel health insurance (min. €30,000)','Flight and accommodation reservations','Bank statements'];
@@ -3459,7 +3465,7 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
       if(dur==='o') x.push((fir||'[şirket]')+' şirketinin sahibiyim; dönüşümde işimin başında olacağım.');
       if(dur==='s') x.push((fir||'[okul]')+(is?' '+is:'')+' öğrencisiyim; dönüşümde eğitimime devam edeceğim.');
       if(dur==='r') x.push('Emekliyim ve Türkiye\'de düzenli emekli maaşı almaktayım.');
-      x.push(mas==='me'?'Seyahat ve konaklama masraflarımın tamamını kendim karşılayacağım.':'Seyahat masraflarım sponsorum '+(sp||'[ad, yakınlık]')+' tarafından karşılanacaktır.');
+      x.push(mas==='me'?'Seyahat ve konaklama masraflarımın tamamını kendim karşılayacağım.':'Seyahat masraflarım '+VZSP(sp,v('dSpY'),0)+' tarafından karşılanacaktır.');
       if(onc) x.push('Daha önce Schengen vizesi aldım ve vize kurallarına her zaman uydum.');
       x.push(bit+' tarihinde Türkiye\'ye döneceğim. Gerekli belgeler ekte sunulmuştur.','','Gereğinin yapılmasını saygılarımla arz ederim.','',ad,(adr||'[Adres]'),(tel||'[Telefon · E-posta]'),'','Ekler:');
       var tr=['Pasaport ve önceki vizelerin fotokopisi','Vize başvuru formu','Seyahat sağlık sigortası (en az 30.000 €)','Uçuş ve konaklama rezervasyonları','Banka hesap dökümü'];
@@ -4739,8 +4745,8 @@ function iso(x){return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+
    Kişisel veriler (KVKK): hiçbir bilgi sunucuya gönderilmez. "Hatırla" varsayılan kapalıdır; açılırsa yalnızca bu tarayıcıda (localStorage) tutulur ve tek dokunuşla silinir. */
 function $(i){return document.getElementById(i);}
 var ANAH='vz_belge', ACIK='vz_belge_hatirla';
-var ALAN={dlk:['dTur','dDil','dUlke','dSehir','dGir','dBas','dBit','dSeh','dKon','dDav','dDet','dAd','dDogT','dPas','dTel','dEpo','dAdr','dDur','dIs','dFir','dMas','dSp','dOnc'],
-  nmk:['nmUlke','nmAmac','nmDet','nmBas','nmBit','nmSeh','nmKon','nmAd','nmGec','nmB1','nmB2','nmB3','nmB4','nmEk','nmDur','nmIs','nmFir','nmYil','nmGel','nmMas','nmSp']};
+var ALAN={dlk:['dTur','dDil','dUlke','dSehir','dGir','dBas','dBit','dSeh','dKon','dDav','dDet','dAd','dDogT','dPas','dTel','dEpo','dAdr','dDur','dIs','dFir','dMas','dSp','dSpY','dOnc'],
+  nmk:['nmUlke','nmAmac','nmDet','nmBas','nmBit','nmSeh','nmKon','nmAd','nmGec','nmB1','nmB2','nmB3','nmB4','nmEk','nmDur','nmIs','nmFir','nmYil','nmGel','nmMas','nmSp','nmSpY']};
 /* Zorunlu alanlar: [id, ad, koşul] */
 var ZOR={dlk:[['dUlke','Başvurulan ülke'],['dBas','Gidiş tarihi'],['dBit','Dönüş tarihi'],['dKon','Konaklama'],['dDav','Davet eden',function(){return $('dTur').value!=='t';}],
     ['dAd','Ad soyad'],['dDog','Doğum tarihi',null,'dDogT'],['dPas','Pasaport no'],['dAdr','Adres'],['dFir','Şirket / okul',function(){return $('dDur').value!=='r';}],['dSp','Sponsorun adı',function(){return $('dMas').value==='sp';}]],
@@ -4777,7 +4783,7 @@ document.addEventListener('click',function(e){ if(e.target.classList&&e.target.c
 var zz; ['input','change'].forEach(function(t){ document.addEventListener(t,function(e){ if(e.target.closest&&e.target.closest('#dlk,#nmk')&&!e.target.classList.contains('hchk')){ clearTimeout(zz); zz=setTimeout(function(){kaydet();hatirlaGuncelle();},400); } }); });
 function geriYukle(){ if(!acikMi()) return; var o={}; try{o=JSON.parse(localStorage.getItem(ANAH)||'{}');}catch(_){} Object.keys(o).forEach(function(i){ var el=$(i); if(el&&o[i]!==''&&o[i]!==false) yaz(el,o[i]); }); }
 /* --- Dilekçeden niyet mektubuna aktar --- */
-var AK=[['dAd','nmAd'],['dUlke','nmUlke'],['dTur','nmAmac'],['dBas','nmBas'],['dBit','nmBit'],['dSeh','nmSeh'],['dKon','nmKon'],['dDur','nmDur'],['dIs','nmIs'],['dFir','nmFir'],['dMas','nmMas'],['dSp','nmSp']];
+var AK=[['dAd','nmAd'],['dUlke','nmUlke'],['dTur','nmAmac'],['dBas','nmBas'],['dBit','nmBit'],['dSeh','nmSeh'],['dKon','nmKon'],['dDur','nmDur'],['dIs','nmIs'],['dFir','nmFir'],['dMas','nmMas'],['dSp','nmSp'],['dSpY','nmSpY']];
 function aktarKutu(){ var k=$('nmk'); var d=document.createElement('div'); d.className='aktar'; d.hidden=true;
   d.innerHTML='<span><b>Dilekçe bilgilerin hazır</b><small>Ad, ülke, tarihler, konaklama ve iş bilgilerin niyet mektubuna aktarılsın mı?</small></span><button type="button" class="mini p">Aktar</button>';
   k.insertBefore(d,k.querySelector('.adimlar'));
