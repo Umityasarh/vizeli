@@ -1587,7 +1587,8 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
       <fieldset class="adm" data-adim="3" hidden><legend class="sr">3. adım: İş ve masraf</legend>
       <div class="grid2">
         <div class="fld"><label for="dDur">Durumun</label><select id="dDur"><option value="w">Çalışan</option><option value="o">Şirket sahibi</option><option value="s">Öğrenci</option><option value="r">Emekli</option></select></div>
-        <div class="fld" data-dur="w o s"><label for="dIs" id="dIsL">Unvan / bölüm</label><input id="dIs" placeholder="Muhasebe uzmanı"></div>
+        <div class="fld" data-dur="w o"><label for="dIsS">Unvan / meslek</label><select id="dIsS"><option value="">Seç</option><option value="muhendis">Mühendis</option><option value="yazilim">Yazılım geliştirici</option><option value="ogretmen">Öğretmen</option><option value="akademisyen">Akademisyen</option><option value="doktor">Doktor</option><option value="hemsire">Hemşire</option><option value="eczaci">Eczacı</option><option value="avukat">Avukat</option><option value="muhasebe">Muhasebe uzmanı</option><option value="mali">Mali müşavir</option><option value="bankaci">Bankacı</option><option value="satis">Satış temsilcisi</option><option value="pazarlama">Pazarlama uzmanı</option><option value="ik">İnsan kaynakları uzmanı</option><option value="idari">İdari işler uzmanı</option><option value="yonetici">Yönetici</option><option value="genelmudur">Genel müdür</option><option value="danisman">Danışman</option><option value="mimar">Mimar</option><option value="tasarimci">Grafik tasarımcı</option><option value="teknisyen">Teknisyen</option><option value="memur">Memur (kamu görevlisi)</option><option value="isci">İşçi</option><option value="sofor">Şoför</option><option value="asci">Aşçı</option><option value="esnaf">Esnaf</option><option value="diger">Diğer (kendim yazayım)</option></select></div>
+        <div class="fld" data-dur="w o s"><label for="dIs" id="dIsL">Unvan / bölüm</label><input id="dIs" placeholder="Unvanını yaz"></div>
         <div class="fld" data-dur="w o s"><label for="dFir" id="dFirL">Şirket / okul</label><input id="dFir" placeholder="ABC A.Ş."></div>
         <div class="fld"><label for="dMas">Masrafları kim karşılıyor?</label><select id="dMas"><option value="me">Kendim</option><option value="sp">Sponsor</option></select></div>
         <div class="fld" data-mas="sp"><label for="dSp">Sponsorun adı soyadı</label><input id="dSp" placeholder="Ayşe Yılmaz"></div>
@@ -1631,7 +1632,8 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
       <fieldset class="adm" data-adim="3" hidden><legend class="sr">3. adım: İş ve masraf</legend>
       <div class="grid2">
         <div class="fld"><label for="nmDur">Durumun</label><select id="nmDur"><option value="w">Çalışan</option><option value="o">Şirket sahibi</option><option value="f">Serbest meslek</option><option value="s">Öğrenci</option><option value="r">Emekli</option></select></div>
-        <div class="fld" data-nm="w o f s"><label for="nmIs">Unvan / bölüm</label><input id="nmIs" placeholder="Muhasebe uzmanı"></div>
+        <div class="fld" data-nm="w o f"><label for="nmIsS">Unvan / meslek</label><select id="nmIsS"><option value="">Seç</option><option value="muhendis">Mühendis</option><option value="yazilim">Yazılım geliştirici</option><option value="ogretmen">Öğretmen</option><option value="akademisyen">Akademisyen</option><option value="doktor">Doktor</option><option value="hemsire">Hemşire</option><option value="eczaci">Eczacı</option><option value="avukat">Avukat</option><option value="muhasebe">Muhasebe uzmanı</option><option value="mali">Mali müşavir</option><option value="bankaci">Bankacı</option><option value="satis">Satış temsilcisi</option><option value="pazarlama">Pazarlama uzmanı</option><option value="ik">İnsan kaynakları uzmanı</option><option value="idari">İdari işler uzmanı</option><option value="yonetici">Yönetici</option><option value="genelmudur">Genel müdür</option><option value="danisman">Danışman</option><option value="mimar">Mimar</option><option value="tasarimci">Grafik tasarımcı</option><option value="teknisyen">Teknisyen</option><option value="memur">Memur (kamu görevlisi)</option><option value="isci">İşçi</option><option value="sofor">Şoför</option><option value="asci">Aşçı</option><option value="esnaf">Esnaf</option><option value="diger">Diğer (kendim yazayım)</option></select></div>
+        <div class="fld" data-nm="w o f s"><label for="nmIs">Unvan / bölüm</label><input id="nmIs" placeholder="Unvanını yaz"></div>
         <div class="fld" data-nm="w o s"><label for="nmFir">Şirket / okul</label><input id="nmFir" placeholder="ABC A.Ş."></div>
         <div class="fld" data-nm="w o f"><label for="nmYil">Kaç yıldır?</label><input id="nmYil" type="number" min="0" max="60" inputmode="numeric" placeholder="Yıl yaz"></div>
         <div class="fld"><label for="nmGel">Aylık gelir (isteğe bağlı)</label><input id="nmGel" placeholder="60.000 TL"></div>
@@ -1665,9 +1667,14 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
     document.querySelectorAll('#nmk [data-nm]').forEach(function(x){x.hidden=x.getAttribute('data-nm').split(' ').indexOf(d)<0;});
     document.querySelectorAll('#nmk [data-nmm]').forEach(function(x){x.hidden=x.getAttribute('data-nmm')!==m;});
     $('nmFir').previousElementSibling.textContent=d==='s'?'Okul':'Şirket';
-    $('nmIs').previousElementSibling.textContent=d==='s'?'Bölüm / sınıf':'Unvan / meslek';
+    $('nmIs').previousElementSibling.textContent=d==='s'?'Bölüm / sınıf':'Unvanını yaz';
+    $('nmIs').placeholder=d==='s'?'Bölümünü yaz':'Unvanını yaz';
+    if(d!=='s'&&$('nmIsS').value!=='diger') $('nmIs').closest('.fld').hidden=true;
   }
-  $('nmDur').addEventListener('change',sync); $('nmMas').addEventListener('change',sync); sync();
+  $('nmDur').addEventListener('change',sync); $('nmMas').addEventListener('change',sync); $('nmIsS').addEventListener('change',sync); sync();
+  /* Unvan listeden seçilir; mektubun diline göre Türkçe ya da İngilizce yazılır. Diğer seçilirse kişi kendisi yazar. */
+  window.VZIS=window.VZIS||function(sel,txt,en){ var T={muhendis:'mühendis',yazilim:'yazılım geliştirici',ogretmen:'öğretmen',akademisyen:'akademisyen',doktor:'doktor',hemsire:'hemşire',eczaci:'eczacı',avukat:'avukat',muhasebe:'muhasebe uzmanı',mali:'mali müşavir',bankaci:'bankacı',satis:'satış temsilcisi',pazarlama:'pazarlama uzmanı',ik:'insan kaynakları uzmanı',idari:'idari işler uzmanı',yonetici:'yönetici',genelmudur:'genel müdür',danisman:'danışman',mimar:'mimar',tasarimci:'grafik tasarımcı',teknisyen:'teknisyen',memur:'memur',isci:'işçi',sofor:'şoför',asci:'aşçı',esnaf:'esnaf'},E={muhendis:'an engineer',yazilim:'a software developer',ogretmen:'a teacher',akademisyen:'an academic',doktor:'a physician',hemsire:'a nurse',eczaci:'a pharmacist',avukat:'a lawyer',muhasebe:'an accountant',mali:'a certified public accountant',bankaci:'a banker',satis:'a sales representative',pazarlama:'a marketing specialist',ik:'a human resources specialist',idari:'an administrative specialist',yonetici:'a manager',genelmudur:'a general manager',danisman:'a consultant',mimar:'an architect',tasarimci:'a graphic designer',teknisyen:'a technician',memur:'a civil servant',isci:'a worker',sofor:'a driver',asci:'a cook',esnaf:'a shopkeeper'};
+    if(sel&&sel!=='diger'&&T[sel]) return en?E[sel]:T[sel]; return txt; };
   /* Sponsor yakınlığı listeden seçilir; dilekçe ve mektup diline göre yazılır, yarı Türkçe yarı İngilizce metin çıkmaz. */
   window.VZSP=window.VZSP||function(ad,y,en){ var T={anne:'annem',baba:'babam',es:'eşim',abi:'ağabeyim',abla:'ablam',kardes:'kardeşim',ogul:'oğlum',kiz:'kızım',akraba:'akrabam',isveren:'işverenim',davet:'beni davet eden'},
       E={anne:'my mother',baba:'my father',es:'my spouse',abi:'my elder brother',abla:'my elder sister',kardes:'my sibling',ogul:'my son',kiz:'my daughter',akraba:'my relative',isveren:'my employer',davet:'my host'};
@@ -1681,7 +1688,7 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
     if(!v('nmAd')) miss.push('ad soyad'); if(!v('nmUlke')) miss.push('ülke'); if(!b||!e) miss.push('tarihler');
     var bT='[gidiş]',eT='[dönüş]',bE='[departure]',eE='[return]',gun='';
     if(b&&e){var d1=pd(b),d2=pd(e); if(d2<d1){$('nmUy').textContent='Dönüş tarihi gidişten önce olamaz.';$('nmOutW').hidden=false;return;} bT=ft(d1);eT=ft(d2);bE=fe(d1);eE=fe(d2);gun=Math.round((d2-d1)/864e5)+1;}
-    var dur=$('nmDur').value, is=v('nmIs'), fir=v('nmFir'), yil=v('nmYil'), gel=v('nmGel'), sp=v('nmSp'), gec=v('nmGec'), ek=v('nmEk');
+    var dur=$('nmDur').value, isS=$('nmIsS').value, is=dur==='s'?v('nmIs'):VZIS(isS,v('nmIs'),0), isE=dur==='s'?v('nmIs'):VZIS(isS,v('nmIs'),1), fir=v('nmFir'), yil=v('nmYil'), gel=v('nmGel'), sp=v('nmSp'), gec=v('nmGec'), ek=v('nmEk');
     var bug=new Date(), T=[], E=[];
     T.push('Tarih: '+ft(bug)); T.push('Konu: '+ul+' ziyaret vizesi başvurusu – niyet mektubu'); T.push(''); T.push('Sayın Yetkili,'); T.push('');
     E.push('Date: '+fe(bug)); E.push('Subject: Letter of intent – visitor visa application for '+ulE); E.push(''); E.push('Dear Sir or Madam,'); E.push('');
@@ -1689,9 +1696,9 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
     E.push('My name is '+ad+' and I am applying for a visa to travel to '+ulE+' for '+AE[a]+' between '+bE+' and '+eE+(gun?' ('+gun+' days)':'')+'.'+(det?' Details: '+det+'.':'')+(sh?' I plan to visit '+sh+'.':'')+(kon?' I will stay at '+kon+'.':''));
     T.push(''); E.push('');
     var y=yil?(' '+yil+' yıldır'):'', yE=yil?(' for '+yil+' years'):'';
-    if(dur==='w'){T.push((fir||'[Şirket]')+' bünyesinde'+y+' '+(is||'[unvan]')+' olarak çalışıyorum. Seyahat süresince yıllık izinliyim ve izin bitiminde işime döneceğim.');E.push('I have been working as '+(is||'[position]')+' at '+(fir||'[company]')+yE+'. I have been granted leave for this trip and will resume my duties when it ends.');}
-    else if(dur==='o'){T.push((fir||'[Şirket]')+' şirketinin sahibiyim'+(is?' ('+is+')':'')+(yil?'; şirketimi '+yil+' yıldır yönetiyorum':'')+'. Şirketimin işleri dönüşümü gerektiriyor.');E.push('I am the owner of '+(fir||'[company]')+(is?' ('+is+')':'')+(yil?' and have been running it for '+yil+' years':'')+'. My business requires my return.');}
-    else if(dur==='f'){T.push(y.trim()?'Yaklaşık'+y+' '+(is||'[meslek]')+' olarak serbest çalışıyorum.':(is||'[meslek]')+' olarak serbest çalışıyorum.');E.push('I am self-employed as '+(is||'[profession]')+yE+'.');}
+    if(dur==='w'){T.push((fir||'[Şirket]')+' bünyesinde'+y+' '+(is||'[unvan]')+' olarak çalışıyorum. Seyahat süresince yıllık izinliyim ve izin bitiminde işime döneceğim.');E.push('I have been working as '+(isE||'[position]')+' at '+(fir||'[company]')+yE+'. I have been granted leave for this trip and will resume my duties when it ends.');}
+    else if(dur==='o'){T.push((fir||'[Şirket]')+' şirketinin sahibiyim'+(is?' ('+is+')':'')+(yil?'; şirketimi '+yil+' yıldır yönetiyorum':'')+'. Şirketimin işleri dönüşümü gerektiriyor.');E.push('I am the owner of '+(fir||'[company]')+(isE?' ('+isE+')':'')+(yil?' and have been running it for '+yil+' years':'')+'. My business requires my return.');}
+    else if(dur==='f'){T.push(y.trim()?'Yaklaşık'+y+' '+(is||'[meslek]')+' olarak serbest çalışıyorum.':(is||'[meslek]')+' olarak serbest çalışıyorum.');E.push('I am self-employed as '+(isE||'[profession]')+yE+'.');}
     else if(dur==='s'){T.push((fir||'[Okul]')+' '+(is||'[bölüm]')+' öğrencisiyim ve seyahatimin ardından eğitimime devam edeceğim.');E.push('I am a student of '+(is||'[department]')+' at '+(fir||'[school]')+' and will continue my studies after the trip.');}
     else {T.push('Emekliyim.');E.push('I am retired.');}
     if(gel){T[T.length-1]+=' Aylık gelirim '+gel+'.';E[E.length-1]+=' My monthly income is '+gel+'.';}
@@ -3417,14 +3424,16 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
     document.querySelectorAll('#dlk [data-mas]').forEach(function(f){f.hidden=mas!=='sp';});
     $('dDavL').textContent=tur==='b'?'Davet eden firma':'Ziyaret edeceğin kişi';
     $('dDetL').textContent=tur==='b'?'Görüşme / fuar konusu':'Yakınlığı ve adresi';
-    $('dIsL').textContent=dur==='s'?'Bölüm / sınıf':'Unvan';
+    $('dIsL').textContent=dur==='s'?'Bölüm / sınıf':'Unvanını yaz';
+    $('dIs').placeholder=dur==='s'?'Bölümünü yaz':'Unvanını yaz';
+    if(dur!=='s'&&$('dIsS').value!=='diger') $('dIs').closest('.fld').hidden=true;
     $('dFirL').textContent=dur==='s'?'Okul':(dur==='o'?'Şirket adı':'Çalıştığın şirket');
   }
-  ['dTur','dDur','dMas'].forEach(function(id){$(id).addEventListener('change',vis);}); vis();
+  ['dTur','dDur','dMas','dIsS'].forEach(function(id){$(id).addEventListener('change',vis);}); vis();
   function days(){ var a=v('dBas'),b=v('dBit'); if(!a||!b) return 0; return Math.round((new Date(b)-new Date(a))/864e5)+1; }
   function build(){
     var L=v('dDil'),tur=v('dTur'),dur=v('dDur'),u=v('dUlke'),c=v('dSehir'),ad=v('dAd')||'[Ad Soyad]',pas=v('dPas')||'[Pasaport no]',dog=dt('dDog')||'[Doğum tarihi]',bas=dt('dBas')||'[Gidiş]',bit=dt('dBit')||'[Dönüş]',n=days(),
-        seh=v('dSeh'),kon=v('dKon'),dav=v('dDav'),det=v('dDet'),is=v('dIs'),fir=v('dFir').replace(/\.+$/,''),sp=v('dSp'),adr=v('dAdr'),tel=[v('dTel'),v('dEpo')].filter(Boolean).join(' · '),gir=v('dGir'),onc=$('dOnc').checked,mas=v('dMas'),today=fmt(new Date());
+        seh=v('dSeh'),kon=v('dKon'),dav=v('dDav'),det=v('dDet'),is=dur==='s'?v('dIs'):VZIS(v('dIsS'),v('dIs'),v('dDil')==='en'),fir=v('dFir').replace(/\.+$/,''),sp=v('dSp'),adr=v('dAdr'),tel=[v('dTel'),v('dEpo')].filter(Boolean).join(' · '),gir=v('dGir'),onc=$('dOnc').checked,mas=v('dMas'),today=fmt(new Date());
     var x=[];
     if(L==='en'){
       var to=c==='Ankara'?'Embassy of '+EN[u]+' in Ankara':'Consulate General of '+EN[u]+' in '+(CEN[c]||c);
@@ -4746,8 +4755,8 @@ function iso(x){return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+
    Kişisel veriler (KVKK): hiçbir bilgi sunucuya gönderilmez. "Hatırla" varsayılan kapalıdır; açılırsa yalnızca bu tarayıcıda (localStorage) tutulur ve tek dokunuşla silinir. */
 function $(i){return document.getElementById(i);}
 var ANAH='vz_belge', ACIK='vz_belge_hatirla';
-var ALAN={dlk:['dTur','dDil','dUlke','dSehir','dGir','dBas','dBit','dSeh','dKon','dDav','dDet','dAd','dDogT','dPas','dTel','dEpo','dAdr','dDur','dIs','dFir','dMas','dSp','dSpY','dOnc'],
-  nmk:['nmUlke','nmAmac','nmDet','nmBas','nmBit','nmSeh','nmKon','nmAd','nmGec','nmB1','nmB2','nmB3','nmB4','nmEk','nmDur','nmIs','nmFir','nmYil','nmGel','nmMas','nmSp','nmSpY']};
+var ALAN={dlk:['dTur','dDil','dUlke','dSehir','dGir','dBas','dBit','dSeh','dKon','dDav','dDet','dAd','dDogT','dPas','dTel','dEpo','dAdr','dDur','dIsS','dIs','dFir','dMas','dSp','dSpY','dOnc'],
+  nmk:['nmUlke','nmAmac','nmDet','nmBas','nmBit','nmSeh','nmKon','nmAd','nmGec','nmB1','nmB2','nmB3','nmB4','nmEk','nmDur','nmIsS','nmIs','nmFir','nmYil','nmGel','nmMas','nmSp','nmSpY']};
 /* Zorunlu alanlar: [id, ad, koşul] */
 var ZOR={dlk:[['dUlke','Başvurulan ülke'],['dBas','Gidiş tarihi'],['dBit','Dönüş tarihi'],['dKon','Konaklama'],['dDav','Davet eden',function(){return $('dTur').value!=='t';}],
     ['dAd','Ad soyad'],['dDog','Doğum tarihi',null,'dDogT'],['dPas','Pasaport no'],['dAdr','Adres'],['dFir','Şirket / okul',function(){return $('dDur').value!=='r';}],['dSp','Sponsorun adı',function(){return $('dMas').value==='sp';}]],
@@ -4784,7 +4793,7 @@ document.addEventListener('click',function(e){ if(e.target.classList&&e.target.c
 var zz; ['input','change'].forEach(function(t){ document.addEventListener(t,function(e){ if(e.target.closest&&e.target.closest('#dlk,#nmk')&&!e.target.classList.contains('hchk')){ clearTimeout(zz); zz=setTimeout(function(){kaydet();hatirlaGuncelle();},400); } }); });
 function geriYukle(){ if(!acikMi()) return; var o={}; try{o=JSON.parse(localStorage.getItem(ANAH)||'{}');}catch(_){} Object.keys(o).forEach(function(i){ var el=$(i); if(el&&o[i]!==''&&o[i]!==false) yaz(el,o[i]); }); }
 /* --- Dilekçeden niyet mektubuna aktar --- */
-var AK=[['dAd','nmAd'],['dUlke','nmUlke'],['dTur','nmAmac'],['dBas','nmBas'],['dBit','nmBit'],['dSeh','nmSeh'],['dKon','nmKon'],['dDur','nmDur'],['dIs','nmIs'],['dFir','nmFir'],['dMas','nmMas'],['dSp','nmSp'],['dSpY','nmSpY']];
+var AK=[['dAd','nmAd'],['dUlke','nmUlke'],['dTur','nmAmac'],['dBas','nmBas'],['dBit','nmBit'],['dSeh','nmSeh'],['dKon','nmKon'],['dDur','nmDur'],['dIsS','nmIsS'],['dIs','nmIs'],['dFir','nmFir'],['dMas','nmMas'],['dSp','nmSp'],['dSpY','nmSpY']];
 function aktarKutu(){ var k=$('nmk'); var d=document.createElement('div'); d.className='aktar'; d.hidden=true;
   d.innerHTML='<span><b>Dilekçe bilgilerin hazır</b><small>Ad, ülke, tarihler, konaklama ve iş bilgilerin niyet mektubuna aktarılsın mı?</small></span><button type="button" class="mini p">Aktar</button>';
   k.insertBefore(d,k.querySelector('.adimlar'));
