@@ -181,8 +181,8 @@ body.uc .fact button{color:var(--ink);font-size:.98rem;min-height:44px;text-deco
 
 /* ---- bütçe ---- */
 .us-top{font:800 clamp(3rem,16vw,7.4rem)/.9 var(--f-display);letter-spacing:-.06em;margin:10px 0 0;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--wi)}
-.us-bv{position:relative;margin:min(33vw,170px) auto 26px;width:min(100%,430px)}
-.us-bv .us-sl{left:50%;top:-58px;width:min(33vw,160px)}
+.us-bv{position:relative;margin:calc(min(26vw,130px) + 78px) auto 26px;width:min(100%,430px)}
+.us-bv .us-sl{left:50%;top:calc(-58px - min(13vw,65px));width:min(26vw,130px)}
 .us-sap{position:absolute;left:50%;top:-34px;width:120px;height:50px;margin-left:-60px;border:12px solid #2a1454;border-bottom:0;border-radius:22px 22px 0 0}
 .us-gv{position:relative;background:linear-gradient(160deg,#5d2fc4,#3f1b93);border-radius:36px;padding:18px 18px 34px;min-height:470px;display:flex;flex-direction:column;gap:10px;box-shadow:inset 0 -14px 0 #321578,0 18px 40px rgba(42,20,84,.25)}
 .us-gv::before,.us-gv::after{content:"";position:absolute;bottom:-14px;width:34px;height:18px;border-radius:0 0 10px 10px;background:#2a1454}.us-gv::before{left:44px}.us-gv::after{right:44px}
