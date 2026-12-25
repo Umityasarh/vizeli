@@ -2030,24 +2030,30 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
   /* gidiş seçilince dönüş takvimi: donus/<KALKIŞ>-<VARIŞ>.json, gidiş gününe göre dönüş günleri ve gidiş-dönüş fiyatı */
   function donusVeri(k,kod){ var y=k+'-'+kod; if(y in DONC) return DONC[y]; DONC[y]=null;
     (VZ.getj?VZ.getj('donus/'+y+'.json'):Promise.reject(0)).then(function(b){ DONC[y]=b&&b.gunler?b:false; },function(){ DONC[y]=false; }).then(function(){ if(MOD==='donus') ucBil(); }); return null; }
+  /* tek yön günlük fiyatlar: tekyon/<KALKIŞ>-<VARIŞ>.json; gidiş-dönüş verisi olmayan dönüş günlerinde iki tek yön toplamı */
+  var TYC={};
+  function tekyonVeri(k,kod){ var y=k+'-'+kod; if(y in TYC) return TYC[y]; TYC[y]=null;
+    (VZ.getj?VZ.getj('tekyon/'+y+'.json'):Promise.reject(0)).then(function(b){ TYC[y]=b&&(b.git||b.don)?b:false; },function(){ TYC[y]=false; }).then(function(){ if(MOD==='donus') ucBil(); }); return null; }
   function ayEkle(m,n){ var y=+m.slice(0,4), a=+m.slice(5,7)-1+n; y+=Math.floor(a/12); a=((a%12)+12)%12; return y+'-'+(a<9?'0':'')+(a+1); }
-  function ucDonus(el,KK,KA,V,g,d,DV){ var D=donusVeri(KK,V.kod), P=(D&&D.gunler&&D.gunler[g])||{}, m0=g.slice(0,7), m1=ayEkle(m0,1);
+  function ucDonus(el,KK,KA,V,g,d,DV){ var D=donusVeri(KK,V.kod), P0=(D&&D.gunler&&D.gunler[g])||{}, T=tekyonVeri(KK,V.kod), m0=g.slice(0,7), m1=ayEkle(m0,1);
+    var gt=T&&T.git&&T.git[g], P={}, TH={}; Object.keys(P0).forEach(function(k){ P[k]=P0[k]; });
+    if(gt&&T.don) Object.keys(T.don).forEach(function(k){ if(k>g&&P[k]==null){ P[k]=gt+T.don[k]; TH[k]=1; } });
     var m=DM===m0||DM===m1?DM:(d&&d.slice(0,7)===m1?m1:m0); DM=m;
     var F=Object.keys(P).map(function(k){ return P[k]; }).sort(function(x,y){ return x-y; }), lo=F[Math.floor(F.length/3)], hi=F[Math.floor(2*F.length/3)], en=F[0], cok=F.length>=3;
     var y=+m.slice(0,4), a=+m.slice(5,7), n=new Date(y,a,0).getDate(), off=(new Date(y,a-1,1).getDay()+6)%7, h='';
     for(var i=0;i<off;i++) h+='<span></span>';
     for(i=1;i<=n;i++){ var t=m+'-'+(i<10?'0':'')+i, p=P[t], se=t===g?' sec':(t===d?' don':(d&&t>g&&t<d?' ara':''));
       if(t<=g){ h+='<span class="uct-0'+se+'"'+(t===g?' aria-label="'+kisa(t)+', gidiş"':'')+'>'+i+(t===g?'<small>gidiş</small>':'')+'</span>'; continue; }
-      h+='<button type="button" data-r="'+t+'" class="'+(p==null?'uct-0':'uct-'+(!cok?'o':p<=lo?'u':p>=hi?'p':'o'))+(p!=null&&p===en?' en':'')+se+'" style="--i:'+i+'" aria-pressed="'+(t===d)+'" aria-label="'+kisa(t)+' dönüş'+(p!=null?', gidiş-dönüş '+para(p):'')+'"><b>'+i+'</b>'+(p!=null?'<small>'+para(p).replace('\u00a0TL','')+'</small>':'')+'</button>'; }
-    var sp=d&&P[d]!=null?P[d]:null;
+      h+='<button type="button" data-r="'+t+'" class="'+(p==null?'uct-0':'uct-'+(!cok?'o':p<=lo?'u':p>=hi?'p':'o'))+(p!=null&&p===en?' en':'')+se+'" style="--i:'+i+'" aria-pressed="'+(t===d)+'" aria-label="'+kisa(t)+' dönüş'+(p!=null?(TH[t]?', iki tek yön toplamı yaklaşık ':', gidiş-dönüş ')+para(p):'')+'"><b>'+i+'</b>'+(p!=null?'<small>'+(TH[t]?'≈':'')+para(p).replace('\u00a0TL','')+'</small>':'')+'</button>'; }
+    var sp=d&&P[d]!=null?P[d]:null, yuk=D===null||T===null;
     el.innerHTML='<div class="uct-h"><h3 class="uct-b">Dönüş gününü seç</h3>'+(VZ.KURV?'<span class="uct-pb"><button type="button" data-pb="TRY" aria-pressed="'+(PB==='TRY')+'">TL</button><button type="button" data-pb="EUR" aria-pressed="'+(PB==='EUR')+'">€</button></span>':'')+'</div>'+
       '<p class="uct-y"><b>'+e(KA)+' – '+e(V.ad)+'</b> <span>'+kisa(g)+' gidişli biletler</span></p>'+
       '<div class="uct-ay" role="group" aria-label="Dönüş ayı seç">'+[m0,m1].map(function(k){ return '<button type="button" data-dm="'+k+'" aria-pressed="'+(k===m)+'"><b>'+AYN[+k.slice(5,7)-1]+(k.slice(0,4)!==bugun.slice(0,4)&&k.slice(5)==='01'?' '+k.slice(0,4):'')+'</b><small>dönüş</small></button>'; }).join('')+
         '<button type="button" data-geri="1" aria-pressed="false"><b>← Gidiş</b><small>değiştir</small></button></div>'+
       '<div class="uct-g">'+['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'].map(function(x){ return '<i>'+x+'</i>'; }).join('')+h+'</div>'+
       (F.length?'<p class="uct-l"><span class="uct-u"></span>ucuz <span class="uct-o"></span>orta <span class="uct-p"></span>pahalı <span class="uct-s">☀</span>en ucuz dönüş</p>':'')+
-      (sp!=null?'<p class="uct-r"><b>'+kisa(g)+' – '+kisa(d)+', kişi başı yaklaşık '+para(sp)+'</b> gidiş-dönüş.</p>':d?'<p class="uct-r"><b>'+kisa(g)+' – '+kisa(d)+'</b> seçildi. Bu ikili için fiyat verimiz yok, güncel fiyatı Aviasales\'te görürsün.</p>':'<p class="uct-r">Bir güne dokun, dönüş tarihin o gün olsun.</p>')+
-      '<p class="note" style="margin:8px 0 0">'+(D===null?'Dönüş fiyatları yükleniyor… ':!F.length?'Bu gidiş günü için dönüş fiyatı verimiz yok; dönüş gününü yine seçebilirsin. ':'Günlerdeki fiyatlar bu gidişle birlikte gidiş-dönüş toplamıdır, kişi başı ve tahminidir; boş günlerde veri yok. ')+'Kaynak: Aviasales arama verisi'+(D&&D.okundu?', '+kisa(String(D.okundu).slice(0,10)):DV.okundu?', '+kisa(String(DV.okundu).slice(0,10)):'')+'.</p>'; }
+      (sp!=null&&TH[d]?'<p class="uct-r"><b>'+kisa(g)+' – '+kisa(d)+', iki tek yön biletle kişi başı yaklaşık '+para(sp)+'</b> (gidiş '+para(gt)+', dönüş '+para(T.don[d])+').</p>':sp!=null?'<p class="uct-r"><b>'+kisa(g)+' – '+kisa(d)+', kişi başı yaklaşık '+para(sp)+'</b> gidiş-dönüş.</p>':d?'<p class="uct-r"><b>'+kisa(g)+' – '+kisa(d)+'</b> seçildi. Bu ikili için fiyat verimiz yok, güncel fiyatı Aviasales\'te görürsün.</p>':'<p class="uct-r">Bir güne dokun, dönüş tarihin o gün olsun.</p>')+
+      '<p class="note" style="margin:8px 0 0">'+(yuk&&!F.length?'Dönüş fiyatları yükleniyor… ':!F.length?'Bu gidiş günü için dönüş fiyatı verimiz yok; dönüş gününü yine seçebilirsin. ':'Günlerdeki fiyatlar bu gidişle birlikte toplam fiyattır'+(Object.keys(TH).length?'; ≈ olanlar gidiş ve dönüş için ayrı alınan iki tek yön biletin toplamıdır':'')+'. Kişi başı ve tahminidir, boş günlerde veri yok. ')+'Kaynak: Aviasales arama verisi'+(D&&D.okundu?', '+kisa(String(D.okundu).slice(0,10)):DV.okundu?', '+kisa(String(DV.okundu).slice(0,10)):'')+'.</p>'; }
   function aylar(kod,D){ var B=(D||VZ.BILV)&&(D||VZ.BILV).ulkeler; if(!B) return null; var r=null; Object.keys(B).some(function(u){ var U=B[u];
       if(U.sehirler){ var c=U.sehirler.filter(function(x){ return x.kod===kod; })[0]; if(c){ r=c.aylar; return true; } } else if(U.kod===kod){ r=U.aylar; return true; } return false; }); return r; }
   /* ucuz gün takvimi: şehir seçilmeden de örnek olarak Roma ile açık durur; renkler o ayın fiyatlarının alt, orta ve üst üçte biri */
@@ -2086,9 +2092,9 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
     var dm=ev.target.closest('button[data-dm]'); if(dm){ DM=dm.getAttribute('data-dm'); ucBil(); return; }
     if(ev.target.closest('button[data-geri]')){ MOD=''; ucBil(); return; }
     if(w){ AY=w.getAttribute('data-ay'); var gg=$('ucG').value; if(gg&&gg.slice(0,7)!==AY){ $('ucG').value=''; $('ucD').value=''; ['ucG','ucD'].forEach(function(i){ $(i).dispatchEvent(new Event('change',{bubbles:true})); }); } var kx=$('ucFy').querySelector('.uct-ay').scrollLeft; ucBil(); $('ucFy').querySelector('.uct-ay').scrollLeft=kx; return; }
-    var b=ev.target.closest('button[data-t]'); if(!b) return; if(!SEL){ var rm=L.filter(function(x){ return x.kod==='ROM'; })[0]; if(rm) sec(rm); } var t=b.getAttribute('data-t'), g0=$('ucG').value, d0=$('ucD').value, n=7;
-    if(g0&&d0&&d0>g0) n=Math.round((gun(d0)-gun(g0))/864e5)||7;
-    $('ucG').value=t; if(gd()){ var d=gun(t); d.setDate(d.getDate()+n); $('ucD').value=iso(d); MOD='donus'; DM=''; } guncel(); ucBil(); });
+    var b=ev.target.closest('button[data-t]'); if(!b) return; if(!SEL){ var rm=L.filter(function(x){ return x.kod==='ROM'; })[0]; if(rm) sec(rm); } var t=b.getAttribute('data-t');
+    /* dönüş kendiliğinden atanmaz: gidiş-dönüşte takvim dönüş günlerine geçer, kişi dönüşü kendisi seçer */
+    $('ucG').value=t; if(gd()){ $('ucD').value=''; MOD='donus'; DM=''; } guncel(); ucBil(); });
   if(VZ.BILV){ L=[]; LK={}; liste(); populer(); }
   var ilk=VZ.ucBil; VZ.ucBil=function(){ L=[]; LK={}; liste(); populer(); ilk(); };
   guncel();

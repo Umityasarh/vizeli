@@ -12,6 +12,7 @@ import pathlib
 import sys
 import time
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
 from zoneinfo import ZoneInfo
 
@@ -22,6 +23,7 @@ DATA = ROOT / "docs" / "data"
 IST = ZoneInfo("Europe/Istanbul")
 TCMB_URL = "https://www.tcmb.gov.tr/kurlar/today.xml"
 TP_URL = "https://api.travelpayouts.com/aviasales/v3/prices_for_dates"
+TP_GRUP = "https://api.travelpayouts.com/aviasales/v3/grouped_prices"
 KURLAR = ["EUR", "USD", "GBP", "CAD", "CHF"]
 AY_SAYISI = 12  # bugünden itibaren kaç ayın fiyatı toplanır
 VERI_AZ = 5  # bu sayının altındaki örneklerde "veri az" denir
@@ -291,6 +293,93 @@ def kalkis_guncelle(client, token, bugun=None):
     print("İstanbul dışı kalkışlar (verisi olan varış şehri sayısı):", ozet)
 
 
+# Tek yön günlük fiyatlar: gidiş-dönüş önbelleği bir gidiş günü için yalnız bir-üç dönüş günü veriyor. Aynı önbellekte
+# tek yön biletler gün gün çok daha dolu; dönüş takvimi boş günlerde "gidiş tek yön + dönüş tek yön" toplamını
+# tahmini olarak gösterir. Her dönüş dosyası olan rota için gidiş yönünde gidiş ayları, dönüş yönünde o aylar ve
+# bir sonraki ay sorulur (ay başına bir istek, grouped_prices günlük en ucuzu verir).
+TEKYON_ISCI = 3
+TEKYON_BEKLE = 0.35  # işçi başına istek arası; 3 işçiyle dakikada 600 istek sınırının altında kalır
+
+
+def tekyon_gunluk(client, token, origin, destination, ay):
+    """Bir yön ve bir ay için {gün: en düşük tek yön fiyat}."""
+    try:
+        r = client.get(TP_GRUP, params={"origin": origin, "destination": destination, "departure_at": ay,
+                                        "group_by": "departure_at", "one_way": "true", "currency": "try", "token": token})
+    except httpx.HTTPError:
+        return {}
+    finally:
+        time.sleep(TEKYON_BEKLE)
+    if r.status_code != 200:
+        return {}
+    d = (r.json() or {}).get("data") or {}
+    out = {}
+    if isinstance(d, dict):
+        for g, b in d.items():
+            p = b.get("price") if isinstance(b, dict) else None
+            if len(g) == 10 and isinstance(p, (int, float)) and p > 0:
+                out[g] = round(p)
+    return out
+
+
+def ay_sonraki(ay):
+    y, m = int(ay[:4]), int(ay[5:7]) + 1
+    return f"{y + (m > 12):04d}-{(m - 1) % 12 + 1:02d}"
+
+
+def tekyon_rotalari():
+    """docs/data/donus/*.json -> [(site kalkış, API kalkış, varış, {gidiş ayları})]."""
+    d = DATA / "donus"
+    out = []
+    if not d.is_dir():
+        return out
+    for f in sorted(d.glob("*.json")):
+        k, _, v = f.stem.partition("-")
+        try:
+            gunler = json.loads(f.read_text(encoding="utf-8")).get("gunler") or {}
+        except ValueError:
+            continue
+        aylar_ = {g[:7] for g in gunler}
+        if aylar_:
+            out.append((k, "IST" if k == "IST" else KALKIS.get(k, k), v, aylar_))
+    return out
+
+
+def tekyon_guncelle(client, token, rotalar=None):
+    """docs/data/tekyon/<KALKIŞ>-<VARIŞ>.json: {"git": {gün: fiyat}, "don": {gün: fiyat}} tek yön, kişi başı, TL."""
+    rotalar = tekyon_rotalari() if rotalar is None else rotalar
+    okundu = datetime.now(timezone.utc).astimezone(IST).isoformat(timespec="minutes")
+    isler = []
+    for k, api, v, aylar_ in rotalar:
+        for ay in sorted(aylar_):
+            isler.append((k, v, "git", api, v, ay))
+        for ay in sorted(aylar_ | {ay_sonraki(a) for a in aylar_}):
+            isler.append((k, v, "don", v, api, ay))
+    with ThreadPoolExecutor(TEKYON_ISCI) as ex:
+        sonuc = list(ex.map(lambda i: tekyon_gunluk(client, token, i[3], i[4], i[5]), isler))
+    veri = {}
+    for (k, v, yon, *_), g in zip(isler, sonuc):
+        h = veri.setdefault((k, v), {"git": {}, "don": {}})[yon]
+        for gun, f in g.items():
+            h[gun] = min(f, h.get(gun, f))
+    d = DATA / "tekyon"
+    if d.is_dir():
+        for f in d.glob("*.json"):
+            f.unlink()
+    d.mkdir(parents=True, exist_ok=True)
+    yazilan = 0
+    for (k, v), x in sorted(veri.items()):
+        if not x["git"] and not x["don"]:
+            continue
+        (d / f"{k}-{v}.json").write_text(json.dumps(
+            {"okundu": okundu, "not": "Tek yön, kişi başı, TL, tahmini. git: kalkıştan varışa, don: varıştan kalkışa; anahtar gün.",
+             "git": dict(sorted(x["git"].items())), "don": dict(sorted(x["don"].items()))},
+            ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        yazilan += 1
+    print(f"Tek yön fiyatları: {len(isler)} istek, {yazilan} rota")
+    return yazilan
+
+
 def main():
     hata = 0
     with httpx.Client(timeout=30, headers={"Accept-Encoding": "gzip"}) as c:
@@ -306,6 +395,7 @@ def main():
                 bilet_guncelle(c, token)
                 print("Bilet fiyatları güncellendi")
                 kalkis_guncelle(c, token)
+                tekyon_guncelle(c, token)
             except Exception as e:  # noqa: BLE001
                 print("Bilet verisi alınamadı:", e)
                 hata = 1

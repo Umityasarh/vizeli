@@ -33,6 +33,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for f in docs/data/kur.json docs/data/bilet.json docs/data/bilet-*.json; do [ -f "$f" ] && git add "$f"; done
           [ -d docs/data/donus ] && git add -A docs/data/donus
+          [ -d docs/data/tekyon ] && git add -A docs/data/tekyon
           if git diff --cached --quiet; then echo "değişiklik yok"; exit 0; fi
           git commit -q -m "Kur ve bilet fiyatı güncellendi"
           for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && break; sleep 10; done

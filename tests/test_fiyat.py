@@ -105,3 +105,29 @@ def test_donus_kaydet_ve_temizle(tmp_path, monkeypatch):
     assert json.loads(f.read_text(encoding="utf-8"))["gunler"]["2027-01-10"]["2027-01-15"] == 6500
     fiyat.donus_temizle("IST")
     assert not f.exists() and (tmp_path / "donus" / "ESB-PAR.json").exists()
+
+
+def test_tekyon_guncelle(tmp_path, monkeypatch):
+    import json
+    monkeypatch.setattr(fiyat, "DATA", tmp_path)
+    monkeypatch.setattr(fiyat, "TEKYON_BEKLE", 0)
+    fiyat.donus_kaydet("ESB", "ROM", {"2027-01-16": {"2027-01-22": 8883}}, "x")
+    sorulan = []
+
+    class R:
+        status_code = 200
+        def __init__(self, d): self.d = d
+        def json(self): return {"data": self.d}
+
+    class C:
+        def get(self, url, params):
+            sorulan.append((params["origin"], params["destination"], params["departure_at"]))
+            if params["origin"] == "ANK":
+                return R({"2027-01-16": {"price": 5000.4}})
+            return R({"2027-01-25": {"price": 3000}, "2027-02-02": {"price": 2500}} if params["departure_at"] == "2027-01" else {"2027-02-02": {"price": 2400}})
+
+    assert fiyat.tekyon_guncelle(C(), "t") == 1
+    assert sorted(sorulan) == [("ANK", "ROM", "2027-01"), ("ROM", "ANK", "2027-01"), ("ROM", "ANK", "2027-02")]
+    x = json.loads((tmp_path / "tekyon" / "ESB-ROM.json").read_text(encoding="utf-8"))
+    assert x["git"] == {"2027-01-16": 5000} and x["don"]["2027-01-25"] == 3000 and x["don"]["2027-02-02"] == 2400
+    assert fiyat.ay_sonraki("2027-12") == "2028-01"
