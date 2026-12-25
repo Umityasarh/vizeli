@@ -852,7 +852,6 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
   <button type="button" class="homebtn" id="homeBtn" hidden>← Ana sayfa</button>
   <div class="vzbar" id="vzBar"><button type="button" class="vzbar-g" id="vzGeri" aria-label="Geri"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b id="vzBarT"></b><span class="vzbar-s" aria-hidden="true"></span></div>
   <section class="panel" id="p-home" aria-label="Ana sayfa">
-  <div class="evr" id="evRadar" hidden></div>
   <section class="vzt vzt-vize" aria-label="Vize yolculuğu">
     <div class="vzt-h"><p class="kick2">Vize yolculuğu</p><h2>Vizeye giden yol <em>8 adım</em></h2><p>Bir adıma dokun, ne yapacağını gör. Aşağı kaydırdıkça yol ilerler.</p></div>
     <ol class="vzt-ol"><span class="vzt-fill" aria-hidden="true"></span>
@@ -3130,20 +3129,7 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
       return '<li><div><b>'+gk(x.g)+'</b>'+(x.m?'<span>'+e(x.m)+'</span>':'')+'</div>'+r+'</li>'; }).join('')+'</ul><p class="note">Sonuç, Vizeli\'nin kayıtlı duyurularına göredir; tahmin gününün bir gün öncesi ve sonrası da sayılır. Görmediğimiz açılışlar olmuş olabilir.</p>'; }
   if(!VZ.thYuk){ VZ.thYuk=1; fetch('veri/tahmin.json',{cache:'no-cache'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){ if(j){ VZ.TH=j; try{ VZ.rdCiz&&VZ.rdCiz(); }catch(x){} } }).catch(function(){});
     fetch('veri/tahmin-gecmis.json',{cache:'no-cache'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){ if(j){ VZ.THG=j; try{ VZ.rdCiz&&VZ.rdCiz(); }catch(x){} } }).catch(function(){}); }
-  VZ.rdCiz=function(){ draw(); evCiz(); };
-  /* Ana sayfa: takip edilen ülkenin radar özeti */
-  function evCiz(){ var el=$('evRadar'); if(!el) return; var vm0=document.querySelector('.vzm'); if(vm0&&el.previousElementSibling!==vm0) vm0.parentNode.insertBefore(el,vm0.nextSibling); var c=cur; if(!c||!c.last){ el.hidden=true; return; }
-    var x=est(c), TT=thAl(c.n), sn;
-    if(TT&&TT.g&&TT.g.length){ var tg=TT.g.map(function(q){return new Date(q+'T12:00:00');}); sn={b:tg.length>1?tg[0].getDate()+'–'+fd(tg[tg.length-1]):fd(tg[0]),s:'Vizeli tahmini'}; }
-    else if(TT) sn={b:'Bu hafta',s:'Vizeli tahmini'};
-    else if(x) sn=x<today?{b:'Her an',s:'Ortalama aralık doldu'}:{b:'≈ '+fd(x),s:'Ortalamaya göre'};
-    else sn={b:'Veri az',s:'Tahmin için kayıt yetersiz'};
-    el.innerHTML='<button type="button" class="evr-in" id="evRadarGo"><span class="evr-h"><span class="evr-i" aria-hidden="true">📡</span><span class="evr-t"><small>'+(VZ.rdKay?'Takip ettiğin ülke':'Randevu Radarı')+'</small><b>'+e(c.n)+'</b></span><span class="evr-a">Ayrıntılar <span aria-hidden="true">→</span></span></span>'
-      +'<span class="evr-s"><span><i>Son açılış</i><b>'+fd(c.last.t)+'</b><em>'+ago(c.last.t)+'</em></span><span><i>Son 30 gün</i><b>'+c.c30+' açılış</b><em>'+(c.c30?'Kayıtlı duyurulara göre':'Açılış görülmedi')+'</em></span><span class="evr-n"><i>Sonraki açılış</i><b>'+sn.b+'</b><em>'+sn.s+'</em></span></span>'
-      +(VZ.rdKay?'':'<span class="evr-not">Radarda ülkeni seçersen burada onu görürsün.</span>')+'</button>';
-    el.hidden=false;
-    $('evRadarGo').onclick=function(){ var r=document.getElementById('radar'); if(r&&r.offsetParent&&!document.body.classList.contains('vz-sf')){ var y=r.getBoundingClientRect().top+window.scrollY-16; window.scrollTo({top:y,behavior:'smooth'}); } else { var t=document.getElementById('t-plan'); if(t) t.click(); } };
-  }
+  VZ.rdCiz=function(){ draw(); };
   function drawCal(){
     var c=cur, set={}, x=est(c), y=vm.getFullYear(), m=vm.getMonth();
     c.days.forEach(function(s){ set[s]=1; }); var TT=thAl(c.n), tg={}; if(TT) TT.g.forEach(function(q){ tg[q]=1; }); var kg={}; (TURK?KB||[]:[]).forEach(function(q){ if(q.ulke===c.n) kg[ky(new Date(q.zaman*1e3))]=1; });
@@ -3197,7 +3183,7 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
     $('rdSrc').innerHTML='<b>Kaynak:</b> herkese açık Telegram duyuruları, yaklaşık 10 dakika gecikmeli; satış ve aracı ilanları ayıklanır, aynı saat içindeki tekrar eden duyurular tek açılış sayılır.'+((VZ.VG||[]).some(function(g){ return g.ulke===c.n; })?' Mavi noktalı günler: Vizeli ekibinin resmî randevu sitesinde kendi gördüğü açılışlar.':'')+' Veri: '+g.getDate()+' '+AY[g.getMonth()]+' '+g.getFullYear()+', '+('0'+g.getHours()).slice(-2)+':'+('0'+g.getMinutes()).slice(-2)+(D.live?' (canlı; sayfa açıkken 10 dakikada bir yenilenir)':' (sayfaya gömülü son kopya)')+'. Tahmin, geçmiş açılış günleri arasındaki ortalama aralığa dayanır, garanti değildir.';
     drawCal();
   }
-  $('rdU').onchange=function(){ cur=L[+this.value]; VZ.rdSel=cur.n; try{ localStorage.setItem('vz_radar',cur.n); VZ.rdKay=true; }catch(x){} vm=new Date(MN); draw(); kbCiz(); evCiz(); };
+  $('rdU').onchange=function(){ cur=L[+this.value]; VZ.rdSel=cur.n; try{ localStorage.setItem('vz_radar',cur.n); VZ.rdKay=true; }catch(x){} vm=new Date(MN); draw(); kbCiz(); };
   /* Onaylı "Randevu gördüm" kullanıcı bildirimleri (kim bildirdiği gösterilmez) */
   var KB=null;
   function kbCiz(){ try{ drawCal(); }catch(x){} var el=$('rdKb'); if(!el) return; var l=(TURK?KB||[]:[]).filter(function(x){return x.ulke===cur.n;}).slice(0,3);
@@ -4331,25 +4317,6 @@ body.mode-vizeli nav.tabs.tabs.tabs{display:flex!important}
   body.vz-rail-open{padding-left:calc(var(--rail-x) + var(--rail) + 8px)!important}
 }
 @media (prefers-reduced-motion:reduce){nav.tabs,nav.tabs .tab .lb,.vz-tongue,body{transition:none}.vz-tongue.go{animation:none}}
-/* Ana sayfa radar kartı */
-.evr{margin:0 0 18px}
-body.vz-sf #evRadar,body.mode-vizeli #evRadar{display:none!important}
-.evr-in{display:block;width:100%;text-align:left;cursor:pointer;font:inherit;color:var(--ink,#1e1530);background:var(--surface,#fff);border:1px solid var(--line,#e8e3f0);border-radius:22px;padding:16px 18px;box-shadow:0 14px 32px -22px rgba(42,24,80,.35);transition:transform .25s,box-shadow .25s}
-.evr-in:hover{transform:translateY(-2px);box-shadow:0 18px 36px -20px rgba(42,24,80,.42)}
-.evr-h{display:flex;align-items:center;gap:12px}
-.evr-i{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:14px;background:var(--brand-soft,#f0eaff);font-size:21px}
-.evr-t{flex:1;min-width:0;display:flex;flex-direction:column}
-.evr-t small{font:600 .74rem var(--f-body);color:var(--muted,#655c7a)}
-.evr-t b{font:800 1.12rem var(--f-display)}
-.evr-a{flex:none;font:700 .85rem var(--f-body);color:var(--brand,#6a35c9);white-space:nowrap}
-.evr-s{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
-.evr-s>span{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:14px;background:var(--bg,#f7f5fb)}
-.evr-s i{font:500 .72rem var(--f-body);font-style:normal;color:var(--muted,#655c7a)}
-.evr-s b{font:700 1rem var(--f-mono)}
-.evr-s em{font:400 .72rem var(--f-body);font-style:normal;color:var(--muted,#655c7a)}
-.evr-s .evr-n{background:color-mix(in srgb,#fbbf24 22%,var(--surface,#fff))}
-.evr-not{display:block;margin-top:10px;font:400 .76rem var(--f-body);color:var(--muted,#655c7a)}
-@media (max-width:640px){.evr-in{padding:14px}.evr-s{gap:6px}.evr-s>span{padding:8px}.evr-s b{font-size:.88rem}.evr-a{font-size:0}.evr-a span{font-size:1.1rem}}
 /* Gruplar ve geniş ekranda sabit açık menü */
 .vz-gh{flex:0 0 auto;display:block;height:1px;margin:8px 18px 6px 9px;overflow:hidden;background:var(--line,#e8e3f0);color:transparent;font:700 .66rem var(--f-body);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;transition:color .25s}
 nav.tabs.open .vz-gh{height:auto;background:none;margin:12px 18px 2px 12px;color:var(--muted,#655c7a)}
