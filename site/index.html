@@ -2011,10 +2011,15 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
     if(SEL.kod===klk()) return ['ucN','Kalkış ve varış aynı şehir.']; return null; }
   function url(){ var g=$('ucG').value, d=$('ucD').value, k=$('ucK').value||'1';
     return 'https://www.aviasales.com/search/'+klk()+dm(g)+SEL.kod+(gd()?dm(d):'')+k+'?currency=try&locale=tr&marker='+MARKER; }
-  function guncel(){ $('ucDw').hidden=!gd(); if(gd()&&$('ucG').value) $('ucD').min=$('ucG').value; var a=$('ucGo');
-    if(!eksik()){ a.href=url(); a.removeAttribute('aria-disabled'); $('ucMsg').textContent=''; } else { a.href='https://www.aviasales.com/?currency=try&locale=tr&marker='+MARKER; a.setAttribute('aria-disabled','true'); }
+  /* Travelpayouts Drive betiği bağlantıyı sayfa açılırken bir kez sarıyor ve sonradan değişen href'i geri alıyor; bu yüzden
+     adres değişince düğme yeni bir öğeyle değiştirilir (Bütçe'deki gibi), betik yeni öğeyi güncel aramayla sarar. */
+  function ucGoAyarla(h,kapali){ var a=$('ucGo'); if(a.getAttribute('data-vz')===h){ if(kapali) a.setAttribute('aria-disabled','true'); else a.removeAttribute('aria-disabled'); return; }
+    var n=document.createElement('a'); ['id','class','target','rel','style'].forEach(function(k){ var v=a.getAttribute(k); if(v!=null) n.setAttribute(k,v); });
+    n.innerHTML=a.innerHTML; n.href=h; n.setAttribute('data-vz',h); if(kapali) n.setAttribute('aria-disabled','true'); a.parentNode.replaceChild(n,a); }
+  function guncel(){ $('ucDw').hidden=!gd(); if(gd()&&$('ucG').value) $('ucD').min=$('ucG').value;
+    if(!eksik()){ ucGoAyarla(url(),false); $('ucMsg').textContent=''; } else { ucGoAyarla('https://www.aviasales.com/?currency=try&locale=tr&marker='+MARKER,true); }
     if(VZ.THY_URL) $('ucThy').href=VZ.THY_URL; }
-  $('ucGo').addEventListener('click',function(ev){ var x=eksik(); if(!x) return; ev.preventDefault(); ev.stopPropagation(); $('ucMsg').innerHTML='<b>'+e(x[1])+'</b>'; var f=$(x[0]); if(f){ f.focus(); if(x[0]!=='ucN'&&f.showPicker){ try{ f.showPicker(); }catch(z){} } } },true);
+  $('ucGo').parentNode.addEventListener('click',function(ev){ if(!ev.target.closest||!ev.target.closest('#ucGo')) return; var x=eksik(); if(!x) return; ev.preventDefault(); ev.stopPropagation(); $('ucMsg').innerHTML='<b>'+e(x[1])+'</b>'; var f=$(x[0]); if(f){ f.focus(); if(x[0]!=='ucN'&&f.showPicker){ try{ f.showPicker(); }catch(z){} } } },true);
   $('ucG').addEventListener('change',function(){ var g=this.value, d=$('ucD').value; if(gd()&&g&&d&&d<g) $('ucD').value=''; guncel(); ucBil(); });
   $('ucD').addEventListener('change',function(){ guncel(); ucBil(); }); $('ucK').addEventListener('change',guncel);
   $('ucY').addEventListener('change',function(){ guncel(); ucBil(); });
