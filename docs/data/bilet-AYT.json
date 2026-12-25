@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "AYT",
- "okundu": "2026-12-25T10:22+03:00",
+ "okundu": "2026-12-25T10:42+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -8179,12 +8179,12 @@
     "2027-02": {
      "gun_sayisi": 2,
      "veri_az": true,
-     "ortalama": 8532,
-     "en_ucuz": 8185,
+     "ortalama": 8518,
+     "en_ucuz": 8155,
      "en_ucuz_gunler": [
       {
        "tarih": "2027-02-13",
-       "fiyat": 8185
+       "fiyat": 8155
       },
       {
        "tarih": "2027-02-01",
@@ -8198,12 +8198,12 @@
       },
       {
        "tarih": "2027-02-13",
-       "fiyat": 8185
+       "fiyat": 8155
       }
      ],
      "gunler": {
       "2027-02-01": 8880,
-      "2027-02-13": 8185
+      "2027-02-13": 8155
      },
      "hafta_gunu": [
       {
@@ -8213,7 +8213,7 @@
       },
       {
        "gun": "Cumartesi",
-       "ortalama": 8185,
+       "ortalama": 8155,
        "n": 1
       }
      ]
@@ -8418,12 +8418,12 @@
       "2027-02": {
        "gun_sayisi": 2,
        "veri_az": true,
-       "ortalama": 8532,
-       "en_ucuz": 8185,
+       "ortalama": 8518,
+       "en_ucuz": 8155,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-02-13",
-         "fiyat": 8185
+         "fiyat": 8155
         },
         {
          "tarih": "2027-02-01",
@@ -8437,12 +8437,12 @@
         },
         {
          "tarih": "2027-02-13",
-         "fiyat": 8185
+         "fiyat": 8155
         }
        ],
        "gunler": {
         "2027-02-01": 8880,
-        "2027-02-13": 8185
+        "2027-02-13": 8155
        },
        "hafta_gunu": [
         {
@@ -8452,7 +8452,7 @@
         },
         {
          "gun": "Cumartesi",
-         "ortalama": 8185,
+         "ortalama": 8155,
          "n": 1
         }
        ]
