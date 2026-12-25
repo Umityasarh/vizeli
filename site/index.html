@@ -1274,11 +1274,9 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
   $('tmN').addEventListener('input',function(){auto=false;hesap();});
   $('tmU').addEventListener('change',ulke);
   $('tmT').addEventListener('change',function(){auto=true;kon();}); $('tmM').addEventListener('change',function(){auto=true;kon();});
-  var t0=new Date(); t0.setDate(t0.getDate()+60); var t1=new Date(t0); t1.setDate(t1.getDate()+5);
   function iso(x){return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2);}
-  $('tmG').value=iso(t0); $('tmD').value=iso(t1);
   function donusMin(ac){ var g=$('tmG').value; if(!g) return; var m=new Date(g+'T12:00:00'); m.setDate(m.getDate()+1); var mi=iso(m); $('tmD').min=mi;
-    if(!$('tmD').value||$('tmD').value<mi){ var v=new Date(g+'T12:00:00'); v.setDate(v.getDate()+5); $('tmD').value=iso(v); }
+    if($('tmD').value&&$('tmD').value<mi) $('tmD').value='';
   }
   $('tmG').min=iso(new Date()); donusMin(false);
   $('tmG').addEventListener('change',function(){ donusMin(); hesap(); });
@@ -2423,13 +2421,12 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
 
   /* ---------- Takvim / zamanlama ---------- */
   var pt=document.getElementById('pturu'), pd=document.getElementById('ptarih'), pb=document.getElementById('pbekle');
-  var d90=new Date(now); d90.setDate(d90.getDate()+90); pd.value=iso(d90);
-  function addD(d,n){ var x=new Date(d); x.setDate(x.getDate()+n); return x; }
+    function addD(d,n){ var x=new Date(d); x.setDate(x.getDate()+n); return x; }
   function addM(d,n){ var x=new Date(d); x.setMonth(x.getMonth()+n); return x; }
   function fd(d){ return d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}); }
   function calcP(){
     var out=document.getElementById('psonuc'), nt=document.getElementById('pnot');
-    if(!pd.value){ out.innerHTML=''; return; }
+    if(!pd.value){ out.innerHTML='<div><span>Başvuru tarihleri</span><b>seyahat tarihini seç</b></div>'; if(nt) nt.textContent=''; return; }
     var p=pd.value.split('-'), tr=new Date(+p[0],+p[1]-1,+p[2]), w=Math.max(0,+pb.value||0), wv=pb.value!=='', h='', msg='';
     var kind=pt.value, early, late, safe;
     if(kind==='uk'){ early=addM(tr,-3); late=addD(tr,-21); safe=addD(tr,-21); msg='İngiltere için en erken 3 ay önce başvurulur; karar genellikle 3 hafta içinde verilir (GOV.UK). Randevu bekleme süresi ayrıca eklenir.'; }
