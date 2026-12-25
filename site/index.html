@@ -117,6 +117,76 @@ dialog.vzg::backdrop{background:rgba(25,15,50,.55);backdrop-filter:blur(3px)}
 .vzg .ul{display:flex;flex-wrap:wrap;gap:6px}.vzg .ul label{display:flex;gap:4px;align-items:center;padding:5px 9px;border:1px solid var(--line);border-radius:999px;font-size:.8rem;cursor:pointer}
 .vzg hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 .vzg .tehlike{color:#dc2626}
+/* Hesabım (tasarım: kartlar, bayraklı ülke çipleri, sayaç) */
+dialog.vzg.hsp{width:min(560px,calc(100vw - 24px));overflow-x:hidden;overflow-y:auto;max-height:calc(100dvh - 24px);border-radius:24px}
+.vzg.hsp .vzg-i{padding:0}
+.vzg.hsp .vzg-x{z-index:2;top:10px;right:10px;background:rgba(58,42,0,.1);color:var(--sun-ink);font-weight:700}
+.vzg.hsp .vzg-x:hover{background:rgba(58,42,0,.2)}
+.vzg.hsp .vzg-x:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.hsp-hero{position:relative;padding:26px 22px 20px;background:var(--hero);color:#fff;overflow:hidden}
+.hsp-hero::after{content:"";position:absolute;right:-30px;top:-30px;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 40% 60%,var(--sun) 0 34%,rgba(255,201,60,.22) 35% 52%,transparent 53%);opacity:.9;pointer-events:none}
+.hsp-hb{position:relative;z-index:1;display:flex;gap:14px;align-items:center;padding-right:44px}
+.hsp-av{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--sun);color:var(--sun-ink);font:800 1.45rem var(--f-display);box-shadow:0 0 0 4px rgba(255,255,255,.14)}
+.hsp-hb small{display:block;font:600 .68rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.vzg.hsp .hsp-hb h2{margin:1px 0 0;font:800 1.4rem/1.15 var(--f-display);letter-spacing:-.02em;color:#fff;overflow-wrap:anywhere}
+.hsp-ep{margin:2px 0 0;font-size:.86rem;color:rgba(255,255,255,.78);overflow-wrap:anywhere}
+.hsp-oz{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:5px;margin:14px 0 0;padding-right:0;padding:0;list-style:none}
+.hsp-oz li{display:flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);font-size:.74rem;font-weight:700;color:#fff}
+.hsp-ic{padding:16px 16px 18px;display:grid;gap:12px}
+.hsp-ic>.msj{margin:0}
+.vzg.hsp form.hsp-f{gap:12px}
+.hsp-k{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:14px 14px 15px;box-shadow:var(--shadow)}
+.hsp-kh{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.hsp-kh h3{margin:0;font:700 1rem/1.3 var(--f-display);color:var(--ink);display:flex;gap:8px;align-items:center}
+.hsp-kh p{margin:3px 0 0;font-size:.82rem;line-height:1.45;color:var(--muted)}
+.hsp-e{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--brand-soft);font-size:.95rem;font-style:normal}
+.vzg.hsp label.hsp-ad{display:grid;gap:6px;font-size:.8rem;font-weight:700;color:var(--muted)}
+.vzg.hsp label.hsp-ad input{min-height:46px;border-radius:12px;font-size:1rem;background:color-mix(in srgb,var(--brand-soft) 45%,var(--surface))}
+.hsp-say{flex:none;display:grid;justify-items:end;gap:4px;font:700 .8rem var(--f-body);color:var(--muted);white-space:nowrap}
+.hsp-say b{font:800 1.05rem var(--f-display);color:var(--brand)}
+.hsp-dt{display:flex;gap:4px}.hsp-dt i{width:9px;height:9px;border-radius:50%;background:var(--line);transition:background .2s,transform .2s}
+.hsp-dt i.on{background:var(--brand)}.hsp-say.dolu .hsp-dt i.on{background:var(--sun);box-shadow:0 0 0 1px rgba(58,42,0,.25)}
+.hsp-ul{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.hsp-c{position:relative;cursor:pointer}
+.hsp-c input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.hsp-c span{display:flex;align-items:center;gap:7px;min-height:36px;padding:6px 12px 6px 7px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);font-size:.86rem;font-weight:600;color:var(--ink);transition:border-color .15s,background .15s,opacity .15s}
+.hsp-fl{flex:none;width:26px;height:18px;border-radius:5px;box-shadow:0 0 0 1px rgba(15,23,42,.14);background:var(--line)}
+.hsp-c span::after{content:"";width:0;margin-left:-7px;overflow:hidden;font-size:.72rem;font-weight:800;transition:width .15s}
+.hsp-c:hover span{border-color:color-mix(in srgb,var(--brand) 55%,var(--line))}
+.hsp-c input:checked+span{border-color:var(--brand);background:var(--brand-soft);box-shadow:inset 0 0 0 1px var(--brand)}
+.hsp-c input:checked+span::after{content:"✓";width:16px;height:16px;margin-left:0;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:var(--surface)}
+.hsp-c input:focus-visible+span{outline:2px solid var(--brand);outline-offset:2px}
+.hsp-c input:disabled+span{opacity:.55;cursor:not-allowed}
+.hsp-lim{margin:10px 0 0;padding:8px 12px;border-radius:12px;background:var(--warn-bg);color:var(--warn);font-size:.82rem;font-weight:700}
+.hsp-not{display:flex;gap:8px;align-items:flex-start;margin:12px 0 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--brand-soft) 60%,var(--surface));font-size:.8rem;line-height:1.45;color:var(--muted)}
+.hsp-not svg{flex:none;margin-top:1px;color:var(--brand)}
+.hsp-sw{display:flex;gap:12px;align-items:center;cursor:pointer}
+.hsp-sw .hsp-t{flex:1;min-width:0}.hsp-sw b{display:block;font:700 .98rem var(--f-display);color:var(--ink)}.hsp-sw small{display:block;font-size:.8rem;color:var(--muted);line-height:1.4;margin-top:1px}
+.hsp-sw input{position:absolute;opacity:0;width:1px;height:1px}
+.hsp-tg{flex:none;position:relative;width:48px;height:28px;border-radius:999px;background:var(--line);transition:background .2s}
+.hsp-tg::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.hsp-sw input:checked~.hsp-tg{background:var(--brand)}.hsp-sw input:checked~.hsp-tg::after{transform:translateX(20px)}
+.hsp-sw input:focus-visible~.hsp-tg{outline:2px solid var(--brand);outline-offset:2px}
+.hsp-kay{position:sticky;bottom:0;z-index:1;margin:0 -16px -6px;padding:10px 16px 12px;background:linear-gradient(180deg,transparent,var(--surface) 38%)}
+.vzg.hsp .hsp-kay .ana{width:100%;min-height:50px;font-size:1rem;box-shadow:0 10px 24px -12px rgba(106,53,201,.7)}
+.hsp-bos{display:flex;gap:12px;align-items:center;margin-top:12px;padding:14px;border:1.5px dashed var(--line);border-radius:14px;font-size:.85rem;line-height:1.45;color:var(--muted)}
+.hsp-bos i{flex:none;font-style:normal;font-size:1.5rem}
+.vzg.hsp .hsp-pl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.vzg.hsp .hsp-pl li{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--brand-soft) 35%,var(--surface))}
+.hsp-pl .hsp-e{background:var(--surface)}
+.hsp-pl .hsp-pt{flex:1;min-width:0}.hsp-pl .hsp-pt b{display:block;font-size:.9rem;overflow-wrap:anywhere}.hsp-pl .hsp-pt small{color:var(--muted);font-size:.76rem}
+.vzg.hsp .hsp-pl .lnk{flex:none;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);text-decoration:none;font-size:.78rem;color:var(--bad)}
+.hsp-yb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.hsp-yb button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:11px 12px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:700 .88rem var(--f-body);text-align:left;cursor:pointer}
+.hsp-yb button:hover{border-color:var(--brand);background:var(--brand-soft)}
+.hsp-yb small{font-weight:500;font-size:.74rem;color:var(--muted)}
+.vzg.hsp .hsp-alt{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin:2px 0 0;padding-top:4px;font-size:.82rem}
+.vzg.hsp .hsp-alt .lnk{text-decoration:none;color:var(--muted)}.vzg.hsp .hsp-alt .lnk:hover{color:var(--brand);text-decoration:underline}.vzg.hsp .hsp-alt .tehlike{color:var(--bad)}
+@media (min-width:601px){.hsp-ic{padding:18px 20px 20px}.hsp-hero{padding:28px 24px 22px}.hsp-kay{margin:0 -20px -6px;padding:10px 20px 12px}}
+@media (max-width:600px){dialog.vzg.hsp{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:22px 22px 0 0;max-height:92dvh}
+.hsp-hero::before{content:"";position:absolute;z-index:2;top:8px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:rgba(255,255,255,.35)}
+.hsp-yb{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.hsp-c span,.hsp-tg,.hsp-tg::after,.hsp-dt i{transition:none}}
 /* Boş randevu bildirimi: sade, telefonda alttan açılan pencere */
 dialog.vzg.alt{--rb-bg:color-mix(in srgb,var(--ink) 6%,var(--surface));font-family:var(--f-body);border-radius:16px;box-shadow:0 12px 40px -12px rgba(0,0,0,.35);overflow-y:auto;max-height:calc(100vh - 24px)}
 dialog.vzg.alt::backdrop{background:rgba(20,18,26,.45);backdrop-filter:none}
@@ -4090,14 +4160,26 @@ setInterval(guncelle,700); guncelle();
     unuttum:function(m){ return '<h2 id="vzgH">Şifremi unuttum</h2><p class="note">E-postana şifre yenileme bağlantısı gönderelim.</p>'+(m||'')+
       '<form data-f="unuttum"><label class="f">E-posta<input type="email" name="eposta" autocomplete="email" required></label><button class="ana">Bağlantı gönder</button></form><div class="alt"><button type="button" class="lnk" data-v="giris">Girişe dön</button></div>'; },
     yenile:function(m){ return '<h2 id="vzgH">Yeni şifre belirle</h2>'+(m||'')+'<form data-f="yenile"><label class="f">Yeni şifre (en az 8 karakter)<input type="password" name="sifre" autocomplete="new-password" required minlength="8"></label><button class="ana">Kaydet</button></form>'; },
-    hesap:function(m){ var u=BEN||{}, UL=Object.keys(VZ.C||{}).filter(function(k){ return !VZ.C[k].d&&VZ.C[k].m!=='Merkez okunamadı'; }).sort(function(a,b){ return a.localeCompare(b,'tr'); }), sec=u.ulkeler||[];
-      return '<h2 id="vzgH">Hesabım</h2><p class="note">'+e(u.eposta)+'</p>'+(m||'')+
-      '<form data-f="tercih"><label class="f">Adın<input type="text" name="ad" maxlength="60" value="'+e(u.ad||'')+'"></label>'+
-      (UL.length?'<div class="f" style="font-size:.82rem;font-weight:600;color:var(--muted)">Randevu radarı bildirimi istediğin ülkeler (en fazla 5)<div class="ul" style="margin-top:6px">'+UL.map(function(k){ return '<label><input type="checkbox" name="ulke" value="'+e(k)+'"'+(sec.indexOf(k)>=0?' checked':'')+'>'+e(k)+'</label>'; }).join('')+'</div><span class="note" style="font-weight:400;margin:6px 0 0">Bildirimler herkese açık duyurulardan gecikmeli derlenir; randevu o sırada dolmuş olabilir.</span></div>':'')+
-      '<label class="c"><input type="checkbox" name="bulten"'+(u.bulten?' checked':'')+'> Vizeli bülteni gelsin</label><button class="ana">Kaydet</button></form><hr>'+
-      '<b style="font-size:.95rem">Kayıtlı planlarım</b>'+((u.planlar||[]).length?'<ul class="pl" style="margin-top:8px">'+u.planlar.map(function(p){ return '<li><span>'+(p.tur==='rota'?'🧭 ':'🗺️ ')+e(p.baslik)+'</span><button type="button" class="lnk" data-plansil="'+p.id+'">Sil</button></li>'; }).join('')+'</ul>':'<p class="note" style="margin:6px 0 0">Henüz kayıtlı planın yok. Rota çıkarınca “Bu rotayı kaydet” de.</p>')+'<hr>'+
-      (u.yonetici?'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><button type="button" class="mini" data-vgir="1">📍 Radara işaret koy</button><button type="button" class="mini" data-yonetim="1">🛡️ Bekleyen bildirimler</button></div><hr>':'')+
-      '<div class="alt" style="margin:0"><a class="lnk" href="'+API+'?is=indir">Verilerimi indir</a><button type="button" class="lnk" data-is="cikis">Çıkış yap</button><button type="button" class="lnk tehlike" data-v="sil">Hesabımı sil</button></div>'; },
+    hesap:function(m){ var u=BEN||{}, UL=Object.keys(VZ.C||{}).filter(function(k){ return !VZ.C[k].d&&VZ.C[k].m!=='Merkez okunamadı'; }).sort(function(a,b){ return a.localeCompare(b,'tr'); }), sec=u.ulkeler||[], PL=u.planlar||[], ad=(u.ad||'').trim(), bas=(ad||u.eposta||'?').charAt(0).toLocaleUpperCase('tr');
+      var fl=function(k){ var c=VZ.flagCss&&VZ.flagCss(k,'linear-gradient(transparent,transparent)'); return '<i class="hsp-fl" aria-hidden="true"'+(c?' style="'+c+'"':'')+'></i>'; };
+      var tar=function(t){ return t?new Date(t*1e3).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}):''; };
+      return '<div class="hsp-hero"><div class="hsp-hb"><span class="hsp-av" aria-hidden="true">'+e(bas)+'</span><div><small>Hesabım</small><h2 id="vzgH">'+e(ad||'Hesabım')+'</h2><p class="hsp-ep">'+e(u.eposta)+'</p></div></div>'+
+      '<ul class="hsp-oz"><li>📡 '+sec.length+' ülke takipte</li><li>🧭 '+PL.length+' kayıtlı plan</li><li>✉️ Bülten '+(u.bulten?'açık':'kapalı')+'</li></ul></div>'+
+      '<div class="hsp-ic">'+(m||'')+
+      '<form data-f="tercih" class="hsp-f">'+
+      '<section class="hsp-k"><label class="hsp-ad">Adın<input type="text" name="ad" maxlength="60" autocomplete="given-name" placeholder="Sana nasıl seslenelim?" value="'+e(u.ad||'')+'"></label></section>'+
+      (UL.length?'<section class="hsp-k" aria-labelledby="hspRd"><div class="hsp-kh"><div><h3 id="hspRd"><i class="hsp-e" aria-hidden="true">📡</i>Randevu radarı bildirimleri</h3><p>Seçtiğin ülkelerde randevu açılınca e-posta gönderelim. En fazla 5 ülke.</p></div>'+
+        '<span class="hsp-say" data-hsp-say aria-live="polite"><span><b>'+sec.length+'</b>/5 seçili</span><span class="hsp-dt" aria-hidden="true">'+[0,1,2,3,4].map(function(i){ return '<i'+(i<sec.length?' class="on"':'')+'></i>'; }).join('')+'</span></span></div>'+
+        '<div class="hsp-ul" role="group" aria-label="Bildirim istediğin ülkeler">'+UL.map(function(k){ return '<label class="hsp-c"><input type="checkbox" name="ulke" value="'+e(k)+'"'+(sec.indexOf(k)>=0?' checked':'')+'><span>'+fl(k)+e(k)+'</span></label>'; }).join('')+'</div>'+
+        '<p class="hsp-lim" data-hsp-lim hidden>5 ülke seçtin. Yeni bir ülke eklemek için önce birini çıkar.</p>'+
+        '<p class="hsp-not"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Bildirimler herkese açık duyurulardan gecikmeli derlenir; randevu o sırada dolmuş olabilir.</span></p></section>':'')+
+      '<label class="hsp-k hsp-sw"><span class="hsp-t"><b>Vizeli bülteni gelsin</b><small>Ayda bir ipuçları ve fırsatlar. İstediğin an kapatırsın.</small></span><input type="checkbox" name="bulten" role="switch"'+(u.bulten?' checked':'')+'><span class="hsp-tg" aria-hidden="true"></span></label>'+
+      '<div class="hsp-kay"><button class="ana">Kaydet</button></div></form>'+
+      '<section class="hsp-k"><div class="hsp-kh"><div><h3><i class="hsp-e" aria-hidden="true">🧭</i>Kayıtlı planlarım</h3></div>'+(PL.length?'<span class="hsp-say"><span><b>'+PL.length+'</b> plan</span></span>':'')+'</div>'+
+        (PL.length?'<ul class="hsp-pl">'+PL.map(function(p){ return '<li><i class="hsp-e" aria-hidden="true">'+(p.tur==='rota'?'🧭':'🗺️')+'</i><span class="hsp-pt"><b>'+e(p.baslik)+'</b>'+(p.tarih?'<small>'+tar(p.tarih)+'</small>':'')+'</span><button type="button" class="lnk" data-plansil="'+p.id+'" aria-label="'+e(p.baslik)+' planını sil">Sil</button></li>'; }).join('')+'</ul>':
+        '<div class="hsp-bos"><i aria-hidden="true">🗺️</i><span>Henüz kayıtlı planın yok. Rota çıkarınca “Bu rotayı kaydet” de, burada dursun.</span></div>')+'</section>'+
+      (u.yonetici?'<section class="hsp-k"><div class="hsp-kh"><div><h3><i class="hsp-e" aria-hidden="true">🛡️</i>Yönetici</h3><p>Yalnızca sen görürsün.</p></div></div><div class="hsp-yb"><button type="button" data-vgir="1">📍 Radara işaret koy<small>Gördüğün açılışı takvime işle</small></button><button type="button" data-yonetim="1">🛡️ Bekleyen bildirimler<small>Kullanıcı bildirimlerini onayla</small></button></div></section>':'')+
+      '<div class="alt hsp-alt"><a class="lnk" href="'+API+'?is=indir">Verilerimi indir</a><button type="button" class="lnk" data-is="cikis">Çıkış yap</button><button type="button" class="lnk tehlike" data-v="sil">Hesabımı sil</button></div></div>'; },
     sil:function(m){ return '<h2 id="vzgH">Hesabımı sil</h2><p class="note">Hesabın, kayıtlı planların ve bildirim tercihlerin hemen silinir. Geri alınamaz.</p>'+(m||'')+
       '<form data-f="sil"><label class="f">Onaylamak için e-posta adresini yaz<input type="email" name="onay" required></label><button class="ana" style="background:#dc2626">Hesabımı kalıcı olarak sil</button></form><div class="alt"><button type="button" class="lnk" data-v="hesap">Vazgeç</button></div>'; },
     gordum:function(m){ var u=document.getElementById('rdU'), ul=u?[].map.call(u.options,function(o){return o.text.trim();}):[], cu=u&&u.options[u.selectedIndex]?u.options[u.selectedIndex].text.trim():'';
@@ -4160,7 +4242,13 @@ setInterval(guncelle,700); guncelle();
     if(z==='bugun'){ x.setHours(0,0,0,0); return Math.round(Math.max(x.getTime(),n.getTime()-2*36e5)/1e3); }
     if(z==='dun'||z==='once'){ x.setDate(x.getDate()-(z==='dun'?1:2)); x.setHours(12,0,0,0); return Math.round(x.getTime()/1e3); }
     return Math.round(n.getTime()/1e3); }
+  /* Hesabım: seçili ülke sayacı ve 5 sınırı */
+  function hspSay(){ var L=I.querySelectorAll('input[name=ulke]'); if(!L.length) return; var n=I.querySelectorAll('input[name=ulke]:checked').length, S=I.querySelector('[data-hsp-say]'), M=I.querySelector('[data-hsp-lim]');
+    [].forEach.call(L,function(x){ x.disabled=!x.checked&&n>=5; });
+    if(S){ S.querySelector('b').textContent=n; S.classList.toggle('dolu',n>=5); [].forEach.call(S.querySelectorAll('.hsp-dt i'),function(d,i){ d.classList.toggle('on',i<n); }); }
+    if(M) M.hidden=n<5; }
   I.addEventListener('change',function(ev){ var t=ev.target;
+    if(t.name==='ulke') return hspSay();
     if(t.name==='tmod') [].forEach.call(I.querySelectorAll('[data-rbp]'),function(p){ p.hidden=p.getAttribute('data-rbp')!==t.value; });
     else if(t.name==='tgay'){ RB.tab=+t.value; document.getElementById('rbK').innerHTML=rbTakvim(); }
     else if(t.name==='tgun'){ if(t.checked) RB.gs[t.value]=1; else delete RB.gs[t.value]; rbOzetCiz(); } });
@@ -4185,7 +4273,7 @@ setInterval(guncelle,700); guncelle();
   function goster(v,m){
     if(window.__vzEm&&v!=='bilgi'){ try{ sessionStorage.setItem('vzGuvenli','1'); history.replaceState(null,'',location.pathname+location.search+'#hesap=ac-'+v); }catch(x){} location.reload(); return; }
     if((v==='giris'||v==='kayit')&&girisAc(m)) return;
-    D.classList.toggle('alt',v==='gordum'||v==='vgir'); I.innerHTML=V[v](m); ac(); var f=I.querySelector('input'); if(f&&v!=='hesap') setTimeout(function(){ f.focus(); },50); }
+    D.classList.toggle('alt',v==='gordum'||v==='vgir'); D.classList.toggle('hsp',v==='hesap'); I.innerHTML=V[v](m); if(v==='hesap') hspSay(); ac(); var f=I.querySelector('input'); if(f&&v!=='hesap') setTimeout(function(){ f.focus(); },50); }
   function yenile(cb){ return api({is:'ben'}).then(function(j){ BEN=j.uye||null; B.textContent=BEN?(BEN.ad?BEN.ad:'Hesabım'):'Giriş'; rhGuncel(); if(cb) cb(); return BEN; }); }
   B.addEventListener('click',function(){ BEN?goster('hesap'):goster('giris'); });
   function yonetimAc(m){ api({is:'yonetim_liste'}).then(function(j){ if(j.hata) return goster('hesap',msj(j.hata)); VZ.uyelik._yl=j.liste||[]; goster('yonetim',m); }); }
