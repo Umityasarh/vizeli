@@ -1554,8 +1554,8 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
 
   <!-- BAŞVURU -->
   <section class="panel" id="p-basvuru" role="tabpanel" aria-labelledby="t-basvuru" hidden>
-    <div><h2>Nereden başvuracağım?</h2>
-    <p class="lead">Başvuru merkezlerinin resmî sayfaları ve formu doldururken dikkat edilecekler.</p></div>
+    <div><h2>Başvuru ve dilekçe</h2>
+    <p class="lead">Dilekçeni ve niyet mektubunu hazırla, başvuru formunu doldururken dikkat edilecekleri gör.</p></div>
     <div class="card" id="dlk"><h2 class="s">Dilekçe hazırla <span class="tag">Yeni</span></h2>
       <p class="note">3 adımda bilgilerini doldur, Schengen başvuru dilekçen (cover letter) hazır olsun. Telefonda ekranı sağa sola kaydırarak da adım değiştirebilirsin.</p>
       <div class="adimlar" role="tablist" aria-label="Adımlar"><button type="button" role="tab" data-adim="1">1 Seyahat</button><button type="button" role="tab" data-adim="2">2 Kişisel bilgiler</button><button type="button" role="tab" data-adim="3">3 İş ve masraf</button></div>
@@ -1714,13 +1714,9 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
   });
 })();
 </script>
-    <div class="card"><h2 class="s">Resmî başvuru sayfaları</h2>
-      <p class="note">Sadece resmî merkez ve devlet sitelerine gidiyoruz. Randevu satan aracılara para verme; VFS Global üçüncü taraflarla randevu tahsisi yapmadığını açıkça belirtiyor.</p>
-      <div id="lnks"></div>
-      <p class="src">Bağlantılar merkezlerin ülke sayfalarına gider. VFS ülke sayfaları ortak adres kalıbıyla verildi, bazıları açılmazsa visa.vfsglobal.com/tur/en adresinden ülkeyi seç. Bağlantılar düzenli olarak kontrol edilir.</p>
-    </div>
     <div class="card"><h2 class="s">Schengen başvuru formu nasıl doldurulur?</h2>
       <p class="note">Ortak Schengen formu bütün ülkelerde aynıdır; bazı ülkeler kendi online portalından aynı soruları sorar. Alan sırası forma göre değişebilir, bu yüzden alanları adıyla veriyoruz.</p>
+      <div class="lnk"><div><b>Ortak Schengen formu (PDF)</b><small>AB Komisyonu, resmî form</small></div><a href="https://home-affairs.ec.europa.eu/system/files/2020-02/schengen_visa_application_form_en.pdf" target="_blank" rel="noopener">PDF aç</a></div>
       <div class="fm" id="fm"></div>
       <h3>Genel kurallar</h3>
       <ul id="fgen"></ul>
@@ -2819,11 +2815,6 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
 (function(){
   function $(i){return document.getElementById(i);}
   function e(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  // --- linkler
-  var VFS='https://visa.vfsglobal.com/tur/en/';
-  var L=[['İsviçre','VFS Global',VFS+'che/'],['Hollanda','VFS Global',VFS+'nld/'],['Avusturya','VFS Global',VFS+'aut/'],['Çekya','VFS Global',VFS+'cze/'],['Fransa','VFS Global',VFS+'fra/'],['Belçika','VFS Global',VFS+'bel/'],['Danimarka','VFS Global',VFS+'dnk/'],['Norveç','VFS Global',VFS+'nor/'],['İsveç','VFS Global',VFS+'swe/'],['Finlandiya','VFS Global',VFS+'fin/'],['Hırvatistan','VFS Global',VFS+'hrv/'],['Slovakya','VFS Global',VFS+'svk/'],['Litvanya','VFS Global',VFS+'ltu/'],['Danimarka (vize ücreti)','ApplyVisa, online ödeme','https://applyvisa.um.dk/'],['Macaristan','AS Visa','https://www.as-visa.com/'],['Portekiz','Ankara Büyükelçiliği konsolosluk bölümü','https://ancara.embaixadaportugal.mne.gov.pt/en/consular-section/general-information'],['Almanya','iDATA','https://www.idata.com.tr/'],['İtalya','iDATA','https://www.idata.com.tr/'],['İspanya','BLS International','https://turkey.blsspainglobal.com/'],['Yunanistan','Kosmos Vize','https://www.kosmosvize.com.tr/'],['İngiltere','GOV.UK (Standard Visitor)','https://www.gov.uk/standard-visitor'],['ABD','DS-160 formu (State Dept.)','https://ceac.state.gov/genniv/'],['Kanada','IRCC ziyaretçi vizesi (canada.ca)','https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/apply-visitor-visa.html'],['Kanada (biyometri)','VFS Global Kanada Türkiye','https://visa.vfsglobal.com/tur/en/can']];
-  $('lnks').innerHTML=L.map(function(x){return '<div class="lnk"><div><b>'+e(x[0])+'</b><small>'+e(x[1])+'</small></div><a href="'+x[2]+'" target="_blank" rel="noopener">Sayfaya git</a></div>';}).join('');
-  $('lnks').innerHTML+='<div class="lnk"><div><b>Ortak Schengen formu (PDF)</b><small>AB Komisyonu, resmî form</small></div><a href="https://home-affairs.ec.europa.eu/system/files/2020-02/schengen_visa_application_form_en.pdf" target="_blank" rel="noopener">PDF aç</a></div>';
   // --- form rehberi
   var F=[['Soyadı / Ad','Pasaportta yazdığı gibi, Türkçe karakter kullanmadan (ı yerine i gibi) pasaportun alt satırına uygun yaz.'],['Doğum tarihi, yeri, ülkesi','Pasaporttan aynen al.'],['Medeni hâl','Evraklarla aynı olmalı (nüfus kayıt örneği).'],['Ulusal kimlik no','T.C. kimlik numaran.'],['Seyahat belgesi türü, numarası, tarihleri','Pasaport sayfasındaki bilgiler. Geçerlilik başvuru sonrası da yeterli olmalı.'],['Adres, e-posta, telefon','Güncel ve ulaşabileceğin bilgiler. Konsolosluk buradan ulaşabilir.'],['Meslek ve işveren','Çalışma belgenle aynı unvan ve şirket adı. İşverenin adresi ve telefonu da yazılır.'],['Seyahat amacı','Turizm, iş, ziyaret gibi gerçek amacını seç; ekli evraklarla tutarlı olsun.'],['Gidilecek ülke / ilk giriş ülkesi','Başvuracağın ülke genelde en uzun kalacağın veya ana varış ülkesidir.'],['Giriş sayısı ve kalış süresi','Gerçek planına göre. Gün sayısı konaklama rezervasyonuyla uyumlu olmalı.'],['Önceki Schengen vizeleri','Aldıysan tarihlerini yaz. Parmak izi verdiysen tarihini belirt.'],['Seyahat masraflarını kim karşılıyor','Kendin ise "kendisi", sponsorsa onun bilgileri. Banka evrakıyla uyumlu olmalı.'],['Davet eden kişi / otel','Konaklama rezervasyonundaki ad ve adres.'],['Yer, tarih, imza','Pasaportla aynı imza. Sonradan tutarsızlık çıkmasın.']];
   $('fm').innerHTML=F.map(function(x){return '<b>'+e(x[0])+'</b><span>'+e(x[1])+'</span>';}).join('');
@@ -3117,16 +3108,16 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
       var st=VZ.ecAgg('')[name], sr=st?[['2025 ret oranı (Türkiye)',VZ.pct(st.r)+' · '+VZ.num(st.a)+' başvuru'],['Verilen vizelerde çok girişli',VZ.pct(st.mv)]]:[];
       h+=c?rows([['Başvuru merkezi',c.m],['Konsolosluk ücreti',String(c.v).split('. ')[0]],['Merkez hizmet bedeli',c.s],['Ödeme',c.y]].concat(sr)):rows([['Başvuru merkezi',R]].concat(sr));
       h+='<p class="note" style="margin-top:10px">Türk vatandaşları için Schengen vizesi gerekir. Seyahatten en erken 6 ay, en geç 15 gün önce başvurulur.</p>';
-      acts=btn('Ne zaman başvurmalıyım?','plan','','pri')+btn('Merkez ve ödeme','merkez','m:'+name)+btn('Başvuru linki','basvuru')+btn('Ret karnesi','home','krn')+btn('Bütçe hesapla','butce')+btn('Sigortanı ayarla','sigorta','','ins');
+      acts=btn('Ne zaman başvurmalıyım?','plan','','pri')+btn('Merkez ve ödeme','merkez','m:'+name)+btn('Ret karnesi','home','krn')+btn('Bütçe hesapla','butce')+btn('Sigortanı ayarla','sigorta','','ins');
     } else if(name==='İngiltere'){
       h='<h3>İngiltere <span class="bd" style="--c:#dc2626">Vize gerekli</span></h3>'+rows([['Vize türü','Standard Visitor'],['6 aylık vize','£135 (GOV.UK)'],['Başvuru','GOV.UK online form, sonra VFS merkezinde biyometri']]);
-      acts=btn('İngiltere ayrıntıları','ukusa','','pri')+btn('Başvuru linki','basvuru');
+      acts=btn('İngiltere ayrıntıları','ukusa','','pri');
     } else if(name==='ABD'){
       h='<h3>ABD <span class="bd" style="--c:#dc2626">Vize gerekli</span></h3>'+rows([['Vize türü','B1/B2 (iş/turizm)'],['Başlangıç','DS-160 çevrimiçi formu'],['Ücret','resmî sayfadan okunamadı']]);
-      acts=btn('ABD ayrıntıları','ukusa','','pri')+btn('Başvuru linki','basvuru');
+      acts=btn('ABD ayrıntıları','ukusa','','pri');
     } else if(name==='Kanada'){
       h='<h3>Kanada <span class="bd" style="--c:#dc2626">Vize gerekli</span></h3>'+rows([['Vize türü','Ziyaretçi vizesi (TRV)'],['Vize ücreti','CAN$100 (IRCC)'],['Biyometri','CAN$85 (IRCC)'],['Başvuru','IRCC online, sonra VFS merkezinde biyometri']]);
-      acts=btn('Kanada ayrıntıları','ukusa','kanada','pri')+btn('Başvuru linki','basvuru');
+      acts=btn('Kanada ayrıntıları','ukusa','kanada','pri');
     } else if(kv||ev){
       var t=kv?kv.t:'E-vize', col=t==='Vizesiz'?'#16a34a':(t==='Kapıda'?'#e8821a':'#0d9488');
       var lbl=t==='Vizesiz'?'Vizesiz':(t==='Kapıda'?'Kapıda vize':(ev?ev.t:'E-vize'));
