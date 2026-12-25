@@ -68,7 +68,7 @@ VARIS = {
 # bir şehrin tüm havalimanlarını kapsar). Önce her kalkış için ay başına bir varışsız istek (o kalkıştan
 # önbellekteki gidiş-dönüş biletler, VARIS şehirlerine süzülür), sonra yalnız verisi görünen şehir-ay
 # çiftleri için varışlı istek (daha çok gün). Toplam birkaç yüz istek.
-KALKIS = {"ESB": "ANK", "ADB": "IZM", "AYT": "AYT", "ADA": "ADA", "GZT": "GZT", "TZX": "TZX", "ASR": "ASR",
+KALKIS = {"ESB": "ANK", "ADB": "IZM", "AYT": "AYT", "COV": "COV", "GZT": "GZT", "TZX": "TZX", "ASR": "ASR",
           "KYA": "KYA", "SZF": "SZF", "DIY": "DIY", "ERZ": "ERZ", "VAN": "VAN", "EZS": "EZS", "DLM": "DLM", "BJV": "BJV"}
 SAYFA_EN_COK = 3  # 1000'lik sayfa; küçük kalkışlarda tek sayfa yetiyor
 
