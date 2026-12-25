@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "VAN",
- "okundu": "2026-12-25T14:43+03:00",
+ "okundu": "2026-12-25T22:24+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -751,9 +751,9 @@
    "kod": "BAK",
    "aylar": {
     "2026-12": {
-     "gun_sayisi": 3,
+     "gun_sayisi": 2,
      "veri_az": true,
-     "ortalama": 18775,
+     "ortalama": 16934,
      "en_ucuz": 16226,
      "en_ucuz_gunler": [
       {
@@ -763,17 +763,9 @@
       {
        "tarih": "2026-12-29",
        "fiyat": 17641
-      },
-      {
-       "tarih": "2026-12-25",
-       "fiyat": 22457
       }
      ],
      "en_pahali_gunler": [
-      {
-       "tarih": "2026-12-25",
-       "fiyat": 22457
-      },
       {
        "tarih": "2026-12-29",
        "fiyat": 17641
@@ -784,7 +776,6 @@
       }
      ],
      "gunler": {
-      "2026-12-25": 22457,
       "2026-12-29": 17641,
       "2026-12-31": 16226
      },
@@ -797,11 +788,6 @@
       {
        "gun": "Perşembe",
        "ortalama": 16226,
-       "n": 1
-      },
-      {
-       "gun": "Cuma",
-       "ortalama": 22457,
        "n": 1
       }
      ]
@@ -842,9 +828,9 @@
      "populer": true,
      "aylar": {
       "2026-12": {
-       "gun_sayisi": 3,
+       "gun_sayisi": 2,
        "veri_az": true,
-       "ortalama": 18775,
+       "ortalama": 16934,
        "en_ucuz": 16226,
        "en_ucuz_gunler": [
         {
@@ -854,17 +840,9 @@
         {
          "tarih": "2026-12-29",
          "fiyat": 17641
-        },
-        {
-         "tarih": "2026-12-25",
-         "fiyat": 22457
         }
        ],
        "en_pahali_gunler": [
-        {
-         "tarih": "2026-12-25",
-         "fiyat": 22457
-        },
         {
          "tarih": "2026-12-29",
          "fiyat": 17641
@@ -875,7 +853,6 @@
         }
        ],
        "gunler": {
-        "2026-12-25": 22457,
         "2026-12-29": 17641,
         "2026-12-31": 16226
        },
@@ -888,11 +865,6 @@
         {
          "gun": "Perşembe",
          "ortalama": 16226,
-         "n": 1
-        },
-        {
-         "gun": "Cuma",
-         "ortalama": 22457,
          "n": 1
         }
        ]

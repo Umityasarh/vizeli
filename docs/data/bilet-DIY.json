@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "DIY",
- "okundu": "2026-12-25T14:43+03:00",
+ "okundu": "2026-12-25T22:24+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -1403,9 +1403,9 @@
      ]
     },
     "2027-01": {
-     "gun_sayisi": 2,
+     "gun_sayisi": 3,
      "veri_az": true,
-     "ortalama": 13620,
+     "ortalama": 13887,
      "en_ucuz": 13112,
      "en_ucuz_gunler": [
       {
@@ -1415,9 +1415,17 @@
       {
        "tarih": "2027-01-13",
        "fiyat": 14129
+      },
+      {
+       "tarih": "2027-01-18",
+       "fiyat": 14421
       }
      ],
      "en_pahali_gunler": [
+      {
+       "tarih": "2027-01-18",
+       "fiyat": 14421
+      },
       {
        "tarih": "2027-01-13",
        "fiyat": 14129
@@ -1429,13 +1437,14 @@
      ],
      "gunler": {
       "2027-01-11": 13112,
-      "2027-01-13": 14129
+      "2027-01-13": 14129,
+      "2027-01-18": 14421
      },
      "hafta_gunu": [
       {
        "gun": "Pazartesi",
-       "ortalama": 13112,
-       "n": 1
+       "ortalama": 13766,
+       "n": 2
       },
       {
        "gun": "Çarşamba",
@@ -1447,27 +1456,27 @@
     "2027-02": {
      "gun_sayisi": 1,
      "veri_az": true,
-     "ortalama": 14281,
-     "en_ucuz": 14281,
+     "ortalama": 13733,
+     "en_ucuz": 13733,
      "en_ucuz_gunler": [
       {
        "tarih": "2027-02-01",
-       "fiyat": 14281
+       "fiyat": 13733
       }
      ],
      "en_pahali_gunler": [
       {
        "tarih": "2027-02-01",
-       "fiyat": 14281
+       "fiyat": 13733
       }
      ],
      "gunler": {
-      "2027-02-01": 14281
+      "2027-02-01": 13733
      },
      "hafta_gunu": [
       {
        "gun": "Pazartesi",
-       "ortalama": 14281,
+       "ortalama": 13733,
        "n": 1
       }
      ]
@@ -1536,9 +1545,9 @@
        ]
       },
       "2027-01": {
-       "gun_sayisi": 2,
+       "gun_sayisi": 3,
        "veri_az": true,
-       "ortalama": 13620,
+       "ortalama": 13887,
        "en_ucuz": 13112,
        "en_ucuz_gunler": [
         {
@@ -1548,9 +1557,17 @@
         {
          "tarih": "2027-01-13",
          "fiyat": 14129
+        },
+        {
+         "tarih": "2027-01-18",
+         "fiyat": 14421
         }
        ],
        "en_pahali_gunler": [
+        {
+         "tarih": "2027-01-18",
+         "fiyat": 14421
+        },
         {
          "tarih": "2027-01-13",
          "fiyat": 14129
@@ -1562,13 +1579,14 @@
        ],
        "gunler": {
         "2027-01-11": 13112,
-        "2027-01-13": 14129
+        "2027-01-13": 14129,
+        "2027-01-18": 14421
        },
        "hafta_gunu": [
         {
          "gun": "Pazartesi",
-         "ortalama": 13112,
-         "n": 1
+         "ortalama": 13766,
+         "n": 2
         },
         {
          "gun": "Çarşamba",
@@ -1580,27 +1598,27 @@
       "2027-02": {
        "gun_sayisi": 1,
        "veri_az": true,
-       "ortalama": 14281,
-       "en_ucuz": 14281,
+       "ortalama": 13733,
+       "en_ucuz": 13733,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-02-01",
-         "fiyat": 14281
+         "fiyat": 13733
         }
        ],
        "en_pahali_gunler": [
         {
          "tarih": "2027-02-01",
-         "fiyat": 14281
+         "fiyat": 13733
         }
        ],
        "gunler": {
-        "2027-02-01": 14281
+        "2027-02-01": 13733
        },
        "hafta_gunu": [
         {
          "gun": "Pazartesi",
-         "ortalama": 14281,
+         "ortalama": 13733,
          "n": 1
         }
        ]
@@ -1805,71 +1823,13 @@
   "KKTC": {
    "sehir": "Ercan (KKTC)",
    "kod": "ECN",
-   "aylar": {
-    "2027-01": {
-     "gun_sayisi": 1,
-     "veri_az": true,
-     "ortalama": 4091,
-     "en_ucuz": 4091,
-     "en_ucuz_gunler": [
-      {
-       "tarih": "2027-01-05",
-       "fiyat": 4091
-      }
-     ],
-     "en_pahali_gunler": [
-      {
-       "tarih": "2027-01-05",
-       "fiyat": 4091
-      }
-     ],
-     "gunler": {
-      "2027-01-05": 4091
-     },
-     "hafta_gunu": [
-      {
-       "gun": "Salı",
-       "ortalama": 4091,
-       "n": 1
-      }
-     ]
-    }
-   },
+   "aylar": {},
    "sehirler": [
     {
      "ad": "Ercan (KKTC)",
      "kod": "ECN",
      "populer": true,
-     "aylar": {
-      "2027-01": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 4091,
-       "en_ucuz": 4091,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2027-01-05",
-         "fiyat": 4091
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2027-01-05",
-         "fiyat": 4091
-        }
-       ],
-       "gunler": {
-        "2027-01-05": 4091
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Salı",
-         "ortalama": 4091,
-         "n": 1
-        }
-       ]
-      }
-     }
+     "aylar": {}
     }
    ]
   },

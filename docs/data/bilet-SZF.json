@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "SZF",
- "okundu": "2026-12-25T14:43+03:00",
+ "okundu": "2026-12-25T22:24+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -89,7 +89,45 @@
      "ad": "Düsseldorf",
      "kod": "DUS",
      "populer": false,
-     "aylar": {}
+     "aylar": {
+      "2027-03": {
+       "gun_sayisi": 2,
+       "veri_az": true,
+       "ortalama": 12882,
+       "en_ucuz": 11559,
+       "en_ucuz_gunler": [
+        {
+         "tarih": "2027-03-12",
+         "fiyat": 11559
+        },
+        {
+         "tarih": "2027-03-05",
+         "fiyat": 14204
+        }
+       ],
+       "en_pahali_gunler": [
+        {
+         "tarih": "2027-03-05",
+         "fiyat": 14204
+        },
+        {
+         "tarih": "2027-03-12",
+         "fiyat": 11559
+        }
+       ],
+       "gunler": {
+        "2027-03-05": 14204,
+        "2027-03-12": 11559
+       },
+       "hafta_gunu": [
+        {
+         "gun": "Cuma",
+         "ortalama": 12882,
+         "n": 2
+        }
+       ]
+      }
+     }
     },
     {
      "ad": "Hamburg",
@@ -332,71 +370,13 @@
   "Hollanda": {
    "sehir": "Amsterdam",
    "kod": "AMS",
-   "aylar": {
-    "2027-03": {
-     "gun_sayisi": 1,
-     "veri_az": true,
-     "ortalama": 14919,
-     "en_ucuz": 14919,
-     "en_ucuz_gunler": [
-      {
-       "tarih": "2027-03-12",
-       "fiyat": 14919
-      }
-     ],
-     "en_pahali_gunler": [
-      {
-       "tarih": "2027-03-12",
-       "fiyat": 14919
-      }
-     ],
-     "gunler": {
-      "2027-03-12": 14919
-     },
-     "hafta_gunu": [
-      {
-       "gun": "Cuma",
-       "ortalama": 14919,
-       "n": 1
-      }
-     ]
-    }
-   },
+   "aylar": {},
    "sehirler": [
     {
      "ad": "Amsterdam",
      "kod": "AMS",
      "populer": true,
-     "aylar": {
-      "2027-03": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 14919,
-       "en_ucuz": 14919,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2027-03-12",
-         "fiyat": 14919
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2027-03-12",
-         "fiyat": 14919
-        }
-       ],
-       "gunler": {
-        "2027-03-12": 14919
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Cuma",
-         "ortalama": 14919,
-         "n": 1
-        }
-       ]
-      }
-     }
+     "aylar": {}
     },
     {
      "ad": "Rotterdam",
@@ -965,20 +945,20 @@
     "2027-01": {
      "gun_sayisi": 12,
      "veri_az": false,
-     "ortalama": 13640,
-     "en_ucuz": 10957,
+     "ortalama": 13809,
+     "en_ucuz": 10996,
      "en_ucuz_gunler": [
       {
        "tarih": "2027-01-08",
-       "fiyat": 10957
-      },
-      {
-       "tarih": "2027-01-15",
-       "fiyat": 11401
+       "fiyat": 10996
       },
       {
        "tarih": "2027-01-25",
        "fiyat": 12761
+      },
+      {
+       "tarih": "2027-01-15",
+       "fiyat": 13398
       },
       {
        "tarih": "2027-01-26",
@@ -1012,10 +992,10 @@
       }
      ],
      "gunler": {
-      "2027-01-08": 10957,
+      "2027-01-08": 10996,
       "2027-01-12": 14184,
       "2027-01-14": 14364,
-      "2027-01-15": 11401,
+      "2027-01-15": 13398,
       "2027-01-16": 14088,
       "2027-01-18": 14192,
       "2027-01-24": 14225,
@@ -1048,7 +1028,7 @@
       },
       {
        "gun": "Cuma",
-       "ortalama": 12439,
+       "ortalama": 13117,
        "n": 3
       },
       {
@@ -1185,20 +1165,20 @@
       "2027-01": {
        "gun_sayisi": 12,
        "veri_az": false,
-       "ortalama": 13640,
-       "en_ucuz": 10957,
+       "ortalama": 13809,
+       "en_ucuz": 10996,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-01-08",
-         "fiyat": 10957
-        },
-        {
-         "tarih": "2027-01-15",
-         "fiyat": 11401
+         "fiyat": 10996
         },
         {
          "tarih": "2027-01-25",
          "fiyat": 12761
+        },
+        {
+         "tarih": "2027-01-15",
+         "fiyat": 13398
         },
         {
          "tarih": "2027-01-26",
@@ -1232,10 +1212,10 @@
         }
        ],
        "gunler": {
-        "2027-01-08": 10957,
+        "2027-01-08": 10996,
         "2027-01-12": 14184,
         "2027-01-14": 14364,
-        "2027-01-15": 11401,
+        "2027-01-15": 13398,
         "2027-01-16": 14088,
         "2027-01-18": 14192,
         "2027-01-24": 14225,
@@ -1268,7 +1248,7 @@
         },
         {
          "gun": "Cuma",
-         "ortalama": 12439,
+         "ortalama": 13117,
          "n": 3
         },
         {

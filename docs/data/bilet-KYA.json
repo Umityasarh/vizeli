@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "KYA",
- "okundu": "2026-12-25T14:43+03:00",
+ "okundu": "2026-12-25T22:24+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -929,71 +929,13 @@
   "Polonya": {
    "sehir": "Varşova",
    "kod": "WAW",
-   "aylar": {
-    "2027-06": {
-     "gun_sayisi": 1,
-     "veri_az": true,
-     "ortalama": 17586,
-     "en_ucuz": 17586,
-     "en_ucuz_gunler": [
-      {
-       "tarih": "2027-06-01",
-       "fiyat": 17586
-      }
-     ],
-     "en_pahali_gunler": [
-      {
-       "tarih": "2027-06-01",
-       "fiyat": 17586
-      }
-     ],
-     "gunler": {
-      "2027-06-01": 17586
-     },
-     "hafta_gunu": [
-      {
-       "gun": "Salı",
-       "ortalama": 17586,
-       "n": 1
-      }
-     ]
-    }
-   },
+   "aylar": {},
    "sehirler": [
     {
      "ad": "Varşova",
      "kod": "WAW",
      "populer": true,
-     "aylar": {
-      "2027-06": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 17586,
-       "en_ucuz": 17586,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2027-06-01",
-         "fiyat": 17586
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2027-06-01",
-         "fiyat": 17586
-        }
-       ],
-       "gunler": {
-        "2027-06-01": 17586
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Salı",
-         "ortalama": 17586,
-         "n": 1
-        }
-       ]
-      }
-     }
+     "aylar": {}
     },
     {
      "ad": "Krakov",

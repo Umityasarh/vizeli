@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "EZS",
- "okundu": "2026-12-25T14:43+03:00",
+ "okundu": "2026-12-25T22:24+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -43,85 +43,13 @@
      "ad": "Köln",
      "kod": "CGN",
      "populer": false,
-     "aylar": {
-      "2027-04": {
-       "gun_sayisi": 2,
-       "veri_az": true,
-       "ortalama": 12396,
-       "en_ucuz": 12047,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2027-04-24",
-         "fiyat": 12047
-        },
-        {
-         "tarih": "2027-04-21",
-         "fiyat": 12746
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2027-04-21",
-         "fiyat": 12746
-        },
-        {
-         "tarih": "2027-04-24",
-         "fiyat": 12047
-        }
-       ],
-       "gunler": {
-        "2027-04-21": 12746,
-        "2027-04-24": 12047
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Çarşamba",
-         "ortalama": 12746,
-         "n": 1
-        },
-        {
-         "gun": "Cumartesi",
-         "ortalama": 12047,
-         "n": 1
-        }
-       ]
-      }
-     }
+     "aylar": {}
     },
     {
      "ad": "Stuttgart",
      "kod": "STR",
      "populer": false,
-     "aylar": {
-      "2027-01": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 12550,
-       "en_ucuz": 12550,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2027-01-15",
-         "fiyat": 12550
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2027-01-15",
-         "fiyat": 12550
-        }
-       ],
-       "gunler": {
-        "2027-01-15": 12550
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Cuma",
-         "ortalama": 12550,
-         "n": 1
-        }
-       ]
-      }
-     }
+     "aylar": {}
     },
     {
      "ad": "Hannover",
@@ -317,13 +245,71 @@
   "Hollanda": {
    "sehir": "Amsterdam",
    "kod": "AMS",
-   "aylar": {},
+   "aylar": {
+    "2027-04": {
+     "gun_sayisi": 1,
+     "veri_az": true,
+     "ortalama": 23563,
+     "en_ucuz": 23563,
+     "en_ucuz_gunler": [
+      {
+       "tarih": "2027-04-01",
+       "fiyat": 23563
+      }
+     ],
+     "en_pahali_gunler": [
+      {
+       "tarih": "2027-04-01",
+       "fiyat": 23563
+      }
+     ],
+     "gunler": {
+      "2027-04-01": 23563
+     },
+     "hafta_gunu": [
+      {
+       "gun": "Perşembe",
+       "ortalama": 23563,
+       "n": 1
+      }
+     ]
+    }
+   },
    "sehirler": [
     {
      "ad": "Amsterdam",
      "kod": "AMS",
      "populer": true,
-     "aylar": {}
+     "aylar": {
+      "2027-04": {
+       "gun_sayisi": 1,
+       "veri_az": true,
+       "ortalama": 23563,
+       "en_ucuz": 23563,
+       "en_ucuz_gunler": [
+        {
+         "tarih": "2027-04-01",
+         "fiyat": 23563
+        }
+       ],
+       "en_pahali_gunler": [
+        {
+         "tarih": "2027-04-01",
+         "fiyat": 23563
+        }
+       ],
+       "gunler": {
+        "2027-04-01": 23563
+       },
+       "hafta_gunu": [
+        {
+         "gun": "Perşembe",
+         "ortalama": 23563,
+         "n": 1
+        }
+       ]
+      }
+     }
     },
     {
      "ad": "Rotterdam",
@@ -941,34 +927,6 @@
    "sehir": "Moskova",
    "kod": "MOW",
    "aylar": {
-    "2026-12": {
-     "gun_sayisi": 1,
-     "veri_az": true,
-     "ortalama": 25224,
-     "en_ucuz": 25224,
-     "en_ucuz_gunler": [
-      {
-       "tarih": "2026-12-25",
-       "fiyat": 25224
-      }
-     ],
-     "en_pahali_gunler": [
-      {
-       "tarih": "2026-12-25",
-       "fiyat": 25224
-      }
-     ],
-     "gunler": {
-      "2026-12-25": 25224
-     },
-     "hafta_gunu": [
-      {
-       "gun": "Cuma",
-       "ortalama": 25224,
-       "n": 1
-      }
-     ]
-    },
     "2027-01": {
      "gun_sayisi": 1,
      "veri_az": true,
@@ -1256,34 +1214,6 @@
      "kod": "MOW",
      "populer": true,
      "aylar": {
-      "2026-12": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 25224,
-       "en_ucuz": 25224,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2026-12-25",
-         "fiyat": 25224
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2026-12-25",
-         "fiyat": 25224
-        }
-       ],
-       "gunler": {
-        "2026-12-25": 25224
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Cuma",
-         "ortalama": 25224,
-         "n": 1
-        }
-       ]
-      },
       "2027-01": {
        "gun_sayisi": 1,
        "veri_az": true,
