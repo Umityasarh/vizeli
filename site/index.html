@@ -3066,7 +3066,7 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
     var GO=[];for(var i=1;i<=30;i++)GO.push(i);GO.push(90,180,365);function gl(g){return g===90?'3 ay':g===180?'6 ay':g===365?'1 yıl':g+' gün';}
     var KO='';for(var j=1;j<=10;j++)KO+='<option value="'+j+'">'+j+' kişi'+'</option>';
     box.innerHTML='<p style="margin:0 0 10px">Teklifi ve poliçeyi lisanslı (SEDDK kayıtlı) bir sigorta acentesi verir. Seçimlerin hazır bir mesaja dönüşür, WhatsApp\'ta acenteye sen gönderirsin.</p>'+
-      '<p class="insh">Ne için teklif istiyorsun?</p><div class="seg inst"><label><input type="checkbox" id="insS" checked><span>Seyahat sağlık sigortası</span></label><label><input type="checkbox" id="insY"><span>Yeşil Kart, araçla gidiyorum</span></label></div>'+
+      '<p class="insh">Ne için teklif istiyorsun?</p><div class="seg inst"><label><input type="checkbox" id="insS" checked><span>Sağlık sigortası</span></label><label><input type="checkbox" id="insY"><span>Yeşil Kart (araçla)</span></label></div>'+
       '<div class="insf"><label>Gideceğin ülke<select id="insU"><option value="">Seç</option>'+UL.map(function(u){ return '<option'+(u===on?' selected':'')+'>'+u+'</option>'; }).join('')+'</select></label>'+
       '<label>Gidiş<input type="date" id="insA"></label>'+
       '<label>Dönüş<input type="date" id="insB"></label>'+
@@ -3080,7 +3080,7 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
     function kal(){ var a=$('insA').value, b=$('insB').value; if(!a||!b) return 0; var d=Math.round((Date.parse(b)-Date.parse(a))/86400000)+1; return d>0&&d<=365?d:0; }
     function ilk(d){ for(var i=0;i<GO.length;i++) if(GO[i]>=d) return GO[i]; return 0; }
     function gunOp(sec){ var d=kal();
-      $('insG').innerHTML='<option value="">'+(d?'Seç':'Tarih seç ya da süre seç')+'</option>'+GO.map(function(g){ return '<option value="'+g+'"'+(d&&g<d?' disabled':'')+(g===sec?' selected':'')+'>'+gl(g)+(d&&g===d?' (kalış süren)':'')+'</option>'; }).join(''); }
+      $('insG').innerHTML='<option value="">'+'Seç'+'</option>'+GO.map(function(g){ return '<option value="'+g+'"'+(d&&g<d?' disabled':'')+(g===sec?' selected':'')+'>'+gl(g)+(d&&g===d?' (kalış süren)':'')+'</option>'; }).join(''); }
     function tarih(){ var d=kal(), cur=+$('insG').value; gunOp(d?(cur>=d?cur:ilk(d)):cur||0); }
     function msg(){ var S=$('insS').checked, Y=$('insY').checked, u=$('insU').value||'henüz karar vermedim', ta=tf($('insA').value), tb=tf($('insB').value), g0=+$('insG').value, g=g0>0?gl(g0):'henüz belli değil', k=+$('insK').value||1;
       var ne=S&&Y?'seyahat sağlık sigortası ve aracım için Yeşil Kart sigortası':Y?'aracım için Yeşil Kart sigortası':'Schengen vizesi için seyahat sağlık sigortası';
@@ -4907,7 +4907,7 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 
 .thg{margin:10px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.thg summary{cursor:pointer;padding:12px 16px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;list-style:none}.thg summary::-webkit-details-marker{display:none}.thg summary::after{content:"▾";margin-left:auto;color:var(--muted)}.thg[open] summary::after{content:"▴"}.thg summary span{font-size:.82rem;color:var(--muted)}.thg ul{list-style:none;margin:0;padding:0 16px}.thg li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:.88rem}.thg li span{display:block;color:var(--muted);font-size:.8rem}.thg em{font-style:normal;font-weight:600;font-size:.82rem;white-space:nowrap;color:var(--muted)}.thg em.ok{color:#15803d}.thg em.no{color:#b45309}.thg .note{margin:0;padding:8px 16px 12px;font-size:.76rem}
 
-.insf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}.insf label{display:flex;flex-direction:column;gap:4px;font-size:.82rem;font-weight:600}.insf select,.insf input{width:100%;box-sizing:border-box}@media(max-width:520px){.insf{grid-template-columns:1fr 1fr}.insf label:first-child{grid-column:1/-1}}.insf label:first-child{grid-column:1/-1}.insh{margin:0 0 6px;font-size:.82rem;font-weight:600}.inst{margin:0 0 12px}.inswa{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;background:#25d366;color:#0b3d1f!important;font-weight:700;text-decoration:none}.inswa:hover{filter:brightness(.96)}
+.insf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}.insf label{display:flex;flex-direction:column;gap:4px;font-size:.82rem;font-weight:600}.insf select,.insf input{width:100%;box-sizing:border-box}@media(max-width:520px){.insf{grid-template-columns:1fr 1fr}.insf label:first-child{grid-column:1/-1}}.insf label:first-child{grid-column:1/-1}.insh{margin:0 0 6px;font-size:.82rem;font-weight:600}.inst{margin:0 0 12px;flex-wrap:wrap!important;overflow:visible!important}.inswa{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;background:#25d366;color:#0b3d1f!important;font-weight:700;text-decoration:none}.inswa:hover{filter:brightness(.96)}
 
 /* Vizeli kimliği: tek satır seçimler, eşit köşeler, bilet, damga, fiş, kalkış tablosu */
 .card{border-radius:12px}
