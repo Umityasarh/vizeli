@@ -4726,12 +4726,12 @@ if(t&&h){ t.addEventListener('input',function(){ var d=t.value.replace(/\D/g,'')
     if(x.getFullYear()===y&&x.getMonth()===a-1&&x.getDate()===g&&y>=1900&&x<=bu){ h.value=y+'-'+d.slice(2,4)+'-'+d.slice(0,2); n.textContent='Tamam: '+g+' '+['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'][a-1]+' '+y+'.'; }
     else { t.setAttribute('aria-invalid','true'); n.textContent='Bu tarih geçersiz görünüyor; gün.ay.yıl sırasıyla yaz.'; } }
   else n.textContent='Rakamları yazman yeterli, noktalar kendiliğinden gelir.'; }); }
-/* Dilekçe ve niyet mektubu: gidiş seçilince dönüş en erken ertesi gün; dönüş boşsa ya da gidişten önceyse 5 gün sonrası önerilir (Bütçe'deki gibi) */
+/* Dilekçe ve niyet mektubu: gidiş seçilince dönüş en erken ertesi gün. Dönüş kendiliğinden doldurulmaz; gidişten önce kalırsa silinir, kişi kendisi seçer. */
 function iso(x){return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2);}
 [['dBas','dBit'],['nmBas','nmBit']].forEach(function(c){ var a=document.getElementById(c[0]), b=document.getElementById(c[1]); if(!a||!b) return;
   a.min=iso(new Date());
   function uy(){ if(!a.value){ b.min=''; return; } var m=new Date(a.value+'T12:00:00'); m.setDate(m.getDate()+1); b.min=iso(m);
-    if(!b.value||b.value<b.min){ var v=new Date(a.value+'T12:00:00'); v.setDate(v.getDate()+5); b.value=iso(v); b.dispatchEvent(new Event('input',{bubbles:true})); } }
+    if(b.value&&b.value<b.min){ b.value=''; b.dispatchEvent(new Event('input',{bubbles:true})); } }
   a.addEventListener('change',uy); a.addEventListener('input',uy); });
 })();</script>
 <script>(function(){
