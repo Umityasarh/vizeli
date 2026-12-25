@@ -1192,7 +1192,7 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
   }
   $('tmG').min=iso(new Date()); donusMin(false);
   $('tmG').addEventListener('change',function(){ donusMin(); hesap(); });
-  var KUR=0, BIL=null, autoB=true, BASE='https://umityasarh.github.io/vizeli/data/', GN=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'], AYN=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+  var KUR=0, BIL=null, autoB=true, BASE='https://raw.githack.com/Umityasarh/vizeli/claude/donus-tekyon-onizleme/docs/data/', GN=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'], AYN=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
   function fd(s){ var p=String(s||'').split('-'); return p.length<3?s:(+p[2])+' '+AYN[+p[1]-1]+' '+p[0]; }
   function getj(f,fb){ return fetch(BASE+f,{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).catch(function(){ if(fb) return fb; throw 0; }); }
   function rw(a,b){ return '<div><span>'+a+'</span><b>'+b+'</b></div>'; }
@@ -3240,7 +3240,7 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
   };
   VZ.radarRun(VZ.RADAR);
   // Canlı veri: toplayıcının yayınladığı dosyalar. Erişilemezse (ör. önizleme ortamı) gömülü kopya kalır.
-  var BASE='https://umityasarh.github.io/vizeli/data/', lastGen=VZ.RADAR&&VZ.RADAR.gen;
+  var BASE='https://raw.githack.com/Umityasarh/vizeli/claude/donus-tekyon-onizleme/docs/data/', lastGen=VZ.RADAR&&VZ.RADAR.gen;
   function conv(ev,sm){ var K={open:'o',seen:'s',waitlist:'w'}, by={}, meta={}, start='';
     ((sm&&sm.countries)||[]).forEach(function(c){ meta[c.slug]=c; });
     (ev||[]).forEach(function(x){ var k=K[x.kind], m=meta[x.country]; if(!k||!m||!x.posted_at) return; var t=String(x.posted_at).slice(0,16);

@@ -1,0 +1,38 @@
+name: Gecici tek yon onizleme
+# Geçici: yalnız bu dalda; tek yön verisini üretip bu dala yazar. Birleştirilmeyecek.
+on:
+  push:
+    branches: [claude/donus-tekyon-onizleme]
+    paths: [".github/workflows/tekyon-onizleme.yml"]
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - env:
+          TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
+        run: |
+          time python - <<'PY'
+          import os, httpx
+          from scripts import fiyat
+          T = os.environ["TRAVELPAYOUTS_TOKEN"].strip()
+          with httpx.Client(timeout=30, headers={"Accept-Encoding": "gzip"}) as c:
+              fiyat.tekyon_guncelle(c, T)
+          PY
+          du -sh docs/data/tekyon; ls docs/data/tekyon | wc -l
+          python - <<'PY'
+          import json, glob
+          for f in ["IST-GVA", "IST-PAR", "ESB-ROM", "IST-ROM", "ADB-BER"]:
+              try:
+                  x = json.load(open(f"docs/data/tekyon/{f}.json")); print(f, len(x["git"]), "gidiş günü", len(x["don"]), "dönüş günü")
+              except Exception as e: print(f, e)
+          PY
+      - run: |
+          git config user.name "vizeli-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A docs/data/tekyon && git commit -qm "Önizleme verisi (yayına gitmez)" && git push -q
