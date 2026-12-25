@@ -185,8 +185,9 @@ tik.home=function(t){tepe(t);YOL.forEach(function(y){y.uc();});};
   function hes(){var n=$('tmU').value,k=Math.max(1,Math.round(say('tmK'))||1),m=/1 € = ([\d.,]+)/.exec($('tmKurN').textContent),kur=say('tmKur')||(m?parseFloat(m[1].replace(/\./g,'').replace(',','.')):0),g=$('tmG').value,d=$('tmD').value,ge=g&&d?Math.max(0,Math.round((new Date(d)-new Date(g))/864e5)):0;
     var eu=function(i){return /\(€\)/.test(($(i)||{}).textContent||'');},X=[[say('tmB')*k,0],[say('tmV')*k,eu('tmVL')],[say('tmS')*k,eu('tmSL')],[say('tmN')*ge,0],[say('tmSi')*k,0]],key=JSON.stringify([n,X,kur]);if(key===son) return;son=key;isaret(ch,n);
     var t=0,e=0,W2=X.map(function(x){if(x[1]&&!kur){e+=x[0];return x[0]*50;}var v=x[1]?x[0]*kur:x[0];t+=v;return v;}),sum=W2.reduce(function(a,b){return a+b;},0)||1,ek2=[];
-    X.forEach(function(x,i){var c=gv.children[i];c.hidden=!x[0];if(!x[0]) ek2.push(['uçak','vize ücreti','merkez hizmeti','konaklama','sigorta'][i]);c.style.setProperty('--f',Math.max(.001,W2[i]/sum*100));c.lastChild.textContent=x[1]&&!kur?(Math.round(x[0]*100)/100).toLocaleString('tr-TR')+' €':tl(W2[i])+' TL';});
-    gv.lastChild.hidden=ek2.length<5;cancelAnimationFrame(ra);
+    var BOS=[g?'Fiyatı gir':'Tarih seçince gelir','Ülke seçince gelir','Ülke seçince gelir',ge?'Gecelik fiyatı gir':'Tarih seçince hesaplanır','Teklif fiyatını gir'];
+    X.forEach(function(x,i){var c=gv.children[i];c.hidden=false;c.classList.toggle('bos',!x[0]);if(!x[0]) ek2.push(['uçak','vize ücreti','merkez hizmeti','konaklama','sigorta'][i]);c.style.setProperty('--f',x[0]?Math.max(.001,W2[i]/sum*100):0);c.firstChild.innerHTML=AD[i][0]+(x[0]?'':'<small>'+BOS[i]+'</small>');c.lastChild.textContent=!x[0]?'—':x[1]&&!kur?(Math.round(x[0]*100)/100).toLocaleString('tr-TR')+' €':tl(W2[i])+' TL';});
+    gv.lastChild.hidden=true;cancelAnimationFrame(ra);
     var a=tp,t0=performance.now(),f=function(z){var p=still?1:cl((z-t0)/650);tp=lerp(a,t,1-Math.pow(1-p,3));top.textContent=e&&t?tl(tp)+' TL + '+tl(e)+' €':e?tl(e)+' €':tl(tp)+' TL';if(p<1) ra=requestAnimationFrame(f);};top.style.fontSize=e&&t?'clamp(2.1rem,10vw,4.4rem)':'';f(t0);
     nt.textContent=(n?n+', '+k+' kişi'+(ge?', '+ge+' gece':'')+'. ':'')+(ek2.length?'Henüz eklenmedi: '+ek2.join(', ')+'.':'Hepsi bavulda.');
     gv.classList.remove('sal');void gv.offsetWidth;gv.classList.add('sal');}

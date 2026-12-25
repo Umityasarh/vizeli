@@ -316,7 +316,7 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:#6e48c4!import
       document.head.appendChild(script);
   })();
 </script>
-<link rel="stylesheet" href="ucus.css?v=9"></head><body class="uc">
+<link rel="stylesheet" href="ucus.css?v=10"></head><body class="uc">
 <title>Vizeli · Vize ücretleri, randevu radarı ve gezi planı</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:search" content="Vizeli: Schengen, İngiltere, ABD ve Kanada vizesi için resmî kaynaklı rehber. Başvuru merkezleri, ülke bazlı bütçe hesaplayıcı, Almanya iDATA bekleme listesi raporları, kendini güncelleyen randevu radarı, kapıda vize ve vizesiz ülkeler, Bali rehberi, evrak kontrol listesi.">
@@ -3654,7 +3654,10 @@ document.addEventListener('click',function(e){
     if(D.faz===1){ D.bas=d; D.a.value=t.dataset.k; if(D.son&&D.son<=d){ D.son=null; D.b.value=''; ates(D.b); } ates(D.a); D.faz=2; ciz(); senk(); return; }
     D.son=d; D.b.value=t.dataset.k; ates(D.b); senk(); var b2=D.btn; kapat(); b2.focus(); }
 });
-document.addEventListener('pointerover',function(e){ if(e.pointerType!=='mouse'||!pop||!durum||durum.faz!==2) return; var t=e.target.closest&&e.target.closest('.vzt-d'); var h=t&&!t.disabled?prs(t.dataset.k):null; if(String(h)!==String(durum.hover)){ durum.hover=h; ciz(); } });
+document.addEventListener('pointerover',function(e){ if(e.pointerType!=='mouse'||!pop||!durum||durum.faz!==2) return; var t=e.target.closest&&e.target.closest('.vzt-d'); var h=t&&!t.disabled?prs(t.dataset.k):null; if(String(h)!==String(durum.hover)){ durum.hover=h; boya(); } });
+/* Fareyle gezinirken takvimi baştan çizmek düğmeleri değiştiriyor, tıklama boşa düşebiliyordu; yalnızca renkleri güncelle. */
+function boya(){ var D=durum; if(!pop||!D) return; var B=D.bas&&iso(D.bas), S=D.son&&iso(D.son), H=D.hover&&iso(D.hover), s2=S||(D.faz===2&&H&&B&&H>B?H:null);
+  [].forEach.call(pop.querySelectorAll('.vzt-d'),function(x){ var k=x.getAttribute('data-k'); x.classList.remove('bas','tek','son','ara'); if(B&&k===B) x.classList.add(s2&&s2!==B?'bas':'tek'); else if(s2&&k===s2) x.classList.add('son'); else if(B&&s2&&k>B&&k<s2) x.classList.add('ara'); }); }
 window.addEventListener('resize',yerles);
 function etiket(inp){ var l=inp.id&&document.querySelector('label[for="'+inp.id+'"]'); return l?l.textContent.replace(/\(.*?\)/g,'').trim():'Tarih'; }
 function kur(inp){ if(inp._vzBtn) return; var btn=document.createElement('button'); btn.type='button'; btn.className='vzt-btn'; btn.setAttribute('aria-haspopup','dialog'); btn.setAttribute('aria-expanded','false');
@@ -5126,5 +5129,5 @@ fieldset.adm{border:0;margin:0;padding:0;min-width:0}.sr{position:absolute;width
 </script>
 <script>(function(){try{var r=document.referrer,k='';if(r){var h=new URL(r).hostname;if(h!==location.hostname)k=h;}fetch('/api/sayac.php?s='+encodeURIComponent(location.pathname)+'&k='+encodeURIComponent(k),{keepalive:true,credentials:'omit'}).catch(function(){});}catch(e){}})();</script>
 <script src="/olcum.js" defer></script>
-<script src="ucus.js?v=7"></script>
+<script src="ucus.js?v=8"></script>
 </body></html>
