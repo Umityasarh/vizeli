@@ -3061,12 +3061,12 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
     var on=(VZ.rdSel&&UL.indexOf(VZ.rdSel)>=0)?VZ.rdSel:'';
     box.innerHTML='<p style="margin:0 0 10px">Teklifi ve poliçeyi lisanslı (SEDDK kayıtlı) bir sigorta acentesi verir. Seçimlerin hazır bir mesaja dönüşür, WhatsApp\'ta acenteye sen gönderirsin.</p>'+
       '<div class="insf"><label>Gideceğin ülke<select id="insU"><option value="">Seç</option>'+UL.map(function(u){ return '<option'+(u===on?' selected':'')+'>'+u+'</option>'; }).join('')+'</select></label>'+
-      '<label>Kaç gün?<input type="number" id="insG" min="1" max="365" value="10" inputmode="numeric"></label>'+
+      '<label>Kaç gün?<input type="number" id="insG" min="1" max="365" placeholder="Gün yaz" inputmode="numeric"></label>'+
       '<label>Kaç kişi?<input type="number" id="insK" min="1" max="10" value="1" inputmode="numeric"></label></div>'+
       '<a class="btn inswa" id="insGo" href="#" target="_blank" rel="noopener" data-tk="whatsapp-sigorta"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp\'tan teklif al</a>'+
       '<p class="note" style="margin:8px 0 0">Mesajda yalnızca ülke, gün, kişi sayısı ve <b>'+INS_KOD+'</b> kodu yazar. Kimlik ve doğum tarihi gibi bilgileri yalnızca acenteyle paylaşırsın; Vizeli bunları görmez ve saklamaz.</p>';
-    function msg(){ var u=$('insU').value||'henüz karar vermedim', g=Math.max(1,Math.round(+$('insG').value)||1), k=Math.max(1,Math.round(+$('insK').value)||1);
-      return 'Merhaba, Vizeli\'den geliyorum. Schengen vizesi için seyahat sağlık sigortası teklifi almak istiyorum.\nÜlke: '+u+'\nSüre: '+g+' gün\nKişi: '+k+'\nKod: '+INS_KOD; }
+    function msg(){ var u=$('insU').value||'henüz karar vermedim', g0=Math.round(+$('insG').value), g=g0>0?g0+' gün':'henüz belli değil', k=Math.max(1,Math.round(+$('insK').value)||1);
+      return 'Merhaba, Vizeli\'den geliyorum. Schengen vizesi için seyahat sağlık sigortası teklifi almak istiyorum.\nÜlke: '+u+'\nSüre: '+g+'\nKişi: '+k+'\nKod: '+INS_KOD; }
     function gun(){ $('insGo').href='https://wa.me/'+INS_WA+'?text='+encodeURIComponent(msg()); }
     ['insU','insG','insK'].forEach(function(i){ $(i).addEventListener('input',gun); $(i).addEventListener('change',gun); }); gun(); }
   insCiz();
