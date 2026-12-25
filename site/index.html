@@ -3063,21 +3063,31 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
   function insCiz(){ var box=$('insBox'); if(!box||!INS_WA) return;
     var UL=['Almanya','Avusturya','Belçika','Bulgaristan','Çekya','Danimarka','Estonya','Finlandiya','Fransa','Hırvatistan','Hollanda','İspanya','İsveç','İsviçre','İtalya','İzlanda','Letonya','Lihtenştayn','Litvanya','Lüksemburg','Macaristan','Malta','Norveç','Polonya','Portekiz','Romanya','Slovakya','Slovenya','Yunanistan','Birden fazla ülke'];
     var on=(VZ.rdSel&&UL.indexOf(VZ.rdSel)>=0)?VZ.rdSel:'';
+    var GO=[];for(var i=1;i<=90;i++)GO.push(i);GO.push(120,180,365);
+    var KO='';for(var j=1;j<=10;j++)KO+='<option value="'+j+'">'+j+' kişi'+'</option>';
     box.innerHTML='<p style="margin:0 0 10px">Teklifi ve poliçeyi lisanslı (SEDDK kayıtlı) bir sigorta acentesi verir. Seçimlerin hazır bir mesaja dönüşür, WhatsApp\'ta acenteye sen gönderirsin.</p>'+
+      '<p class="insh">Ne için teklif istiyorsun?</p><div class="seg inst"><label><input type="checkbox" id="insS" checked><span>Seyahat sağlık sigortası</span></label><label><input type="checkbox" id="insY"><span>Yeşil Kart, araçla gidiyorum</span></label></div>'+
       '<div class="insf"><label>Gideceğin ülke<select id="insU"><option value="">Seç</option>'+UL.map(function(u){ return '<option'+(u===on?' selected':'')+'>'+u+'</option>'; }).join('')+'</select></label>'+
       '<label>Gidiş<input type="date" id="insA"></label>'+
       '<label>Dönüş<input type="date" id="insB"></label>'+
-      '<label>Kaç gün?<input type="number" id="insG" min="1" max="365" placeholder="Gün yaz" inputmode="numeric"></label>'+
-      '<label>Kaç kişi?<input type="number" id="insK" min="1" max="10" value="1" inputmode="numeric"></label></div>'+
+      '<label>Kaç gün?<select id="insG"></select></label>'+
+      '<label>Kaç kişi?<select id="insK">'+KO+'</select></label>'+
+      '<label id="insVl" hidden>Araç<select id="insV"><option>Otomobil</option><option>Motosiklet</option><option>Karavan</option><option>Kamyonet / minibüs</option></select></label></div>'+
+      '<p class="note" id="insYn" hidden style="margin:-4px 0 12px">Türkiye plakalı araçla AB ülkelerine girerken geçerli bir Yeşil Kart ya da sınır sigortası gerekir. Kaynak: AB Direktifi 2009/103, madde 8.</p>'+
       '<a class="btn inswa" id="insGo" href="#" target="_blank" rel="noopener" data-tk="whatsapp-sigorta"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp\'tan teklif al</a>'+
-      '<p class="note" style="margin:8px 0 0">Mesajda yalnızca ülke, tarihler, gün, kişi sayısı ve <b>'+INS_KOD+'</b> kodu yazar. Kimlik ve doğum tarihi gibi bilgileri yalnızca acenteyle paylaşırsın; Vizeli bunları görmez ve saklamaz.</p>';
+      '<p class="note" style="margin:8px 0 0">Mesajda yalnızca istediğin sigorta, ülke, tarihler, gün, kişi sayısı, araç türü ve <b>'+INS_KOD+'</b> kodu yazar. Kimlik, plaka ve ruhsat gibi bilgileri yalnızca acenteyle paylaşırsın; Vizeli bunları görmez ve saklamaz.</p>';
     function tf(v){ var p=String(v||'').split('-'); return p.length===3?p[2]+'.'+p[1]+'.'+p[0]:''; }
-    function tarih(){ var a=$('insA').value, b=$('insB').value; if(!a||!b) return; var d=Math.round((Date.parse(b)-Date.parse(a))/86400000)+1; if(d>0&&d<=365) $('insG').value=d; }
-    function msg(){ var u=$('insU').value||'henüz karar vermedim', ta=tf($('insA').value), tb=tf($('insB').value), g0=Math.round(+$('insG').value), g=g0>0?g0+' gün':'henüz belli değil', k=Math.max(1,Math.round(+$('insK').value)||1);
-      return 'Merhaba, Vizeli\'den geliyorum. Schengen vizesi için seyahat sağlık sigortası teklifi almak istiyorum.\nÜlke: '+u+(ta||tb?'\nTarihler: '+(ta||'?')+' – '+(tb||'?'):'')+'\nSüre: '+g+'\nKişi: '+k+'\nKod: '+INS_KOD; }
-    function gun(){ $('insGo').href='https://wa.me/'+INS_WA+'?text='+encodeURIComponent(msg()); }
+    function kal(){ var a=$('insA').value, b=$('insB').value; if(!a||!b) return 0; var d=Math.round((Date.parse(b)-Date.parse(a))/86400000)+1; return d>0&&d<=365?d:0; }
+    function gunOp(sec){ var d=kal(), L=GO.slice(); if(d&&L.indexOf(d)<0){L.push(d);L.sort(function(x,y){return x-y;});}
+      $('insG').innerHTML='<option value="">'+(d?'Seç':'Tarih seç ya da gün seç')+'</option>'+L.map(function(g){ return '<option value="'+g+'"'+(d&&g<d?' disabled':'')+(g===sec?' selected':'')+'>'+g+' gün'+(d&&g===d?' (kalış süren)':'')+'</option>'; }).join(''); }
+    function tarih(){ var d=kal(), cur=+$('insG').value; gunOp(d?(cur>=d?cur:d):cur||0); }
+    function msg(){ var S=$('insS').checked, Y=$('insY').checked, u=$('insU').value||'henüz karar vermedim', ta=tf($('insA').value), tb=tf($('insB').value), g0=+$('insG').value, g=g0>0?g0+' gün':'henüz belli değil', k=+$('insK').value||1;
+      var ne=S&&Y?'seyahat sağlık sigortası ve aracım için Yeşil Kart sigortası':Y?'aracım için Yeşil Kart sigortası':'Schengen vizesi için seyahat sağlık sigortası';
+      return 'Merhaba, Vizeli\'den geliyorum. '+ne.charAt(0).toUpperCase()+ne.slice(1)+' teklifi almak istiyorum.\nÜlke: '+u+(ta||tb?'\nTarihler: '+(ta||'?')+' – '+(tb||'?'):'')+'\nSüre: '+g+'\nKişi: '+k+(Y?'\nAraç: '+$('insV').value:'')+'\nKod: '+INS_KOD; }
+    function gun(){ var Y=$('insY').checked; $('insVl').hidden=!Y; $('insYn').hidden=!Y; $('insGo').href='https://wa.me/'+INS_WA+'?text='+encodeURIComponent(msg()); }
+    ['insS','insY'].forEach(function(i){ $(i).addEventListener('change',function(){ if(!$('insS').checked&&!$('insY').checked) this.checked=true; gun(); }); });
     ['insA','insB'].forEach(function(i){ $(i).addEventListener('change',function(){ tarih(); gun(); }); });
-    ['insU','insG','insK'].forEach(function(i){ $(i).addEventListener('input',gun); $(i).addEventListener('change',gun); }); gun(); }
+    ['insU','insG','insK','insV'].forEach(function(i){ $(i).addEventListener('change',gun); }); gunOp(0); gun(); }
   insCiz();
 })();
 
@@ -4896,7 +4906,7 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 
 .thg{margin:10px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.thg summary{cursor:pointer;padding:12px 16px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;list-style:none}.thg summary::-webkit-details-marker{display:none}.thg summary::after{content:"▾";margin-left:auto;color:var(--muted)}.thg[open] summary::after{content:"▴"}.thg summary span{font-size:.82rem;color:var(--muted)}.thg ul{list-style:none;margin:0;padding:0 16px}.thg li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:.88rem}.thg li span{display:block;color:var(--muted);font-size:.8rem}.thg em{font-style:normal;font-weight:600;font-size:.82rem;white-space:nowrap;color:var(--muted)}.thg em.ok{color:#15803d}.thg em.no{color:#b45309}.thg .note{margin:0;padding:8px 16px 12px;font-size:.76rem}
 
-.insf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}.insf label{display:flex;flex-direction:column;gap:4px;font-size:.82rem;font-weight:600}.insf select,.insf input{width:100%;box-sizing:border-box}@media(max-width:520px){.insf{grid-template-columns:1fr 1fr}.insf label:first-child{grid-column:1/-1}}.insf label:first-child{grid-column:1/-1}.inswa{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;background:#25d366;color:#0b3d1f!important;font-weight:700;text-decoration:none}.inswa:hover{filter:brightness(.96)}
+.insf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}.insf label{display:flex;flex-direction:column;gap:4px;font-size:.82rem;font-weight:600}.insf select,.insf input{width:100%;box-sizing:border-box}@media(max-width:520px){.insf{grid-template-columns:1fr 1fr}.insf label:first-child{grid-column:1/-1}}.insf label:first-child{grid-column:1/-1}.insh{margin:0 0 6px;font-size:.82rem;font-weight:600}.inst{margin:0 0 12px}.inswa{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;background:#25d366;color:#0b3d1f!important;font-weight:700;text-decoration:none}.inswa:hover{filter:brightness(.96)}
 
 /* Vizeli kimliği: tek satır seçimler, eşit köşeler, bilet, damga, fiş, kalkış tablosu */
 .card{border-radius:12px}
