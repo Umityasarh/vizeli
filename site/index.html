@@ -2308,13 +2308,13 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
     if(el && was!==name){ el.classList.remove('vz-in'); void el.offsetWidth; el.classList.add('vz-in'); vzBr.classList.remove('vz-in'); void vzBr.offsetWidth; vzBr.classList.add('vz-in'); window.scrollTo(0,0); }
     if(home && was){ var h=document.getElementById('p-home'); window.scrollTo(0,vzHomeY); h.classList.remove('vz-geri'); void h.offsetWidth; h.classList.add('vz-geri'); }
   }
-  var G=VZ.gecmis;
+  var VG=VZ.gecmis;
   /* Geri: sitede bir önceki sayfa varsa ona döner, yoksa (sayfa doğrudan açıldıysa) ana sayfaya */
-  function vzGeriF(){ if(!vzCur) return; if(G.derin()>0) history.back(); else { G.yerine({vz:''},location.pathname+location.search); show(''); } }
-  function vzAna(){ if(!vzCur) return; G.git({vz:''},location.pathname+location.search); show(''); }
+  function vzGeriF(){ if(!vzCur) return; if(VG.derin()>0) history.back(); else { VG.yerine({vz:''},location.pathname+location.search); show(''); } }
+  function vzAna(){ if(!vzCur) return; VG.git({vz:''},location.pathname+location.search); show(''); }
   document.getElementById('vzGeri').addEventListener('click',vzGeriF);
   document.getElementById('homeBtn').addEventListener('click',vzAna);
-  function vzGo(n){ if(TABS.indexOf(n)<0){ if(vzCur) vzAna(); return; } if(n===vzCur) return; if(!G.git({vz:n},'#'+n)){ location.hash=n; return; } show(n); }
+  function vzGo(n){ if(TABS.indexOf(n)<0){ if(vzCur) vzAna(); return; } if(n===vzCur) return; if(!VG.git({vz:n},'#'+n)){ location.hash=n; return; } show(n); }
   VZ.sayfa=vzGo;
   document.querySelectorAll('.tab').forEach(function(b){ b.addEventListener('click',function(){ vzGo(b.getAttribute('data-tab')); }); });
   document.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click',function(){ var t=b.getAttribute('data-go'); vzGo(t); var el=document.getElementById(b.getAttribute('data-to')||('p-'+t)); if(el) setTimeout(function(){ if(el.tagName==='DETAILS') el.open=true; el.scrollIntoView({behavior:'smooth',block:'start'}); },vzCur?60:420); }); });
