@@ -4810,7 +4810,7 @@ document.addEventListener('input',function(e){ if(e.target.classList&&e.target.c
 /* --- Yazdır / PDF ve paylaş --- */
 var BS=[['dOut','Dilekçe'],['nmTr','Niyet mektubu'],['nmEn','Letter of intent']];
 function ciktiDugmeleri(){ BS.forEach(function(x){ var t=$(x[0]); if(!t) return; var kop=document.querySelector('#dKop')&&x[0]==='dOut'?$('dKop'):document.querySelector('[data-nmc="'+x[0]+'"]'); if(!kop) return;
-  kop.insertAdjacentHTML('beforebegin','<button type="button" class="mini p" data-bs="'+x[0]+'">🖨️ Yazdır / PDF</button><button type="button" class="mini" data-pay="'+x[0]+'">💬 WhatsApp / paylaş</button>');
+  kop.insertAdjacentHTML('beforebegin','<button type="button" class="mini p" data-bs="'+x[0]+'">🖨️ Yazdır / PDF</button><button type="button" class="mini" data-pay="'+x[0]+'">💬 Paylaş</button>');
   kop.classList.remove('p'); kop.textContent='📋 Kopyala'; }); }
 document.addEventListener('click',function(e){ var b=e.target.closest('[data-bs],[data-pay]'); if(!b) return; var id=b.getAttribute('data-bs')||b.getAttribute('data-pay'), metin=($(id).value||'').trim(); if(!metin) return;
   if(b.hasAttribute('data-bs')){ var d=$('vzBaski'); if(!d){ d=document.createElement('div'); d.id='vzBaski'; document.body.appendChild(d); }
