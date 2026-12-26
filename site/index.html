@@ -4388,14 +4388,18 @@ setInterval(guncelle,700); guncelle();
   function js(u){ return fetch(u).then(function(r){ return r.ok?r.json():{}; }).catch(function(){ return {}; }); }
   function skart(n,s,H,EN,i){ var h=H[n], st=h&&h.s?h.s.filter(function(x){ return !/stad|stadium|lockheed|starfighter|mezarl|cemetery|havaliman|airport/i.test((x.n||'')+' '+(x.en||'')); }).slice(0,2).map(function(x){ return x.n; }).join(' · '):''; var b=i<12&&EN[n];
     return '<button type="button" class="rtsh-t rtsh-sh'+(s.value===n?' on':'')+'" data-v="'+e(n)+'" data-a="'+e(az(n+' '+(EN[n]||'')))+'"'+(b?' data-en="'+e(EN[n])+'"':'')+'><span class="rtsh-im" aria-hidden="true"></span><b>'+e(n)+'</b>'+(st?'<small>'+e(st)+'</small>':'')+'</button>'; }
-  function fotoKoy(){ var T=[].slice.call(B.querySelectorAll('.rtsh-sh[data-en]')), iste=T.map(function(t){ return t.getAttribute('data-en'); }).filter(function(x){ return !(x in FT); });
-    function koy(){ var var_=0; T.forEach(function(t){ var u=FT[t.getAttribute('data-en')]; if(!u) return; var im=t.querySelector('.rtsh-im'); var g=new Image(); g.referrerPolicy='no-referrer'; g.onload=function(){ im.style.backgroundImage='url("'+u.replace(/"/g,'%22')+'")'; t.classList.add('fotolu'); }; g.src=u; var_++; }); if(var_){ var n=SH.querySelector('.rtsh-n'); n.textContent='Şehir fotoğrafları Vikipedi\'den, Wikimedia Commons lisanslarıyla.'; n.hidden=false; } }
-    if(!iste.length){ koy(); return; }
-    var u='https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=480&titles='+encodeURIComponent(iste.join('|'));
-    fetch(u).then(function(r){ return r.json(); }).then(function(j){ var q=j.query||{}, m={}; iste.forEach(function(x){ m[x]=x; FT[x]=''; });
+  /* Şehir fotoğrafı: önce İngilizce Vikipedi'nin ana görseli, yoksa Türkçe Vikipedi'ninki (FT anahtarı "dil:başlık") */
+  function wpi(dil,T){ var iste=T.filter(function(x){ return !((dil+':'+x) in FT); }); if(!iste.length) return Promise.resolve();
+    var u='https://'+dil+'.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=480&titles='+encodeURIComponent(iste.join('|'));
+    return fetch(u).then(function(r){ return r.json(); }).then(function(j){ var q=j.query||{}, m={}; iste.forEach(function(x){ m[x]=x; FT[dil+':'+x]=''; });
       (q.normalized||[]).concat(q.redirects||[]).forEach(function(a){ Object.keys(m).forEach(function(k){ if(m[k]===a.from) m[k]=a.to; }); });
       var P={}; Object.keys(q.pages||{}).forEach(function(k){ var p=q.pages[k]; if(p.thumbnail) P[p.title]=p.thumbnail.source; });
-      iste.forEach(function(x){ FT[x]=P[m[x]]||''; }); if(CUR&&CUR.id==='rtS') koy(); }).catch(function(){}); }
+      iste.forEach(function(x){ FT[dil+':'+x]=P[m[x]]||''; }); }).catch(function(){}); }
+  function fotoKoy(){ var T=[].slice.call(B.querySelectorAll('.rtsh-sh[data-en]')); if(!T.length) return;
+    function url(t){ return FT['en:'+t.getAttribute('data-en')]||FT['tr:'+t.getAttribute('data-v')]||''; }
+    function koy(){ if(!(CUR&&CUR.id==='rtS')) return; var n=0; T.forEach(function(t){ var u=url(t); if(!u||t.classList.contains('fotolu')) return; n++; var im=t.querySelector('.rtsh-im'), g=new Image(); g.referrerPolicy='no-referrer'; g.onload=function(){ im.style.backgroundImage='url("'+u.replace(/"/g,'%22')+'")'; t.classList.add('fotolu'); }; g.src=u; });
+      if(n){ var x=SH.querySelector('.rtsh-n'); x.textContent='Şehir fotoğrafları Vikipedi\'den, Wikimedia Commons lisanslarıyla.'; x.hidden=false; } }
+    wpi('en',T.map(function(t){ return t.getAttribute('data-en'); })).then(function(){ koy(); var eks=T.filter(function(t){ return !FT['en:'+t.getAttribute('data-en')]; }).map(function(t){ return t.getAttribute('data-v'); }); return wpi('tr',eks); }).then(koy); }
   function sehirAc(s){ var u=$('rtU'); if(!u.value){ ulkeAc(u); return; } var iso=$('rtD').getAttribute('data-ulke')||'';
     function ciz(){ var H=DUR[iso]||{}, EN={}; ((SV&&SV[iso])||[]).forEach(function(x){ EN[x[0]]=x[1]; });
       var G=[].slice.call(s.querySelectorAll('optgroup')), h='', i=0;
