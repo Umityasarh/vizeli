@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "ERZ",
- "okundu": "2026-12-26T21:08+03:00",
+ "okundu": "2026-12-27T01:50+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -819,6 +819,34 @@
        "n": 1
       }
      ]
+    },
+    "2027-03": {
+     "gun_sayisi": 1,
+     "veri_az": true,
+     "ortalama": 26949,
+     "en_ucuz": 26949,
+     "en_ucuz_gunler": [
+      {
+       "tarih": "2027-03-03",
+       "fiyat": 26949
+      }
+     ],
+     "en_pahali_gunler": [
+      {
+       "tarih": "2027-03-03",
+       "fiyat": 26949
+      }
+     ],
+     "gunler": {
+      "2027-03-03": 26949
+     },
+     "hafta_gunu": [
+      {
+       "gun": "Çarşamba",
+       "ortalama": 26949,
+       "n": 1
+      }
+     ]
     }
    },
    "sehirler": [
@@ -893,6 +921,34 @@
         {
          "gun": "Perşembe",
          "ortalama": 16870,
+         "n": 1
+        }
+       ]
+      },
+      "2027-03": {
+       "gun_sayisi": 1,
+       "veri_az": true,
+       "ortalama": 26949,
+       "en_ucuz": 26949,
+       "en_ucuz_gunler": [
+        {
+         "tarih": "2027-03-03",
+         "fiyat": 26949
+        }
+       ],
+       "en_pahali_gunler": [
+        {
+         "tarih": "2027-03-03",
+         "fiyat": 26949
+        }
+       ],
+       "gunler": {
+        "2027-03-03": 26949
+       },
+       "hafta_gunu": [
+        {
+         "gun": "Çarşamba",
+         "ortalama": 26949,
          "n": 1
         }
        ]

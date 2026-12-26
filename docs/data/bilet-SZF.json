@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "SZF",
- "okundu": "2026-12-26T21:08+03:00",
+ "okundu": "2026-12-27T01:50+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -25,7 +25,36 @@
      "ad": "Frankfurt",
      "kod": "FRA",
      "populer": true,
-     "aylar": {}
+     "aylar": {
+      "2027-01": {
+       "gun_sayisi": 1,
+       "veri_az": true,
+       "ortalama": 19144,
+       "en_ucuz": 19144,
+       "en_ucuz_gunler": [
+        {
+         "tarih": "2027-01-06",
+         "fiyat": 19144
+        }
+       ],
+       "en_pahali_gunler": [
+        {
+         "tarih": "2027-01-06",
+         "fiyat": 19144
+        }
+       ],
+       "gunler": {
+        "2027-01-06": 19144
+       },
+       "hafta_gunu": [
+        {
+         "gun": "Çarşamba",
+         "ortalama": 19144,
+         "n": 1
+        }
+       ]
+      }
+     }
     },
     {
      "ad": "Düsseldorf",
