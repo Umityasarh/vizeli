@@ -3904,8 +3904,12 @@ setInterval(guncelle,700); guncelle();
   /* İki durak arası yol süresi (saat): 300 m'ye kadar yok sayılır, 1,5 km'ye kadar yürüyüş, ötesi toplu taşıma */
   function yolS(a,b){ if(!a||!b||a.la==null||b.la==null) return 0; var d=hkm(a.la,a.lo,b.la,b.lo); if(d<0.3) return 0; if(a.bg&&b.bg&&d>3) return 0.25+d*1.3/(a.hz||30); /* bölge rotası: arabayla ya da trenle, bölgenin yol hızıyla */ return d<=1.5?d*1.25/4.5:0.25+d*1.3/18; }
   /* Yakındaki şehirler: aynı ülkenin hazır durak dosyasındaki şehirlerden 30–280 km uzaktakiler, bilinirliğe ve yakınlığa göre */
+  /* Ada ve deniz aşırı şehirler: kara ve köprüyle bağlı olmayan yerler günübirlik gezi önerilmez (ör. Barcelona'dan Palma). Listede olmayan şehir ülkenin ana karasındadır. */
+  var ADA={'ES/Palma':'mallorca','ES/Las Palmas de Gran Canaria':'gran-canaria','GR/Rodos':'rodos','GR/Hanya':'girit','GR/Irákleion':'girit','GR/Corfu':'korfu','GR/Mykonos':'mikonos','IT/Palermo':'sicilya','JP/Sapporo':'hokkaido','KR/Jeju City':'jeju','EE/Kuressaare':'saaremaa','CA/Victoria':'vancouver-adasi',"CA/St. John's":'newfoundland','GB/Belfast':'irlanda','PT/Funchal':'madeira',
+    'ID/Bali (Denpasar)':'bali','ID/Ubud':'bali','ID/Jakarta':'cava','ID/Yogyakarta':'cava','ID/Bandung':'cava','ID/Surabaya':'cava','ID/Semarang':'cava','ID/Medan':'sumatra','ID/Palembang':'sumatra','ID/Padang':'sumatra','ID/Bandar Lampung':'sumatra','ID/Pekanbaru':'sumatra','ID/Makassar':'sulavesi','ID/Banjarmasin':'kalimantan','ID/Pontianak':'kalimantan'};
+  function ada(iso,n){ return ADA[iso+'/'+n]||''; }
   function yakinlar(city,ulke){ var iso=UL[ulke], H=DS[iso]||{}, L=(SV&&SV[iso])||[], me=L.filter(function(x){ return x[0]===city; })[0]; if(!me) return [];
-    return Object.keys(H).filter(function(n){ return n!==city&&H[n].s&&H[n].s.length>=3; }).map(function(n){ var c=L.filter(function(x){ return x[0]===n; })[0]; if(!c) return null; var km=hkm(me[2],me[3],c[2],c[3]);
+    return Object.keys(H).filter(function(n){ return n!==city&&H[n].s&&H[n].s.length>=3&&ada(iso,n)===ada(iso,city); }).map(function(n){ var c=L.filter(function(x){ return x[0]===n; })[0]; if(!c) return null; var km=hkm(me[2],me[3],c[2],c[3]);
       if(km<30||km>280) return null; var w=H[n].s.slice(0,6).reduce(function(t,x){ return t+(x.w||0); },0); return {n:n,en:c[1],km:km,lat:c[2],lon:c[3],iata:H[n].iata,S:H[n].s,sc:w/(1+Math.pow(km/150,2))}; })
       .filter(Boolean).sort(function(a,b){ return b.sc-a.sc; }).slice(0,3); }
   var YK=[], YSEC='';
