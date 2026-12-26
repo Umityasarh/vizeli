@@ -2,76 +2,18 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "KYA",
- "okundu": "2026-12-25T22:24+03:00",
+ "okundu": "2026-12-26T10:17+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
    "kod": "BER",
-   "aylar": {
-    "2027-01": {
-     "gun_sayisi": 1,
-     "veri_az": true,
-     "ortalama": 13569,
-     "en_ucuz": 13569,
-     "en_ucuz_gunler": [
-      {
-       "tarih": "2027-01-04",
-       "fiyat": 13569
-      }
-     ],
-     "en_pahali_gunler": [
-      {
-       "tarih": "2027-01-04",
-       "fiyat": 13569
-      }
-     ],
-     "gunler": {
-      "2027-01-04": 13569
-     },
-     "hafta_gunu": [
-      {
-       "gun": "Pazartesi",
-       "ortalama": 13569,
-       "n": 1
-      }
-     ]
-    }
-   },
+   "aylar": {},
    "sehirler": [
     {
      "ad": "Berlin",
      "kod": "BER",
      "populer": true,
-     "aylar": {
-      "2027-01": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 13569,
-       "en_ucuz": 13569,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2027-01-04",
-         "fiyat": 13569
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2027-01-04",
-         "fiyat": 13569
-        }
-       ],
-       "gunler": {
-        "2027-01-04": 13569
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Pazartesi",
-         "ortalama": 13569,
-         "n": 1
-        }
-       ]
-      }
-     }
+     "aylar": {}
     },
     {
      "ad": "Münih",
@@ -339,27 +281,27 @@
     "2026-12": {
      "gun_sayisi": 1,
      "veri_az": true,
-     "ortalama": 12155,
-     "en_ucuz": 12155,
+     "ortalama": 17007,
+     "en_ucuz": 17007,
      "en_ucuz_gunler": [
       {
        "tarih": "2026-12-26",
-       "fiyat": 12155
+       "fiyat": 17007
       }
      ],
      "en_pahali_gunler": [
       {
        "tarih": "2026-12-26",
-       "fiyat": 12155
+       "fiyat": 17007
       }
      ],
      "gunler": {
-      "2026-12-26": 12155
+      "2026-12-26": 17007
      },
      "hafta_gunu": [
       {
        "gun": "Cumartesi",
-       "ortalama": 12155,
+       "ortalama": 17007,
        "n": 1
       }
      ]
@@ -374,27 +316,27 @@
       "2026-12": {
        "gun_sayisi": 1,
        "veri_az": true,
-       "ortalama": 12155,
-       "en_ucuz": 12155,
+       "ortalama": 17007,
+       "en_ucuz": 17007,
        "en_ucuz_gunler": [
         {
          "tarih": "2026-12-26",
-         "fiyat": 12155
+         "fiyat": 17007
         }
        ],
        "en_pahali_gunler": [
         {
          "tarih": "2026-12-26",
-         "fiyat": 12155
+         "fiyat": 17007
         }
        ],
        "gunler": {
-        "2026-12-26": 12155
+        "2026-12-26": 17007
        },
        "hafta_gunu": [
         {
          "gun": "Cumartesi",
-         "ortalama": 12155,
+         "ortalama": 17007,
          "n": 1
         }
        ]

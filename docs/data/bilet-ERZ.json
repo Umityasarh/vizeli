@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "ERZ",
- "okundu": "2026-12-25T22:24+03:00",
+ "okundu": "2026-12-26T10:17+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -286,27 +286,27 @@
       "2027-01": {
        "gun_sayisi": 1,
        "veri_az": true,
-       "ortalama": 17394,
-       "en_ucuz": 17394,
+       "ortalama": 17349,
+       "en_ucuz": 17349,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-01-23",
-         "fiyat": 17394
+         "fiyat": 17349
         }
        ],
        "en_pahali_gunler": [
         {
          "tarih": "2027-01-23",
-         "fiyat": 17394
+         "fiyat": 17349
         }
        ],
        "gunler": {
-        "2027-01-23": 17394
+        "2027-01-23": 17349
        },
        "hafta_gunu": [
         {
          "gun": "Cumartesi",
-         "ortalama": 17394,
+         "ortalama": 17349,
          "n": 1
         }
        ]
@@ -777,6 +777,48 @@
        "n": 1
       }
      ]
+    },
+    "2027-01": {
+     "gun_sayisi": 2,
+     "veri_az": true,
+     "ortalama": 16215,
+     "en_ucuz": 15552,
+     "en_ucuz_gunler": [
+      {
+       "tarih": "2027-01-19",
+       "fiyat": 15552
+      },
+      {
+       "tarih": "2027-01-28",
+       "fiyat": 16878
+      }
+     ],
+     "en_pahali_gunler": [
+      {
+       "tarih": "2027-01-28",
+       "fiyat": 16878
+      },
+      {
+       "tarih": "2027-01-19",
+       "fiyat": 15552
+      }
+     ],
+     "gunler": {
+      "2027-01-19": 15552,
+      "2027-01-28": 16878
+     },
+     "hafta_gunu": [
+      {
+       "gun": "Salı",
+       "ortalama": 15552,
+       "n": 1
+      },
+      {
+       "gun": "Perşembe",
+       "ortalama": 16878,
+       "n": 1
+      }
+     ]
     }
    },
    "sehirler": [
@@ -809,6 +851,48 @@
         {
          "gun": "Salı",
          "ortalama": 16838,
+         "n": 1
+        }
+       ]
+      },
+      "2027-01": {
+       "gun_sayisi": 2,
+       "veri_az": true,
+       "ortalama": 16215,
+       "en_ucuz": 15552,
+       "en_ucuz_gunler": [
+        {
+         "tarih": "2027-01-19",
+         "fiyat": 15552
+        },
+        {
+         "tarih": "2027-01-28",
+         "fiyat": 16878
+        }
+       ],
+       "en_pahali_gunler": [
+        {
+         "tarih": "2027-01-28",
+         "fiyat": 16878
+        },
+        {
+         "tarih": "2027-01-19",
+         "fiyat": 15552
+        }
+       ],
+       "gunler": {
+        "2027-01-19": 15552,
+        "2027-01-28": 16878
+       },
+       "hafta_gunu": [
+        {
+         "gun": "Salı",
+         "ortalama": 15552,
+         "n": 1
+        },
+        {
+         "gun": "Perşembe",
+         "ortalama": 16878,
          "n": 1
         }
        ]

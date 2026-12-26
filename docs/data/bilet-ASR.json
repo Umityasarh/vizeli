@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "ASR",
- "okundu": "2026-12-25T22:24+03:00",
+ "okundu": "2026-12-26T10:17+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -2381,62 +2381,6 @@
        "n": 1
       }
      ]
-    },
-    "2027-03": {
-     "gun_sayisi": 3,
-     "veri_az": true,
-     "ortalama": 16821,
-     "en_ucuz": 15927,
-     "en_ucuz_gunler": [
-      {
-       "tarih": "2027-03-24",
-       "fiyat": 15927
-      },
-      {
-       "tarih": "2027-03-04",
-       "fiyat": 17164
-      },
-      {
-       "tarih": "2027-03-27",
-       "fiyat": 17372
-      }
-     ],
-     "en_pahali_gunler": [
-      {
-       "tarih": "2027-03-27",
-       "fiyat": 17372
-      },
-      {
-       "tarih": "2027-03-04",
-       "fiyat": 17164
-      },
-      {
-       "tarih": "2027-03-24",
-       "fiyat": 15927
-      }
-     ],
-     "gunler": {
-      "2027-03-04": 17164,
-      "2027-03-24": 15927,
-      "2027-03-27": 17372
-     },
-     "hafta_gunu": [
-      {
-       "gun": "Çarşamba",
-       "ortalama": 15927,
-       "n": 1
-      },
-      {
-       "gun": "Perşembe",
-       "ortalama": 17164,
-       "n": 1
-      },
-      {
-       "gun": "Cumartesi",
-       "ortalama": 17372,
-       "n": 1
-      }
-     ]
     }
    },
    "sehirler": [
@@ -2576,62 +2520,6 @@
         {
          "gun": "Pazar",
          "ortalama": 17148,
-         "n": 1
-        }
-       ]
-      },
-      "2027-03": {
-       "gun_sayisi": 3,
-       "veri_az": true,
-       "ortalama": 16821,
-       "en_ucuz": 15927,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2027-03-24",
-         "fiyat": 15927
-        },
-        {
-         "tarih": "2027-03-04",
-         "fiyat": 17164
-        },
-        {
-         "tarih": "2027-03-27",
-         "fiyat": 17372
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2027-03-27",
-         "fiyat": 17372
-        },
-        {
-         "tarih": "2027-03-04",
-         "fiyat": 17164
-        },
-        {
-         "tarih": "2027-03-24",
-         "fiyat": 15927
-        }
-       ],
-       "gunler": {
-        "2027-03-04": 17164,
-        "2027-03-24": 15927,
-        "2027-03-27": 17372
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Çarşamba",
-         "ortalama": 15927,
-         "n": 1
-        },
-        {
-         "gun": "Perşembe",
-         "ortalama": 17164,
-         "n": 1
-        },
-        {
-         "gun": "Cumartesi",
-         "ortalama": 17372,
          "n": 1
         }
        ]
