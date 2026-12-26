@@ -2,76 +2,18 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "VAN",
- "okundu": "2026-12-26T10:17+03:00",
+ "okundu": "2026-12-26T21:08+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
    "kod": "BER",
-   "aylar": {
-    "2027-03": {
-     "gun_sayisi": 1,
-     "veri_az": true,
-     "ortalama": 13313,
-     "en_ucuz": 13313,
-     "en_ucuz_gunler": [
-      {
-       "tarih": "2027-03-20",
-       "fiyat": 13313
-      }
-     ],
-     "en_pahali_gunler": [
-      {
-       "tarih": "2027-03-20",
-       "fiyat": 13313
-      }
-     ],
-     "gunler": {
-      "2027-03-20": 13313
-     },
-     "hafta_gunu": [
-      {
-       "gun": "Cumartesi",
-       "ortalama": 13313,
-       "n": 1
-      }
-     ]
-    }
-   },
+   "aylar": {},
    "sehirler": [
     {
      "ad": "Berlin",
      "kod": "BER",
      "populer": true,
-     "aylar": {
-      "2027-03": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 13313,
-       "en_ucuz": 13313,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2027-03-20",
-         "fiyat": 13313
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2027-03-20",
-         "fiyat": 13313
-        }
-       ],
-       "gunler": {
-        "2027-03-20": 13313
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Cumartesi",
-         "ortalama": 13313,
-         "n": 1
-        }
-       ]
-      }
-     }
+     "aylar": {}
     },
     {
      "ad": "Münih",

@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "KYA",
- "okundu": "2026-12-26T10:17+03:00",
+ "okundu": "2026-12-26T21:08+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -281,27 +281,27 @@
     "2026-12": {
      "gun_sayisi": 1,
      "veri_az": true,
-     "ortalama": 17007,
-     "en_ucuz": 17007,
+     "ortalama": 18311,
+     "en_ucuz": 18311,
      "en_ucuz_gunler": [
       {
        "tarih": "2026-12-26",
-       "fiyat": 17007
+       "fiyat": 18311
       }
      ],
      "en_pahali_gunler": [
       {
        "tarih": "2026-12-26",
-       "fiyat": 17007
+       "fiyat": 18311
       }
      ],
      "gunler": {
-      "2026-12-26": 17007
+      "2026-12-26": 18311
      },
      "hafta_gunu": [
       {
        "gun": "Cumartesi",
-       "ortalama": 17007,
+       "ortalama": 18311,
        "n": 1
       }
      ]
@@ -316,27 +316,27 @@
       "2026-12": {
        "gun_sayisi": 1,
        "veri_az": true,
-       "ortalama": 17007,
-       "en_ucuz": 17007,
+       "ortalama": 18311,
+       "en_ucuz": 18311,
        "en_ucuz_gunler": [
         {
          "tarih": "2026-12-26",
-         "fiyat": 17007
+         "fiyat": 18311
         }
        ],
        "en_pahali_gunler": [
         {
          "tarih": "2026-12-26",
-         "fiyat": 17007
+         "fiyat": 18311
         }
        ],
        "gunler": {
-        "2026-12-26": 17007
+        "2026-12-26": 18311
        },
        "hafta_gunu": [
         {
          "gun": "Cumartesi",
-         "ortalama": 17007,
+         "ortalama": 18311,
          "n": 1
         }
        ]
@@ -1236,6 +1236,34 @@
      "kod": "SSH",
      "populer": true,
      "aylar": {
+      "2027-01": {
+       "gun_sayisi": 1,
+       "veri_az": true,
+       "ortalama": 10299,
+       "en_ucuz": 10299,
+       "en_ucuz_gunler": [
+        {
+         "tarih": "2027-01-16",
+         "fiyat": 10299
+        }
+       ],
+       "en_pahali_gunler": [
+        {
+         "tarih": "2027-01-16",
+         "fiyat": 10299
+        }
+       ],
+       "gunler": {
+        "2027-01-16": 10299
+       },
+       "hafta_gunu": [
+        {
+         "gun": "Cumartesi",
+         "ortalama": 10299,
+         "n": 1
+        }
+       ]
+      },
       "2027-02": {
        "gun_sayisi": 1,
        "veri_az": true,
@@ -1260,6 +1288,48 @@
         {
          "gun": "Pazartesi",
          "ortalama": 9823,
+         "n": 1
+        }
+       ]
+      },
+      "2027-03": {
+       "gun_sayisi": 2,
+       "veri_az": true,
+       "ortalama": 11198,
+       "en_ucuz": 11068,
+       "en_ucuz_gunler": [
+        {
+         "tarih": "2027-03-11",
+         "fiyat": 11068
+        },
+        {
+         "tarih": "2027-03-10",
+         "fiyat": 11328
+        }
+       ],
+       "en_pahali_gunler": [
+        {
+         "tarih": "2027-03-10",
+         "fiyat": 11328
+        },
+        {
+         "tarih": "2027-03-11",
+         "fiyat": 11068
+        }
+       ],
+       "gunler": {
+        "2027-03-10": 11328,
+        "2027-03-11": 11068
+       },
+       "hafta_gunu": [
+        {
+         "gun": "Çarşamba",
+         "ortalama": 11328,
+         "n": 1
+        },
+        {
+         "gun": "Perşembe",
+         "ortalama": 11068,
          "n": 1
         }
        ]
@@ -1445,71 +1515,13 @@
   "Rusya": {
    "sehir": "Moskova",
    "kod": "MOW",
-   "aylar": {
-    "2026-12": {
-     "gun_sayisi": 1,
-     "veri_az": true,
-     "ortalama": 19656,
-     "en_ucuz": 19656,
-     "en_ucuz_gunler": [
-      {
-       "tarih": "2026-12-29",
-       "fiyat": 19656
-      }
-     ],
-     "en_pahali_gunler": [
-      {
-       "tarih": "2026-12-29",
-       "fiyat": 19656
-      }
-     ],
-     "gunler": {
-      "2026-12-29": 19656
-     },
-     "hafta_gunu": [
-      {
-       "gun": "Salı",
-       "ortalama": 19656,
-       "n": 1
-      }
-     ]
-    }
-   },
+   "aylar": {},
    "sehirler": [
     {
      "ad": "Moskova",
      "kod": "MOW",
      "populer": true,
-     "aylar": {
-      "2026-12": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 19656,
-       "en_ucuz": 19656,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2026-12-29",
-         "fiyat": 19656
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2026-12-29",
-         "fiyat": 19656
-        }
-       ],
-       "gunler": {
-        "2026-12-29": 19656
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Salı",
-         "ortalama": 19656,
-         "n": 1
-        }
-       ]
-      }
-     }
+     "aylar": {}
     }
    ]
   },

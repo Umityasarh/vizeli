@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "GZT",
- "okundu": "2026-12-26T10:17+03:00",
+ "okundu": "2026-12-26T21:08+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -89,36 +89,7 @@
      "ad": "Düsseldorf",
      "kod": "DUS",
      "populer": false,
-     "aylar": {
-      "2027-01": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 10443,
-       "en_ucuz": 10443,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2027-01-26",
-         "fiyat": 10443
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2027-01-26",
-         "fiyat": 10443
-        }
-       ],
-       "gunler": {
-        "2027-01-26": 10443
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Salı",
-         "ortalama": 10443,
-         "n": 1
-        }
-       ]
-      }
-     }
+     "aylar": {}
     },
     {
      "ad": "Hamburg",
@@ -138,15 +109,11 @@
      "populer": false,
      "aylar": {
       "2027-01": {
-       "gun_sayisi": 3,
+       "gun_sayisi": 2,
        "veri_az": true,
-       "ortalama": 17770,
-       "en_ucuz": 14282,
+       "ortalama": 19514,
+       "en_ucuz": 19161,
        "en_ucuz_gunler": [
-        {
-         "tarih": "2027-01-01",
-         "fiyat": 14282
-        },
         {
          "tarih": "2027-01-09",
          "fiyat": 19161
@@ -164,22 +131,17 @@
         {
          "tarih": "2027-01-09",
          "fiyat": 19161
-        },
-        {
-         "tarih": "2027-01-01",
-         "fiyat": 14282
         }
        ],
        "gunler": {
-        "2027-01-01": 14282,
         "2027-01-08": 19866,
         "2027-01-09": 19161
        },
        "hafta_gunu": [
         {
          "gun": "Cuma",
-         "ortalama": 17074,
-         "n": 2
+         "ortalama": 19866,
+         "n": 1
         },
         {
          "gun": "Cumartesi",
@@ -1392,9 +1354,9 @@
      ]
     },
     "2027-01": {
-     "gun_sayisi": 3,
+     "gun_sayisi": 4,
      "veri_az": true,
-     "ortalama": 15922,
+     "ortalama": 15837,
      "en_ucuz": 13698,
      "en_ucuz_gunler": [
       {
@@ -1406,6 +1368,10 @@
        "fiyat": 14272
       },
       {
+       "tarih": "2027-01-10",
+       "fiyat": 15583
+      },
+      {
        "tarih": "2027-01-05",
        "fiyat": 19795
       }
@@ -1414,6 +1380,10 @@
       {
        "tarih": "2027-01-05",
        "fiyat": 19795
+      },
+      {
+       "tarih": "2027-01-10",
+       "fiyat": 15583
       },
       {
        "tarih": "2027-01-07",
@@ -1427,7 +1397,8 @@
      "gunler": {
       "2027-01-05": 19795,
       "2027-01-07": 14272,
-      "2027-01-09": 13698
+      "2027-01-09": 13698,
+      "2027-01-10": 15583
      },
      "hafta_gunu": [
       {
@@ -1443,6 +1414,11 @@
       {
        "gun": "Cumartesi",
        "ortalama": 13698,
+       "n": 1
+      },
+      {
+       "gun": "Pazar",
+       "ortalama": 15583,
        "n": 1
       }
      ]
@@ -1497,9 +1473,9 @@
        ]
       },
       "2027-01": {
-       "gun_sayisi": 3,
+       "gun_sayisi": 4,
        "veri_az": true,
-       "ortalama": 15922,
+       "ortalama": 15837,
        "en_ucuz": 13698,
        "en_ucuz_gunler": [
         {
@@ -1511,6 +1487,10 @@
          "fiyat": 14272
         },
         {
+         "tarih": "2027-01-10",
+         "fiyat": 15583
+        },
+        {
          "tarih": "2027-01-05",
          "fiyat": 19795
         }
@@ -1519,6 +1499,10 @@
         {
          "tarih": "2027-01-05",
          "fiyat": 19795
+        },
+        {
+         "tarih": "2027-01-10",
+         "fiyat": 15583
         },
         {
          "tarih": "2027-01-07",
@@ -1532,7 +1516,8 @@
        "gunler": {
         "2027-01-05": 19795,
         "2027-01-07": 14272,
-        "2027-01-09": 13698
+        "2027-01-09": 13698,
+        "2027-01-10": 15583
        },
        "hafta_gunu": [
         {
@@ -1548,6 +1533,11 @@
         {
          "gun": "Cumartesi",
          "ortalama": 13698,
+         "n": 1
+        },
+        {
+         "gun": "Pazar",
+         "ortalama": 15583,
          "n": 1
         }
        ]
