@@ -62,7 +62,8 @@
 .rtsh-t small{font:600 .78rem/1.3 var(--f-body);letter-spacing:0;color:#3b2d66}
 .rtsh-t span{font:600 .82rem/1.25 var(--f-body);letter-spacing:0;color:#3b2d66}
 .rtsh-fl{display:block;width:54px;height:38px;border-radius:9px;background-repeat:no-repeat;box-shadow:0 0 0 1px rgba(15,23,42,.12),0 5px 12px -5px rgba(15,23,42,.45);transition:transform .4s cubic-bezier(.3,1.8,.5,1)}
-.rtsh-fl0{display:grid;place-items:center;font-size:2.1rem;line-height:1;box-shadow:none}
+.rtsh-fl0{display:grid;place-items:center;font-size:1.6rem;box-shadow:none}
+.rtsh-fl2{display:grid;place-items:center;overflow:hidden}.rtsh-fl2 i{font-style:normal;font-weight:900;font-size:1.5rem;line-height:1}.rtsh-g-k .rtsh-fl2 i{font-size:1.1rem}.rtsh-sg{place-items:start;padding:2px 0 0 5px;box-sizing:border-box}.rtsh-sg i{font-size:.95rem!important}
 .rtsh-ul{min-height:100px;justify-content:space-between}
 .rtsh-g-k .rtsh-ul{min-height:84px}.rtsh-g-k .rtsh-fl{width:40px;height:28px;border-radius:7px}
 @media(hover:hover){.rtsh-ul:hover .rtsh-fl{transform:rotate(-8deg) scale(1.08)}}
@@ -4372,9 +4373,12 @@ setInterval(guncelle,700); guncelle();
   function opts(s){ return [].slice.call(s.options).filter(function(o){ return o.value&&!o.disabled; }); }
   /* Ülke: bayraklı kartlar ve arama */
   var ONE=['İtalya','İspanya','Fransa','Yunanistan','Almanya','Hollanda','Japonya','Tayland'];
-  var EMO={'Japonya':'JP','Tayland':'TH','Birleşik Arap Emirlikleri':'AE','Endonezya':'ID','Fas':'MA','Güney Kore':'KR','Gürcistan':'GE','Mısır':'EG','Singapur':'SG','Vietnam':'VN'};
-  function emo(c){ return String.fromCodePoint(0x1F1E6+c.charCodeAt(0)-65,0x1F1E6+c.charCodeAt(1)-65); }
-  function bayrak(n){ var L=window.VZ&&VZ.FLAG&&VZ.FLAG[n]; if(!L&&EMO[n]) return '<span class="rtsh-fl rtsh-fl0">'+emo(EMO[n])+'</span>'; return L?'<span class="rtsh-fl" style="background-image:'+e(L.join(','))+';background-size:'+L.map(function(){return '100% 100%';}).join(',')+'"></span>':'<span class="rtsh-fl rtsh-fl0">🌍</span>'; }
+  /* Sitenin bayrak setinde olmayan ülkeler için sade bayraklar (arma ayrıntısı yok) */
+  var FL2={'Japonya':['radial-gradient(circle,#bc002d 0 27%,#fff 28%)'],'Tayland':['linear-gradient(#a51931 0 16.6%,#fff 0 33.3%,#2d2a4a 0 66.6%,#fff 0 83.3%,#a51931 0)'],'Endonezya':['linear-gradient(#ce1126 50%,#fff 0)'],
+    'Birleşik Arap Emirlikleri':['linear-gradient(90deg,#ef3340 0 25%,transparent 0),linear-gradient(#009739 0 33.3%,#fff 0 66.6%,#000 0)'],'Mısır':['radial-gradient(circle,#c09300 0 11%,transparent 12%),linear-gradient(#ce1126 0 33.3%,#fff 0 66.6%,#000 0)'],
+    'Gürcistan':['linear-gradient(90deg,transparent 0 44%,#e8112d 0 56%,transparent 0),linear-gradient(transparent 0 40%,#e8112d 0 60%,transparent 0),#fff'],'Güney Kore':['radial-gradient(circle,transparent 0 24%,#fff 25%),linear-gradient(#cd2e3a 50%,#0047a0 0)'],
+    'Vietnam':['#da251d','★','#ffcd00'],'Fas':['#c1272d','☆','#006233'],'Singapur':['linear-gradient(#ef3340 50%,#fff 0)','☾','#fff']};
+  function bayrak(n){ var L=window.VZ&&VZ.FLAG&&VZ.FLAG[n], f=FL2[n]; if(!L&&f) return '<span class="rtsh-fl rtsh-fl2'+(f[1]==='☾'?' rtsh-sg':'')+'" style="background:'+f[0]+'">'+(f[1]?'<i style="color:'+f[2]+'">'+f[1]+'</i>':'')+'</span>'; return L?'<span class="rtsh-fl" style="background-image:'+e(L.join(','))+';background-size:'+L.map(function(){return '100% 100%';}).join(',')+'"></span>':'<span class="rtsh-fl rtsh-fl0">🌍</span>'; }
   function ukart(n,s){ return '<button type="button" class="rtsh-t rtsh-ul'+(s.value===n?' on':'')+'" data-v="'+e(n)+'" data-a="'+e(az(n))+'">'+bayrak(n)+'<b>'+e(n)+'</b></button>'; }
   function ulkeAc(s){ var O=opts(s).map(function(o){ return o.value; }), one=ONE.filter(function(n){ return O.indexOf(n)>=0; });
     ac(s,'1. adım','Nereye gidiyorsun?',grp('Öne çıkanlar',one.map(function(n){ return ukart(n,s); }).join(''),'rtsh-g-b')+grp('Tüm ülkeler',O.map(function(n){ return ukart(n,s); }).join(''),'rtsh-g-k')+'<p class="rtsh-yok" hidden>Bu adla bir ülke bulamadık.</p>','Ülke ara'); }
