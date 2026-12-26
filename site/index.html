@@ -32,6 +32,7 @@
 #rota.rtsh-on .vzr-f label{cursor:pointer}
 .rtsh{position:fixed;inset:0;z-index:2000;display:flex;align-items:flex-end;justify-content:center}
 .rtsh[hidden]{display:none}
+.rtsh-p:focus{outline:none}
 .rtsh-a{position:absolute;inset:0;background:rgba(20,8,50,.5);opacity:0;transition:opacity .25s;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .rtsh-p{position:relative;width:min(780px,100%);max-height:88vh;max-height:88dvh;display:flex;flex-direction:column;box-sizing:border-box;background:#fff8ec;color:#2a1454;border-radius:30px 30px 0 0;box-shadow:0 -20px 50px -20px rgba(20,8,50,.6);transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.9,.25,1.05);padding-bottom:env(safe-area-inset-bottom)}
 .rtsh.acik .rtsh-a{opacity:1}.rtsh.acik .rtsh-p{transform:none}
@@ -4343,9 +4344,9 @@ setInterval(guncelle,700); guncelle();
   var AY=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
   R.classList.add('rtsh-on');
   var SH=document.createElement('div'); SH.className='rtsh'; SH.hidden=true;
-  SH.innerHTML='<div class="rtsh-a" data-kapat></div><div class="rtsh-p" role="dialog" aria-modal="true" aria-labelledby="rtshH"><div class="rtsh-u"><span class="rtsh-c" aria-hidden="true"></span><div><small class="rtsh-ad"></small><h3 id="rtshH"></h3></div><button type="button" class="rtsh-x" data-kapat aria-label="Kapat">×</button></div><div class="rtsh-s" hidden><input type="search" id="rtshQ" autocomplete="off" enterkeyhint="search"></div><div class="rtsh-b"></div><p class="rtsh-n" hidden></p></div>';
+  SH.innerHTML='<div class="rtsh-a" data-kapat></div><div class="rtsh-p" role="dialog" aria-modal="true" aria-labelledby="rtshH" tabindex="-1"><div class="rtsh-u"><span class="rtsh-c" aria-hidden="true"></span><div><small class="rtsh-ad"></small><h3 id="rtshH"></h3></div><button type="button" class="rtsh-x" data-kapat aria-label="Kapat">×</button></div><div class="rtsh-s" hidden><input type="search" id="rtshQ" autocomplete="off" enterkeyhint="search"></div><div class="rtsh-b"></div><p class="rtsh-n" hidden></p></div>';
   document.body.appendChild(SH);
-  var B=SH.querySelector('.rtsh-b'), Q=$('rtshQ'), K=null, CUR=null;
+  var B=SH.querySelector('.rtsh-b'), Q=$('rtshQ'), K=null, CUR=null, KLAVYE=false;
   var SIRA=['rtU','rtS','rtG','rtD','rtK','rtF'];
   function kapat(geri){ if(SH.hidden) return; SH.classList.remove('acik'); var k=K; K=null; if(k&&!geri&&window.VZ&&VZ.katman) VZ.katman.kapandi(k);
     document.body.classList.remove('rtsh-kilit'); var s=CUR; CUR=null; setTimeout(function(){ if(!SH.classList.contains('acik')){ SH.hidden=true; B.innerHTML=''; } },HAR?280:0);
@@ -4355,13 +4356,13 @@ setInterval(guncelle,700); guncelle();
     SH.hidden=false; document.body.classList.add('rtsh-kilit'); void SH.offsetWidth; SH.classList.add('acik');
     if(window.VZ&&VZ.katman&&!K) K=VZ.katman.ac(function(){ K=null; kapat(true); });
     B.scrollTop=0; var on=B.querySelector('.on'); if(on) on.scrollIntoView({block:'center'});
-    var f=(ara&&window.matchMedia&&matchMedia('(min-width:700px)').matches)?Q:(on||B.querySelector('[data-v]')||SH.querySelector('.rtsh-x')); try{ f.focus({preventScroll:true}); }catch(x){} }
+    var f=(ara&&window.matchMedia&&matchMedia('(min-width:700px)').matches)?Q:(KLAVYE?(on||B.querySelector('[data-v]')):SH.querySelector('.rtsh-p')); KLAVYE=false; try{ f.focus({preventScroll:true}); }catch(x){} }
   SH.addEventListener('click',function(ev){ if(ev.target.closest('[data-kapat]')){ kapat(); return; } var t=ev.target.closest('[data-v]'); if(t&&CUR) sec(CUR,t.getAttribute('data-v'),t); });
   document.addEventListener('keydown',function(ev){ if(SH.hidden) return; if(ev.key==='Escape'){ ev.preventDefault(); kapat(); return; }
     if(ev.key==='Tab'){ var L=[].slice.call(SH.querySelectorAll('button:not([hidden]),input:not([hidden])')).filter(function(x){ return x.offsetParent; }); if(!L.length) return; var a=L[0], z=L[L.length-1];
       if(ev.shiftKey&&document.activeElement===a){ ev.preventDefault(); z.focus(); } else if(!ev.shiftKey&&document.activeElement===z){ ev.preventDefault(); a.focus(); } } });
   Q.addEventListener('input',function(){ var q=az(Q.value.trim()); B.querySelectorAll('[data-v]').forEach(function(t){ t.hidden=!!q&&t.getAttribute('data-a').indexOf(q)<0; });
-    B.querySelectorAll('.rtsh-grp').forEach(function(g){ g.hidden=!g.querySelector('[data-v]:not([hidden])'); }); var y=B.querySelector('.rtsh-yok'); if(y) y.hidden=!!B.querySelector('[data-v]:not([hidden])'); });
+    B.querySelectorAll('.rtsh-grp').forEach(function(g){ g.hidden=(!!q&&g.classList.contains('rtsh-one'))||!g.querySelector('[data-v]:not([hidden])'); }); var y=B.querySelector('.rtsh-yok'); if(y) y.hidden=!!B.querySelector('[data-v]:not([hidden])'); });
   function pop(el){ if(!el||!HAR) return; el.classList.remove('rt-pop'); void el.offsetWidth; el.classList.add('rt-pop'); setTimeout(function(){ el.classList.remove('rt-pop'); },600); }
   function hedef(s){ var lb=s.closest('label'); return (lb&&lb.querySelector('.vzt-btn'))||lb; }
   function sec(s,v,t){ if(t){ t.classList.add('secildi'); B.querySelectorAll('.on').forEach(function(x){ x.classList.remove('on'); }); t.classList.add('on'); }
@@ -4369,7 +4370,7 @@ setInterval(guncelle,700); guncelle();
       if(s.id==='rtU') setTimeout(function(){ sehirAc($('rtS')); },HAR?320:0); else setTimeout(ileri,HAR?350:0); },HAR?190:0); }
   /* Sıradaki boş alanı göster */
   function ileri(){ for(var i=0;i<SIRA.length;i++){ var s=$(SIRA[i]); if(s&&!s.value){ var h=hedef(s); if(!h) return; h.scrollIntoView({behavior:HAR?'smooth':'auto',block:'center'}); if(HAR){ h.classList.remove('rt-sirada'); void h.offsetWidth; h.classList.add('rt-sirada'); setTimeout(function(){ h.classList.remove('rt-sirada'); },2500); } return; } } }
-  function grp(baslik,ic,cls){ return '<div class="rtsh-grp">'+(baslik?'<p class="rtsh-h">'+baslik+'</p>':'')+'<div class="rtsh-g'+(cls?' '+cls:'')+'">'+ic+'</div></div>'; }
+  function grp(baslik,ic,cls,gc){ return '<div class="rtsh-grp'+(gc?' '+gc:'')+'">'+(baslik?'<p class="rtsh-h">'+baslik+'</p>':'')+'<div class="rtsh-g'+(cls?' '+cls:'')+'">'+ic+'</div></div>'; }
   function opts(s){ return [].slice.call(s.options).filter(function(o){ return o.value&&!o.disabled; }); }
   /* Ülke: bayraklı kartlar ve arama */
   var ONE=['İtalya','İspanya','Fransa','Yunanistan','Almanya','Hollanda','Japonya','Tayland'];
@@ -4381,7 +4382,7 @@ setInterval(guncelle,700); guncelle();
   function bayrak(n){ var L=window.VZ&&VZ.FLAG&&VZ.FLAG[n], f=FL2[n]; if(!L&&f) return '<span class="rtsh-fl rtsh-fl2'+(f[1]==='☾'?' rtsh-sg':'')+'" style="background:'+f[0]+'">'+(f[1]?'<i style="color:'+f[2]+'">'+f[1]+'</i>':'')+'</span>'; return L?'<span class="rtsh-fl" style="background-image:'+e(L.join(','))+';background-size:'+L.map(function(){return '100% 100%';}).join(',')+'"></span>':'<span class="rtsh-fl rtsh-fl0">🌍</span>'; }
   function ukart(n,s){ return '<button type="button" class="rtsh-t rtsh-ul'+(s.value===n?' on':'')+'" data-v="'+e(n)+'" data-a="'+e(az(n))+'">'+bayrak(n)+'<b>'+e(n)+'</b></button>'; }
   function ulkeAc(s){ var O=opts(s).map(function(o){ return o.value; }), one=ONE.filter(function(n){ return O.indexOf(n)>=0; });
-    ac(s,'1. adım','Nereye gidiyorsun?',grp('Öne çıkanlar',one.map(function(n){ return ukart(n,s); }).join(''),'rtsh-g-b')+grp('Tüm ülkeler',O.map(function(n){ return ukart(n,s); }).join(''),'rtsh-g-k')+'<p class="rtsh-yok" hidden>Bu adla bir ülke bulamadık.</p>','Ülke ara'); }
+    ac(s,'1. adım','Nereye gidiyorsun?',grp('Öne çıkanlar',one.map(function(n){ return ukart(n,s); }).join(''),'rtsh-g-b','rtsh-one')+grp('Tüm ülkeler',O.map(function(n){ return ukart(n,s); }).join(''),'rtsh-g-k')+'<p class="rtsh-yok" hidden>Bu adla bir ülke bulamadık.</p>','Ülke ara'); }
   /* Şehir: fotoğraflı kartlar, öne çıkan iki durakla */
   var DUR={}, SV=null, FT={};
   function js(u){ return fetch(u).then(function(r){ return r.ok?r.json():{}; }).catch(function(){ return {}; }); }
@@ -4418,7 +4419,7 @@ setInterval(guncelle,700); guncelle();
       return '<button type="button" class="rtsh-t rtsh-kk'+(s.value===o.value?' on':'')+'" data-v="'+e(o.value)+'" data-a="'+e(az(o.textContent+' '+o.value))+'"><b>'+e(o.value)+'</b><span>'+e(o.textContent)+'</span></button>'; }).join(''),'rtsh-g-s')+'<p class="rtsh-yok" hidden>Bu şehirden kalkış listede yok.</p>','Şehir ara'); }
   var AC={rtU:ulkeAc,rtS:sehirAc,rtG:gunAc,rtK:kisiAc,rtF:kalkisAc};
   F.addEventListener('click',function(ev){ var lb=ev.target.closest('label'); if(!lb||!F.contains(lb)) return; var s=lb.querySelector('select'); if(!s||!AC[s.id]) return; ev.preventDefault(); ev.stopPropagation(); AC[s.id](s); },true);
-  F.addEventListener('keydown',function(ev){ var s=ev.target; if(!s||!AC[s.id]) return; if(ev.key==='Enter'||ev.key===' '||ev.key==='ArrowDown'||ev.key==='ArrowUp'){ ev.preventDefault(); AC[s.id](s); } },true);
+  F.addEventListener('keydown',function(ev){ var s=ev.target; if(!s||!AC[s.id]) return; if(ev.key==='Enter'||ev.key===' '||ev.key==='ArrowDown'||ev.key==='ArrowUp'){ ev.preventDefault(); KLAVYE=true; AC[s.id](s); } },true);
   F.addEventListener('mousedown',function(ev){ var s=ev.target.closest&&ev.target.closest('select'); if(s&&AC[s.id]) ev.preventDefault(); },true);
   /* İlerleme: kaç seçim tamam, kâğıt uçak çizgide ilerler; hepsi tamamsa düğme parlar */
   var go=$('rtGo'), PR=document.createElement('div'); PR.className='rtpr'; PR.setAttribute('aria-live','polite');
