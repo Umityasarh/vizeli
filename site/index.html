@@ -24,6 +24,8 @@
 .vzr-i input:checked+span{border-color:var(--brand);background:var(--brand-soft)}.vzr-i input:checked+span::after{content:"✓";background:var(--brand);border-color:var(--brand)}
 .vzr-i input:focus-visible+span,.vzr-c input:focus-visible+span{outline:2px solid var(--brand);outline-offset:2px}
 @media(max-width:640px){.vzr-c span{grid-template-columns:1fr;text-align:center;padding:10px 6px;row-gap:2px}.vzr-c i{grid-row:auto}.vzr-c small{font-size:.7rem}.vzr-i{grid-template-columns:1fr 1fr}.vzr-i span{padding:8px 10px;font-size:.84rem}}
+.vzr-f label.vzr-eks select,.vzr-f label.vzr-eks input{border-color:#dc2626;box-shadow:0 0 0 1px #dc2626}.vzr-f label.vzr-eks{color:#dc2626}.vzr-q.vzr-eks legend{color:#dc2626}.vzr-q.vzr-eks .vzr-c span,.vzr-q.vzr-eks .vzr-i span{border-color:#f87171}
+.vzr-uy{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:rgba(220,38,38,.1);border:1px solid rgba(220,38,38,.35);color:#dc2626;font-size:.88rem;font-weight:600}.vzr-dn{margin:8px 0 0;font-size:.84rem}.vzr-f select:invalid,.vzr-f select option[value=""]{color:var(--muted)}
 .vzr-ozet{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:var(--brand-soft);font-size:.86rem}
 .vzr-d li{grid-template-columns:64px 1fr auto!important}.vzr-d .yn{display:block;font-size:.8rem;color:var(--muted);font-weight:400}.vzr-tt{margin:6px 0 0;font-size:.85rem;color:#b4233d}.vzr-kay{color:var(--brand);font-weight:600}.vzr-kap{color:#b4233d;font-weight:600}.vzr-ph{width:64px;height:64px;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--line);cursor:zoom-in;display:block}.vzr-ph img{width:100%;height:100%;object-fit:cover;display:block}.vzr-phs{position:relative;display:block}.vzr-car{display:flex;width:64px;height:64px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:12px;scrollbar-width:none;overscroll-behavior-x:contain}.vzr-car::-webkit-scrollbar{display:none}.vzr-car .vzr-ph{flex:0 0 100%;border-radius:0;scroll-snap-align:start}.vzr-dot{display:flex;justify-content:center;gap:4px;margin-top:4px}.vzr-dot i{width:6px;height:6px;border-radius:50%;background:var(--line);cursor:pointer}.vzr-dot i.on{background:var(--brand)}.vzr-yk li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}.vzr-yk li.on{background:color-mix(in srgb,var(--brand) 8%,transparent);border-radius:12px;padding:8px;margin-left:-8px;margin-right:-8px}.vzr-ykb{flex:0 0 auto;white-space:nowrap}
 @media(max-width:640px){.vzr-d li{grid-template-columns:52px 1fr auto!important}.vzr-ph{width:56px;height:56px}.vzr-car{width:56px;height:56px}.vzr-yk li{flex-direction:column}}
@@ -1217,8 +1219,9 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
   VZ.klk=function(){ var k=''; try{ k=localStorage.getItem('vz_kalkis')||''; }catch(x){} if(k==='ADA') k='COV'; /* Adana uçuşları 11 Ağu 2024'ten beri Çukurova'dan (COV) */ return VZ.KALKIS.some(function(q){ return q[0]===k; })?k:'IST'; };
   VZ.klkAd=function(k){ k=k||VZ.klk(); var q=VZ.KALKIS.filter(function(x){ return x[0]===k; })[0]; return q?q[1]:'İstanbul'; };
   VZ.klkSec=function(k){ try{ localStorage.setItem('vz_kalkis',k); }catch(x){} VZ.klkIsle(); (VZ.klkDin||[]).forEach(function(f){ try{ f(k); }catch(x){} }); };
-  VZ.klkOpt=function(){ var k=VZ.klk(); return VZ.KALKIS.map(function(q){ return '<option value="'+q[0]+'"'+(q[0]===k?' selected':'')+'>'+q[1]+'</option>'; }).join(''); };
-  VZ.klkIsle=function(){ var k=VZ.klk(); document.querySelectorAll('select[data-kalkis]').forEach(function(s){ if(s.value!==k) s.value=k; }); };
+  VZ.klkHam=function(){ var k=''; try{ k=localStorage.getItem('vz_kalkis')||''; }catch(x){} if(k==='ADA') k='COV'; return VZ.KALKIS.some(function(q){ return q[0]===k; })?k:''; }; /* kullanıcı kendisi seçmediyse boş */
+  VZ.klkOpt=function(bos){ var k=bos?VZ.klkHam():VZ.klk(); return (bos&&!k?'<option value="" selected disabled>Seç</option>':'')+VZ.KALKIS.map(function(q){ return '<option value="'+q[0]+'"'+(q[0]===k?' selected':'')+'>'+q[1]+'</option>'; }).join(''); };
+  VZ.klkIsle=function(){ var k=VZ.klk(), h=VZ.klkHam(); document.querySelectorAll('select[data-kalkis]').forEach(function(s){ if(!h&&s.hasAttribute('data-bos')) return; if(s.value!==k) s.value=k; }); };
   VZ.klkDin=VZ.klkDin||[];
   /* Konaklama verisi: API bağlanınca doldurulur. Biçim:
      VZ.KON={'İtalya':{src:'Kaynak adı',d:'2026-12-11',sehir:'Roma',o:{a:{1:[fiyatlar],2:[fiyatlar]},b:{...},c:{...}},h:{...},e:{...}}}
@@ -2217,26 +2220,27 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
   <section class="panel" id="p-rota" role="tabpanel" data-baslik="Rotamı Çıkar" hidden>
   <section class="card vzr" id="rota" aria-labelledby="rotaH" style="scroll-margin-top:80px">
     <h2 id="rotaH" class="s" style="margin:0 0 4px">Gün gün rotanı çıkaralım</h2>
-    <p class="note" style="margin:0 0 12px">Şehrini, tarihini ve neleri sevdiğini seç; duraklar, uçak, konaklama ve eSIM tek planda.</p>
+    <p class="note" style="margin:0 0 12px">Şehrini, tarihini ve neleri sevdiğini seç; duraklar, uçak, konaklama ve eSIM tek planda. Uçak ve otel bağlantıları seçtiğin tarihlerle açılır.</p>
     <div class="vzr-f">
-      <label>Ülke<select id="rtU"></select></label>
-      <label>Şehir<select id="rtS"></select></label>
-      <label>Kaç gün?<select id="rtG"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>12</option><option>14</option></select></label>
+      <label>Ülke<select id="rtU" required></select></label>
+      <label>Şehir<select id="rtS" required></select></label>
+      <label>Kaç gün?<select id="rtG" required><option value="" selected disabled>Seç</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>12</option><option>14</option></select></label>
       <label>Gidiş tarihi<input type="date" id="rtD"></label>
-      <label>Kişi<select id="rtK"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
-      <label>Kalkış<select id="rtF" data-kalkis></select></label>
+      <label>Kişi<select id="rtK" required><option value="" selected disabled>Seç</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+      <label>Kalkış<select id="rtF" data-kalkis data-bos required></select></label>
     </div>
-    <input type="hidden" id="rtT" value="7">
+    <p class="note vzr-dn" id="rtDn" hidden></p>
+    <input type="hidden" id="rtT" value="">
     <fieldset class="vzr-q"><legend>Nasıl gezersin?</legend>
       <div class="vzr-c" id="rtTp">
         <label><input type="radio" name="rtTp" value="5"><span><i aria-hidden="true">🐢</i><b>Sakin</b><small>Günde birkaç durak, bol mola</small></span></label>
-        <label><input type="radio" name="rtTp" value="7" checked><span><i aria-hidden="true">🚶</i><b>Dengeli</b><small>Gezi ve mola yarı yarıya</small></span></label>
+        <label><input type="radio" name="rtTp" value="7"><span><i aria-hidden="true">🚶</i><b>Dengeli</b><small>Gezi ve mola yarı yarıya</small></span></label>
         <label><input type="radio" name="rtTp" value="9"><span><i aria-hidden="true">⚡</i><b>Dolu dolu</b><small>Her saati değerlendir</small></span></label>
       </div></fieldset>
     <fieldset class="vzr-q"><legend>Bütçen nasıl?</legend>
       <div class="vzr-c" id="rtB">
         <label><input type="radio" name="rtB" value="e"><span><i aria-hidden="true">🪙</i><b>Ekonomik</b><small>Önce ücretsiz yerler</small></span></label>
-        <label><input type="radio" name="rtB" value="o" checked><span><i aria-hidden="true">💳</i><b>Orta</b><small>Ücretsiz ve biletli karışık</small></span></label>
+        <label><input type="radio" name="rtB" value="o"><span><i aria-hidden="true">💳</i><b>Orta</b><small>Ücretsiz ve biletli karışık</small></span></label>
         <label><input type="radio" name="rtB" value="r"><span><i aria-hidden="true">✨</i><b>Rahat</b><small>Müzeler ve turlar öncelikli</small></span></label>
       </div></fieldset>
     <fieldset class="vzr-q"><legend>Neleri seversin? <span>Birden çok seçebilirsin</span></legend>
@@ -2244,8 +2248,9 @@ go(); document.addEventListener('DOMContentLoaded',go); window.addEventListener(
     <fieldset class="vzr-q"><legend>Yakın şehirler</legend>
       <div class="vzr-c vzr-c2" id="rtY">
         <label><input type="radio" name="rtY" value="tek"><span><i aria-hidden="true">📍</i><b>Sadece bu şehir</b><small>Tüm günler şehirde geçsin</small></span></label>
-        <label><input type="radio" name="rtY" value="gun" checked><span><i aria-hidden="true">🚆</i><b>Günübirlik gezi de olsun</b><small>Yakın bir şehre bir gün ayır; şehri rotada sen seçebilirsin</small></span></label>
+        <label><input type="radio" name="rtY" value="gun"><span><i aria-hidden="true">🚆</i><b>Günübirlik gezi de olsun</b><small>Yakın bir şehre bir gün ayır; şehri rotada sen seçebilirsin</small></span></label>
       </div></fieldset>
+    <p class="vzr-uy" id="rtUy" role="alert" hidden></p>
     <button type="button" class="btn" id="rtGo" style="margin-top:14px;background:var(--brand);color:var(--surface);border-radius:999px;padding:10px 18px;font-weight:700">Rotamı çıkar</button>
     <div id="rtOut" hidden></div>
   </section>
@@ -2995,7 +3000,6 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
     var e2=d0(v.e), son=e2.getDate()+' '+AYA[e2.getMonth()]+' '+e2.getFullYear();
     el.hidden=false; el.innerHTML='<div><b>🎉 '+(v.c?e(v.c)+' vizen':'Vizen')+' '+son+' tarihine kadar geçerli</b><span>Gel, gün gün rotanı çıkaralım: duraklar, uçak, konaklama ve eSIM tek planda.</span></div><button type="button" class="mini p" id="kRotaGo">Rotamı çıkar</button>';
     $('kRotaGo').onclick=function(){ var u=$('rtU'); if(u&&v.c){ for(var i=0;i<u.options.length;i++){ if(u.options[i].text===v.c){ u.value=v.c; u.dispatchEvent(new Event('change')); break; } } }
-      var d=$('rtD'); if(d){ var t=new Date(); t.setDate(t.getDate()+1); var a=v.s&&d0(v.s)>t?d0(v.s):t; if(a<=e2) d.value=iso(a); }
       location.hash='#rota'; setTimeout(function(){ var r=$('rota'); if(r) r.scrollIntoView({behavior:'smooth',block:'start'}); },90); }; }
   ['kVa','kVb'].forEach(function(i){ var x=$(i); if(x) x.addEventListener('change',kRota); }); document.addEventListener('change',function(ev){ if(ev.target&&ev.target.name==='kKural') kRota(); });
   var AD=['','ilk vize','6 ay, çok girişli','1 yıllık, çok girişli','3 yıllık, çok girişli','5 yıllık, çok girişli'];
@@ -3782,10 +3786,10 @@ setInterval(guncelle,700); guncelle();
   function sk(k){ try{ return JSON.parse(sessionStorage.getItem(k)||'null'); }catch(x){ return null; } }
   function sw(k,v){ try{ sessionStorage.setItem(k,JSON.stringify(v)); }catch(x){} }
   var u=$('rtU'), SEH={};
-  u.innerHTML=Object.keys(UL).sort(function(a,b){return a.localeCompare(b,'tr');}).map(function(n){return '<option'+(n==='İtalya'?' selected':'')+'>'+n+'</option>';}).join('');
+  u.innerHTML='<option value="" selected disabled>Ülke seç</option>'+Object.keys(UL).sort(function(a,b){return a.localeCompare(b,'tr');}).map(function(n){return '<option>'+n+'</option>';}).join('');
   function hazir(ulke){ return Object.keys(R).filter(function(n){return R[n].ulke===ulke&&!R[n].osm;}); }
-  function sehirCiz(ulke,L){ var hz=hazir(ulke), cur=s.value; SEH={};
-    var h=hz.length?'<optgroup label="Hazır rota">'+hz.map(function(n){return '<option>'+n+'</option>';}).join('')+'</optgroup>':'';
+  function sehirCiz(ulke,L){ var hz=hazir(ulke), cur=s.value; SEH={}; s.disabled=false;
+    var h='<option value="" selected disabled>Şehir seç</option>'+(hz.length?'<optgroup label="Hazır rota">'+hz.map(function(n){return '<option>'+n+'</option>';}).join('')+'</optgroup>':'');
     var dg=(L||[]).filter(function(c){ SEH[c.n]=c; return hz.indexOf(c.n)<0; });
     if(dg.length) h+='<optgroup label="'+(hz.length?'Diğer şehirler':'Şehirler')+'">'+dg.map(function(c){return '<option>'+e(c.n)+'</option>';}).join('')+'</optgroup>';
     if(!L) h+='<option disabled>Şehirler yükleniyor…</option>';
@@ -3793,7 +3797,7 @@ setInterval(guncelle,700); guncelle();
     s.innerHTML=h; if(cur){ for(var i=0;i<s.options.length;i++) if(s.options[i].text===cur&&!s.options[i].disabled){ s.selectedIndex=i; break; } } }
   /* Şehir listesi: GeoNames (CC BY 4.0) nüfus verisinden, ülke başına en kalabalık 120 şehir; site/veri/sehirler.json */
   var SV=null;
-  function sehirler(ulke){ var iso=UL[ulke]; function ciz(){ if(u.value!==ulke) return; sehirCiz(ulke,(SV[iso]||[]).map(function(x){ return {n:x[0],en:x[1],lat:x[2],lon:x[3],p:x[4]}; })); }
+  function sehirler(ulke){ if(!ulke){ s.innerHTML='<option value="" selected disabled>Önce ülkeni seç</option>'; s.disabled=true; return; } var iso=UL[ulke]; function ciz(){ if(u.value!==ulke) return; sehirCiz(ulke,(SV[iso]||[]).map(function(x){ return {n:x[0],en:x[1],lat:x[2],lon:x[3],p:x[4]}; })); }
     if(SV){ ciz(); return; } sehirCiz(ulke,null);
     fetch('veri/sehirler.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){ SV=j; ciz(); }).catch(function(){ if(u.value===ulke) sehirCiz(ulke,[]); }); }
   u.addEventListener('change',function(){ s.value=''; sehirler(u.value); });
@@ -3844,9 +3848,9 @@ setInterval(guncelle,700); guncelle();
     var ad=M.map(function(m,i){ var e2=S.filter(function(x){return x.c===i;}).sort(function(a,b){return b.w-a.w;})[0]; return e2?e2.n+' çevresi':''; });
     S.forEach(function(x){ x.z=ad[x.c]; }); C.zo=ad.filter(Boolean); BGS.forEach(function(x){ if(C.zo.indexOf(x.z)<0) C.zo.push(x.z); }); }
   var ILE={tarih:'🏛️',muze:'🖼️',sokak:'🏘️',yemek:'🍝',manzara:'🌅',alis:'🛍️',gece:'🌙',doga:'🌳'};
-  $('rtI').innerHTML=Object.keys(IL).map(function(k){return '<label><input type="checkbox" value="'+k+'"'+(DEF.indexOf(k)>=0?' checked':'')+'><span><i aria-hidden="true">'+ILE[k]+'</i>'+IL[k]+'</span></label>';}).join('');
+  $('rtI').innerHTML=Object.keys(IL).map(function(k){return '<label><input type="checkbox" value="'+k+'"'+'><span><i aria-hidden="true">'+ILE[k]+'</i>'+IL[k]+'</span></label>';}).join('');
   $('rtTp').addEventListener('change',function(ev){ if(ev.target.name==='rtTp') $('rtT').value=ev.target.value; });
-  if($('rtF')&&VZ.klkOpt){ $('rtF').innerHTML=VZ.klkOpt(); $('rtF').addEventListener('change',function(){ VZ.klkSec(this.value); }); }
+  if($('rtF')&&VZ.klkOpt){ $('rtF').innerHTML=VZ.klkOpt(1); $('rtF').addEventListener('change',function(){ VZ.klkSec(this.value); }); }
   function rad(n){ var x=document.querySelector('input[name="'+n+'"]:checked'); return x?x.value:''; }
   /* OSM opening_hours'tan kapalı günler (scripts/acilis.py ile aynı mantık): kg haftalık kapalı günler (0=Pazar), ph resmî tatilde kapalı, kt her yıl kapalı günler (AA-GG). Emin olunamazsa boş. */
   function acilis(s){ var o={}; if(!s||s.length>400) return o; s=s.trim(); if(s==='24/7') return o;
@@ -3905,11 +3909,24 @@ setInterval(guncelle,700); guncelle();
       .filter(Boolean).sort(function(a,b){ return b.sc-a.sc; }).slice(0,3); }
   var YK=[], YSEC='';
   function e(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-  (function(){ var d=$('rtD'), t=new Date(); t.setDate(t.getDate()+1); d.min=t.toISOString().slice(0,10); t.setDate(t.getDate()+29); if(!d.value) d.value=t.toISOString().slice(0,10); })();
+  (function(){ var d=$('rtD'), t=new Date(); t.setDate(t.getDate()+1); d.min=t.toISOString().slice(0,10); })(); /* tarih boş gelir, kullanıcı kendisi seçer */
   function rtDU(){ var d=$('rtD'), uu=$('rtU'); if(d&&uu){ d.setAttribute('data-ulke',UL[uu.value]||''); d.setAttribute('data-ulke-ad',uu.value||''); } }
   rtDU(); $('rtU').addEventListener('change',rtDU);
   var GUN=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'], AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
   function tarih(iso,n){ var x=new Date(iso+'T12:00:00'); x.setDate(x.getDate()+n); return x; }
+  /* Dönüş tarihi: gidiş + gün sayısı; uçak ve otel bağlantıları bu aralıkla açılır */
+  function rtDn(){ var d=$('rtD').value, g=+$('rtG').value, o=$('rtDn'); if(!o) return; if(!d||!g){ o.hidden=true; return; } var a=tarih(d,0), b=tarih(d,g); o.innerHTML='📅 <b>'+a.getDate()+' '+AY[a.getMonth()]+' – '+b.getDate()+' '+AY[b.getMonth()]+' '+b.getFullYear()+'</b> · '+g+' gece. Dönüş '+b.getDate()+' '+AY[b.getMonth()]+' '+GUN[b.getDay()]+'.'; o.hidden=false; }
+  $('rtD').addEventListener('change',rtDn); $('rtD').addEventListener('input',rtDn); $('rtG').addEventListener('change',rtDn);
+  /* Boş alan kontrolü: hiçbir seçim hazır gelmez, eksik alanlar kırmızıyla gösterilir */
+  function eksik(){ var L=[], d=$('rtD');
+    function f(id,ad){ var x=$(id); if(!x) return; var bos=!x.value||(id==='rtD'&&d.min&&x.value<d.min); var lb=x.closest('label'); if(lb) lb.classList.toggle('vzr-eks',bos); if(bos) L.push([ad,x]); }
+    function g(id,sel,ad){ var fs=$(id).closest('fieldset'), ok=!!document.querySelector(sel); fs.classList.toggle('vzr-eks',!ok); if(!ok) L.push([ad,fs.querySelector('input')]); }
+    f('rtU','ülke'); f('rtS','şehir'); f('rtG','kaç gün kalacağın'); f('rtD','gidiş tarihi'); f('rtK','kişi sayısı'); f('rtF','kalkış şehri');
+    g('rtTp','input[name="rtTp"]:checked','nasıl gezeceğin'); g('rtB','input[name="rtB"]:checked','bütçen'); g('rtI','#rtI input:checked','neleri sevdiğin'); g('rtY','input[name="rtY"]:checked','yakın şehir tercihin');
+    return L; }
+  function eksikYaz(L){ var m=$('rtUy'); if(!L.length){ m.hidden=true; return; } var a=L.map(function(x){ return x[0]; }), son=a.length>1?a.slice(0,-1).join(', ')+' ve '+a[a.length-1]:a[0];
+    m.textContent='Rotanı çıkarmak için '+son+' seçimini yap. Kırmızıyla gösterdik.'; m.hidden=false; }
+  $('rota').addEventListener('change',function(){ if(!$('rtUy').hidden) eksikYaz(eksik()); });
   function iso(x){ return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2); }
   /* Öğün önerileri: ülkenin bilinen yemek kültüründen genel fikirler + o günün duraklarına yakın yerleri haritada arama bağlantısı */
   var YM={
@@ -4098,8 +4115,8 @@ setInterval(guncelle,700); guncelle();
       d.st=d.yt?d.st:yolla(d.st,son);
       if(!d.yt&&!d.trip){ d.yol=yolT(d.st); while(d.st.length>2&&d.h+d.yol>cap+0.5){ var en=null; d.st.forEach(function(x){ if(x.kay) return; if(!en||(SCM.get(x)||0)<(SCM.get(en)||0)) en=x; }); if(!en) break; d.st.splice(d.st.indexOf(en),1); d.h-=en.h; d.st=yolla(d.st,son); d.yol=yolT(d.st); } }
       if(!d.yt) son=d.st[d.st.length-1]; var t=0;
-      var klk=function(x){ var cy=x.she||x.sh||C.en||city; return 'https://tp.media/r?campaign_id=137&marker=820708&p=4110&trs=616871&u='+encodeURIComponent('https://www.klook.com/search/result/?query='+encodeURIComponent(x.kq||((x.en||x.n)+' '+cy))); };
-      var zs=Object.keys(d.z); var dt=D0?tarih(D0,j):null; h+='<div class="vzr-d" data-j="'+j+'"><h3>'+(j+1)+'. gün'+(dt?' · '+dt.getDate()+' '+AY[dt.getMonth()]+' '+GUN[dt.getDay()]:'')+(d.yt?' · günübirlik gezi: '+e(d.yt.n):(d.trip?' · günübirlik gezi':(zs.length?' · '+e(zs.slice(0,2).join(', ')):'')))+'</h3><span class="note">Yaklaşık '+String(Math.round(d.h*2)/2).replace('.',',')+' saat gezi'+(d.yol>=0.25?' ve '+String(Math.max(0.5,Math.round(d.yol*2)/2)).replace('.',',')+' saat yol':'')+' (mola hariç)</span>';
+      var zs=Object.keys(d.z); var dt=D0?tarih(D0,j):null;
+      var klk=function(x){ var cy=x.she||x.sh||C.en||city; return 'https://tp.media/r?campaign_id=137&marker=820708&p=4110&trs=616871&u='+encodeURIComponent('https://www.klook.com/search/result/?query='+encodeURIComponent(x.kq||((x.en||x.n)+' '+cy))+(dt?'&date_range='+iso(dt):'')); }; /* Klook: o günün tarihiyle arar */ h+='<div class="vzr-d" data-j="'+j+'"><h3>'+(j+1)+'. gün'+(dt?' · '+dt.getDate()+' '+AY[dt.getMonth()]+' '+GUN[dt.getDay()]:'')+(d.yt?' · günübirlik gezi: '+e(d.yt.n):(d.trip?' · günübirlik gezi':(zs.length?' · '+e(zs.slice(0,2).join(', ')):'')))+'</h3><span class="note">Yaklaşık '+String(Math.round(d.h*2)/2).replace('.',',')+' saat gezi'+(d.yol>=0.25?' ve '+String(Math.max(0.5,Math.round(d.yol*2)/2)).replace('.',',')+' saat yol':'')+' (mola hariç)</span>';
       if(dt&&TTU[iso(dt)]) h+='<p class="vzr-tt">📅 '+e($('rtU').value)+' resmî tatil: '+e(TTU[iso(dt)])+'. Bazı müze ve dükkânlar kapalı ya da kısa saatli olabilir.</p>';
       if(d.yt){ var Y0=d.yt, rl=rayl(ISO0); h+='<p class="vzr-ul">🚆 '+e(city)+' ile '+e(Y0.n)+' arası kuş uçuşu yaklaşık '+Math.round(Y0.km/10)*10+' km. Sabah erken çıkıp akşam dönmeyi planla; yol süresini gitmeden kontrol et.<br>'+(rl?'Tren: '+rl+' · ':'')+'Otobüs: <a href="'+FLIX+'" target="_blank" rel="noopener">FlixBus ↗</a> · <a href="https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(city+', '+$('rtU').value)+'&destination='+encodeURIComponent(Y0.n+', '+$('rtU').value)+'&travelmode=transit" target="_blank" rel="noopener">Toplu taşıma yolu ↗</a></p>'; }
       h+='<ol>';
@@ -4121,14 +4138,14 @@ setInterval(guncelle,700); guncelle();
     var ISO=UL[$('rtU').value]||'', AVR=/^(AT|BE|BG|CH|CZ|DE|DK|EE|ES|FI|FR|GB|GR|HR|HU|IS|IT|LT|LU|LV|MT|NL|NO|PL|PT|RO|SE|SI|SK)$/.test(ISO), AB=AVR&&!/^(CH|GB|IS|NO)$/.test(ISO);
     var GC=/^(amsterdam|barcelona|berlin|dubai|dublin|london|londra|new york|paris|rome|roma|singapore|singapur|las vegas|san francisco|los angeles|miami|chicago|boston)$/i.test(C.en||city)||/^(amsterdam|barcelona|berlin|dubai|dublin|londra|new york|paris|roma|singapur|las vegas|san francisco|los angeles|miami|chicago|boston)$/i.test(city);
     var trU=AVR?P.transfer:(P.transfer2||P.transfer), arU=/^(GE|AE|TH|ID|GR)$/.test(ISO)?(P.araba2||P.araba):P.araba;
-    var blU=P.bilet?'https://tp.media/r?campaign_id=137&marker=820708&p=4110&trs=616871&u='+encodeURIComponent('https://www.klook.com/search/result/?query='+encodeURIComponent(C.en||city)):'';
+    var blU=P.bilet?'https://tp.media/r?campaign_id=137&marker=820708&p=4110&trs=616871&u='+encodeURIComponent('https://www.klook.com/search/result/?query='+encodeURIComponent(C.en||city)+(D0?'&date_range='+D0+(G>1?'_'+iso(tarih(D0,G-1)):''):'')):''; /* Klook tarih aralığı: ilk gün_son gün */
     function card(t,d,u,ext){ return u?'<a href="'+u+'"'+(ext?' target="_blank" rel="sponsored noopener"':'')+'><b>'+t+(ext?' ↗':'')+'</b><span class="note">'+d+'</span></a>':'<div class="yk"><b>'+t+'</b><span class="note">'+d+' · yakında</span></div>'; }
     /* paket: öne çıkanlar üstte, kalanlar "Daha fazla" altında */
     var thy='<a href="'+(VZ.THY_URL||'https://www.turkishairlines.com/tr-tr/')+'" target="_blank" rel="noopener" data-tk="thy"><b>✈️ Turkish Airlines ↗</b><span class="note">Kendi sitesinde, tarihleri orada seç</span></a>';
     var pkO=[card('✈️ Uçak bileti',uT,uU,1),thy,card('🏨 Konaklama',bT,bU,1),card('📶 eSIM','Varınca internetin hazır',P.esim,1),
       card('🚗 Araç kirala','Şehir dışına çıkacaksan',arU,1),
       GC?card('🎟️ Şehir kartı','Bu şehirde Go City var: tek kartla birçok yere giriş',P.kart,1):'',
-      card('🎫 Müze ve gezi biletleri','Sıra beklemeden, '+e(city)+' için',blU,1)].join('');
+      card('🎫 Müze ve gezi biletleri','Sıra beklemeden, '+e(city)+(D0?', gezi tarihlerinde':' için'),blU,1)].join('');
     var R1=(RAIL[ISO]||[])[0];
     var pkD=[card('🚕 Havalimanı transferi','Otele doğrudan git',trU,1),
       R1?'<a href="'+R1[1]+'" target="_blank" rel="noopener"><b>🚆 Tren ↗</b><span class="note">'+R1[0]+' resmî sitesi, şehirler arası seferler</span></a>':'',
@@ -4232,7 +4249,7 @@ setInterval(guncelle,700); guncelle();
   $('rtOut').addEventListener('click',function(ev){ var b=ev.target.closest&&ev.target.closest('.vzr-ykb'); if(!b) return; var n=b.getAttribute('data-yk');
     YSEC=n; var r=document.querySelector('input[name="rtY"][value="'+(n?'gun':'tek')+'"]'); if(r) r.checked=true; plan();
     var t=n?document.querySelector('#rtOut .vzr-d:last-of-type'):$('rtYk'); if(t) t.scrollIntoView({behavior:'smooth',block:'start'}); });
-  $('rtGo').addEventListener('click',function(){ var city=s.value, o=$('rtOut'); YSEC=''; if(!city){ o.hidden=false; o.innerHTML='<p class="note">Önce ülkeni ve şehrini seç.</p>'; return; }
+  $('rtGo').addEventListener('click',function(){ var city=s.value, o=$('rtOut'); YSEC=''; var L=eksik(); eksikYaz(L); if(L.length){ var x=L[0][1], k=x.closest('label,fieldset')||x; k.scrollIntoView({behavior:'smooth',block:'center'}); try{ x.focus({preventScroll:true}); }catch(z){} return; }
     function bitti(){ var ul=u.value; Promise.all([hazirDosya(UL[ul]),SV?null:fetch('veri/sehirler.json').then(function(r){ return r.json(); }).then(function(j){ SV=j; }).catch(function(){})]).then(function(){ YK=yakinlar(city,ul); }).catch(function(){ YK=[]; }).then(function(){ plan(); o.scrollIntoView({behavior:'smooth',block:'start'}); }); }
     if(R[city]&&!R[city].osm){ bitti(); return; }
     var c=SEH[city]; if(!c) return; o.hidden=false; o.innerHTML='<p class="note">'+e(city)+' için duraklar hazırlanıyor… Bu ilk seferde 20–30 saniye sürebilir.</p>'; o.scrollIntoView({behavior:'smooth',block:'start'});
