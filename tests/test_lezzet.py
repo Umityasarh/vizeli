@@ -16,7 +16,15 @@ def test_lezzet_sehirleri_gecerli():
         assert any(c[0] == ad for c in sv.get(iso, [])), k
         assert 2 <= len(v["y"]) <= 6, k
         for y in v["y"]:
-            assert len(y) == 2 and all(y), k
+            assert len(y) in (2, 3) and all(y[:2]), k
+            if len(y) == 3:
+                o = y[2]
+                assert set(o) <= {"w", "q", "yer"}, (k, y[0])
+                assert len(o.get("yer", [])) <= 2, (k, y[0])
+                for m in o.get("yer", []):
+                    assert len(m) == 2 and all(m) and len(m[1]) <= 90, (k, y[0], m)
+                    assert "—" not in m[1], (k, m)
+                    assert kay.get(k, {}).get(m[0], "").startswith("https://"), (k, m[0])
         for m in v.get("m", []):
             assert m[0] in kay.get(k, {}), (k, m[0])
 

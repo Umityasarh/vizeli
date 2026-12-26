@@ -1,124 +1,663 @@
 {
- "_aciklama": "Lezzet rehberindeki mekanların kontrol edildiği kaynaklar (site/veri/lezzet.json). Son kontrol 19 Aralık 2026.",
+ "_aciklama": "Lezzet rehberindeki mekanların kontrol edildiği kaynaklar (site/veri/lezzet.json: m şehir geneli adresler, y[i][2].yer yemeğe göre en bilinen adresler). Son kontrol 26 Aralık 2026.",
  "NL/Amsterdam": {
-  "Winkel 43": "https://winkel43.nl/en/",
+  "Winkel 43": "https://www.iamsterdam.com/en/see-and-do/restaurant-and-bars/best-appeltaart-in-amsterdam",
   "Van Stapele Koekmakerij": "https://vanstapele.com/en",
-  "Fabel Friet": "https://www.iamsterdam.com/en/whats-on/calendar/eating-and-drinking/restaurants/fabel-friet-nieuwendijk"
+  "Fabel Friet": "https://www.iamsterdam.com/en/see-and-do/eating-and-drinking/dining-out-amsterdam/10-best-fries-in-amsterdam",
+  "Café 't Papeneiland": "https://www.iamsterdam.com/en/see-and-do/restaurant-and-bars/best-appeltaart-in-amsterdam",
+  "Patisserie Holtkamp": "https://www.iamsterdam.com/en/see-and-do/restaurant-and-bars/best-bitterballen-in-amsterdam",
+  "Café 't Smalle": "https://www.iamsterdam.com/en/see-and-do/restaurant-and-bars/best-bitterballen-in-amsterdam",
+  "Rudi's Original Stroopwafels": "https://www.iamsterdam.com/en/see-and-do/shopping-and-markets/best-cookie-specialists-in-amsterdam",
+  "Van Wonderen Stroopwafels": "https://iamsterdam.com/en/see-and-do/restaurant-and-bars/best-stroopwafels-in-amsterdam",
+  "Stubbe's Haring": "https://iamsterdam.com/en/see-and-do/restaurant-and-bars/best-herring-in-amsterdam",
+  "Haringhandel Frens": "https://iamsterdam.com/en/see-and-do/restaurant-and-bars/best-herring-in-amsterdam",
+  "Vleminckx de Sausmeester": "https://www.iamsterdam.com/en/see-and-do/eating-and-drinking/dining-out-amsterdam/10-best-fries-in-amsterdam"
  },
  "CZ/Prag": {
   "Lokál Dlouhá": "https://lokal-dlouha.ambi.cz/en",
-  "Café Louvre": "https://cafelouvre.cz/en/history"
+  "Café Louvre": "https://cafelouvre.cz/en/history",
+  "Lokál Dlouhááá": "https://prague.eu/en/objevujte/lokal-dlouhaaa",
+  "Kuchyň": "https://nationalgeographic.com/travel/article/prague-food-guide",
+  "Masaryčka": "https://www.eatingeurope.com/blog/fried-cheese-prague/",
+  "Lahůdky Zlatý kříž": "https://prague.eu/en/objevujte/zlaty-kriz-deli",
+  "Sisters": "https://prague.eu/en/objevujte/sisters",
+  "U Pinkasů": "https://www.timeout.com/prague/restaurants/u-pinkasu"
  },
  "DE/Berlin": {
-  "Curry 36": "https://visitberlin.de/en/curry-36",
-  "Konnopke's Imbiss": "https://www.timeout.com/berlin/restaurants/konnopkes-imbiss"
+  "Curry 36": "https://www.visitberlin.de/fr/currywurst-berlinoise",
+  "Konnopke's Imbiss": "https://www.visitberlin.de/fr/currywurst-berlinoise",
+  "Mustafa's Gemüse Kebap": "https://www.iamexpat.nl/lifestyle/lifestyle-news/mustafas-berlins-most-famous-kebab-spot-moves-location",
+  "Imren Grill": "https://www.the-berliner.com/food/best-doner-kebab-in-berlin/",
+  "Sugarclan Berliner": "https://www.visitberlin.de/en/node/2208922",
+  "Bäckerei Siebert": "https://doeatbetterexperience.com/blog/berliner-pfannkuchen-berlin/",
+  "Zur letzten Instanz": "https://www.inkl.com/news/eisbein-knuckling-down-to-berlin-s-traditional-pork-feast",
+  "Max und Moritz": "https://www.visitberlin.de/de/max-und-moritz"
  },
  "DE/Münih": {
   "Schneider Bräuhaus": "https://www.timeout.com/munich/bars-and-pubs/schneider-brauhaus",
-  "Viktualienmarkt": "https://www.munich.travel/en/topics/eat-drink/bavarian-food"
+  "Viktualienmarkt": "https://www.munich.travel/en/topics/eat-drink/bavarian-food",
+  "Hofbräuhaus München": "https://www.munich.travel/en/topics/eat-drink/bavarian-food-in-munich",
+  "Gaststätte Großmarkthalle": "https://muenchen.mitvergnuegen.com/2026/weisswurst-essen-muenchen/",
+  "Haxengrill im Scholastikahaus": "https://www.in-muenchen.de/gastro/restaurants/gastro-kritik-der-haxengrill-im-scholastikahaus-in-der-sparkassenstrasse-muenchen-92746108.html",
+  "Augustiner-Keller": "https://www.munich.travel/en/topics/eat-drink/beer-garden-munich-tips",
+  "Biergarten am Chinesischen Turm": "https://www.muenchen.de/en/restaurants/classic-beer-gardens-munich-you-need-visit",
+  "Andechser am Dom": "https://www.frommers.com/destinations/munich/restaurants/andechser-am-dom",
+  "Café am Beethovenplatz": "https://www.inyourpocket.com/munich/Cafe-am-Beethovenplatz_23352v"
  },
  "DE/Hamburg": {
-  "Brücke 10": "https://www.hamburg-tourism.de/shoppen-geniessen/restaurants-cafes/bruecke-10/"
+  "Brücke 10": "https://www.hamburg-tourism.de/shoppen-geniessen/restaurants-cafes/bruecke-10/",
+  "Fisch & Co.": "https://www.hamburg-tourism.de/magazin/hamburgs-beste-fischbroetchen/",
+  "Die kleine Konditorei": "https://hamburg-tourism.de/magazin/einfach-lecker-adressen-fuer-wirklich-gute-franzbroetchen",
+  "Mutterland Stammhaus": "https://hamburg-tourism.de/magazin/einfach-lecker-adressen-fuer-wirklich-gute-franzbroetchen",
+  "Old Commercial Room": "https://www.lonelyplanet.com/pois/1596813",
+  "Krameramtsstuben": "https://www.falstaff.com/en/the-best/the-10-best-restaurants-with-traditional-north-german-cuisine-in-hamburg",
+  "Kartoffelkeller": "https://timeout.com/hamburg/restaurants/kartoffelkeller"
  },
  "DE/Köln": {
-  "Früh am Dom": "https://willkommen.koelntourismus.de/en/gastro/frueh-am-dom"
+  "Früh am Dom": "https://willkommen.koelntourismus.de/en/gastro/frueh-am-dom",
+  "Brauhaus Päffgen": "https://willkommen.koelntourismus.de/en/gastro/brauhaus-paeffgen",
+  "Peters Brauhaus": "https://koeln.mitvergnuegen.com/2025/must-eats"
  },
  "DE/Dresden": {
-  "Pfunds Molkerei": "https://www.pfunds.de/en"
+  "Pfunds Molkerei": "https://www.pfunds.de/en",
+  "Kuchen Atelier": "https://www.merian.de/deutschland/sachsen/die-besten-restaurants-in-dresden",
+  "Café Wippler": "https://www.merian.de/deutschland/sachsen/die-besten-restaurants-in-dresden",
+  "Dresdner Striezelmarkt": "https://www.dresden.de/en/tourism/attractions/events/christmas-season/striezelmarkt.php",
+  "Emil Reimann": "https://www.emil-reimann.de/en/",
+  "SchillerGarten": "https://www.dresden.de/media/tourismus/pdf/printprodukte/Saechsische_Kueche_web.pdf",
+  "Pulverturm an der Frauenkirche": "https://www.visit-dresden-elbland.de/en/inspiration/enjoyment-trip/restaurants-and-cafes"
  },
  "AT/Viyana": {
-  "Figlmüller": "https://www.figlmueller.at/en",
-  "Café Sacher": "https://www.sacher.com/en/blog/vienna-food/"
+  "Figlmüller": "https://www.figlmueller.at/en/",
+  "Café Sacher": "https://www.nationalgeographic.com/travel/article/vienna-searching-sachertorte",
+  "Plachuttas Gasthaus zur Oper": "https://wien.info/en/dine-drink/viennese-cuisine/viennese-cuisine-364190",
+  "Demel": "https://www.nationalgeographic.com/travel/article/vienna-searching-sachertorte",
+  "Plachutta Wollzeile": "https://www.wien.info/en/dine-drink/viennese-cuisine/boiled-beef-784360",
+  "Meissl & Schadn": "https://www.wien.info/en/dine-drink/viennese-cuisine/boiled-beef-784360",
+  "Café Central": "https://www.wien.info/en/dine-drink/coffeehouses/top-traditional-coffee-houses-in-vienna-361666",
+  "Gerstner Schönbrunn": "https://gerstner.at/en/schoenbrunn-palace/k-u-k-confectioner-show/",
+  "Café Sperl": "https://www.wien.info/en/dine-drink/coffeehouses/top-traditional-coffee-houses-in-vienna-361666"
  },
  "AT/Salzburg": {
-  "Café Tomaselli": "https://www.salzburg.info/en/travel-info/infos/cafe-tomaselli_az_6929"
+  "Café Tomaselli": "https://www.salzburg.info/en/travel-info/infos/cafe-tomaselli_az_6929",
+  "St. Peter Stiftskulinarium": "https://www.falstaff.com/nordics/news/top-15-where-you-can-find-the-fluffiest-salzburger-nockerln-in-salzburg",
+  "Sternbräu": "https://www.salzburg.info/en/magazin/city-feeling/Salzburger-Nockerl_a_314106",
+  "Café-Konditorei Fürst": "https://www.salzburg.info/en/cafe-konditorei-furst-alter-markt_az_5001",
+  "Confiserie Holzermayr": "https://salzburg.info/en/dining-shopping/traditional-businesses/confiserie-holzermayr",
+  "Zum Fidelen Affen": "https://www.Salzburg.info/en/travel-info/infos/zum-fidelen-affen_az_12398",
+  "Alpengasthof Mitteregg (Kasnockenwirt)": "https://salzburg.info/en/travel-info/infos/mitteregg-alpengasthof_az_9208"
  },
  "BE/Brüksel": {
-  "Maison Dandoy": "https://www.frommers.com/destinations/brussels/shopping/maison-dandoy"
+  "Maison Dandoy": "https://www.visit.brussels/en/visitors/where-to-eat/brussels-culinary-specialities",
+  "Mokafé": "https://www.visit.brussels/en/visitors/where-to-eat/waffles.html",
+  "Maison Antoine": "https://www.lonelyplanet.com/articles/belgiums-10-best-dishes-and-where-to-eat-them-in-brussels",
+  "Fritland": "https://bruxellessecrete.com/en/fry-shops/",
+  "Chez Léon": "https://chezleon.be/en/home",
+  "Aux Armes de Bruxelles": "https://eurostar.com/us-en/destinations/brussels/best-mussels",
+  "Neuhaus": "https://www.visit.brussels/en/visitors/where-to-eat/the-best-places-to-buy-chocolate-in-brussels",
+  "Pierre Marcolini": "https://www.visit.brussels/en/visitors/where-to-eat/the-best-places-to-buy-chocolate-in-brussels"
  },
  "BE/Brugge": {
-  "The Chocolate Line": "https://acc.visitbruges.be/en/the-chocolate-line"
+  "The Chocolate Line": "https://www.gamberorosso.it/notizie/rubriche/miniguide/cioccolaterie-bruges-belgio/",
+  "Dumon Chocolatier": "https://www.gamberorosso.it/notizie/rubriche/miniguide/cioccolaterie-bruges-belgio/",
+  "Markt'taki patates büfeleri": "https://www.frommers.com/destinations/bruges/restaurants/overview",
+  "De Vlaamsche Pot": "https://www.frommers.com/destinations/bruges/restaurants/de-vlaamsche-pot/",
+  "Gran Kaffee de Passage": "https://www.nationalgeographic.com/travel/article/paid-content-bruges-cuisine",
+  "Brouwerij De Halve Maan": "https://www.halvemaan.be/en/visit/brewery"
  },
  "DK/Kopenhag": {
-  "Aamanns 1921": "https://www.visitcopenhagen.com/aamanns-1921-gdk1094457",
-  "Torvehallerne": "https://www.visitcopenhagen.com/copenhagen/eat-drink/restaurants/best-smorrebrod-and-traditional-danish-food"
+  "Aamanns 1921": "https://www.visitcopenhagen.com/copenhagen/eat-drink/restaurants/best-smorrebrod-and-traditional-danish-food",
+  "Torvehallerne": "https://www.visitcopenhagen.com/copenhagen/eat-drink/restaurants/best-smorrebrod-and-traditional-danish-food",
+  "Schønnemann": "https://www.visitcopenhagen.com/copenhagen/eat-drink/restaurants/best-smorrebrod-and-traditional-danish-food",
+  "Sankt Peders Bageri": "https://www.visitcopenhagen.com/copenhagen/eat-drink/coffee-and-bakeries/best-bakeries-and-pastry-shops",
+  "Meyers Bageri": "https://www.scandinaviastandard.com/a-guide-to-the-best-bakeries-in-copenhagen",
+  "John's Hotdog Deli": "https://www.visitcopenhagen.com/copenhagen/eat-drink/street-food-and-take-away/legendary-tale-hotdogs-denmark",
+  "DØP": "https://www.visitcopenhagen.com/copenhagen/eat-drink/street-food-and-take-away/legendary-tale-hotdogs-denmark",
+  "Lagkagehuset": "https://www.scandinaviastandard.com/every-danish-pastry-you-need-to-try-in-copenhagen/",
+  "Andersen Bakery": "https://www.visitcopenhagen.com/copenhagen/eat-drink/coffee-and-bakeries/best-bakeries-and-pastry-shops"
  },
  "FR/Paris": {
-  "Du Pain et des Idées": "https://www.dupainetdesidees.com/en/index.html"
+  "Du Pain et des Idées": "https://www.lonelyplanet.com/articles/best-croissants-in-paris",
+  "La Maison d'Isabelle": "https://www.lonelyplanet.com/articles/best-croissants-in-paris",
+  "Le Petit Vendôme": "https://www.timeout.com/paris/en/restaurants/the-ten-best-jambon-beurre-in-paris",
+  "CheZaline": "https://www.timeout.com/paris/en/restaurants/the-ten-best-jambon-beurre-in-paris",
+  "Au Pied de Cochon": "https://www.sortiraparis.com/en/where-to-eat-in-paris/restaurant/guides/290895-onion-soup-paris",
+  "Bouillon Pigalle": "https://www.sortiraparis.com/en/where-to-eat-in-paris/restaurant/guides/290895-onion-soup-paris",
+  "Breizh Café": "https://timeout.com/paris/en/restaurants/best-creperies-in-paris",
+  "Krügen": "https://timeout.com/paris/en/restaurants/best-creperies-in-paris",
+  "Pierre Hermé": "https://www.nationalgeographic.com/travel/article/where-to-eat-the-best-macarons-in-paris",
+  "Ladurée": "https://www.nationalgeographic.com/travel/article/where-to-eat-the-best-macarons-in-paris"
  },
  "FR/Nice": {
-  "Chez Pipo": "https://www.explorenicecotedazur.com/en/restaurant/chez-pipo/",
-  "Chez Thérésa": "https://www.explorenicecotedazur.com/en/info/chez-theresa-en/"
+  "Chez Pipo": "https://www.easyjet.com/en/traveller/france/nice/where-to-eat-socca-nice",
+  "Chez Thérésa": "https://www.easyjet.com/en/traveller/france/nice/where-to-eat-socca-nice",
+  "Lou Balico": "https://chefdenise.com/all/best-restaurants-in-nice-france",
+  "Kiosque Tintin": "https://www.falstaff.com/en/streetfood/kiosque-tintin",
+  "Lou Pilha Leva": "https://chefdenise.com/all/best-restaurants-in-nice-france",
+  "A Buteghinn'a": "https://doeatbetterexperience.com/fr/blog/socca-pissaladiere-nice-guide-street-food/",
+  "Socca d'Or": "https://www.easyjet.com/en/traveller/france/nice/where-to-eat-socca-nice"
  },
  "FR/Lyon": {
-  "Les Halles de Lyon Paul Bocuse": "https://www.lyon.fr/lieu/halles/halles-de-lyon-paul-bocuse"
+  "Les Halles de Lyon Paul Bocuse": "https://www.lyon.fr/lieu/halles/halles-de-lyon-paul-bocuse",
+  "Café Comptoir Abel": "https://fr.gaultmillau.com/fr/restaurants/cafe-comptoir-abel",
+  "Café des Fédérations": "https://fr.gaultmillau.com/fr/restaurants/cafe-des-federations",
+  "Daniel et Denise": "https://fr.gaultmillau.com/fr/news/ou-manger-une-bonne-quenelle",
+  "Giraudet": "https://fr.gaultmillau.com/fr/artisans/quenelles-giraudet-shop-lyon",
+  "Chez Hugon": "https://fr.gaultmillau.com/fr/restaurants/bouchon-authentique-lyonnais-chez-hugon",
+  "Sève": "https://fr.gaultmillau.com/fr/news/ou-manger-une-bonne-tarte-a-la-praline",
+  "Sébastien Bouillet": "https://fr.gaultmillau.com/fr/news/ou-manger-une-bonne-tarte-a-la-praline"
  },
  "FR/Marseille": {
-  "Chez Fonfon": "https://www.marseille-tourisme.com/en/organize-your-stay/where-to-eat-in-marseille/restaurants-in-marseille/chez-fonfon-marseille-7eme-en-2826329/"
+  "Chez Fonfon": "https://www.marseille-tourisme.com/en/vivez-marseille/blog-marseille/6-restaurants-serving-authentic-bouillabaisse-in-marseille/",
+  "Chez Michel": "https://www.marseille-tourisme.com/en/vivez-marseille/blog-marseille/6-restaurants-serving-authentic-bouillabaisse-in-marseille/",
+  "Chez Magali": "https://www.nationalgeographic.com/travel/article/classic-food-experiences-to-try-in-marseille",
+  "Chez Freddy": "https://www.myprovence.fr/article/chichis-et-panisses",
+  "Le Four des Navettes": "https://www.marseille-tourisme.com/en/offers/le-four-des-navettes-marseille-2eme-en-3951094/",
+  "Les Navettes des Accoules": "https://www.marseille-tourisme.com/en/offers/les-navettes-des-accoules-marseille-2eme-en-3384445/",
+  "La Maison du Pastis": "https://www.marseille-tourisme.com/en/discover-marseille/gastronomy-in-marseille/culinary-specialities-of-marseille/pastis/",
+  "Maison Yellow": "https://www.nationalgeographic.com/travel/article/classic-food-experiences-to-try-in-marseille"
  },
  "FR/Bordeaux": {
-  "Baillardran": "https://www.france.fr/en/article/best-canneles-bordeaux/"
+  "Baillardran": "https://www.france.fr/en/article/best-canneles-bordeaux/",
+  "La Toque Cuivrée": "https://www.france.fr/en/article/best-canneles-bordeaux/",
+  "L'Entrecôte": "https://fr.gaultmillau.com/en/restaurants/l-entrecote-restaurant",
+  "Le Passage Saint-Michel": "https://www.lonelyplanet.fr/article/bordeaux-manger-et-boire-la-bordelaise",
+  "Chez Jean-Mi": "https://www.lonelyplanet.fr/article/bordeaux-manger-et-boire-la-bordelaise",
+  "Le Petit Commerce": "https://fr.gaultmillau.com/en/restaurants/le-petit-commerce"
  },
  "FR/Strasbourg": {
-  "Winstub": "https://www.visitstrasbourg.fr/en/eating-at-a-winstub/"
+  "Winstub": "https://www.visitstrasbourg.fr/en/eating-at-a-winstub/",
+  "Binchstub": "https://en.lebonbon.fr/strasbourg/tops-food-and-drink/top-addresses-flammekueche/",
+  "La Fignette": "https://en.lebonbon.fr/strasbourg/tops-food-and-drink/top-addresses-flammekueche/",
+  "Maison Kammerzell": "https://www.gillespudlowski.com/340289/restaurants/strasbourg-magique-kammerzell",
+  "Au Pont Corbeau": "https://guide.michelin.com/fr/fr/best-of/les-meilleures-winstubs-a-strasbourg-et-dans-les-environs",
+  "Au Pain de mon Grand-Père": "https://www.gillespudlowski.com/?p=415960",
+  "Kougel! by Heiligenstein": "https://www.gillespudlowski.com/415971/produits/strasbourg-chez-le-roi-du-kougelhopf/attachment/img_2327-8",
+  "Pâtisserie Thierry Mulhaupt": "https://fr.gaultmillau.com/artisans/patisserie-thierry-mulhaupt"
  },
  "ES/Madrid": {
-  "Chocolatería San Ginés": "https://www.esmadrid.com/churros-con-chocolate-receta-san-gines-madrid"
+  "Chocolatería San Ginés": "https://timeout.com/madrid/bars-and-pubs/chocolateria-san-gines",
+  "Los Artesanos 1902": "https://www.madridtourism.org/churrerias-madrid-chocolate-churros/",
+  "La Campana": "https://www.hola.com/cocina/20250214813998/mejores-bocadillos-de-calamares-de-madrid/",
+  "El Brillante": "https://www.hola.com/cocina/20250214813998/mejores-bocadillos-de-calamares-de-madrid/",
+  "La Bola": "https://www.esmadrid.com/cocidos-madrid-receta-la-clave",
+  "Lhardy": "https://www.esmadrid.com/cocidos-madrid-receta-la-clave",
+  "Casa Dani": "https://theinfatuation.com/madrid/reviews/casa-dani",
+  "Juana la Loca": "https://www.hola.com/cocina/noticias/20250307818139/mejores-tortilla-de-patatas-en-madrid/",
+  "Casa Lucio": "https://www.esmadrid.com/en/sunday-latina-madrid",
+  "Taberna Almendro 13": "https://www.ifema.es/visita-madrid/gastronomia/mejores-restaurantes-huevos-rotos-madrid"
  },
  "ES/Barcelona": {
-  "Mercat de la Boqueria": "https://www.lonelyplanet.com/spain/barcelona/attractions/mercat-de-la-boqueria/a/poi-sig/1260157/360761"
+  "Mercat de la Boqueria": "https://www.lonelyplanet.com/spain/barcelona/attractions/mercat-de-la-boqueria/a/poi-sig/1260157/360761",
+  "Bar Cañete": "https://theinfatuation.com/barcelona/reviews/bar-canete",
+  "Cal Pep": "https://www.lonelyplanet.com/articles/the-best-places-to-eat-tapas-in-barcelona",
+  "La Cova Fumada": "https://www.timeout.com/barcelona/restaurants/la-cova-fumada",
+  "La Bombeta": "https://www.timeout.com/barcelona/restaurants/la-bombeta",
+  "Can Majó": "https://www.timeout.com/barcelona/food-and-drink/can-majo",
+  "Ca la Nuri Platja": "https://www.timeout.com/barcelona/restaurants/platja-ca-la-nuri",
+  "Can Culleretes": "https://ajuntament.barcelona.cat/comerc/en/can-culleretes",
+  "Sucre Cremat": "https://www.catalannews.com/life-style/item/traditional-catalan-dessert-finds-audience-in-barcelonas-tourist-flooded-centre",
+  "El Xampanyet": "https://theinfatuation.com/barcelona/reviews/el-xampanyet",
+  "Quimet & Quimet": "https://www.lonelyplanet.com/articles/the-best-places-to-eat-tapas-in-barcelona"
  },
  "IT/Roma": {
-  "Antico Forno Roscioli": "https://turismoroma.it/en/hospitality/antico-forno-roscioli"
+  "Antico Forno Roscioli": "https://turismoroma.it/en/hospitality/antico-forno-roscioli",
+  "Armando al Pantheon": "https://www.theinfatuation.com/rome/guides/best-pasta-rome",
+  "Trattoria Da Enzo al 29": "https://www.theinfatuation.com/rome/guides/best-pasta-rome",
+  "Felice a Testaccio": "https://www.theinfatuation.com/rome/reviews/felice-a-testaccio",
+  "Da Cesare al Casaletto": "https://www.theinfatuation.com/rome/guides/best-cacio-e-pepe-rome",
+  "Supplì Roma": "https://www.turismoroma.it/en/hospitality/suppl%C3%AC-roma",
+  "Supplizio": "https://www.gamberorosso.it/notizie/classifiche/dove-mangiare-suppli-a-roma-i-migliori-della-capitale",
+  "Pizzarium": "https://www.gamberorosso.it/rubriche/miniguide/dove-mangiare-la-migliore-pizza-al-taglio-di-roma",
+  "Regoli": "https://www.gamberorosso.it/notizie/classifiche/migliori-maritozzi-roma/",
+  "Roscioli Caffè": "https://www.gamberorosso.it/notizie/classifiche/migliori-maritozzi-roma/",
+  "Giolitti": "https://turismoroma.it/en/places/giolitti",
+  "Gelateria del Teatro": "https://timeout.com/rome/restaurants/best-gelato-in-rome"
  },
  "IT/Napoli": {
-  "L'Antica Pizzeria da Michele": "https://www.afar.com/places/lantica-pizzeria-da-michele-naples"
+  "L'Antica Pizzeria da Michele": "https://www.timeout.com/naples/restaurants/best-pizzerias-in-naples",
+  "Gino e Toto Sorbillo": "https://www.timeout.com/naples/restaurants/best-pizzerias-in-naples",
+  "Antica Pizza Fritta da Zia Esterina Sorbillo": "https://www.gamberorosso.it/notizie/pizza-fritta-migliore-napoli",
+  "La Masardona": "https://www.gamberorosso.it/notizie/pizza-fritta-migliore-napoli",
+  "Attanasio": "https://www.gamberorossointernational.com/news/where-to-buy-the-best-sfogliatelle-in-naples/",
+  "Pintauro": "https://www.gamberorossointernational.com/news/where-to-buy-the-best-sfogliatelle-in-naples/",
+  "Scaturchio": "https://www.gamberorossointernational.com/?p=479286",
+  "Al Capriccio": "https://www.gamberorossointernational.com/?p=479286",
+  "Gran Caffè Gambrinus": "https://www.gamberorosso.it/luoghi/locali/caffe-bar/gran-caffe-gambrinus/",
+  "Bar Mexico": "https://italysegreta.com/comm-cazz-coce-i-6-migliori-bar-per-un-caffe-3c-a-napoli/"
  },
  "IT/Floransa": {
-  "Mercato Centrale": "https://tablejourney.com/italy/florence/street-food/mercato-centrale-upstairs/"
+  "Mercato Centrale": "https://tablejourney.com/italy/florence/street-food/mercato-centrale-upstairs/",
+  "Il Latini": "https://guide.michelin.com/en/best-of/the-best-trattorias-in-florence-for-genuine-tuscan-flavors",
+  "Buca Lapi": "https://www.afar.com/places/buca-lapi-firenze",
+  "All'Antico Vinaio": "https://gamberorossointernational.com/news/the-best-stuffed-schiacciata-in-florence-the-street-food-that-didnt-exist",
+  "Pugi": "https://gamberorossointernational.com/news/the-best-stuffed-schiacciata-in-florence-the-street-food-that-didnt-exist",
+  "Da Nerbone": "https://www.gamberorossointernational.com/?p=520858",
+  "Lupen e Margo": "https://www.gamberorossointernational.com/?p=520858",
+  "Trattoria Mario": "https://www.gamberorossointernational.com/?p=513562",
+  "Trattoria La Casalinga": "https://www.gamberorossointernational.com/?p=513562",
+  "Cantinetta dei Verrazzano": "https://doeatbetterexperience.com/blog/cantucci-vin-santo-florence/",
+  "Pegna": "https://doeatbetterexperience.com/blog/cantucci-vin-santo-florence/"
  },
  "PT/Lizbon": {
-  "Pastéis de Belém": "https://www.timeout.com/lisbon/restaurants/antiga-confeitaria-de-belem",
-  "Manteigaria": "https://www.timeout.com/time-out-market-lisboa/restaurants/manteigaria-pasteis-de-nata"
+  "Pastéis de Belém": "https://pasteisdebelem.pt/en/history/",
+  "Manteigaria": "https://www.timeout.com/time-out-market-lisboa/restaurants/manteigaria-pasteis-de-nata",
+  "As Bifanas do Afonso": "https://www.timeout.com/lisbon/restaurants/as-bifanas-do-afonso",
+  "O Trevo": "https://www.timeout.com/lisbon/restaurants/o-trevo",
+  "Laurentina - O Rei do Bacalhau": "https://www.timeout.pt/lisboa/pt/restaurantes/pratos-de-bacalhau-a-nao-perder-em-lisboa",
+  "A Casa do Bacalhau": "https://timeout.com/lisbon/restaurants/a-casa-do-bacalhau",
+  "Páteo 13": "https://www.timeout.pt/lisboa/pt/restaurantes/onde-comer-sardinha-assada-em-lisboa",
+  "Pitéu da Graça": "https://www.timeout.pt/lisboa/pt/restaurantes/onde-comer-sardinha-assada-em-lisboa",
+  "A Ginjinha": "https://devourtours.com/blog/ginjinha-lisbon/",
+  "Ginjinha Sem Rival": "https://devourtours.com/blog/ginjinha-lisbon/"
  },
  "HU/Budapest": {
-  "Büyük Pazar Halı (Nagy Vásárcsarnok)": "https://www.inyourpocket.com/hungary/budapest/articles/what-to-eat-and-drink-in-budapest"
+  "Büyük Pazar Halı (Nagy Vásárcsarnok)": "https://www.inyourpocket.com/hungary/budapest/articles/what-to-eat-and-drink-in-budapest",
+  "Lánchíd Söröző": "https://www.timeout.com/budapest/restaurants/best-hungarian-restaurants",
+  "Stand25 Bistro": "https://www.offbeatbudapest.com/top10/best-goulash-budapest/",
+  "Retro Lángos": "https://www.timeout.com/budapest/restaurants/best-langos",
+  "Nagy Vásárcsarnok (Büyük Pazar Halı)": "https://www.timeout.com/budapest/restaurants/best-langos",
+  "Molnár's Kürtőskalács": "https://hungaryunlocked.com/best-chimney-cake-kurtoskalacs-budapest/",
+  "Édes Mackó": "https://hungaryunlocked.com/best-chimney-cake-kurtoskalacs-budapest/",
+  "Café Gerbeaud": "https://justbudapest.com/dobos-torte-budapest/",
+  "Auguszt Cukrászda": "https://justbudapest.com/dobos-torte-budapest/",
+  "Gettó Gulyás": "https://www.timeout.com/budapest/restaurants/best-hungarian-restaurants",
+  "Kádár Étkezde": "https://www.timeout.com/budapest/restaurants/best-hungarian-restaurants"
  },
  "GR/Atina": {
   "Kostas (Agias Irinis)": "https://www.thisisathens.org/restaurants/kostas-agias-irinis",
-  "Lukumades": "https://www.thisisathens.org/cafes-bakeries/lukumades"
+  "Lukumades": "https://www.thisisathens.org/cafes-bakeries/loukoumades-greek-doughnuts-guide",
+  "Kostas": "https://www.travel.gr/en/food-and-drink-en/best-souvlaki-spots-in-athens-2026/",
+  "O Thanasis": "https://www.inyourpocket.com/greece/athens/articles/souvlaki:-top-10-take-aways",
+  "Krinos": "https://www.thisisathens.org/cafes-bakeries/loukoumades-greek-doughnuts-guide",
+  "To Koulouri tou Psyrri": "https://www.thisisathens.org/cafes-bakeries/to-koulouri-tou-psyrri",
+  "Mon Kulur": "https://greekcitytimes.com/2022/10/21/koulouri-athens-thessaloniki/",
+  "Fillo": "https://www.eatingeurope.com/blog/best-spanakopita-in-athens/",
+  "Bougatsadiko Psirri": "https://www.eatingeurope.com/blog/best-spanakopita-in-athens/",
+  "To Kati Allo": "https://www.eatingeurope.com/blog/best-moussaka-in-athens",
+  "Kuzina": "https://www.eatingeurope.com/blog/best-moussaka-in-athens"
  },
  "GB/Londra": {
-  "Borough Market": ""
+  "Borough Market": "",
+  "Rock & Sole Plaice": "https://www.timeout.com/london/restaurants/londons-best-fish-and-chip-restaurants",
+  "Poppies": "https://www.timeout.com/london/restaurants/londons-best-fish-and-chip-restaurants",
+  "E. Pellicci": "https://theinfatuation.com/london/guides/best-full-english-breakfast-in-london",
+  "Regency Café": "https://theinfatuation.com/london/reviews/regency-cafe",
+  "The Harwood Arms": "https://theculturetrip.com/europe/united-kingdom/england/london/articles/hungerlust-the-harwood-arms-in-london-honours-the-sunday-roast-celebrating-britains-culinary-heritage",
+  "Quality Chop House": "https://timeout.com/london/food-and-drink/londons-best-sunday-lunches",
+  "The Ritz": "https://guide.michelin.com/en/article/travel/top-afternoon-tea-spots-in-london",
+  "Fortnum & Mason": "https://www.timeout.com/london/food-drink/afternoon-teas-in-london",
+  "M. Manze": "https://theinfatuation.com/london/guides/best-pie-and-mash-london",
+  "G. Kelly": "https://theinfatuation.com/london/guides/best-pie-and-mash-london"
  },
  "IT/Venedik": {
-  "Cantina Do Mori": "https://www.frommers.com/destinations/venice/restaurants/do-mori",
-  "All'Arco": "https://www.timeout.com/venice/bars-and-pubs/allarco"
+  "Cantina Do Mori": "https://www.gamberorossointernational.com/?p=507119",
+  "All'Arco": "https://www.gamberorossointernational.com/?p=507119",
+  "Cantina Do Spade": "https://www.gamberorossointernational.com/?p=507119",
+  "Osteria Ca' d'Oro alla Vedova": "https://www.gamberorossointernational.com/?p=507119",
+  "Al Mercà": "https://timeout.com/venice/restaurants/al-merca",
+  "Al Portego": "https://www.gamberorossointernational.com/?p=507119",
+  "I Tre Mercanti": "https://www.timeout.com/venice/restaurants/i-tre-mercanti"
  },
  "PT/Porto": {
-  "Café Santiago": "https://visitporto.travel/poi/5ff5e2da9296f500018d0904"
+  "Café Santiago": "https://www.portugal.com/food-drink/where-to-eat-the-best-bifanas-in-porto",
+  "Bufete Fase": "https://timeout.com/porto/restaurants/the-best-francesinhas-in-porto",
+  "Conga": "https://www.portugal.com/food-drink/where-to-eat-the-best-bifanas-in-porto",
+  "A Cozinha do Manel": "https://visitporto.travel/poi/5cd04b41f979e000017d8800",
+  "Líder": "https://www.deco.proteste.pt/familia-consumo/ferias-lazer/noticias/tripas-moda-porto-roteiro-restaurantes",
+  "Taylor's": "https://www.easyjet.com/en/traveller/portugal/porto/best-port-houses-porto",
+  "Graham's": "https://www.easyjet.com/en/traveller/portugal/porto/best-port-houses-porto",
+  "Manteigaria": "https://www.idealista.pt/en/news/lifestyle-in-portugal/2025/06/25/70371-finding-the-best-pastel-de-nata-in-porto",
+  "Fábrica da Nata": "https://www.idealista.pt/en/news/lifestyle-in-portugal/2025/06/25/70371-finding-the-best-pastel-de-nata-in-porto"
  },
  "IT/Milano": {
   "Luini": "https://theculturetrip.com/europe/italy/articles/milans-deep-fried-panzerotti-is-a-local-gem",
-  "Pasticceria Marchesi": "https://spottedbylocals.com/milan/marchesi"
+  "Pasticceria Marchesi": "https://www.marchesi1824.com/ww/en/pastry-paper/panettone.html",
+  "Ratanà": "https://timeout.com/milan/restaurants/ratana",
+  "Antica Trattoria della Pesa": "https://www.scattidigusto.it/dove-mangiare-il-risotto-alla-milanese-a-milano",
+  "Trattoria del Nuovo Macello": "https://www.gamberorossointernational.com/news/where-to-eat-cotoletta-in-milan-the-10-best-restaurants-chosen-by-gambero-rosso/page/3/",
+  "Osteria Brunello": "https://www.gamberorossointernational.com/news/where-to-eat-cotoletta-in-milan-the-10-best-restaurants-chosen-by-gambero-rosso/page/3/",
+  "Pasticceria Cucchi": "https://www.eatingeurope.com/blog/panettone-milan/",
+  "Camparino in Galleria": "https://www.the50.com/bars/best-in-europe/the-list/camparino-in-galleria.html",
+  "Bar Basso": "https://www.timeout.com/milan/bars-and-pubs/bar-basso"
  },
  "PT/Sintra": {
-  "Piriquita": "https://visitsintra.travel/en/eat-drink/regional-flavours/travesseiros"
+  "Piriquita": "https://visitsintra.travel/en/eat-drink/regional-flavours/queijadas-de-sintra",
+  "Casa do Preto": "https://timeout.com/lisbon/restaurants/casa-do-preto",
+  "Queijadas da Sapa": "https://www.comerciocomhistoria.gov.pt/en/?p=24684"
  },
  "ES/Valencia": {
-  "Horchatería Santa Catalina": "https://www.timeout.com/es/valencia/bares-y-pubs/horchateria-santa-catalina"
+  "Horchatería Santa Catalina": "https://valenciaplaza.com/los-mejores-lugares-para-tomar-horchata-en-valencia",
+  "Casa Carmela": "https://www.guiarepsol.com/es/comer/nuestros-favoritos/restaurantes-donde-comer-buena-paella-en-valencia/",
+  "La Pepica": "https://theculturetrip.com/europe/spain/valencia/articles/best-restaurants-paella-valencia-spain",
+  "Horchatería Daniel": "https://valenciaplaza.com/los-mejores-lugares-para-tomar-horchata-en-valencia",
+  "La Riuà": "https://theculturetrip.com/europe/spain/valencia/articles/best-restaurants-paella-valencia-spain",
+  "Café Madrid": "https://blog.visitvalencia.com/en/guide-to-the-best-cocktail-bars-in-valencia",
+  "Café de las Horas": "https://blog.visitvalencia.com/en/guide-to-the-best-cocktail-bars-in-valencia"
  },
  "US/New York": {
-  "Katz's Delicatessen": "https://nyctourism.com/restaurants/katzs-delicatessen"
+  "Katz's Delicatessen": "https://www.timeout.com/newyork/news/this-is-officially-the-best-deli-in-new-york-city-and-its-a-true-cinema-icon-080326",
+  "Joe's Pizza": "https://www.nyctourism.com/articles/must-try-pizza-slideshow/",
+  "L'Industrie Pizzeria": "https://www.nyctourism.com/articles/must-try-pizza-slideshow/",
+  "Russ & Daughters": "https://www.theinfatuation.com/new-york/reviews/russ-daughters",
+  "Ess-a-Bagel": "https://theinfatuation.com/new-york/guides/best-bagels-nyc",
+  "2nd Ave Deli": "https://theinfatuation.com/new-york/guides/best-pastrami-sandwiches-nyc",
+  "Junior's Restaurant": "https://www.theinfatuation.com/new-york/guides/best-cheesecake-nyc?rss_source=new-york",
+  "Veniero's Pasticceria & Caffe": "https://www.theinfatuation.com/new-york/guides/best-cheesecake-nyc?rss_source=new-york",
+  "Nathan's Famous": "https://www.timeout.com/newyork/restaurants/best-hot-dogs-in-nyc",
+  "Gray's Papaya": "https://www.timeout.com/newyork/restaurants/best-hot-dogs-in-nyc"
  },
  "JP/Tokyo": {
-  "Tsukiji Dış Pazarı": "https://www.gotokyo.org/en/story/guide/tsukijioutermarket/index.html"
+  "Tsukiji Dış Pazarı": "https://www.gotokyo.org/en/story/guide/tsukijioutermarket/index.html",
+  "Sushi Dai": "https://www.lonelyplanet.com/articles/toyosu-is-the-new-tsukiji-exploring-tokyos-morning-market",
+  "Daiwa Sushi": "https://www.lonelyplanet.com/articles/toyosu-is-the-new-tsukiji-exploring-tokyos-morning-market",
+  "Iruca Tokyo": "https://guide.michelin.com/gb/en/best-of/ramen-in-tokyo-en",
+  "Konjiki Hototogisu": "https://www.timeout.com/tokyo/restaurants/20-best-ramen-in-tokyo",
+  "Tsukiji Yamachō": "https://www.gotokyo.org/en/story/guide/tsukijioutermarket/index.html",
+  "Tsukiji Shōro": "https://www.timeout.com/tokyo/restaurants/top-15-tsukiji-street-snacks",
+  "Butagumi": "https://www.timeout.com/tokyo/restaurants/best-tonkatsu-in-tokyo",
+  "Tonkatsu Narikura": "https://www.timeout.com/tokyo/restaurants/best-tonkatsu-in-tokyo"
  },
  "AE/Dubai": {
   "Al Ustad Special Kebab": "https://www.theworlds50best.com/discovery/Establishments/United-Arab-Emirates/Dubai/Al-Ustad-Special-Kabab.html",
-  "Arabian Tea House": "https://www.emirates.com/uk/english/dubai-experience/restaurants/2124/arabian-tea-house"
+  "Arabian Tea House": "https://whatson.ae/2024/04/eat-like-a-local-8-of-the-best-emirati-restaurants-in-dubai/",
+  "Al Khayma Heritage Restaurant": "https://whatson.ae/2024/04/eat-like-a-local-8-of-the-best-emirati-restaurants-in-dubai/",
+  "Al-Fanar": "https://www.lonelyplanet.com/articles/dubai-best-emirati-restaurants",
+  "Al Mallah": "https://www.thenationalnews.com/lifestyle/food/the-best-shawarma-in-dubai-19-restaurants-to-buy-the-popular-sandwich-1.1126908",
+  "Allo Beirut": "https://www.thenationalnews.com/lifestyle/food/the-best-shawarma-in-dubai-19-restaurants-to-buy-the-popular-sandwich-1.1126908",
+  "Sheikh Mohammed Centre for Cultural Understanding": "https://www.lonelyplanet.com/articles/dubai-best-emirati-restaurants",
+  "Feras Sweets": "https://whatson.ae/2026/02/where-to-get-the-best-kunafa-in-dubai-this-ramadan/",
+  "Al Baba Sweets": "https://gulfnews.com/lifestyle/12-best-kunafa-spots-in-dubai-abu-dhabi-and-sharjah-as-summer-holidays-wind-down-1.500629970"
  },
  "IT/Bologna": {
-  "Osteria del Sole": "https://www.bolognawelcome.com/en/clubs/typical-bolognese-tavern/osteria-del-sole-en"
+  "Osteria del Sole": "https://www.bolognawelcome.com/en/clubs/typical-bolognese-tavern/osteria-del-sole-en",
+  "Sfoglia Rina": "https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-bologna",
+  "Trattoria Anna Maria": "https://www.bolognawelcome.com/en/home/live/food-drink/all-places/trattoria-anna-maria",
+  "All'Osteria Bottega": "https://www.gamberorosso.it/rubriche/miniguide/dove-mangiare-a-bologna-migliori-trattorie/",
+  "Trattoria di Via Serra": "https://www.gamberorosso.it/rubriche/miniguide/dove-mangiare-a-bologna-migliori-trattorie/",
+  "Salumeria Simoni": "https://www.olivemagazine.com/travel/europe/italy/weekend-guide-to-bologna-italy-where-to-eat-and-drink",
+  "Tamburini": "https://www.bolognawelcome.com/en/blog/mortadella-traditional-shops-in-bologna",
+  "Serghei": "https://www.gamberorosso.it/rubriche/miniguide/dove-mangiare-a-bologna-migliori-trattorie/",
+  "Al Cambio": "https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-bologna"
+ },
+ "HR/Dubrovnik": {
+  "Kamenice": "https://www.fodors.com/world/europe/croatia/southern-dalmatia/dubrovnik/restaurants",
+  "Lokanda Peskarija": "https://www.frommers.com/destinations/dubrovnik/restaurants/lokanda-peskarija",
+  "Bota Šare Oyster & Sushi Bar": "https://www.fodors.com/world/europe/croatia/southern-dalmatia/dubrovnik/restaurants",
+  "Kapetanova Kuća": "https://www.frommers.com/destinations/ston-and-mali-ston/restaurants",
+  "Proto": "https://theculturetrip.com/europe/croatia/articles/the-best-dalmatian-dishes-and-where-to-find-them-in-dubrovnik-croatia",
+  "Kopun": "https://doeatbetterexperience.com/blog/best-rozata-dubrovnik/",
+  "D'vino Wine Bar": "https://www.timeout.com/croatia/bars-and-pubs/dvino",
+  "Cave Bar More": "https://theculturetrip.com/europe/croatia/dubrovnik/articles/the-best-bars-in-dubrovnik-croatia"
+ },
+ "HR/Split": {
+  "Konoba Marjan": "https://www.timeout.com/croatia/restaurants/split-restaurants",
+  "Oštarija U Vidjakovi": "https://www.timeout.com/croatia/restaurants/split-restaurants",
+  "Konoba Fetivi": "https://guide.michelin.com/en/split-dalmatia/split/restaurant/konoba-fetivi",
+  "Dvor": "https://www.timeout.com/croatia/restaurants/split-restaurants",
+  "ST Burek": "https://splitcurated.com/listings/st-burek/",
+  "Bobis": "https://www.chasingthedonkey.com/split-fast-food-local-food-culture/"
+ },
+ "ES/Sevilla": {
+  "El Rinconcillo": "https://www.lonelyplanet.com/articles/best-tapas-restaurants-seville",
+  "Eslava": "https://andalucia.org/en/sevilla-where-to-eat-eslava",
+  "Bodeguita Romero": "https://doeatbetterexperience.com/blog/salmorejo-seville-guide/",
+  "Freiduría Puerta de la Carne": "https://doeatbetterexperience.com/blog/pescaito-frito-seville/",
+  "Freiduría La Isla": "https://www.guiarepsol.com/es/comer/cultura-gastronomica/las-mejores-freidurias-de-sevilla/",
+  "La Fresquita": "https://devourtours.com/blog/best-spinach-and-garbanzos-in-seville/",
+  "Las Teresas": "https://www.lonelyplanet.com/articles/best-tapas-restaurants-seville",
+  "Cinco Jotas": "https://www.frommers.com/destinations/seville/restaurants/cinco-jotas/"
+ },
+ "ES/Granada": {
+  "Bar Los Diamantes": "https://www.nationalgeographic.com/travel/article/tapas-crawl-granada",
+  "Bodegas Castañeda": "https://www.nationalgeographic.com/travel/article/tapas-crawl-granada",
+  "Casa Ysla": "https://www.directoalpaladar.com/viajes/gastroguia-granada-que-comer-ciudad-alhambra-que-restaurantes-no-debes-perderte-sus-tapas",
+  "Pastelería Rey Fernando": "https://www.directoalpaladar.com/viajes/gastroguia-granada-que-comer-ciudad-alhambra-que-restaurantes-no-debes-perderte-sus-tapas",
+  "Tetería Oriental": "https://www.lovegranada.com/food/granada-teahouses/",
+  "Abaco Té": "https://www.lovegranada.com/food/granada-teahouses/"
+ },
+ "ES/Málaga": {
+  "Las Acacias": "https://www.directoalpaladar.com/viajes/mejor-espeto-malaga-se-come-este-chiringuito-familiar-pedregalejo",
+  "Miguelito El Cariñoso": "https://www.directoalpaladar.com/turismo-gastronomico/donde-comerse-mejores-espetos-sardinas-malaga-costa-sol",
+  "Lo Güeno": "https://www.hola.com/cocina/noticias/20240821713379/que-comer-beber-donde-feria-malaga/",
+  "Los Mellizos": "https://www.trendencias.com/viajes/cuatro-bares-que-obligado-comer-se-busca-probar-mejor-pescaito-frito-malaga",
+  "El Cortijo de Pepe": "https://www.hola.com/cocina/noticias/20240821713379/que-comer-beber-donde-feria-malaga/",
+  "Antigua Casa de Guardia": "https://www.falstaff.com/en/winebars/antigua-casa-de-guardia",
+  "El Pimpi": "https://www.hola.com/cocina/noticias/20240821713379/que-comer-beber-donde-feria-malaga/"
+ },
+ "SE/Stockholm": {
+  "Pelikan": "https://visitstockholm.com/eat-drink/restaurants/meatball-places-stockholm",
+  "Meatballs for the People": "https://visitstockholm.com/eat-drink/restaurants/meatball-places-stockholm",
+  "Valhallabageriet": "https://www.scandinaviastandard.com/in-pursuit-of-perfection-stockholms-best-kanelbullar",
+  "Rosendals Trädgård": "https://www.scandinaviastandard.com/in-pursuit-of-perfection-stockholms-best-kanelbullar",
+  "Östermalms Saluhall": "https://www.lonelyplanet.com/points-of-interest/ostermalms-saluhall/407128",
+  "Nystekt Strömming": "https://www.falstaff.com/en/streetfood/nystekt-stroemming",
+  "Vete-Katten": "https://www.visitstockholm.com/eat-drink/cafes/a-fika-evergreen-the-princess-cake/"
+ },
+ "CH/Zürih": {
+  "Kronenhalle": "https://www.zuerich.com/en/zurcher-geschnetzeltes",
+  "Zunfthaus zur Waag": "https://www.myswitzerland.com/en/experiences/food-wine/restaurant/zunfthaus-zur-waage/",
+  "Zeughauskeller": "https://www.zuerich.com/en/zurcher-geschnetzeltes",
+  "Swiss Chuchi": "https://www.zuerich.com/en/zurcher-geschnetzeltes",
+  "Confiserie Sprüngli Paradeplatz": "https://www.zuerich.com/en/visit/restaurants/cafe-restaurant-confiserie-sprungli-paradeplatz",
+  "Max Chocolatier": "https://www.zuerich.com/en/visit/shopping/max-chocolatier",
+  "Teuscher": "https://www.inyourpocket.com/zurich/swiss-chocolate_75800f"
+ },
+ "CH/Cenevre": {
+  "Les Armures": "https://www.geneve.com/en/eat-drink/restaurants/where-to-eat-fondue",
+  "Café du Soleil": "https://www.geneve.com/en/eat-drink/restaurants/where-to-eat-fondue",
+  "L'Auberge de Savièse": "https://www.geneve.com/en/eat-drink/restaurants/where-to-eat-fondue",
+  "La Cave Valaisanne": "https://www.geneve.com/en/eat-drink/restaurants/where-to-eat-fondue",
+  "Restaurant du Creux-de-Genthod": "https://www.geneve.com/en/eat-drink/restaurants/perche-fillets-restaurant-in-geneva",
+  "La Belotte": "https://www.geneve.com/en/eat-drink/restaurants/perche-fillets-restaurant-in-geneva",
+  "Chocolaterie Rohr": "https://www.geneve.com/en/eat-drink/geneva-chocolate/what-makes-genevas-chocolate-so-special",
+  "Favarger": "https://www.favarger.com/fr/collections/les-paves"
+ },
+ "CH/Luzern": {
+  "Wirtshaus Galliker": "https://www.inyourpocket.com/switzerland/lucerne/articles/famous-food-in-lucerne-you-must-try",
+  "Burgerstube (Hotel Wilden Mann)": "https://www.inyourpocket.com/switzerland/lucerne/articles/famous-food-in-lucerne-you-must-try",
+  "Fondue House Du Pont": "https://luzern.com/en/highlights/winter-time-is-fondue-time",
+  "Schiffrestaurant Wilhelm Tell": "https://luzern.com/en/highlights/winter-time-is-fondue-time",
+  "Wirtshaus Reussfähre": "https://www.inyourpocket.com/switzerland/lucerne/articles/famous-food-in-lucerne-you-must-try",
+  "Heini Conditorei": "https://www.luzern.com/de/poi/heini-conditorei-loewenplatz"
+ },
+ "IT/Pisa": {
+  "Il Montino": "https://www.gamberorosso.it/attualita/street-food-pisa/",
+  "L'Ostellino": "https://www.gamberorosso.it/attualita/street-food-pisa/"
+ },
+ "IT/Verona": {
+  "Caffè Monte Baldo": "https://www.decanter.com/wine/where-to-drink-wine-in-verona-eight-top-venues-553527/",
+  "Al Bersagliere": "https://guide.michelin.com/it/it/notizia/dining-out/al-bersagliere-di-verona-trattoria-di-rassicuranti-tradizioni",
+  "Renato Bosco": "https://www.dissapore.com/spesa/migliori-pandori-artigianali-2025/",
+  "Alcova del Frate": "https://www.gamberorosso.it/notizie/classifiche/ristoranti-tipici-di-verona-dove-assaggiare-i-piatti-della-tradizione",
+  "Antica Bottega del Vino": "https://www.decanter.com/wine/where-to-drink-wine-in-verona-eight-top-venues-553527/",
+  "Signorvino Porta Nuova": "https://www.decanter.com/wine/where-to-drink-wine-in-verona-eight-top-venues-553527/"
+ },
+ "LV/Riga": {
+  "Milda": "https://www.latvia.travel/en/latvia-high-quality-food-culture",
+  "Better Bread": "https://www.lonelyplanet.com/articles/where-to-eat-and-drink-in-riga-latvia",
+  "Mīkla": "https://www.lonelyplanet.com/articles/where-to-eat-and-drink-in-riga-latvia",
+  "Riga Black Magic": "https://www.blackmagic.lv/",
+  "Gimlet": "https://www.lonelyplanet.com/articles/where-to-eat-and-drink-in-riga-latvia",
+  "Rīgas Centrāltirgus": "https://www.latvia.travel/en/sight/riga-central-market"
+ },
+ "NO/Oslo": {
+  "Gutta på Haugen": "https://www.oslo-spirit.com/guides/brown-cheese-and-specialties/",
+  "Haralds Vaffel": "https://www.visitoslo.com/eat/haralds-vaffel",
+  "The Salmon": "https://www.visitnorway.com/listings/the-salmon/207943/",
+  "Fiskeriet Youngstorget": "https://theculturetrip.com/europe/norway/articles/oslo-in-10-dishes-with-food-writer-helle-oder-valebrokk",
+  "Ille Brød": "https://www.falstaff.com/nordics/news/top-5-bakeries-in-oslo",
+  "Godt Brød Grünerløkka": "https://www.falstaff.com/en/listings/the-best-cafes-and-coffeehouses-of-type-bakery-in-oslo"
+ },
+ "PL/Krakov": {
+  "Pod Aniołami": "https://www.easyjet.com/en/traveller/poland/krakow/the-7-best-pierogi-in-krakow",
+  "Pierogarnia Krakowiacy": "https://www.easyjet.com/en/traveller/poland/krakow/the-7-best-pierogi-in-krakow",
+  "Żywe Muzeum Obwarzanka": "https://visitmalopolska.pl/en/obiekt/-/poi/zywe-muzeum-obwarzanka-krakow",
+  "Bar Mleczny Bieńczyce": "https://www.saveur.com/culture/best-milk-bars-krakow/",
+  "Endzior": "https://www.inyourpocket.com/poland/krakow/venues/mini-bar-endzior",
+  "Okrąglak (Plac Nowy)": "https://visitmalopolska.pl/-/street-food-w-krakowie-i-malopolsce-najsmaczniejsze-specjaly-i-najlepsze-miejsca"
+ },
+ "PL/Varşova": {
+  "Zapiecek Polskie Pierogarnie": "https://bestofwarsaw.pl/en/?p=31278",
+  "Gościniec Polskie Pierogi": "https://bestofwarsaw.pl/en/?p=31278",
+  "Bar Bambino": "https://www.inyourpocket.com/poland/warsaw/venues/categories/milk-bars",
+  "Bar Prasowy": "https://www.inyourpocket.com/poland/warsaw/venues/categories/milk-bars",
+  "Pracownia Cukiernicza Zagoździński": "https://warsawinsider.pl/warsaws-best-paczki-for-tlusty-czwartek/",
+  "Cukiernia Pawłowicz": "https://warsawinsider.pl/warsaws-best-paczki-for-tlusty-czwartek/",
+  "Zachcianek": "https://bestofwarsaw.pl/en/?p=3553",
+  "Przystanek Pierogarnia": "https://bestofwarsaw.pl/en/?p=31278"
+ },
+ "GB/Edinburg": {
+  "Arcade Haggis & Whisky House": "https://edinburgh.org/blog/places-to-enjoy-haggis-in-edinburgh/",
+  "Makars Mash Bar": "https://edinburgh.org/blog/places-to-enjoy-haggis-in-edinburgh/",
+  "The Whiski Rooms": "https://www.eatingeurope.com/blog/cullen-skink-edinburgh/",
+  "Teuchters Landing": "https://www.eatingeurope.com/blog/cullen-skink-edinburgh/",
+  "The Piemaker": "https://www.designmynight.com/edinburgh/blog/best-pies-in-edinburgh",
+  "Pinnies & Poppy Seeds": "https://www.sbs.com.au/food/article/if-you-love-buttery-scottish-shortbread-go-straight-to-the-source-in-edinburgh/7l12nno3x",
+  "Whiski Bar & Restaurant": "https://edinburgh.org/blog/top-10-best-whisky-bars-in-edinburgh/",
+  "The Albanach": "https://edinburgh.org/blog/top-10-best-whisky-bars-in-edinburgh/"
+ },
+ "US/San Francisco": {
+  "Boudin Bakery": "https://www.timeout.com/san-francisco/restaurants/boudin-sourdough-bakery-cafe",
+  "Taqueria El Farolito": "https://theinfatuation.com/san-francisco/guides/best-burrito-san-francisco",
+  "La Taqueria": "https://theinfatuation.com/san-francisco/guides/best-burrito-san-francisco",
+  "Swan Oyster Depot": "https://www.sftravel.com/article/crack-crab-these-11-san-francisco-restaurants-all-year-round",
+  "Thanh Long": "https://www.sftravel.com/article/crack-crab-these-11-san-francisco-restaurants-all-year-round",
+  "Good Mong Kok Bakery": "https://www.sftravel.com/article/san-franciscos-best-dim-sum-neighborhood",
+  "Hang Ah Tea House": "https://www.sftravel.com/article/san-franciscos-best-dim-sum-neighborhood"
+ },
+ "JP/Kyoto": {
+  "Kikunoi Honten": "https://guide.michelin.com/en/article/travel/best-traditional-kyoto-restaurants-ryotei",
+  "Hyotei": "https://guide.michelin.com/en/article/travel/best-traditional-kyoto-restaurants-ryotei",
+  "Okutan Nanzen-ji": "https://www.inyourpocket.com/japan/kyoto/venues/okutan-nanzen-ji",
+  "Junsei": "https://www.nationalgeographic.com/travel/article/where-to-eat-in-kyoto",
+  "Sawawa": "https://www.lonelyplanet.com/articles/guide-to-nishiki-market-kyoto",
+  "Ippodo": "https://www.nationalgeographic.com/travel/article/where-to-eat-in-kyoto",
+  "Tanaka Keiran": "https://www.lonelyplanet.com/articles/guide-to-nishiki-market-kyoto",
+  "Nishiki Soya": "https://www.lonelyplanet.com/articles/guide-to-nishiki-market-kyoto",
+  "Honke Nishio Yatsuhashi": "https://japantoday.com/category/features/food/enjoy-the-taste-of-kyoto-yatsuhashi",
+  "Izutsu Yatsuhashi Honpo": "https://japantoday.com/category/features/food/enjoy-the-taste-of-kyoto-yatsuhashi"
+ },
+ "TH/Bangkok": {
+  "Thipsamai": "https://www.timeout.com/bangkok/restaurants/thipsamai-pad-thai-pratu-phi",
+  "Pad Thai Fai Ta Lu": "https://guide.michelin.com/en/bangkok-region/bangkok/restaurant/eat-pad-thai",
+  "K. Panich": "https://timeout.com/bangkok/restaurants/best-stores-and-shophouses-to-get-mango-sticky-rice-in-bangkok",
+  "Mae Varee": "https://timeout.com/bangkok/restaurants/best-stores-and-shophouses-to-get-mango-sticky-rice-in-bangkok",
+  "Tom Yum Kung Banglamphu": "https://www.timeout.com/bangkok/restaurants/tom-yum-kung-banglamphu-original",
+  "Rung Rueang Pork Noodle": "https://guide.michelin.com/en/article/travel/2-days-in-bangkok-for-street-food-lovers",
+  "Som Tam Jay So": "https://www.timeout.com/bangkok/restaurants/som-tam-jay-so",
+  "Somtum Khun Kan": "https://guide.michelin.com/th/en/bangkok-region/bangkok/restaurant/somtum-khun-kan",
+  "Yaowarat (Çin Mahallesi)": "https://guide.michelin.com/en/article/travel/2-days-in-bangkok-for-street-food-lovers",
+  "Jay Fai": "https://guide.michelin.com/en/article/travel/2-days-in-bangkok-for-street-food-lovers"
+ },
+ "SG/Singapur": {
+  "Tian Tian Hainanese Chicken Rice": "https://guide.michelin.com/en/best-of/where-to-find-the-best-chicken-rice-in-singapore",
+  "Tiong Bahru Hainanese Boneless Chicken Rice": "https://guide.michelin.com/en/best-of/where-to-find-the-best-chicken-rice-in-singapore",
+  "Jumbo Seafood": "https://www.timeout.com/singapore/restaurants/best-chilli-crab-singapore",
+  "Long Beach": "https://www.timeout.com/singapore/restaurants/best-chilli-crab-singapore",
+  "328 Katong Laksa": "https://guide.michelin.com/en/article/dining-out/8-michelin-bib-gourmand-noodle-dishes-in-singapore",
+  "Famous Sungei Road Trishaw Laksa": "https://guide.michelin.com/en/article/dining-out/8-michelin-bib-gourmand-noodle-dishes-in-singapore",
+  "Ya Kun Kaya Toast": "https://www.nationalgeographic.com/travel/article/things-to-eat-kaya-kopi",
+  "The 1950's Coffee": "https://guide.michelin.com/sg/en/article/dining-out/where-to-eat-in-chinatown-singapore-michelin-guide",
+  "Maxwell Food Centre": "https://guide.michelin.com/jp/en/best-of/the-best-hawker-centers-in-singapore-and-what-to-order",
+  "Chinatown Complex Market & Food Centre": "https://guide.michelin.com/jp/en/best-of/the-best-hawker-centers-in-singapore-and-what-to-order"
+ },
+ "EG/Kahire": {
+  "Koshary Abou Tarek": "https://cairoscene.com/listicles/cairoscene-reviews-8-of-egypt-s-most-famous-koshary-places",
+  "Koshary El Tahrir": "https://cairoscene.com/listicles/cairoscene-reviews-8-of-egypt-s-most-famous-koshary-places",
+  "El Gahsh": "https://lovin.co/cairo/en/latest/8-places-that-make-the-best-foul-and-tameya-in-cairo",
+  "Gad": "https://lovin.co/cairo/en/latest/8-places-that-make-the-best-foul-and-tameya-in-cairo",
+  "Borai": "https://www.nationalgeographic.com/travel/article/where-and-what-to-eat-on-the-streets-of-cairo",
+  "Zooba": "https://lovin.co/cairo/en/latest/8-places-that-make-the-best-foul-and-tameya-in-cairo",
+  "Fatatry El Hussein (Egyptian Pancake House)": "https://fodors.fodors.com/world/africa-and-middle-east/egypt/cairo/restaurants/reviews/fatatry-el-hussein-s894471",
+  "El Malky": "https://www.cairo360.com/?p=1680775",
+  "Gelati Azza": "https://www.cairo360.com/?p=1680775"
+ },
+ "MA/Marakeş": {
+  "Nakhoul Mzian": "https://www.lonelyplanet.com/articles/where-to-eat-and-drink-in-marrakesh",
+  "Chez Fatima": "https://www.lonelyplanet.com/articles/where-to-eat-and-drink-in-marrakesh",
+  "Naïma": "https://www.lonelyplanet.com/articles/where-to-eat-and-drink-in-marrakesh",
+  "Dar Zellij": "https://theculturetrip.com/africa/morocco/articles/10-top-spots-for-bastilla-in-marrakech",
+  "Le Marocain": "https://theculturetrip.com/africa/morocco/articles/10-top-spots-for-bastilla-in-marrakech",
+  "Chez Brahim": "https://www.lonelyplanet.com/articles/where-to-eat-and-drink-in-marrakesh",
+  "Café de France": "https://www.lonelyplanet.com/articles/where-to-eat-and-drink-in-marrakesh",
+  "1112": "https://www.lonelyplanet.com/articles/where-to-eat-and-drink-in-marrakesh"
+ },
+ "GE/Tiflis": {
+  "Gunda": "https://www.saveur.com/culture/essential-dishes-tbilisi-georgia/",
+  "Retro": "https://theculturetrip.com/europe/georgia/articles/the-best-places-to-try-khachapuri-in-tbilisi",
+  "Pasanauri": "https://theculturetrip.com/europe/georgia/articles/where-to-find-the-best-khinkali-in-tbilisi",
+  "Cafe Daphna": "https://www.saveur.com/culture/essential-dishes-tbilisi-georgia/",
+  "Kakhelebi": "https://www.saveur.com/culture/essential-dishes-tbilisi-georgia/",
+  "Badagi": "https://www.saveur.com/culture/essential-dishes-tbilisi-georgia/",
+  "Vino Underground": "https://www.saveur.com/culture/essential-dishes-tbilisi-georgia/",
+  "g.Vino": "https://www.jancisrobinson.com/articles/tbilisi-wine-lovers"
+ },
+ "IS/Reykjavik": {
+  "Bæjarins Beztu Pylsur": "https://visitreykjavik.is/service/baejarins-beztu-hotdogs",
+  "Icelandic Street Food": "https://grapevine.is/?p=10003486",
+  "Café Loki": "https://www.frommers.com/destinations/reykjavik/restaurants/caf-loki"
+ },
+ "MT/Valletta": {
+  "Caffe Cordina": "https://www.olivemagazine.com/travel/europe/valletta-foodie-guide-where-locals-eat-and-drink/",
+  "Is-Serkin (Crystal Palace)": "https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-malta",
+  "Nenu the Artisan Baker": "https://www.olivemagazine.com/travel/europe/valletta-foodie-guide-where-locals-eat-and-drink/",
+  "Ta' Doni": "https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-malta",
+  "Trabuxu": "https://www.olivemagazine.com/travel/europe/valletta-foodie-guide-where-locals-eat-and-drink/",
+  "Guzé Bistro": "https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-malta"
+ },
+ "SI/Ljubljana": {
+  "Klobasarna": "https://visitljubljana.com/en/poi/klobasarna",
+  "Butik LePotica": "https://visitljubljana.com/en/poi/butik-lepotica",
+  "Moji štruklji Slovenije": "https://visitljubljana.com/en/visitors/stories/when-trying-local-and-slovenian-food-struklji-are-a-must",
+  "Druga violina": "https://visitljubljana.com/en/visitors/stories/when-trying-local-and-slovenian-food-struklji-are-a-must",
+  "Odprta kuhna": "https://www.visitljubljana.com/en/visitors/events/events-in-ljubljana/open-kitchen"
+ },
+ "LT/Vilnius": {
+  "Etno Dvaras": "https://inyourpocket.com/lithuania/vilnius/venues/etno-dvaras",
+  "Lokys": "https://www.nationalgeographic.com/travel/article/where-to-eat-and-drink-vilnius-lithuania",
+  "Kybynlar": "https://www.govilnius.lt/kybynlar-restaurant"
+ },
+ "EE/Tallinn": {
+  "Muhu Pagarid": "https://www.lonelyplanet.com/articles/best-places-to-eat-tallinn-food-estonia",
+  "Leib Resto ja Aed": "https://www.frommers.com/destinations/tallinn/restaurants/leib-resto-ja-aed"
+ },
+ "KR/Seul": {
+  "Geumdwaeji Sikdang": "https://guide.michelin.com/kr/en/article/dining-out/michelin-barbecue-restaurants-in-seoul-en",
+  "Budnamujip": "https://guide.michelin.com/kr/en/article/dining-out/michelin-barbecue-restaurants-in-seoul-en",
+  "Gogung": "https://theculturetrip.com/asia/south-korea/seoul/articles/where-to-find-the-best-bibimbap-in-seoul",
+  "Mokmyeoksanbang": "https://theculturetrip.com/asia/south-korea/seoul/articles/where-to-find-the-best-bibimbap-in-seoul",
+  "Sindang-dong Tteokbokki Town": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=79297",
+  "Museum Kimchikan": "https://www.timeout.com/seoul/things-to-do/museum-kimchikan",
+  "Soonheenae Bindaetteok": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=194106",
+  "Buchon Yukhoe": "https://guide.michelin.com/kr/en/seoul-capital-area/kr-seoul/restaurant/buchon-yukhoe"
+ },
+ "VN/Hanoi": {
+  "Phở Gia Truyền": "https://guide.michelin.com/sg/en/article/dining-out/michelin-street-food-in-hanoi",
+  "Phở Bò Ấu Triệu": "https://guide.michelin.com/sg/en/article/dining-out/michelin-street-food-in-hanoi",
+  "Bún Chả Hương Liên": "https://guide.michelin.com/sg/en/article/dining-out/michelin-street-food-in-hanoi",
+  "Bún Chả Đắc Kim": "https://guide.michelin.com/sg/en/article/dining-out/michelin-street-food-in-hanoi",
+  "Café Giang": "https://vietnamnet.vn//en/travel/six-cafes-offering-best-egg-coffee-in-hanoi-689597.html",
+  "Café Đinh": "https://vietnamnet.vn//en/travel/six-cafes-offering-best-egg-coffee-in-hanoi-689597.html",
+  "Bánh Mì Phố Cổ": "https://www.lonelyplanet.com/articles/best-street-food-hanoi-vietnam",
+  "Bánh Mì 25": "https://www.lonelyplanet.com/articles/best-street-food-hanoi-vietnam"
+ },
+ "CA/Montreal": {
+  "La Banquise": "https://www.mtl.org/en/experience/musts-for-foodies-visiting-montreal",
+  "Au Pied de Cochon": "https://mtl.org/en/experience/best-poutines-montreal",
+  "St-Viateur Bagel": "https://www.mtl.org/en/experience/musts-for-foodies-visiting-montreal",
+  "Fairmount Bagel": "https://www.mtl.org/en/experience/musts-for-foodies-visiting-montreal",
+  "Schwartz's Deli": "https://www.mtl.org/en/experience/musts-for-foodies-visiting-montreal",
+  "Snowdon Deli": "https://www.mtl.org/en/experience/jewish-food-and-culture",
+  "Sucrerie de la Montagne": "https://www.mtl.org/en/what-to-do/food/sucrerie-de-la-montagne",
+  "Érablière Charbonneau": "https://www.mtl.org/en/experience/best-sugar-shacks-montreal"
+ },
+ "RO/Bükreş": {
+  "Caru' cu Bere": "https://www.bucharest.ro/article/eat-like-a-local-traditional-romanian-dishes-you-must-try-and-where-to-find-them-in-bucharest-254",
+  "Mahala": "https://www.bucharest.ro/article/eat-like-a-local-traditional-romanian-dishes-you-must-try-and-where-to-find-them-in-bucharest-254",
+  "Terasa Obor": "https://www.nationalgeographic.com/travel/article/best-romanian-food-cuisine",
+  "La Cocoșatu'": "https://www.bucharest.ro/article/eat-like-a-local-traditional-romanian-dishes-you-must-try-and-where-to-find-them-in-bucharest-254",
+  "La Copac": "https://www.bucharest.ro/article/eat-like-a-local-traditional-romanian-dishes-you-must-try-and-where-to-find-them-in-bucharest-254",
+  "Hanu' lui Manuc": "https://www.bucharest.ro/article/eat-like-a-local-traditional-romanian-dishes-you-must-try-and-where-to-find-them-in-bucharest-254"
  }
 }
