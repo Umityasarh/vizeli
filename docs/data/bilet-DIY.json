@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "DIY",
- "okundu": "2026-12-27T01:50+03:00",
+ "okundu": "2026-12-27T10:12+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -19,7 +19,36 @@
      "ad": "Münih",
      "kod": "MUC",
      "populer": true,
-     "aylar": {}
+     "aylar": {
+      "2027-02": {
+       "gun_sayisi": 1,
+       "veri_az": true,
+       "ortalama": 11570,
+       "en_ucuz": 11570,
+       "en_ucuz_gunler": [
+        {
+         "tarih": "2027-02-09",
+         "fiyat": 11570
+        }
+       ],
+       "en_pahali_gunler": [
+        {
+         "tarih": "2027-02-09",
+         "fiyat": 11570
+        }
+       ],
+       "gunler": {
+        "2027-02-09": 11570
+       },
+       "hafta_gunu": [
+        {
+         "gun": "Salı",
+         "ortalama": 11570,
+         "n": 1
+        }
+       ]
+      }
+     }
     },
     {
      "ad": "Frankfurt",

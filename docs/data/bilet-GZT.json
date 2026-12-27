@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "GZT",
- "okundu": "2026-12-27T01:50+03:00",
+ "okundu": "2026-12-27T10:12+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -1604,34 +1604,6 @@
          "n": 1
         }
        ]
-      },
-      "2027-05": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 15954,
-       "en_ucuz": 15954,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2027-05-17",
-         "fiyat": 15954
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2027-05-17",
-         "fiyat": 15954
-        }
-       ],
-       "gunler": {
-        "2027-05-17": 15954
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Pazartesi",
-         "ortalama": 15954,
-         "n": 1
-        }
-       ]
       }
      }
     },
@@ -1860,34 +1832,6 @@
    "sehir": "Ercan (KKTC)",
    "kod": "ECN",
    "aylar": {
-    "2027-01": {
-     "gun_sayisi": 1,
-     "veri_az": true,
-     "ortalama": 4037,
-     "en_ucuz": 4037,
-     "en_ucuz_gunler": [
-      {
-       "tarih": "2027-01-04",
-       "fiyat": 4037
-      }
-     ],
-     "en_pahali_gunler": [
-      {
-       "tarih": "2027-01-04",
-       "fiyat": 4037
-      }
-     ],
-     "gunler": {
-      "2027-01-04": 4037
-     },
-     "hafta_gunu": [
-      {
-       "gun": "Pazartesi",
-       "ortalama": 4037,
-       "n": 1
-      }
-     ]
-    },
     "2027-02": {
      "gun_sayisi": 1,
      "veri_az": true,
@@ -1951,34 +1895,6 @@
      "kod": "ECN",
      "populer": true,
      "aylar": {
-      "2027-01": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 4037,
-       "en_ucuz": 4037,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2027-01-04",
-         "fiyat": 4037
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2027-01-04",
-         "fiyat": 4037
-        }
-       ],
-       "gunler": {
-        "2027-01-04": 4037
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Pazartesi",
-         "ortalama": 4037,
-         "n": 1
-        }
-       ]
-      },
       "2027-02": {
        "gun_sayisi": 1,
        "veri_az": true,
@@ -2044,9 +1960,9 @@
    "kod": "MOW",
    "aylar": {
     "2027-01": {
-     "gun_sayisi": 3,
+     "gun_sayisi": 2,
      "veri_az": true,
-     "ortalama": 17840,
+     "ortalama": 16779,
      "en_ucuz": 16600,
      "en_ucuz_gunler": [
       {
@@ -2056,17 +1972,9 @@
       {
        "tarih": "2027-01-15",
        "fiyat": 16958
-      },
-      {
-       "tarih": "2027-01-01",
-       "fiyat": 19961
       }
      ],
      "en_pahali_gunler": [
-      {
-       "tarih": "2027-01-01",
-       "fiyat": 19961
-      },
       {
        "tarih": "2027-01-15",
        "fiyat": 16958
@@ -2077,7 +1985,6 @@
       }
      ],
      "gunler": {
-      "2027-01-01": 19961,
       "2027-01-13": 16600,
       "2027-01-15": 16958
      },
@@ -2089,8 +1996,8 @@
       },
       {
        "gun": "Cuma",
-       "ortalama": 18460,
-       "n": 2
+       "ortalama": 16958,
+       "n": 1
       }
      ]
     }
@@ -2102,9 +2009,9 @@
      "populer": true,
      "aylar": {
       "2027-01": {
-       "gun_sayisi": 3,
+       "gun_sayisi": 2,
        "veri_az": true,
-       "ortalama": 17840,
+       "ortalama": 16779,
        "en_ucuz": 16600,
        "en_ucuz_gunler": [
         {
@@ -2114,17 +2021,9 @@
         {
          "tarih": "2027-01-15",
          "fiyat": 16958
-        },
-        {
-         "tarih": "2027-01-01",
-         "fiyat": 19961
         }
        ],
        "en_pahali_gunler": [
-        {
-         "tarih": "2027-01-01",
-         "fiyat": 19961
-        },
         {
          "tarih": "2027-01-15",
          "fiyat": 16958
@@ -2135,7 +2034,6 @@
         }
        ],
        "gunler": {
-        "2027-01-01": 19961,
         "2027-01-13": 16600,
         "2027-01-15": 16958
        },
@@ -2147,8 +2045,8 @@
         },
         {
          "gun": "Cuma",
-         "ortalama": 18460,
-         "n": 2
+         "ortalama": 16958,
+         "n": 1
         }
        ]
       }
