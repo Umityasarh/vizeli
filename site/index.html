@@ -4361,7 +4361,7 @@ setInterval(guncelle,700); guncelle();
     var car=b.closest('.vzr-car'), B=car?[].slice.call(car.querySelectorAll('.vzr-ph')).filter(function(x){ return x.vz; }):[b];
     lb(B.map(function(x){ return {i:x.vz,ad:x.getAttribute('data-ad')}; }),Math.max(0,B.indexOf(b)),car?function(k){ car.scrollTo({left:k*car.clientWidth}); }:null); });
   /* Rotadan durak çıkarma: seçilen durak o günden düşer, Geri al ile döner */
-  function tost(m,geri){ var t=document.querySelector('.vzr-toast'); if(!t){ t=document.createElement('div'); t.className='vzr-toast'; t.setAttribute('role','status'); document.body.appendChild(t); } t.innerHTML='<span></span><button type="button">Geri al</button>'; t.firstChild.textContent=m; t.hidden=false; clearTimeout(t._z); t.lastChild.onclick=function(){ t.hidden=true; geri(); }; t._z=setTimeout(function(){ t.hidden=true; },7000); }
+  function tost(m,geri){ var t=document.querySelector('.vzr-toast'); if(!t){ t=document.createElement('div'); t.className='vzr-toast'; t.setAttribute('role','status'); document.body.appendChild(t); } t.innerHTML='<span></span><button type="button">Geri al</button>'; t.firstChild.textContent=m; t.hidden=false; clearTimeout(t._z); t.lastChild.onclick=function(){ t.hidden=true; geri(); }; t._z=setTimeout(function(){ t.hidden=true; },10000); }
   $('rtOut').addEventListener('click',function(ev){ var b=ev.target.closest&&ev.target.closest('.vzr-cik'); if(!b) return; var d=b.closest('.vzr-d'), j=d?+d.getAttribute('data-j'):0, c=s.value, n=b.getAttribute('data-cik');
     var yenile=function(){ var o=$('rtOut'), d0=o.querySelector('.vzr-d[data-j="'+j+'"]'), y=d0?d0.getBoundingClientRect().top:0; if(VZ.rtHrGun) VZ.rtHrGun(j); plan(); var d2=o.querySelector('.vzr-d[data-j="'+j+'"]'); if(d2) window.scrollBy(0,d2.getBoundingClientRect().top-y); };
     if(b.hasAttribute('data-geri')){ Object.keys(CIK).forEach(function(k){ if(CIK[k]===j+1) delete CIK[k]; }); yenile(); return; }
@@ -5539,7 +5539,7 @@ fieldset.adm{border:0;margin:0;padding:0;min-width:0}.sr{position:absolute;width
     EL.querySelector('.vzr-hrg').innerHTML=G.map(function(g,i){ return '<button type="button" role="tab" class="vzr-hrc" data-i="'+i+'">'+(g.j+1)+'. gün</button>'; }).join('');
     G.forEach(function(g,i){ var h=g.el.querySelector('h3'); if(h&&!h.querySelector('.vzr-hrd')){ var b=document.createElement('button'); b.type='button'; b.className='vzr-hrd'; b.setAttribute('data-i',i); b.setAttribute('aria-label',(g.j+1)+'. günü haritada gör'); b.title='Haritada gör'; b.textContent='🗺️'; h.appendChild(b); } });
     if(HRJ!=null){ var x=-1; G.forEach(function(g,i){ if(g.j===HRJ&&x<0) x=i; }); AK=x>=0?x:0; HRJ=null; } if(AK>=G.length) AK=0;
-    RUN++; secili(); if(MAP){ MAP.resize(); temizle(); } gozle(); };
+    RUN++; secili(); if(MAP){ MAP.resize(); temizle(); } else if(SVG){ EL.querySelector('.vzr-hrm').innerHTML=''; } gozle(); };
   document.addEventListener('click',function(ev){ var b=ev.target.closest&&ev.target.closest('.vzr-hrd'); if(!b||!EL) return; AK=+b.getAttribute('data-i'); secili(); EL.scrollIntoView({behavior:'smooth',block:'center'}); if(MAP||SVG) setTimeout(function(){ oynat(AK); },450); });
 })();
 
