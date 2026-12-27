@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../site/vendor/maplibre/maplibre-gl.css">
+<p id="d">bekle</p><div id="m" style="height:320px"></div>
+<script src="../site/vendor/maplibre/maplibre-gl.js"></script>
+<script>
+var d=document.getElementById('d'); function w(x){ d.textContent+=' | '+x; }
+try{ var c=document.createElement('canvas'); w('webgl2='+!!c.getContext('webgl2')+' webgl='+!!document.createElement('canvas').getContext('webgl')); }catch(e){ w('gl err '+e.message); }
+w('ml='+(window.maplibregl&&maplibregl.getVersion&&maplibregl.getVersion()));
+try{ var m=new maplibregl.Map({container:'m',style:'https://tiles.openfreemap.org/styles/liberty',center:[2.17,41.39],zoom:13,pitch:50}); m.on('load',function(){ w('loaded'); }); m.on('error',function(e){ w('mapErr '+(e.error&&e.error.message)); }); }catch(e){ w('ctor '+e.message); }
+</script>
