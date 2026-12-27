@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "GZT",
- "okundu": "2026-12-27T17:32+03:00",
+ "okundu": "2026-12-28T01:56+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -526,7 +526,36 @@
      "ad": "Malaga",
      "kod": "AGP",
      "populer": false,
-     "aylar": {}
+     "aylar": {
+      "2027-04": {
+       "gun_sayisi": 1,
+       "veri_az": true,
+       "ortalama": 18800,
+       "en_ucuz": 18800,
+       "en_ucuz_gunler": [
+        {
+         "tarih": "2027-04-11",
+         "fiyat": 18800
+        }
+       ],
+       "en_pahali_gunler": [
+        {
+         "tarih": "2027-04-11",
+         "fiyat": 18800
+        }
+       ],
+       "gunler": {
+        "2027-04-11": 18800
+       },
+       "hafta_gunu": [
+        {
+         "gun": "Pazar",
+         "ortalama": 18800,
+         "n": 1
+        }
+       ]
+      }
+     }
     },
     {
      "ad": "Palma",

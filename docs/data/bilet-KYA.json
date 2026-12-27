@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "KYA",
- "okundu": "2026-12-27T17:32+03:00",
+ "okundu": "2026-12-28T01:56+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -74,34 +74,6 @@
         {
          "gun": "Perşembe",
          "ortalama": 15798,
-         "n": 1
-        }
-       ]
-      },
-      "2027-05": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 13444,
-       "en_ucuz": 13444,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2027-05-12",
-         "fiyat": 13444
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2027-05-12",
-         "fiyat": 13444
-        }
-       ],
-       "gunler": {
-        "2027-05-12": 13444
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Çarşamba",
-         "ortalama": 13444,
          "n": 1
         }
        ]
@@ -998,13 +970,71 @@
   "BAE": {
    "sehir": "Dubai",
    "kod": "DXB",
-   "aylar": {},
+   "aylar": {
+    "2027-01": {
+     "gun_sayisi": 1,
+     "veri_az": true,
+     "ortalama": 31859,
+     "en_ucuz": 31859,
+     "en_ucuz_gunler": [
+      {
+       "tarih": "2027-01-01",
+       "fiyat": 31859
+      }
+     ],
+     "en_pahali_gunler": [
+      {
+       "tarih": "2027-01-01",
+       "fiyat": 31859
+      }
+     ],
+     "gunler": {
+      "2027-01-01": 31859
+     },
+     "hafta_gunu": [
+      {
+       "gun": "Cuma",
+       "ortalama": 31859,
+       "n": 1
+      }
+     ]
+    }
+   },
    "sehirler": [
     {
      "ad": "Dubai",
      "kod": "DXB",
      "populer": true,
-     "aylar": {}
+     "aylar": {
+      "2027-01": {
+       "gun_sayisi": 1,
+       "veri_az": true,
+       "ortalama": 31859,
+       "en_ucuz": 31859,
+       "en_ucuz_gunler": [
+        {
+         "tarih": "2027-01-01",
+         "fiyat": 31859
+        }
+       ],
+       "en_pahali_gunler": [
+        {
+         "tarih": "2027-01-01",
+         "fiyat": 31859
+        }
+       ],
+       "gunler": {
+        "2027-01-01": 31859
+       },
+       "hafta_gunu": [
+        {
+         "gun": "Cuma",
+         "ortalama": 31859,
+         "n": 1
+        }
+       ]
+      }
+     }
     },
     {
      "ad": "Abu Dabi",
@@ -1095,30 +1125,30 @@
    "sehir": "Bakü",
    "kod": "BAK",
    "aylar": {
-    "2027-03": {
+    "2027-01": {
      "gun_sayisi": 1,
      "veri_az": true,
-     "ortalama": 11604,
-     "en_ucuz": 11604,
+     "ortalama": 16965,
+     "en_ucuz": 16965,
      "en_ucuz_gunler": [
       {
-       "tarih": "2027-03-03",
-       "fiyat": 11604
+       "tarih": "2027-01-06",
+       "fiyat": 16965
       }
      ],
      "en_pahali_gunler": [
       {
-       "tarih": "2027-03-03",
-       "fiyat": 11604
+       "tarih": "2027-01-06",
+       "fiyat": 16965
       }
      ],
      "gunler": {
-      "2027-03-03": 11604
+      "2027-01-06": 16965
      },
      "hafta_gunu": [
       {
        "gun": "Çarşamba",
-       "ortalama": 11604,
+       "ortalama": 16965,
        "n": 1
       }
      ]
@@ -1130,30 +1160,30 @@
      "kod": "BAK",
      "populer": true,
      "aylar": {
-      "2027-03": {
+      "2027-01": {
        "gun_sayisi": 1,
        "veri_az": true,
-       "ortalama": 11604,
-       "en_ucuz": 11604,
+       "ortalama": 16965,
+       "en_ucuz": 16965,
        "en_ucuz_gunler": [
         {
-         "tarih": "2027-03-03",
-         "fiyat": 11604
+         "tarih": "2027-01-06",
+         "fiyat": 16965
         }
        ],
        "en_pahali_gunler": [
         {
-         "tarih": "2027-03-03",
-         "fiyat": 11604
+         "tarih": "2027-01-06",
+         "fiyat": 16965
         }
        ],
        "gunler": {
-        "2027-03-03": 11604
+        "2027-01-06": 16965
        },
        "hafta_gunu": [
         {
          "gun": "Çarşamba",
-         "ortalama": 11604,
+         "ortalama": 16965,
          "n": 1
         }
        ]

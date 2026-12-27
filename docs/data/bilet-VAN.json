@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "VAN",
- "okundu": "2026-12-27T17:32+03:00",
+ "okundu": "2026-12-28T01:56+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -1166,26 +1166,40 @@
    "kod": "BKK",
    "aylar": {
     "2027-04": {
-     "gun_sayisi": 1,
+     "gun_sayisi": 2,
      "veri_az": true,
-     "ortalama": 35945,
+     "ortalama": 39464,
      "en_ucuz": 35945,
      "en_ucuz_gunler": [
       {
        "tarih": "2027-04-15",
        "fiyat": 35945
+      },
+      {
+       "tarih": "2027-04-20",
+       "fiyat": 42984
       }
      ],
      "en_pahali_gunler": [
+      {
+       "tarih": "2027-04-20",
+       "fiyat": 42984
+      },
       {
        "tarih": "2027-04-15",
        "fiyat": 35945
       }
      ],
      "gunler": {
-      "2027-04-15": 35945
+      "2027-04-15": 35945,
+      "2027-04-20": 42984
      },
      "hafta_gunu": [
+      {
+       "gun": "Salı",
+       "ortalama": 42984,
+       "n": 1
+      },
       {
        "gun": "Perşembe",
        "ortalama": 35945,
@@ -1229,26 +1243,40 @@
      "populer": true,
      "aylar": {
       "2027-04": {
-       "gun_sayisi": 1,
+       "gun_sayisi": 2,
        "veri_az": true,
-       "ortalama": 35945,
+       "ortalama": 39464,
        "en_ucuz": 35945,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-04-15",
          "fiyat": 35945
+        },
+        {
+         "tarih": "2027-04-20",
+         "fiyat": 42984
         }
        ],
        "en_pahali_gunler": [
+        {
+         "tarih": "2027-04-20",
+         "fiyat": 42984
+        },
         {
          "tarih": "2027-04-15",
          "fiyat": 35945
         }
        ],
        "gunler": {
-        "2027-04-15": 35945
+        "2027-04-15": 35945,
+        "2027-04-20": 42984
        },
        "hafta_gunu": [
+        {
+         "gun": "Salı",
+         "ortalama": 42984,
+         "n": 1
+        },
         {
          "gun": "Perşembe",
          "ortalama": 35945,

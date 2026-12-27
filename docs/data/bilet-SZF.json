@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "SZF",
- "okundu": "2026-12-27T17:32+03:00",
+ "okundu": "2026-12-28T01:56+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -980,34 +980,6 @@
        "n": 1
       }
      ]
-    },
-    "2027-05": {
-     "gun_sayisi": 1,
-     "veri_az": true,
-     "ortalama": 19347,
-     "en_ucuz": 19347,
-     "en_ucuz_gunler": [
-      {
-       "tarih": "2027-05-15",
-       "fiyat": 19347
-      }
-     ],
-     "en_pahali_gunler": [
-      {
-       "tarih": "2027-05-15",
-       "fiyat": 19347
-      }
-     ],
-     "gunler": {
-      "2027-05-15": 19347
-     },
-     "hafta_gunu": [
-      {
-       "gun": "Cumartesi",
-       "ortalama": 19347,
-       "n": 1
-      }
-     ]
     }
    },
    "sehirler": [
@@ -1199,34 +1171,6 @@
          "n": 1
         }
        ]
-      },
-      "2027-05": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 19347,
-       "en_ucuz": 19347,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2027-05-15",
-         "fiyat": 19347
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2027-05-15",
-         "fiyat": 19347
-        }
-       ],
-       "gunler": {
-        "2027-05-15": 19347
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Cumartesi",
-         "ortalama": 19347,
-         "n": 1
-        }
-       ]
       }
      }
     }
@@ -1286,12 +1230,12 @@
       "2027-02": {
        "gun_sayisi": 2,
        "veri_az": true,
-       "ortalama": 12198,
-       "en_ucuz": 10097,
+       "ortalama": 12624,
+       "en_ucuz": 10948,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-02-10",
-         "fiyat": 10097
+         "fiyat": 10948
         },
         {
          "tarih": "2027-02-02",
@@ -1305,12 +1249,12 @@
         },
         {
          "tarih": "2027-02-10",
-         "fiyat": 10097
+         "fiyat": 10948
         }
        ],
        "gunler": {
         "2027-02-02": 14300,
-        "2027-02-10": 10097
+        "2027-02-10": 10948
        },
        "hafta_gunu": [
         {
@@ -1320,7 +1264,7 @@
         },
         {
          "gun": "Çarşamba",
-         "ortalama": 10097,
+         "ortalama": 10948,
          "n": 1
         }
        ]
@@ -1557,43 +1501,19 @@
    "sehir": "Moskova",
    "kod": "MOW",
    "aylar": {
-    "2026-12": {
-     "gun_sayisi": 1,
-     "veri_az": true,
-     "ortalama": 17782,
-     "en_ucuz": 17782,
-     "en_ucuz_gunler": [
-      {
-       "tarih": "2026-12-27",
-       "fiyat": 17782
-      }
-     ],
-     "en_pahali_gunler": [
-      {
-       "tarih": "2026-12-27",
-       "fiyat": 17782
-      }
-     ],
-     "gunler": {
-      "2026-12-27": 17782
-     },
-     "hafta_gunu": [
-      {
-       "gun": "Pazar",
-       "ortalama": 17782,
-       "n": 1
-      }
-     ]
-    },
     "2027-01": {
-     "gun_sayisi": 2,
+     "gun_sayisi": 3,
      "veri_az": true,
-     "ortalama": 16172,
+     "ortalama": 16176,
      "en_ucuz": 15893,
      "en_ucuz_gunler": [
       {
        "tarih": "2027-01-03",
        "fiyat": 15893
+      },
+      {
+       "tarih": "2027-01-30",
+       "fiyat": 16185
       },
       {
        "tarih": "2027-01-14",
@@ -1604,6 +1524,10 @@
       {
        "tarih": "2027-01-14",
        "fiyat": 16451
+      },
+      {
+       "tarih": "2027-01-30",
+       "fiyat": 16185
       },
       {
        "tarih": "2027-01-03",
@@ -1612,12 +1536,18 @@
      ],
      "gunler": {
       "2027-01-03": 15893,
-      "2027-01-14": 16451
+      "2027-01-14": 16451,
+      "2027-01-30": 16185
      },
      "hafta_gunu": [
       {
        "gun": "Perşembe",
        "ortalama": 16451,
+       "n": 1
+      },
+      {
+       "gun": "Cumartesi",
+       "ortalama": 16185,
        "n": 1
       },
       {
@@ -1676,43 +1606,19 @@
      "kod": "MOW",
      "populer": true,
      "aylar": {
-      "2026-12": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 17782,
-       "en_ucuz": 17782,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2026-12-27",
-         "fiyat": 17782
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2026-12-27",
-         "fiyat": 17782
-        }
-       ],
-       "gunler": {
-        "2026-12-27": 17782
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Pazar",
-         "ortalama": 17782,
-         "n": 1
-        }
-       ]
-      },
       "2027-01": {
-       "gun_sayisi": 2,
+       "gun_sayisi": 3,
        "veri_az": true,
-       "ortalama": 16172,
+       "ortalama": 16176,
        "en_ucuz": 15893,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-01-03",
          "fiyat": 15893
+        },
+        {
+         "tarih": "2027-01-30",
+         "fiyat": 16185
         },
         {
          "tarih": "2027-01-14",
@@ -1723,6 +1629,10 @@
         {
          "tarih": "2027-01-14",
          "fiyat": 16451
+        },
+        {
+         "tarih": "2027-01-30",
+         "fiyat": 16185
         },
         {
          "tarih": "2027-01-03",
@@ -1731,12 +1641,18 @@
        ],
        "gunler": {
         "2027-01-03": 15893,
-        "2027-01-14": 16451
+        "2027-01-14": 16451,
+        "2027-01-30": 16185
        },
        "hafta_gunu": [
         {
          "gun": "Perşembe",
          "ortalama": 16451,
+         "n": 1
+        },
+        {
+         "gun": "Cumartesi",
+         "ortalama": 16185,
          "n": 1
         },
         {
@@ -1795,71 +1711,13 @@
   "Japonya": {
    "sehir": "Tokyo",
    "kod": "TYO",
-   "aylar": {
-    "2027-06": {
-     "gun_sayisi": 1,
-     "veri_az": true,
-     "ortalama": 65213,
-     "en_ucuz": 65213,
-     "en_ucuz_gunler": [
-      {
-       "tarih": "2027-06-01",
-       "fiyat": 65213
-      }
-     ],
-     "en_pahali_gunler": [
-      {
-       "tarih": "2027-06-01",
-       "fiyat": 65213
-      }
-     ],
-     "gunler": {
-      "2027-06-01": 65213
-     },
-     "hafta_gunu": [
-      {
-       "gun": "Salı",
-       "ortalama": 65213,
-       "n": 1
-      }
-     ]
-    }
-   },
+   "aylar": {},
    "sehirler": [
     {
      "ad": "Tokyo",
      "kod": "TYO",
      "populer": true,
-     "aylar": {
-      "2027-06": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 65213,
-       "en_ucuz": 65213,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2027-06-01",
-         "fiyat": 65213
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2027-06-01",
-         "fiyat": 65213
-        }
-       ],
-       "gunler": {
-        "2027-06-01": 65213
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Salı",
-         "ortalama": 65213,
-         "n": 1
-        }
-       ]
-      }
-     }
+     "aylar": {}
     }
    ]
   },
@@ -1891,36 +1749,7 @@
      "ad": "Phuket",
      "kod": "HKT",
      "populer": true,
-     "aylar": {
-      "2026-12": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 55870,
-       "en_ucuz": 55870,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2026-12-31",
-         "fiyat": 55870
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2026-12-31",
-         "fiyat": 55870
-        }
-       ],
-       "gunler": {
-        "2026-12-31": 55870
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Perşembe",
-         "ortalama": 55870,
-         "n": 1
-        }
-       ]
-      }
-     }
+     "aylar": {}
     }
    ]
   },

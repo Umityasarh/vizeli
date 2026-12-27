@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "ASR",
- "okundu": "2026-12-27T17:32+03:00",
+ "okundu": "2026-12-28T01:56+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -1628,36 +1628,7 @@
      "ad": "Şarm el-Şeyh",
      "kod": "SSH",
      "populer": true,
-     "aylar": {
-      "2026-12": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 13679,
-       "en_ucuz": 13679,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2026-12-29",
-         "fiyat": 13679
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2026-12-29",
-         "fiyat": 13679
-        }
-       ],
-       "gunler": {
-        "2026-12-29": 13679
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Salı",
-         "ortalama": 13679,
-         "n": 1
-        }
-       ]
-      }
-     }
+     "aylar": {}
     },
     {
      "ad": "Hurghada",
@@ -2134,34 +2105,6 @@
        "n": 1
       }
      ]
-    },
-    "2027-02": {
-     "gun_sayisi": 1,
-     "veri_az": true,
-     "ortalama": 17148,
-     "en_ucuz": 17148,
-     "en_ucuz_gunler": [
-      {
-       "tarih": "2027-02-21",
-       "fiyat": 17148
-      }
-     ],
-     "en_pahali_gunler": [
-      {
-       "tarih": "2027-02-21",
-       "fiyat": 17148
-      }
-     ],
-     "gunler": {
-      "2027-02-21": 17148
-     },
-     "hafta_gunu": [
-      {
-       "gun": "Pazar",
-       "ortalama": 17148,
-       "n": 1
-      }
-     ]
     }
    },
    "sehirler": [
@@ -2208,34 +2151,6 @@
         {
          "gun": "Çarşamba",
          "ortalama": 19995,
-         "n": 1
-        }
-       ]
-      },
-      "2027-02": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 17148,
-       "en_ucuz": 17148,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2027-02-21",
-         "fiyat": 17148
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2027-02-21",
-         "fiyat": 17148
-        }
-       ],
-       "gunler": {
-        "2027-02-21": 17148
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Pazar",
-         "ortalama": 17148,
          "n": 1
         }
        ]
