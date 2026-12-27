@@ -5502,7 +5502,7 @@ fieldset.adm{border:0;margin:0;padding:0;min-width:0}.sr{position:absolute;width
   function hata(m){ var x=EL&&EL.querySelector('.vzr-hrm'); if(x) x.innerHTML='<p class="note vzr-hry"></p>', x.firstChild.textContent=m; }
   function baslat(){ yukle().then(function(L){ gl=L; var m=EL.querySelector('.vzr-hrm'); m.innerHTML=''; var c=G[AK].P[0].ll, sure=setTimeout(function(){ if(!HAZIR) hata('Harita şu an yüklenemedi. Durakları aşağıda gün gün görebilirsin.'); },15000);
       try{ MAP=new gl.Map({container:m,style:ST,center:c,zoom:12,pitch:45,maxPitch:65,attributionControl:{compact:true},cooperativeGestures:true,locale:{'CooperativeGesturesHandler.WindowsHelpText':'Yakınlaştırmak için Ctrl tuşuna basılı tutup kaydır','CooperativeGesturesHandler.MacHelpText':'Yakınlaştırmak için ⌘ tuşuna basılı tutup kaydır','CooperativeGesturesHandler.MobileHelpText':'Haritayı kaydırmak için iki parmağını kullan','NavigationControl.ZoomIn':'Yakınlaştır','NavigationControl.ZoomOut':'Uzaklaştır','NavigationControl.ResetBearing':'Kuzeye çevir'}}); }
-      catch(x){ clearTimeout(sure); MAP=null; hata('Bu cihazda harita açılamadı. Durakları aşağıda gün gün görebilirsin.'); return; }
+      catch(x){ clearTimeout(sure); MAP=null; hata('Bu cihazda harita açılamadı. Durakları aşağıda gün gün görebilirsin. ['+(x&&x.message||x)+'] webgl='+(function(){ try{ var c=document.createElement('canvas'); return !!(c.getContext('webgl2')||c.getContext('webgl')); }catch(e){ return 'err'; } })()); return; }
       MAP.addControl(new gl.NavigationControl({showCompass:false}),'top-right');
       MAP.on('load',function(){ clearTimeout(sure); HAZIR=true;
         MAP.addSource('vzrt',{type:'geojson',data:{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:[]}}});
