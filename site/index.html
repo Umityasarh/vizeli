@@ -4173,7 +4173,8 @@ setInterval(guncelle,700); guncelle();
         d4.st.splice(d4.st.indexOf(fz4),1); d4.h-=fz4.h; if(hd4>=0){ D[hd4].st.push(fz4); D[hd4].h+=fz4.h; if(fz4.kay&&fz4.kay.g===hd4) delete fz4.kay; } } }
     /* Ada ve bölge rotası (Bali gibi): günleri bölgelere dağıt. Her bölge önce bir gün alır (puanı yüksek bölgeden başlayarak),
        kalan günler gezilecek yeri en çok kalan bölgeye verilir; bölgenin durakları kendi günlerine sığdığı kadar yerleşir. */
-    if(L.some(function(o){ return o.x.bg; })){ trip=null; YT=null; nd=G;
+    var BGR=L.some(function(o){ return o.x.bg; }), trip0=trip&&trip.st?trip:null, YT0=YT;
+    if(BGR){ trip=null; YT=null; nd=G;
       var RG={}, RO=[]; L.forEach(function(o){ if(!o.x.bg) return; var z=o.x.z; if(!RG[z]){ RG[z]={z:z,L:[],sc:0,h:0,g:0}; RO.push(RG[z]); } var r=RG[z]; r.L.push(o); r.h+=o.x.h; if(r.L.length<=2) r.sc+=o.sc; });
       var tsf=function(j){ var t=tarih(D0,j); return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2); }, AC=[]; for(var q0=0;q0<G;q0++) if(!(D0&&C.bkap&&C.bkap.indexOf(tsf(q0))>=0)) AC.push(q0);
       RO.sort(function(a,b){ return b.sc-a.sc; }); var kg=AC.length;
@@ -4189,6 +4190,8 @@ setInterval(guncelle,700); guncelle();
       var bos=AC.map(function(j){ return D[j]; }).filter(function(d){ return !d.st.length; }), sh=L.filter(function(o){ return !o.x.bg; });
       bos.forEach(function(d){ sh.slice().forEach(function(o){ var y=yp(d,o.x); if(d.h+(d.yp||0)+o.x.h+y<=cap){ d.st.push(o.x); d.h+=o.x.h; d.yp=(d.yp||0)+y; sh.splice(sh.indexOf(o),1); } }); });
       ndE=D.filter(function(d){ return d.st.length; }).length; if(ndE<G&&!(C.bkap&&AC.length<G)){ var dolu=D.filter(function(d){ return d.st.length; }), bs=D.filter(function(d){ return !d.st.length; }); D.length=0; Array.prototype.push.apply(D,dolu.concat(bs)); } }
+    /* Ada ve bölge rotasında günübirlik şehir: son gün boşsa oraya, kullanıcı bir şehir seçtiyse son günün yerine */
+    if(BGR&&trip0&&(!D[G-1].st.length||YSEC)&&!(D0&&C.bkap&&C.bkap.indexOf(iso(tarih(D0,G-1)))>=0)){ trip=trip0; YT=YT0; nd=G-1; }
     D.forEach(function(d,j){ if(j<nd){ d.z={}; d.st.forEach(function(x){ d.z[x.z]=1; }); } });
     if(trip&&trip.st){ var td=D[G-1]; td.st=trip.st; td.h=trip.x.h; td.trip=1; td.yt=YT; td.z[YT.n]=1; }
     else if(trip){ var td=D[G-1]; td.st.push(trip.x); td.h=trip.x.h; td.trip=1; td.z[trip.x.z]=1; }
@@ -4234,11 +4237,10 @@ setInterval(guncelle,700); guncelle();
       h+='</ol>'+(d.trip?'':ygm(d,j)+ymk(d.st,zs[0]))+'</div>'; });
     h+='<div class="vzr-yk vzr-lz" id="rtLz" hidden></div>';
     h+='<div class="vzr-yk vzr-lz vzr-rh" id="rtRh" hidden></div>';
-    var BGR=C.s.some(function(x){ return x.bg; });
     if(YK.length){ var rl2=rayl(ISO0), ytn=YT&&D[G-1].yt?YT.n:'';
-      h+='<div class="vzr-yk" id="rtYk"><h3>🚆 Yakındaki şehirler</h3><p class="note" style="margin:0">'+(BGR?'Bu rota ada ve bölgelere göre gün gün kuruldu; yakındaki şehirleri ayrı bir gezi olarak düşünebilirsin.':G>=2?(ytn?e(ytn)+' rotanın '+G+'. gününde. Başka bir şehre gitmek istersen onu seç; program ona göre yeniden düzenlenir.':'Bir gününü bunlardan birine ayırmak istersen şehri seç; program ona göre düzenlenir.'):'Rotan 1 gün; günübirlik gezi için en az 2 gün seç.')+' Mesafeler kuş uçuşu, tren süreleri yaklaşık en kısa süredir; gitmeden saatlere bak.</p><ul>'+
+      h+='<div class="vzr-yk" id="rtYk"><h3>🚆 Yakındaki şehirler</h3><p class="note" style="margin:0">'+(G>=2?(ytn?e(ytn)+' rotanın '+G+'. gününde. Başka bir şehre gitmek istersen onu seç; program ona göre yeniden düzenlenir.':'Bir gününü bunlardan birine ayırmak istersen şehri seç; program ona göre düzenlenir.'):'Rotan 1 gün; günübirlik gezi için en az 2 gün seç.')+' Mesafeler kuş uçuşu, tren süreleri yaklaşık en kısa süredir; gitmeden saatlere bak.</p><ul>'+
         YK.map(function(y){ var on=y.n===ytn; return '<li'+(on?' class="on"':'')+'><div><b>'+e(y.n)+'</b>'+iBt(y.en||y.n,y.n,y.n)+' · yaklaşık '+Math.round(y.km/10)*10+' km'+(y.ht?' · hızlı trenle yaklaşık '+saatY(y.ht):'')+' · öne çıkanlar: '+y.S.slice(0,3).map(function(x){ return e(x.n)+iBt(x.en,x.n,x.n); }).join(', ')+'<br>'+(rl2?'Tren: '+rl2+' · ':'')+'<a href="'+FLIX+'" target="_blank" rel="noopener">FlixBus ↗</a> · <a href="https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(city+', '+$('rtU').value)+'&destination='+encodeURIComponent(y.n+', '+$('rtU').value)+'&travelmode=transit" target="_blank" rel="noopener">Toplu taşıma yolu ↗</a></div>'+
-          (G>=2&&!BGR?(on?'<button type="button" class="mini vzr-ykb" data-yk="">✓ Rotanda · Çıkar</button>':'<button type="button" class="mini vzr-ykb" data-yk="'+e(y.n)+'">Rotama ekle</button>'):'')+'</li>'; }).join('')+'</ul></div>'; }
+          (G>=2?(on?'<button type="button" class="mini vzr-ykb" data-yk="">✓ Rotanda · Çıkar</button>':'<button type="button" class="mini vzr-ykb" data-yk="'+e(y.n)+'">Rotama ekle</button>'):'')+'</li>'; }).join('')+'</ul></div>'; }
     var P=(window.VZ&&VZ.PART)||{}, aid=VZ.AID?VZ.AID():'', uU='', bU='', uT='Önce gidiş tarihini seç', bT=uT;
     if(D0){ var gd=D0, dn=iso(tarih(D0,G)), dm=function(x){ return x.slice(8,10)+x.slice(5,7); }, kt=function(x){ return tarih(x,0).getDate()+' '+AY[tarih(x,0).getMonth()]; };
       var ik=VZ.ucKod?VZ.ucKod(C.iata,C.ulke):C.iata; uU=ik?'https://www.aviasales.com/search/'+VZ.klk()+dm(gd)+ik+dm(dn)+K+'?currency=try&locale=tr&marker=820708':'https://www.aviasales.com/?currency=try&locale=tr&marker=820708'; uT=VZ.klkAd()+' → '+city+', '+kt(gd)+' – '+kt(dn)+', '+K+' kişi';
