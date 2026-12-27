@@ -4010,7 +4010,7 @@ setInterval(guncelle,700); guncelle();
   var YK=[], YSEC='';
   function e(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   /* Her önerilen yerin yanında "i": dokununca ya da üzerine gelince Vikipedi'den kısa bilgi */
-  function iBt(en,tr,ad){ return '<button type="button" class="vzr-bi" data-ien="'+e(en||'')+'" data-itr="'+e(tr||'')+'" data-iad="'+e(ad||tr||en||'')+'" aria-label="'+e(ad||tr||en||'')+' hakkında bilgi" aria-expanded="false">i</button>'; }
+  function iBt(en,tr,ad,yd){ return '<button type="button" class="vzr-bi" data-ien="'+e(en||'')+'" data-itr="'+e(tr||'')+'" data-iad="'+e(ad||tr||en||'')+'"'+(yd?' data-iyd="'+e(yd)+'"':'')+' aria-label="'+e(ad||tr||en||'')+' hakkında bilgi" aria-expanded="false">i</button>'; }
   (function(){ var d=$('rtD'), t=new Date(); t.setDate(t.getDate()+1); d.min=t.toISOString().slice(0,10); })(); /* tarih boş gelir, kullanıcı kendisi seçer */
   function rtDU(){ var d=$('rtD'), uu=$('rtU'); if(d&&uu){ d.setAttribute('data-ulke',UL[uu.value]||''); d.setAttribute('data-ulke-ad',uu.value||''); } }
   rtDU(); $('rtU').addEventListener('change',rtDU);
@@ -4058,7 +4058,7 @@ setInterval(guncelle,700); guncelle();
     var gor={}; L.y.forEach(function(x){ ((x[2]||{}).yer||[]).forEach(function(m){ gor[m[0]]=1; }); });
     var Lm=(L.m||[]).filter(function(x){ return !gor[x[0]]; });
     el.innerHTML='<h3>🍽️ Mutlaka dene: '+e(sh)+'</h3><ul class="vzr-lzl">'+L.y.map(function(x,i){ var Y=(x[2]||{}).yer||[];
-        return '<li><span class="vzr-phs vzr-lzf" data-lz="'+i+'"><span class="vzr-lzb" aria-hidden="true">🍽️</span></span><div><b>'+e(x[0])+'</b><span>'+e(x[1])+'</span>'+
+        return '<li><span class="vzr-phs vzr-lzf" data-lz="'+i+'"><span class="vzr-lzb" aria-hidden="true">🍽️</span></span><div><b>'+e(x[0])+'</b>'+iBt((x[2]||{}).w||'',x[0],x[0],x[1])+'<span>'+e(x[1])+'</span>'+
           (Y.length?'<span class="vzr-lzy">'+(Y.length>1?'En bilinen '+Y.length+' adres':'En bilinen adres')+'</span><ul class="vzr-lzm">'+Y.map(function(m){ return '<li><b>'+e(m[0])+'</b> · '+e(m[1])+' · <a href="'+mp(m[0])+'" target="_blank" rel="noopener">Haritada aç ↗</a></li>'; }).join('')+'</ul>':'')+'</div></li>'; }).join('')+'</ul>'+
       '<p class="src" id="rtLzFoto" hidden>Yemek fotoğrafları Wikimedia Commons\'tan, özgür lisanslı; dokununca büyür, çeken kişi ve lisans yazar. Fotoğraf o adresin kendi tabağı değildir.</p>'+
       (Lm.length?'<p class="kick2" style="margin:12px 0 0">Bilinen adresler</p><ul>'+Lm.map(function(x){ return '<li><b>'+e(x[0])+'</b><span>'+e(x[1])+' · <a href="'+mp(x[0])+'" target="_blank" rel="noopener">Haritada aç ↗</a></span></li>'; }).join('')+'</ul>':'')+
@@ -4369,7 +4369,7 @@ setInterval(guncelle,700); guncelle();
 (function(){
   var C={}, P=null, AKT=null, pin=false, tA=0, tK=0, HOV=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
   function api(h,q){ return fetch('https://'+h+'/w/api.php?action=query&format=json&formatversion=2&origin=*&redirects=1&'+q).then(function(r){ if(!r.ok) throw 0; return r.json(); }); }
-  var Q='prop=extracts|pageimages|pageprops&exintro=1&explaintext=1&exsentences=3&piprop=thumbnail&pithumbsize=480&pilicense=free&ppprop=disambiguation';
+  var Q='prop=extracts|pageimages|pageprops&exintro=1&explaintext=1&exsentences=2&piprop=thumbnail&pithumbsize=480&pilicense=free&ppprop=disambiguation';
   function sayfa(j){ var p=((j.query||{}).pages||[])[0]; if(!p||p.missing||(p.pageprops&&'disambiguation' in p.pageprops)) return null; return p; }
   function al(h,t){ return api(h,Q+'&titles='+encodeURIComponent(t)).then(function(j){ var p=sayfa(j); if(!p||!p.extract) return null; return {t:p.title,x:p.extract,i:p.thumbnail&&p.thumbnail.source,u:'https://'+h+'/wiki/'+encodeURIComponent(p.title.replace(/ /g,'_')),d:h.slice(0,2)}; }).catch(function(){ return null; }); }
   function bilgi(en,tr){ var k=en+'|'+tr; if(C[k]) return C[k];
@@ -4378,7 +4378,7 @@ setInterval(guncelle,700); guncelle();
         return (ll?al('tr.wikipedia.org',ll.title):Promise.resolve(null)).then(function(t){ if(t&&!t.i&&enS) t.i=enS.i; return t||enS; }); }).catch(function(){ return null; }):Promise.resolve(null))
       .then(function(r){ return r||(tr?al('tr.wikipedia.org',tr):null); });
     return C[k]; }
-  function kisa(x){ x=String(x).replace(/\s*\(([^()]*)\)/g,function(m,i){ return /\b\d{3,4}\b/.test(i)&&!/[\/ˈ]|telaffuz|pronounc|okunuş/i.test(i)?m:''; }).replace(/\s+/g,' ').trim(); if(x.length<=430) return x; var c=x.slice(0,430); return c.slice(0,Math.max(c.lastIndexOf('. '),300)+1)+(c.lastIndexOf('. ')>0?'':'…'); }
+  function kisa(x){ x=String(x).replace(/\s*\(([^()]*)\)/g,function(m,i){ return /\b\d{3,4}\b/.test(i)&&!/[\/ˈ]|telaffuz|pronounc|okunuş/i.test(i)?m:''; }).replace(/\s+/g,' ').trim(); if(x.length<=240) return x; var c=x.slice(0,240), n=c.lastIndexOf('. '); return n>=90?c.slice(0,n+1):c.replace(/\s+\S*$/,'')+'…'; }
   function kapat(){ clearTimeout(tA); if(!P) return; P.classList.remove('acik'); if(AKT) AKT.setAttribute('aria-expanded','false'); var q=P; setTimeout(function(){ if(q.parentNode&&!q.classList.contains('acik')) q.remove(); },220); P=null; AKT=null; pin=false; }
   function yerlestir(b){ if(!P) return; var r=b.getBoundingClientRect(), w=P.offsetWidth, h=P.offsetHeight, vw=document.documentElement.clientWidth, sx=window.scrollX, sy=window.scrollY;
     var x=Math.min(Math.max(12,r.left+r.width/2-w/2),vw-w-12), alt=window.innerHeight-r.bottom, ust=alt<h+16&&r.top>h+16;
@@ -4389,7 +4389,8 @@ setInterval(guncelle,700); guncelle();
     P.innerHTML='<div class="vzr-ip-g"><b></b><button type="button" class="vzr-ip-k" aria-label="Kapat">×</button></div><div class="vzr-ip-m"><div class="vzr-ip-y" aria-label="Bilgi yükleniyor"><i></i><i></i><i></i></div></div>';
     P.querySelector('b').textContent=ad; document.body.appendChild(P); yerlestir(b); requestAnimationFrame(function(){ if(P) P.classList.add('acik'); });
     var my=P; bilgi(b.getAttribute('data-ien')||'',b.getAttribute('data-itr')||'').then(function(r){ if(my!==P) return; var m=P.querySelector('.vzr-ip-m');
-      if(!r){ m.innerHTML='<p>Bu yer için kısa bir bilgi bulamadım. Haritada açıp yakından bakabilirsin.</p>'; yerlestir(b); return; }
+      var yd=b.getAttribute('data-iyd');
+      if(!r){ m.innerHTML='<p></p>'; m.querySelector('p').textContent=yd||'Bu yer için kısa bir bilgi bulamadım. Haritada açıp yakından bakabilirsin.'; yerlestir(b); return; }
       if(r.i){ var g=P.querySelector('.vzr-ip-g'), im=new Image(); im.alt=''; im.referrerPolicy='no-referrer'; im.onload=function(){ g.insertBefore(im,g.firstChild); }; im.src=r.i; }
       m.innerHTML='<p></p><div class="vzr-ip-f"><span>'+(r.d==='tr'?'Vikipedi\'den, CC BY-SA':'İngilizce Vikipedi\'den, CC BY-SA')+'</span><a target="_blank" rel="noopener">Devamını oku ↗</a></div>';
       m.querySelector('p').textContent=kisa(r.x); m.querySelector('a').href=r.u; yerlestir(b); });
