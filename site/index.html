@@ -4392,8 +4392,9 @@ setInterval(guncelle,700); guncelle();
       var yd=b.getAttribute('data-iyd');
       if(!r){ m.innerHTML='<p></p>'; m.querySelector('p').textContent=yd||'Bu yer için kısa bir bilgi bulamadım. Haritada açıp yakından bakabilirsin.'; yerlestir(b); return; }
       if(r.i){ var g=P.querySelector('.vzr-ip-g'), im=new Image(); im.alt=''; im.referrerPolicy='no-referrer'; im.onload=function(){ g.insertBefore(im,g.firstChild); }; im.src=r.i; }
-      m.innerHTML='<p></p><div class="vzr-ip-f"><span>'+(r.d==='tr'?'Vikipedi\'den, CC BY-SA':'İngilizce Vikipedi\'den, CC BY-SA')+'</span><a target="_blank" rel="noopener">Devamını oku ↗</a></div>';
-      m.querySelector('p').textContent=kisa(r.x); m.querySelector('a').href=r.u; yerlestir(b); });
+      var oz=r.d!=='tr'&&yd; /* Türkçe madde yoksa Vizeli'nin kendi kısa notu, İngilizce metin değil */
+      m.innerHTML='<p></p><div class="vzr-ip-f"><span>'+(oz?'Vizeli\'nin notu'+(r.i?' · fotoğraf Vikipedi\'den':''):(r.d==='tr'?'Vikipedi\'den, CC BY-SA':'İngilizce Vikipedi\'den, CC BY-SA'))+'</span><a target="_blank" rel="noopener">Devamını oku ↗</a></div>';
+      m.querySelector('p').textContent=oz?yd:kisa(r.x); m.querySelector('a').href=r.u; yerlestir(b); });
   }
   document.addEventListener('click',function(ev){ var b=ev.target.closest&&ev.target.closest('.vzr-bi');
     if(b){ ev.preventDefault(); ev.stopPropagation(); if(AKT===b&&pin) kapat(); else ac(b,true); return; }
