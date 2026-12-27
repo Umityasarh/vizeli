@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "KYA",
- "okundu": "2026-12-27T10:12+03:00",
+ "okundu": "2026-12-27T17:32+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -1429,13 +1429,155 @@
   "Rusya": {
    "sehir": "Moskova",
    "kod": "MOW",
-   "aylar": {},
+   "aylar": {
+    "2027-01": {
+     "gun_sayisi": 4,
+     "veri_az": true,
+     "ortalama": 16038,
+     "en_ucuz": 14619,
+     "en_ucuz_gunler": [
+      {
+       "tarih": "2027-01-27",
+       "fiyat": 14619
+      },
+      {
+       "tarih": "2027-01-26",
+       "fiyat": 14905
+      },
+      {
+       "tarih": "2027-01-24",
+       "fiyat": 16894
+      },
+      {
+       "tarih": "2027-01-25",
+       "fiyat": 17736
+      }
+     ],
+     "en_pahali_gunler": [
+      {
+       "tarih": "2027-01-25",
+       "fiyat": 17736
+      },
+      {
+       "tarih": "2027-01-24",
+       "fiyat": 16894
+      },
+      {
+       "tarih": "2027-01-26",
+       "fiyat": 14905
+      },
+      {
+       "tarih": "2027-01-27",
+       "fiyat": 14619
+      }
+     ],
+     "gunler": {
+      "2027-01-24": 16894,
+      "2027-01-25": 17736,
+      "2027-01-26": 14905,
+      "2027-01-27": 14619
+     },
+     "hafta_gunu": [
+      {
+       "gun": "Pazartesi",
+       "ortalama": 17736,
+       "n": 1
+      },
+      {
+       "gun": "Salı",
+       "ortalama": 14905,
+       "n": 1
+      },
+      {
+       "gun": "Çarşamba",
+       "ortalama": 14619,
+       "n": 1
+      },
+      {
+       "gun": "Pazar",
+       "ortalama": 16894,
+       "n": 1
+      }
+     ]
+    }
+   },
    "sehirler": [
     {
      "ad": "Moskova",
      "kod": "MOW",
      "populer": true,
-     "aylar": {}
+     "aylar": {
+      "2027-01": {
+       "gun_sayisi": 4,
+       "veri_az": true,
+       "ortalama": 16038,
+       "en_ucuz": 14619,
+       "en_ucuz_gunler": [
+        {
+         "tarih": "2027-01-27",
+         "fiyat": 14619
+        },
+        {
+         "tarih": "2027-01-26",
+         "fiyat": 14905
+        },
+        {
+         "tarih": "2027-01-24",
+         "fiyat": 16894
+        },
+        {
+         "tarih": "2027-01-25",
+         "fiyat": 17736
+        }
+       ],
+       "en_pahali_gunler": [
+        {
+         "tarih": "2027-01-25",
+         "fiyat": 17736
+        },
+        {
+         "tarih": "2027-01-24",
+         "fiyat": 16894
+        },
+        {
+         "tarih": "2027-01-26",
+         "fiyat": 14905
+        },
+        {
+         "tarih": "2027-01-27",
+         "fiyat": 14619
+        }
+       ],
+       "gunler": {
+        "2027-01-24": 16894,
+        "2027-01-25": 17736,
+        "2027-01-26": 14905,
+        "2027-01-27": 14619
+       },
+       "hafta_gunu": [
+        {
+         "gun": "Pazartesi",
+         "ortalama": 17736,
+         "n": 1
+        },
+        {
+         "gun": "Salı",
+         "ortalama": 14905,
+         "n": 1
+        },
+        {
+         "gun": "Çarşamba",
+         "ortalama": 14619,
+         "n": 1
+        },
+        {
+         "gun": "Pazar",
+         "ortalama": 16894,
+         "n": 1
+        }
+       ]
+      }
+     }
     }
    ]
   },
