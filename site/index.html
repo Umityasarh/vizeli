@@ -4224,7 +4224,7 @@ setInterval(guncelle,700); guncelle();
     var bosG=0;
     if(C.bnot) h+='<p class="note vzr-bn">🗺️ '+e(C.bnot)+'</p>';
     h+='<div id="rtHr"></div>';
-    D.forEach(function(d,j){ var cikN=0; d.st=d.st.filter(function(x){ if(CIK[city+'|'+x.n]){ d.h-=x.h; cikN++; return false; } return true; });
+    D.forEach(function(d,j){ var cikN=0; d.st=d.st.filter(function(x){ if(CIK[city+'|'+x.n]){ d.h-=x.h; cikN++; return false; } return true; }); if(cikN&&!d.yt&&!d.trip){ d.z={}; d.st.forEach(function(x){ if(x.z) d.z[x.z]=1; }); }
       if(!d.st.length&&cikN){ var dtc=D0?tarih(D0,j):null; h+='<div class="vzr-d vzr-bos" data-j="'+j+'"><h3>'+(j+1)+'. gün'+(dtc?' · '+dtc.getDate()+' '+AY[dtc.getMonth()]+' '+GUN[dtc.getDay()]:'')+' · serbest gün</h3><p class="note">Bu günün duraklarını çıkardın; günü dilediğin gibi geçirebilirsin. <button type="button" class="vzr-cik" data-geri="1">Durakları geri getir</button></p></div>'; return; }
       if(!d.st.length){ if(j<nd&&ndE<nd){ var dt0=D0?tarih(D0,j):null; bosG++; h+='<div class="vzr-d vzr-bos" data-j="'+j+'"><h3>'+(j+1)+'. gün'+(dt0?' · '+dt0.getDate()+' '+AY[dt0.getMonth()]+' '+GUN[dt0.getDay()]:'')+' · serbest gün</h3><p class="note">Bu şehrin öne çıkan yerleri önceki günlere sığdı. Bu günü dinlenmeye ya da aşağıdaki yakın şehirlerden birine ayırabilirsin.</p></div>'; } return; }
       d.st=d.yt?d.st:yolla(d.st,son);
