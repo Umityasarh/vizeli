@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "BJV",
- "okundu": "2026-12-28T01:56+03:00",
+ "okundu": "2026-12-28T11:08+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -1471,7 +1471,7 @@
     "2026-12": {
      "gun_sayisi": 2,
      "veri_az": true,
-     "ortalama": 23918,
+     "ortalama": 24418,
      "en_ucuz": 22657,
      "en_ucuz_gunler": [
       {
@@ -1480,13 +1480,13 @@
       },
       {
        "tarih": "2026-12-28",
-       "fiyat": 25178
+       "fiyat": 26179
       }
      ],
      "en_pahali_gunler": [
       {
        "tarih": "2026-12-28",
-       "fiyat": 25178
+       "fiyat": 26179
       },
       {
        "tarih": "2026-12-30",
@@ -1494,13 +1494,13 @@
       }
      ],
      "gunler": {
-      "2026-12-28": 25178,
+      "2026-12-28": 26179,
       "2026-12-30": 22657
      },
      "hafta_gunu": [
       {
        "gun": "Pazartesi",
-       "ortalama": 25178,
+       "ortalama": 26179,
        "n": 1
       },
       {
@@ -1706,7 +1706,7 @@
       "2026-12": {
        "gun_sayisi": 2,
        "veri_az": true,
-       "ortalama": 23918,
+       "ortalama": 24418,
        "en_ucuz": 22657,
        "en_ucuz_gunler": [
         {
@@ -1715,13 +1715,13 @@
         },
         {
          "tarih": "2026-12-28",
-         "fiyat": 25178
+         "fiyat": 26179
         }
        ],
        "en_pahali_gunler": [
         {
          "tarih": "2026-12-28",
-         "fiyat": 25178
+         "fiyat": 26179
         },
         {
          "tarih": "2026-12-30",
@@ -1729,13 +1729,13 @@
         }
        ],
        "gunler": {
-        "2026-12-28": 25178,
+        "2026-12-28": 26179,
         "2026-12-30": 22657
        },
        "hafta_gunu": [
         {
          "gun": "Pazartesi",
-         "ortalama": 25178,
+         "ortalama": 26179,
          "n": 1
         },
         {
@@ -2604,6 +2604,34 @@
       }
      ]
     },
+    "2027-03": {
+     "gun_sayisi": 1,
+     "veri_az": true,
+     "ortalama": 16911,
+     "en_ucuz": 16911,
+     "en_ucuz_gunler": [
+      {
+       "tarih": "2027-03-20",
+       "fiyat": 16911
+      }
+     ],
+     "en_pahali_gunler": [
+      {
+       "tarih": "2027-03-20",
+       "fiyat": 16911
+      }
+     ],
+     "gunler": {
+      "2027-03-20": 16911
+     },
+     "hafta_gunu": [
+      {
+       "gun": "Cumartesi",
+       "ortalama": 16911,
+       "n": 1
+      }
+     ]
+    },
     "2027-04": {
      "gun_sayisi": 3,
      "veri_az": true,
@@ -2773,9 +2801,9 @@
      ]
     },
     "2027-07": {
-     "gun_sayisi": 7,
+     "gun_sayisi": 8,
      "veri_az": false,
-     "ortalama": 22858,
+     "ortalama": 22583,
      "en_ucuz": 20278,
      "en_ucuz_gunler": [
       {
@@ -2783,20 +2811,20 @@
        "fiyat": 20278
       },
       {
+       "tarih": "2027-07-15",
+       "fiyat": 20622
+      },
+      {
        "tarih": "2027-07-04",
        "fiyat": 20885
       },
       {
        "tarih": "2027-07-14",
-       "fiyat": 21602
+       "fiyat": 21634
       },
       {
        "tarih": "2027-07-02",
        "fiyat": 21656
-      },
-      {
-       "tarih": "2027-07-17",
-       "fiyat": 22759
       }
      ],
      "en_pahali_gunler": [
@@ -2818,7 +2846,7 @@
       },
       {
        "tarih": "2027-07-14",
-       "fiyat": 21602
+       "fiyat": 21634
       }
      ],
      "gunler": {
@@ -2827,7 +2855,8 @@
       "2027-07-05": 22797,
       "2027-07-10": 30030,
       "2027-07-13": 20278,
-      "2027-07-14": 21602,
+      "2027-07-14": 21634,
+      "2027-07-15": 20622,
       "2027-07-17": 22759
      },
      "hafta_gunu": [
@@ -2843,7 +2872,12 @@
       },
       {
        "gun": "Çarşamba",
-       "ortalama": 21602,
+       "ortalama": 21634,
+       "n": 1
+      },
+      {
+       "gun": "Perşembe",
+       "ortalama": 20622,
        "n": 1
       },
       {
@@ -3181,6 +3215,34 @@
         }
        ]
       },
+      "2027-03": {
+       "gun_sayisi": 1,
+       "veri_az": true,
+       "ortalama": 16911,
+       "en_ucuz": 16911,
+       "en_ucuz_gunler": [
+        {
+         "tarih": "2027-03-20",
+         "fiyat": 16911
+        }
+       ],
+       "en_pahali_gunler": [
+        {
+         "tarih": "2027-03-20",
+         "fiyat": 16911
+        }
+       ],
+       "gunler": {
+        "2027-03-20": 16911
+       },
+       "hafta_gunu": [
+        {
+         "gun": "Cumartesi",
+         "ortalama": 16911,
+         "n": 1
+        }
+       ]
+      },
       "2027-04": {
        "gun_sayisi": 3,
        "veri_az": true,
@@ -3350,9 +3412,9 @@
        ]
       },
       "2027-07": {
-       "gun_sayisi": 7,
+       "gun_sayisi": 8,
        "veri_az": false,
-       "ortalama": 22858,
+       "ortalama": 22583,
        "en_ucuz": 20278,
        "en_ucuz_gunler": [
         {
@@ -3360,20 +3422,20 @@
          "fiyat": 20278
         },
         {
+         "tarih": "2027-07-15",
+         "fiyat": 20622
+        },
+        {
          "tarih": "2027-07-04",
          "fiyat": 20885
         },
         {
          "tarih": "2027-07-14",
-         "fiyat": 21602
+         "fiyat": 21634
         },
         {
          "tarih": "2027-07-02",
          "fiyat": 21656
-        },
-        {
-         "tarih": "2027-07-17",
-         "fiyat": 22759
         }
        ],
        "en_pahali_gunler": [
@@ -3395,7 +3457,7 @@
         },
         {
          "tarih": "2027-07-14",
-         "fiyat": 21602
+         "fiyat": 21634
         }
        ],
        "gunler": {
@@ -3404,7 +3466,8 @@
         "2027-07-05": 22797,
         "2027-07-10": 30030,
         "2027-07-13": 20278,
-        "2027-07-14": 21602,
+        "2027-07-14": 21634,
+        "2027-07-15": 20622,
         "2027-07-17": 22759
        },
        "hafta_gunu": [
@@ -3420,7 +3483,12 @@
         },
         {
          "gun": "Çarşamba",
-         "ortalama": 21602,
+         "ortalama": 21634,
+         "n": 1
+        },
+        {
+         "gun": "Perşembe",
+         "ortalama": 20622,
          "n": 1
         },
         {

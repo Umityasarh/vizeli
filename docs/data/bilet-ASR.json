@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "ASR",
- "okundu": "2026-12-28T01:56+03:00",
+ "okundu": "2026-12-28T11:08+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -2065,43 +2065,29 @@
    "kod": "MOW",
    "aylar": {
     "2026-12": {
-     "gun_sayisi": 2,
+     "gun_sayisi": 1,
      "veri_az": true,
-     "ortalama": 18856,
-     "en_ucuz": 17718,
+     "ortalama": 20065,
+     "en_ucuz": 20065,
      "en_ucuz_gunler": [
       {
        "tarih": "2026-12-28",
-       "fiyat": 17718
-      },
-      {
-       "tarih": "2026-12-30",
-       "fiyat": 19995
+       "fiyat": 20065
       }
      ],
      "en_pahali_gunler": [
       {
-       "tarih": "2026-12-30",
-       "fiyat": 19995
-      },
-      {
        "tarih": "2026-12-28",
-       "fiyat": 17718
+       "fiyat": 20065
       }
      ],
      "gunler": {
-      "2026-12-28": 17718,
-      "2026-12-30": 19995
+      "2026-12-28": 20065
      },
      "hafta_gunu": [
       {
        "gun": "Pazartesi",
-       "ortalama": 17718,
-       "n": 1
-      },
-      {
-       "gun": "Çarşamba",
-       "ortalama": 19995,
+       "ortalama": 20065,
        "n": 1
       }
      ]
@@ -2114,43 +2100,29 @@
      "populer": true,
      "aylar": {
       "2026-12": {
-       "gun_sayisi": 2,
+       "gun_sayisi": 1,
        "veri_az": true,
-       "ortalama": 18856,
-       "en_ucuz": 17718,
+       "ortalama": 20065,
+       "en_ucuz": 20065,
        "en_ucuz_gunler": [
         {
          "tarih": "2026-12-28",
-         "fiyat": 17718
-        },
-        {
-         "tarih": "2026-12-30",
-         "fiyat": 19995
+         "fiyat": 20065
         }
        ],
        "en_pahali_gunler": [
         {
-         "tarih": "2026-12-30",
-         "fiyat": 19995
-        },
-        {
          "tarih": "2026-12-28",
-         "fiyat": 17718
+         "fiyat": 20065
         }
        ],
        "gunler": {
-        "2026-12-28": 17718,
-        "2026-12-30": 19995
+        "2026-12-28": 20065
        },
        "hafta_gunu": [
         {
          "gun": "Pazartesi",
-         "ortalama": 17718,
-         "n": 1
-        },
-        {
-         "gun": "Çarşamba",
-         "ortalama": 19995,
+         "ortalama": 20065,
          "n": 1
         }
        ]

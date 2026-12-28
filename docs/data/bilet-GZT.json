@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "GZT",
- "okundu": "2026-12-28T01:56+03:00",
+ "okundu": "2026-12-28T11:08+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -286,71 +286,13 @@
   "Finlandiya": {
    "sehir": "Helsinki",
    "kod": "HEL",
-   "aylar": {
-    "2027-02": {
-     "gun_sayisi": 1,
-     "veri_az": true,
-     "ortalama": 19360,
-     "en_ucuz": 19360,
-     "en_ucuz_gunler": [
-      {
-       "tarih": "2027-02-02",
-       "fiyat": 19360
-      }
-     ],
-     "en_pahali_gunler": [
-      {
-       "tarih": "2027-02-02",
-       "fiyat": 19360
-      }
-     ],
-     "gunler": {
-      "2027-02-02": 19360
-     },
-     "hafta_gunu": [
-      {
-       "gun": "Salı",
-       "ortalama": 19360,
-       "n": 1
-      }
-     ]
-    }
-   },
+   "aylar": {},
    "sehirler": [
     {
      "ad": "Helsinki",
      "kod": "HEL",
      "populer": true,
-     "aylar": {
-      "2027-02": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 19360,
-       "en_ucuz": 19360,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2027-02-02",
-         "fiyat": 19360
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2027-02-02",
-         "fiyat": 19360
-        }
-       ],
-       "gunler": {
-        "2027-02-02": 19360
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Salı",
-         "ortalama": 19360,
-         "n": 1
-        }
-       ]
-      }
-     }
+     "aylar": {}
     }
    ]
   },
