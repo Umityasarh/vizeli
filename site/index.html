@@ -4010,11 +4010,99 @@ setInterval(guncelle,700); guncelle();
     NL:[],BE:[['Brüksel','Brugge',1],['Brüksel','Anvers',0.75],['Brüksel','Gent',0.5]]};
   function htS(iso,a,b){ var r=(HT[iso]||[]).filter(function(x){ return (x[0]===a&&x[1]===b)||(x[0]===b&&x[1]===a); })[0]; return r?r[2]:0; }
   function saatY(h){ return h<1?Math.round(h*60)+' dakika':String(Math.round(h*4)/4).replace('.25',' saat 15 dakika').replace('.5',',5 saat').replace('.75',' saat 45 dakika').replace(/^(\d+)$/,'$1 saat'); }
+  /* Günübirlik köy ve kasabalar: büyük şehir listesinde olmayan, şehirden gidip dönülebilen yerler (elle seçildi, 28 Ara 2026).
+     ul: nasıl gidilir (yaklaşık süre), ay: yalnızca bu aylarda açık. Koordinatlar Vikipedi'den. */
+  var GK={
+   'Amsterdam':[
+    {n:'Zaanse Schans',en:'Zaanse Schans',la:52.47389,lo:4.81639,ul:"Amsterdam Centraal'dan trenle yaklaşık 20 dakika (Zaandijk Zaanse Schans istasyonu).",S:[
+     {n:'Zaanse Schans yel değirmenleri ve ahşap evler',en:'Zaanse Schans',la:52.47389,lo:4.81639,k:['tarih','manzara','sokak'],h:2.5,m:1,w:8},
+     {n:'Zaans Müzesi',en:'Zaans Museum',la:52.47333,lo:4.82222,k:['muze','tarih'],h:1,b:1,w:3}]},
+    {n:'Volendam, Edam ve Marken',en:'Volendam',la:52.49944,lo:5.0675,ul:"Amsterdam Centraal'ın arkasındaki duraktan otobüsle Volendam'a yaklaşık 30 dakika; Marken'e Volendam'dan tekneyle geçilir.",S:[
+     {n:'Volendam limanı ve balıkçı evleri',en:'Volendam',la:52.49944,lo:5.0675,k:['sokak','yemek','manzara'],h:2,m:1,w:7},
+     {n:'Marken köyü',en:'Marken',la:52.45833,lo:5.10667,k:['sokak','tarih','manzara'],h:1.5,w:5},
+     {n:'Edam kasabası',en:'Edam',la:52.5,lo:5.05,k:['tarih','sokak'],h:1.5,w:4}]},
+    {n:'Giethoorn',en:'Giethoorn',la:52.73889,lo:6.07806,ul:"Trenle Steenwijk'e, oradan otobüsle; toplam yaklaşık 2 saat. Sazdan çatılı evlerin arasında arabasız kanal köyü; köyde gezi tekneyle ya da yürüyerek.",S:[
+     {n:'Giethoorn kanalları ve sazdan çatılı evler',en:'Giethoorn',la:52.73889,lo:6.07806,k:['sokak','manzara','doga'],h:3,m:1,w:8},
+     {n:'Giethoorn kanallarında tekne turu',en:'Giethoorn',la:52.73889,lo:6.07806,k:['manzara','doga'],h:1,b:1,w:3}]},
+    {n:'Kinderdijk',en:'Kinderdijk',la:51.88861,lo:4.63472,ul:"Rotterdam'a trenle, oradan su otobüsüyle; toplam yaklaşık 2 saat.",S:[
+     {n:'Kinderdijk yel değirmenleri',en:'Kinderdijk',la:51.88861,lo:4.63472,k:['tarih','manzara','doga'],h:2.5,m:1,b:1,w:8}]},
+    {n:'Delft',en:'Delft',la:52.01167,lo:4.35917,ul:"Trenle yaklaşık 1 saat.",S:[
+     {n:'Delft Markt meydanı ve kanallar',en:'Delft',la:52.01167,lo:4.35917,k:['sokak','tarih'],h:1.5,m:1,w:6},
+     {n:'Nieuwe Kerk',en:'Nieuwe Kerk (Delft)',la:52.0123,lo:4.3609,k:['tarih','manzara'],h:1,b:1,w:4},
+     {n:'Royal Delft porselen fabrikası',en:'De Porceleyne Fles',la:52.00111,lo:4.36694,k:['muze'],h:1.5,b:1,w:3}]},
+    {n:'Keukenhof',en:'Keukenhof',la:52.27126,lo:4.54637,ay:[3,4,5],ul:"Schiphol ya da Leiden'den Keukenhof otobüsüyle. Yalnızca ilkbaharda (her yıl yaklaşık Mart ortası ile Mayıs ortası arası) açık; tarihleri resmî siteden kontrol et.",S:[
+     {n:'Keukenhof lale bahçeleri',en:'Keukenhof',la:52.27126,lo:4.54637,k:['doga','manzara'],h:3.5,m:1,b:1,w:9}]}],
+   'Barcelona':[
+    {n:'Montserrat',en:'Montserrat (mountain)',la:41.59321,lo:1.83714,ul:"Plaça Espanya'dan R5 treniyle, ardından teleferik ya da dişli trenle; toplam yaklaşık 1,5 saat.",S:[
+     {n:'Montserrat Manastırı',en:'Santa Maria de Montserrat Abbey',la:41.59321,lo:1.83714,k:['tarih','manzara','doga'],h:3,m:1,w:8}]},
+    {n:'Girona',en:'Girona',la:41.98444,lo:2.82111,ul:"Hızlı trenle yaklaşık 40 dakika.",S:[
+     {n:'Girona Katedrali',en:'Girona Cathedral',la:41.9875,lo:2.82639,k:['tarih'],h:1,b:1,w:6},
+     {n:'Girona eski şehir ve renkli nehir evleri',en:'Girona',la:41.98444,lo:2.82111,k:['sokak','tarih','manzara'],h:2,m:1,w:6}]},
+    {n:'Sitges',en:'Sitges',la:41.237,lo:1.823,ul:"Rodalies R2 Sud treniyle yaklaşık 40 dakika.",S:[
+     {n:'Sitges sahili ve eski kasaba',en:'Sitges',la:41.237,lo:1.823,k:['sokak','manzara','yemek'],h:3,m:1,w:5}]}],
+   'Madrid':[
+    {n:'Segovia',en:'Segovia',la:40.9481,lo:-4.1183,ul:"Chamartín'den hızlı trenle yaklaşık 30 dakika; istasyondan merkeze otobüsle.",S:[
+     {n:'Segovia Su Kemeri',en:'Aqueduct of Segovia',la:40.9479,lo:-4.1178,k:['tarih','manzara'],h:1,m:1,w:8},
+     {n:'Segovia Alkazarı',en:'Alcázar of Segovia',la:40.9525,lo:-4.1325,k:['tarih','manzara'],h:1.5,b:1,w:7}]},
+    {n:'El Escorial',en:'El Escorial',la:40.59,lo:-4.15,ul:"Banliyö treniyle yaklaşık 1 saat.",S:[
+     {n:'El Escorial Manastırı ve Sarayı',en:'El Escorial',la:40.59,lo:-4.15,k:['tarih','muze'],h:2.5,m:1,b:1,w:7}]}],
+   'Lizbon':[
+    {n:'Cascais',en:'Cascais',la:38.7,lo:-9.41667,ul:"Cais do Sodré'den trenle yaklaşık 40 dakika.",S:[
+     {n:'Cascais sahili ve eski balıkçı limanı',en:'Cascais',la:38.7,lo:-9.41667,k:['sokak','manzara','yemek'],h:3,m:1,w:5}]}],
+   'Prag':[
+    {n:'Kutná Hora',en:'Kutná Hora',la:49.945,lo:15.26361,ul:"Trenle yaklaşık 1 saat.",S:[
+     {n:'Sedlec Kemik Kilisesi',en:'Sedlec Ossuary',la:49.96194,lo:15.28833,k:['tarih'],h:1,b:1,m:1,w:7},
+     {n:'Aziz Barbara Kilisesi',en:"St. Barbara's Church, Kutná Hora",la:49.945,lo:15.26361,k:['tarih','manzara'],h:1.5,b:1,w:6}]},
+    {n:'Karlštejn Kalesi',en:'Karlštejn',la:49.93944,lo:14.18806,ul:"Trenle yaklaşık 40 dakika; istasyondan kaleye yokuş yukarı yaklaşık 30 dakika yürüyüş.",S:[
+     {n:'Karlštejn Kalesi',en:'Karlštejn',la:49.93944,lo:14.18806,k:['tarih','manzara'],h:2.5,m:1,b:1,w:6}]}],
+   'Budapest':[
+    {n:'Szentendre',en:'Szentendre',la:47.7044,lo:19.06858,ul:"Batthyány tér'den HÉV banliyö treniyle yaklaşık 40 dakika.",S:[
+     {n:'Szentendre eski kasaba',en:'Szentendre',la:47.7044,lo:19.06858,k:['sokak','tarih','muze'],h:3,m:1,w:6}]},
+    {n:'Visegrád',en:'Visegrád, Hungary',la:47.78483,lo:18.97367,ul:"Otobüsle ya da trenle yaklaşık 1–1,5 saat; yazın Tuna'da tekne seferi de olur.",S:[
+     {n:'Visegrád Kalesi ve Tuna Kıvrımı manzarası',en:'Visegrád, Hungary',la:47.78483,lo:18.97367,k:['tarih','manzara','doga'],h:3,m:1,b:1,w:6}]}],
+   'Viyana':[
+    {n:'Wachau Vadisi (Melk ve Dürnstein)',en:'Wachau',la:48.22806,lo:15.33389,ul:"Trenle Melk'e yaklaşık 1 saat; Melk ile Dürnstein arasında yazın Tuna'da tekne var.",S:[
+     {n:'Melk Manastırı',en:'Melk Abbey',la:48.22806,lo:15.33389,k:['tarih','muze','manzara'],h:2,m:1,b:1,w:8},
+     {n:'Dürnstein kasabası',en:'Dürnstein',la:48.39556,lo:15.52028,k:['sokak','tarih','manzara'],h:2,w:5}]}],
+   'Tokyo':[
+    {n:'Kamakura',en:'Kamakura',la:35.31686,lo:139.53572,ul:"JR Yokosuka hattıyla yaklaşık 1 saat.",S:[
+     {n:'Kamakura Büyük Buda (Kōtoku-in)',en:'Kōtoku-in',la:35.31686,lo:139.53572,k:['tarih'],h:1,m:1,b:1,w:8},
+     {n:'Tsurugaoka Hachimangū tapınağı',en:'Tsurugaoka Hachimangū',la:35.32472,lo:139.55583,k:['tarih','sokak'],h:1.5,w:6}]},
+    {n:'Nikkō',en:'Nikkō, Tochigi',la:36.75806,lo:139.59896,ul:"Asakusa'dan Tobu treniyle yaklaşık 2 saat.",S:[
+     {n:'Nikkō Tōshō-gū tapınağı',en:'Nikkō Tōshō-gū',la:36.75806,lo:139.59896,k:['tarih','doga'],h:2.5,m:1,b:1,w:8}]},
+    {n:'Hakone',en:'Hakone, Kanagawa',la:35.20972,lo:139.00444,ul:"Shinjuku'dan Odakyu Romancecar ile yaklaşık 1,5 saat.",S:[
+     {n:'Ashi Gölü ve Fuji manzarası',en:'Lake Ashi',la:35.20972,lo:139.00444,k:['doga','manzara'],h:3,m:1,w:7}]}],
+   'Bangkok':[
+    {n:'Ayutthaya',en:'Ayutthaya Historical Park',la:14.35,lo:100.58333,ul:"Trenle ya da minibüsle yaklaşık 1,5–2 saat.",S:[
+     {n:'Ayutthaya Tarihî Parkı',en:'Ayutthaya Historical Park',la:14.35,lo:100.58333,k:['tarih','manzara'],h:4,m:1,b:1,w:8}]},
+    {n:'Damnoen Saduak Yüzen Pazarı',en:'Damnoen Saduak Floating Market',la:13.5193,lo:99.9592,ul:"Araçla yaklaşık 1,5–2 saat; pazar en canlı haliyle sabah erken saatlerde.",S:[
+     {n:'Damnoen Saduak Yüzen Pazarı',en:'Damnoen Saduak Floating Market',la:13.5193,lo:99.9592,k:['yemek','sokak'],h:2.5,m:1,w:6}]}],
+   'Londra':[
+    {n:'Windsor',en:'Windsor, Berkshire',la:51.4839,lo:-0.6044,ul:"Paddington ya da Waterloo'dan trenle yaklaşık 1 saat.",S:[
+     {n:'Windsor Kalesi',en:'Windsor Castle',la:51.4839,lo:-0.6044,k:['tarih','muze'],h:2.5,m:1,b:1,w:8}]},
+    {n:'Stonehenge',en:'Stonehenge',la:51.17889,lo:-1.82611,ul:"Trenle Salisbury'ye yaklaşık 1,5 saat, oradan otobüsle.",S:[
+     {n:'Stonehenge',en:'Stonehenge',la:51.17889,lo:-1.82611,k:['tarih','manzara'],h:2,m:1,b:1,w:8}]}],
+   'Paris':[
+    {n:'Versay',en:'Palace of Versailles',la:48.8047,lo:2.1203,ul:"RER C ile yaklaşık 45 dakika.",S:[
+     {n:'Versay Sarayı ve bahçeleri',en:'Palace of Versailles',la:48.8047,lo:2.1203,k:['tarih','muze','doga'],h:4,m:1,b:1,w:9}]},
+    {n:'Giverny',en:'Giverny',la:49.075,lo:1.5356,ay:[4,5,6,7,8,9,10],ul:"Saint-Lazare'dan trenle Vernon'a yaklaşık 50 dakika, oradan servis otobüsüyle. Monet'nin evi ve bahçeleri 1 Nisan–1 Kasım arası açık.",S:[
+     {n:"Monet'nin evi ve bahçeleri",en:'Fondation Monet in Giverny',la:49.075,lo:1.5356,k:['muze','doga','manzara'],h:2.5,m:1,b:1,w:8}]},
+    {n:'Fontainebleau',en:'Palace of Fontainebleau',la:48.4022,lo:2.7006,ul:"Gare de Lyon'dan trenle yaklaşık 40 dakika, istasyondan otobüsle saraya.",S:[
+     {n:'Fontainebleau Sarayı',en:'Palace of Fontainebleau',la:48.4022,lo:2.7006,k:['tarih','muze','doga'],h:3,m:1,b:1,w:7}]}],
+   'Roma':[
+    {n:'Tivoli',en:'Tivoli, Lazio',la:41.9625,lo:12.79611,ul:"Otobüsle ya da trenle yaklaşık 1 saat.",S:[
+     {n:"Villa d'Este bahçeleri",en:"Villa d'Este",la:41.9625,lo:12.79611,k:['tarih','doga','manzara'],h:2,m:1,b:1,w:8},
+     {n:'Hadrianus Villası',en:"Hadrian's Villa",la:41.946,lo:12.77252,k:['tarih'],h:2,b:1,w:7}]},
+    {n:'Ostia Antica',en:'Ostia Antica',la:41.75583,lo:12.29167,ul:"Piramide'den trenle yaklaşık 30 dakika.",S:[
+     {n:'Ostia Antica antik kenti',en:'Ostia Antica',la:41.75583,lo:12.29167,k:['tarih'],h:3,m:1,b:1,w:7}]}]
+  };
   function yakinlar(city,ulke){ var iso=UL[ulke], H=DS[iso]||{}, L=(SV&&SV[iso])||[], me=L.filter(function(x){ return x[0]===city; })[0]; if(!me) return [];
-    return Object.keys(H).filter(function(n){ return n!==city&&H[n].s&&H[n].s.length>=3&&ada(iso,n)===ada(iso,city); }).map(function(n){ var c=L.filter(function(x){ return x[0]===n; })[0]; if(!c) return null; var km=hkm(me[2],me[3],c[2],c[3]), ht=htS(iso,city,n);
+    var KY=(GK[city]||[]).map(function(k){ return {n:k.n,en:k.en,km:hkm(me[2],me[3],k.la,k.lo),lat:k.la,lon:k.lo,S:k.S,koy:1,ul:k.ul,ay:k.ay}; });
+    var SH=Object.keys(H).filter(function(n){ return n!==city&&H[n].s&&H[n].s.length>=3&&ada(iso,n)===ada(iso,city); }).map(function(n){ var c=L.filter(function(x){ return x[0]===n; })[0]; if(!c) return null; var km=hkm(me[2],me[3],c[2],c[3]), ht=htS(iso,city,n);
       if(km<30||(km>280&&!(ht&&ht<=2.75))) return null; var w=H[n].s.slice(0,6).reduce(function(t,x){ return t+(x.w||0); },0), ek=ht?Math.min(km,ht*90):km; return {n:n,en:c[1],km:km,ht:ht,lat:c[2],lon:c[3],iata:H[n].iata,S:H[n].s,sc:w/(1+Math.pow(ek/150,2))}; })
-      .filter(Boolean).sort(function(a,b){ return b.sc-a.sc; }).slice(0,5); }
-  var YK=[], YSEC='', CIK={};
+      .filter(Boolean).sort(function(a,b){ return b.sc-a.sc; }).filter(function(c){ return !KY.some(function(k){ return hkm(k.lat,k.lon,c.lat,c.lon)<15; }); }).slice(0,KY.length?3:5);
+    return KY.concat(SH); }
+  var YK=[], YSEL=[], YDOK=false, CIK={};
   function e(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   /* Her önerilen yerin yanında "i": dokununca ya da üzerine gelince Vikipedi'den kısa bilgi */
   function iBt(en,tr,ad,yd){ return '<button type="button" class="vzr-bi" data-ien="'+e(en||'')+'" data-itr="'+e(tr||'')+'" data-iad="'+e(ad||tr||en||'')+'"'+(yd?' data-iyd="'+e(yd)+'"':'')+' aria-label="'+e(ad||tr||en||'')+' hakkında bilgi" aria-expanded="false">i</button>'; }
@@ -4136,12 +4224,22 @@ setInterval(guncelle,700); guncelle();
       if(es){ if(!es.kp){ var kp=Object.assign({},es.x); kp.k=es.x.k.slice(); es.o.x=kp; es.x=kp; es.kp=1; } var k=es.x; if(x.h>k.h) k.h=x.h; if(x.b&&!k.b) k.b=1; if(!k.f&&x.f) k.f=x.f; x.k.forEach(function(t){ if(k.k.indexOf(t)<0) k.k.push(t); }); return false; }
       AL.push({x:x,tk:tk,o:o}); return true; });
     var D=[]; for(var i=0;i<G;i++) D.push({st:[],h:0,z:{}});
-    var trip=null, nd=G, YT=null;
-    if(G>=2&&YM2==='gun'){ YT=(YSEC&&YK.filter(function(y){ return y.n===YSEC; })[0])||(G>=4?YK[0]:null)||null;
-      if(YT){ var tl=YT.S.map(function(x,i){ var sc=x.k.filter(function(k){return I.indexOf(k)>=0;}).length; return {x:x,i:i,sc:(x.w||0)+(x.m?1.5:0)+sc*0.8+bp(x)}; }).sort(function(a,b){ return b.sc-a.sc; }), th=0, ts=[];
-        tl.forEach(function(o){ if(D0&&kapali(o.x,tarih(D0,G-1))) return; if(ts.length<2||th+o.x.h<=Math.max(3,cap-3)){ if(ts.length>=6) return; var y=JSON.parse(JSON.stringify(o.x)); y.sh=YT.n; y.she=YT.en; y.z=YT.n; ts.push(y); th+=y.h; } });
-        trip={x:{n:YT.n,h:th,z:YT.n,k:[]},st:ts}; nd=G-1; }
-      else if(G>=4){ trip=L.filter(function(o){return o.x.d&&!(D0&&kapali(o.x,tarih(D0,G-1)));})[0]; if(trip) nd=G-1; } }
+    var trip=null, nd=G, YT=null, TR=[];
+    /* Günübirlik geziler: köy ve kasabalar önce, sonra yakın şehirler. Uzun rotada birden fazla; şehirde gezilecek yer azsa boş kalacak günler de günübirlik geziye ayrılır.
+       Kullanıcı "Rotama ekle" ya da "Çıkar" dediyse yalnızca onun seçtikleri. */
+    var mkT=function(Y,j){ var tl=Y.S.map(function(x,i){ var sc=x.k.filter(function(k){return I.indexOf(k)>=0;}).length; return {x:x,i:i,sc:(x.w||0)+(x.m?1.5:0)+sc*0.8+bp(x)}; }).sort(function(a,b){ return b.sc-a.sc; }), th=0, ts=[];
+        tl.forEach(function(o){ if(D0&&kapali(o.x,tarih(D0,j))) return; if(ts.length<2||th+o.x.h<=Math.max(3,cap-3)){ if(ts.length>=6) return; var y=JSON.parse(JSON.stringify(o.x)); y.sh=Y.koy?(Y.en||Y.n):Y.n; y.she=Y.en; y.z=Y.n; ts.push(y); th+=y.h; } });
+        return ts.length?{x:{n:Y.n,h:th,z:Y.n,k:[]},st:ts,yt:Y}:null; };
+    var mevsim=function(Y,j){ return !(Y.ay&&D0&&Y.ay.indexOf(tarih(D0,j).getMonth()+1)<0); };
+    if(G>=2&&YM2==='gun'&&YK.length){
+      var aday, k;
+      if(YDOK){ aday=YSEL.map(function(n){ return YK.filter(function(y){ return y.n===n; })[0]; }).filter(Boolean); k=Math.min(aday.length,G-1); }
+      else { aday=YK.slice(); k=G>=8?3:(G>=5?2:(G>=4?1:0));
+        var tot=L.reduce(function(t,o){ return t+(o.x.d?0:o.x.h); },0), need=Math.max(1,Math.ceil(tot/(cap*0.75)));
+        if(G>=3&&G-k>need) k=G-need; k=Math.min(k,G-1,aday.length); }
+      var ai=0; for(var q=0;q<k;q++){ var j=G-k+q, tt=null; while(ai<aday.length&&!tt){ var Y=aday[ai++]; if(mevsim(Y,j)) tt=mkT(Y,j); } if(tt) TR.push(tt); }
+      if(TR.length){ nd=G-TR.length; trip=TR[TR.length-1]; YT=trip.yt; } }
+    if(G>=4&&YM2==='gun'&&!TR.length){ trip=L.filter(function(o){return o.x.d&&!(D0&&kapali(o.x,tarih(D0,G-1)));})[0]; if(trip) nd=G-1; }
     var SC0=new Map(); L.forEach(function(o){ SC0.set(o.x,o.sc); });
     var budget=nd*cap*0.8, sel=[], used=0; L.forEach(function(o){ if(o.x.d) return; if(used+o.x.h<=budget){ sel.push(o.x); used+=o.x.h; } });
     var km=function(a,b){ return Math.hypot(a.la-b.la,(a.lo-b.lo)*Math.cos(a.la*Math.PI/180))*111; };
@@ -4175,7 +4273,7 @@ setInterval(guncelle,700); guncelle();
     /* Ada ve bölge rotası (Bali gibi): günleri bölgelere dağıt. Her bölge önce bir gün alır (puanı yüksek bölgeden başlayarak),
        kalan günler gezilecek yeri en çok kalan bölgeye verilir; bölgenin durakları kendi günlerine sığdığı kadar yerleşir. */
     var BGR=L.some(function(o){ return o.x.bg; }), trip0=trip&&trip.st?trip:null, YT0=YT;
-    if(BGR){ trip=null; YT=null; nd=G;
+    if(BGR){ trip=null; YT=null; nd=G; TR=trip0?[trip0]:[];
       var RG={}, RO=[]; L.forEach(function(o){ if(!o.x.bg) return; var z=o.x.z; if(!RG[z]){ RG[z]={z:z,L:[],sc:0,h:0,g:0}; RO.push(RG[z]); } var r=RG[z]; r.L.push(o); r.h+=o.x.h; if(r.L.length<=2) r.sc+=o.sc; });
       var tsf=function(j){ var t=tarih(D0,j); return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2); }, AC=[]; for(var q0=0;q0<G;q0++) if(!(D0&&C.bkap&&C.bkap.indexOf(tsf(q0))>=0)) AC.push(q0);
       RO.sort(function(a,b){ return b.sc-a.sc; }); var kg=AC.length;
@@ -4192,9 +4290,9 @@ setInterval(guncelle,700); guncelle();
       bos.forEach(function(d){ sh.slice().forEach(function(o){ var y=yp(d,o.x); if(d.h+(d.yp||0)+o.x.h+y<=cap){ d.st.push(o.x); d.h+=o.x.h; d.yp=(d.yp||0)+y; sh.splice(sh.indexOf(o),1); } }); });
       ndE=D.filter(function(d){ return d.st.length; }).length; if(ndE<G&&!(C.bkap&&AC.length<G)){ var dolu=D.filter(function(d){ return d.st.length; }), bs=D.filter(function(d){ return !d.st.length; }); D.length=0; Array.prototype.push.apply(D,dolu.concat(bs)); } }
     /* Ada ve bölge rotasında günübirlik şehir: son gün boşsa oraya, kullanıcı bir şehir seçtiyse son günün yerine */
-    if(BGR&&trip0&&(!D[G-1].st.length||YSEC)&&!(D0&&C.bkap&&C.bkap.indexOf(iso(tarih(D0,G-1)))>=0)){ trip=trip0; YT=YT0; nd=G-1; }
+    if(BGR&&trip0&&(!D[G-1].st.length||YDOK)&&!(D0&&C.bkap&&C.bkap.indexOf(iso(tarih(D0,G-1)))>=0)){ trip=trip0; YT=YT0; nd=G-1; } else if(BGR) TR=[];
     D.forEach(function(d,j){ if(j<nd){ d.z={}; d.st.forEach(function(x){ d.z[x.z]=1; }); } });
-    if(trip&&trip.st){ var td=D[G-1]; td.st=trip.st; td.h=trip.x.h; td.trip=1; td.yt=YT; td.z[YT.n]=1; }
+    if(trip&&trip.st){ TR.forEach(function(t,q){ var td=D[G-TR.length+q]; td.st=t.st; td.h=t.x.h; td.trip=1; td.yt=t.yt; td.z={}; td.z[t.yt.n]=1; }); }
     else if(trip){ var td=D[G-1]; td.st.push(trip.x); td.h=trip.x.h; td.trip=1; td.z[trip.x.z]=1; }
     var ord=function(x){ return x.k.indexOf('gece')>=0?3:(x.k.indexOf('yemek')>=0?1.5:(x.k.indexOf('muze')>=0||x.k.indexOf('tarih')>=0?0:1)); };
     var h='', mp=function(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+', '+city);};
@@ -4233,7 +4331,8 @@ setInterval(guncelle,700); guncelle();
       var zs=Object.keys(d.z); var dt=D0?tarih(D0,j):null;
       var klk=function(x){ var cy=x.she||x.sh||C.en||city; return 'https://tp.media/r?campaign_id=137&marker=820708&p=4110&trs=616871&u='+encodeURIComponent('https://www.klook.com/search/result/?query='+encodeURIComponent(x.kq||((x.en||x.n)+' '+cy))+(dt?'&date_range='+iso(dt):'')); }; /* Klook: o günün tarihiyle arar */ h+='<div class="vzr-d" data-j="'+j+'"><h3>'+(j+1)+'. gün'+(dt?' · '+dt.getDate()+' '+AY[dt.getMonth()]+' '+GUN[dt.getDay()]:'')+(d.yt?' · günübirlik gezi: '+e(d.yt.n):(d.trip?' · günübirlik gezi':(zs.length?' · '+e(zs.slice(0,2).join(', ')):'')))+'</h3><span class="note">Yaklaşık '+String(Math.round(d.h*2)/2).replace('.',',')+' saat gezi'+(d.yol>=0.25?' ve '+String(Math.max(0.5,Math.round(d.yol*2)/2)).replace('.',',')+' saat yol':'')+' (mola hariç)</span>';
       if(dt&&TTU[iso(dt)]) h+='<p class="vzr-tt">📅 '+e($('rtU').value)+' resmî tatil: '+e(TTU[iso(dt)])+'. Bazı müze ve dükkânlar kapalı ya da kısa saatli olabilir.</p>';
-      if(d.yt){ var Y0=d.yt, rl=rayl(ISO0); h+='<p class="vzr-ul">🚆 '+e(city)+' ile '+e(Y0.n)+' arası kuş uçuşu yaklaşık '+Math.round(Y0.km/10)*10+' km'+(Y0.ht?', hızlı trenle yaklaşık '+saatY(Y0.ht):'')+'. Sabah erken çıkıp akşam dönmeyi planla; yol süresini gitmeden kontrol et.<br>'+(rl?'Tren: '+rl+' · ':'')+'Otobüs: <a href="'+FLIX+'" target="_blank" rel="noopener">FlixBus ↗</a> · <a href="https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(city+', '+$('rtU').value)+'&destination='+encodeURIComponent(Y0.n+', '+$('rtU').value)+'&travelmode=transit" target="_blank" rel="noopener">Toplu taşıma yolu ↗</a></p>'; }
+      if(d.yt&&d.yt.koy){ var Y1=d.yt; h+='<p class="vzr-ul">🚆 '+e(Y1.n)+': '+e(Y1.ul||'')+' Sabah erken çıkıp akşam dönmeyi planla; saatleri gitmeden kontrol et.<br><a href="https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(city+', '+$('rtU').value)+'&destination='+encodeURIComponent(Y1.en+', '+$('rtU').value)+'&travelmode=transit" target="_blank" rel="noopener">Toplu taşıma yolu ↗</a></p>'; }
+      else if(d.yt){ var Y0=d.yt, rl=rayl(ISO0); h+='<p class="vzr-ul">🚆 '+e(city)+' ile '+e(Y0.n)+' arası kuş uçuşu yaklaşık '+Math.round(Y0.km/10)*10+' km'+(Y0.ht?', hızlı trenle yaklaşık '+saatY(Y0.ht):'')+'. Sabah erken çıkıp akşam dönmeyi planla; yol süresini gitmeden kontrol et.<br>'+(rl?'Tren: '+rl+' · ':'')+'Otobüs: <a href="'+FLIX+'" target="_blank" rel="noopener">FlixBus ↗</a> · <a href="https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(city+', '+$('rtU').value)+'&destination='+encodeURIComponent(Y0.n+', '+$('rtU').value)+'&travelmode=transit" target="_blank" rel="noopener">Toplu taşıma yolu ↗</a></p>'; }
       h+='<ol>';
       var onc=null, no=0; d.st.forEach(function(x){ if(!d.yt) t+=yolS(onc,x); onc=x; var sl=x.k.indexOf('gece')>=0?'Akşam':(t<3?'Sabah':(t<6?'Öğlen':'Akşam')); t+=x.h; var mp2=x.sh?function(q){ return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+', '+x.sh); }:mp;
         var kn=[]; if(x.kg&&x.kg.length) kn.push(x.kg.map(function(g){ return GUN[g]; }).join(', ')+' kapalı'); if(x.kay) kn.push('<span class="vzr-kay">'+(x.kay.n==='g'?GUN[tarih(D0,x.kay.g).getDay()]:tarih(D0,x.kay.g).getDate()+' '+AY[tarih(D0,x.kay.g).getMonth()])+' kapalı olduğu için bu güne alındı</span>'); if(x.kap) kn.push('<span class="vzr-kap">Rotandaki günlerde kapalı görünüyor; gitmeden saatlerine bak</span>');
@@ -4241,10 +4340,10 @@ setInterval(guncelle,700); guncelle();
       h+='</ol>'+(d.trip?'':ygm(d,j)+ymk(d.st,zs[0]))+'</div>'; });
     h+='<div class="vzr-yk vzr-lz" id="rtLz" hidden></div>';
     h+='<div class="vzr-yk vzr-lz vzr-rh" id="rtRh" hidden></div>';
-    if(YK.length){ var rl2=rayl(ISO0), ytn=YT&&D[G-1].yt?YT.n:'';
-      h+='<div class="vzr-yk" id="rtYk"><h3>🚆 Yakındaki şehirler</h3><p class="note" style="margin:0">'+(G>=2?(ytn?e(ytn)+' rotanın '+G+'. gününde. Başka bir şehre gitmek istersen onu seç; program ona göre yeniden düzenlenir.':'Bir gününü bunlardan birine ayırmak istersen şehri seç; program ona göre düzenlenir.'):'Rotan 1 gün; günübirlik gezi için en az 2 gün seç.')+' Mesafeler kuş uçuşu, tren süreleri yaklaşık en kısa süredir; gitmeden saatlere bak.</p><ul>'+
-        YK.map(function(y){ var on=y.n===ytn; return '<li'+(on?' class="on"':'')+'><div><b>'+e(y.n)+'</b>'+iBt(y.en||y.n,y.n,y.n)+' · yaklaşık '+Math.round(y.km/10)*10+' km'+(y.ht?' · hızlı trenle yaklaşık '+saatY(y.ht):'')+' · öne çıkanlar: '+y.S.slice(0,3).map(function(x){ return e(x.n)+iBt(x.en,x.n,x.n); }).join(', ')+'<br>'+(rl2?'Tren: '+rl2+' · ':'')+'<a href="'+FLIX+'" target="_blank" rel="noopener">FlixBus ↗</a> · <a href="https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(city+', '+$('rtU').value)+'&destination='+encodeURIComponent(y.n+', '+$('rtU').value)+'&travelmode=transit" target="_blank" rel="noopener">Toplu taşıma yolu ↗</a></div>'+
-          (G>=2?(on?'<button type="button" class="mini vzr-ykb" data-yk="">✓ Rotanda · Çıkar</button>':'<button type="button" class="mini vzr-ykb" data-yk="'+e(y.n)+'">Rotama ekle</button>'):'')+'</li>'; }).join('')+'</ul></div>'; }
+    if(YK.length){ var rl2=rayl(ISO0), TRN=[], TRG={}; D.forEach(function(d,j){ if(d.yt){ TRN.push(d.yt.n); TRG[d.yt.n]=j+1; } }); var koyV=YK.some(function(y){ return y.koy; });
+      h+='<div class="vzr-yk" id="rtYk"><h3>🚆 Yakındaki '+(koyV?'köy, kasaba ve şehirler':'şehirler')+'</h3><p class="note" style="margin:0">'+(G>=2?(TRN.length?TRN.map(function(n){ return e(n)+' rotanın '+TRG[n]+'. gününde'; }).join(', ')+'. Başka bir yere gitmek istersen onu ekle ya da çıkar; program ona göre yeniden düzenlenir.':'Bir gününü bunlardan birine ayırmak istersen seç; program ona göre düzenlenir.'):'Rotan 1 gün; günübirlik gezi için en az 2 gün seç.')+' Mesafeler kuş uçuşu, tren süreleri yaklaşık en kısa süredir; gitmeden saatlere bak.</p><ul>'+
+        YK.map(function(y){ var on=TRN.indexOf(y.n)>=0; return '<li'+(on?' class="on"':'')+'><div><b>'+e(y.n)+'</b>'+iBt(y.en||y.n,y.n,y.n)+' · yaklaşık '+Math.round(y.km/10)*10+' km'+(y.ht?' · hızlı trenle yaklaşık '+saatY(y.ht):'')+' · öne çıkanlar: '+y.S.slice(0,3).map(function(x){ return e(x.n)+iBt(x.en,x.n,x.n); }).join(', ')+'<br>'+(y.koy?e(y.ul||'')+' ':(rl2?'Tren: '+rl2+' · ':'')+'<a href="'+FLIX+'" target="_blank" rel="noopener">FlixBus ↗</a> · ')+'<a href="https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(city+', '+$('rtU').value)+'&destination='+encodeURIComponent((y.koy?y.en:y.n)+', '+$('rtU').value)+'&travelmode=transit" target="_blank" rel="noopener">Toplu taşıma yolu ↗</a></div>'+
+          (G>=2?(on?'<button type="button" class="mini vzr-ykb" data-yk="'+e(y.n)+'" data-ykc="1">✓ Rotanda · Çıkar</button>':'<button type="button" class="mini vzr-ykb" data-yk="'+e(y.n)+'">Rotama ekle</button>'):'')+'</li>'; }).join('')+'</ul></div>'; }
     var P=(window.VZ&&VZ.PART)||{}, aid=VZ.AID?VZ.AID():'', uU='', bU='', uT='Önce gidiş tarihini seç', bT=uT;
     if(D0){ var gd=D0, dn=iso(tarih(D0,G)), dm=function(x){ return x.slice(8,10)+x.slice(5,7); }, kt=function(x){ return tarih(x,0).getDate()+' '+AY[tarih(x,0).getMonth()]; };
       var ik=VZ.ucKod?VZ.ucKod(C.iata,C.ulke):C.iata; uU=ik?'https://www.aviasales.com/search/'+VZ.klk()+dm(gd)+ik+dm(dn)+K+'?currency=try&locale=tr&marker=820708':'https://www.aviasales.com/?currency=try&locale=tr&marker=820708'; uT=VZ.klkAd()+' → '+city+', '+kt(gd)+' – '+kt(dn)+', '+K+' kişi';
@@ -4367,9 +4466,11 @@ setInterval(guncelle,700); guncelle();
     if(b.hasAttribute('data-geri')){ Object.keys(CIK).forEach(function(k){ if(CIK[k]===j+1) delete CIK[k]; }); yenile(); return; }
     if(!n) return; var k=c+'|'+n; CIK[k]=j+1; yenile(); tost('“'+n+'” rotadan çıkarıldı.',function(){ delete CIK[k]; yenile(); }); });
   $('rtOut').addEventListener('click',function(ev){ var b=ev.target.closest&&ev.target.closest('.vzr-ykb'); if(!b) return; var n=b.getAttribute('data-yk');
-    YSEC=n; var r=document.querySelector('input[name="rtY"][value="'+(n?'gun':'tek')+'"]'); if(r) r.checked=true; plan();
-    var t=n?document.querySelector('#rtOut .vzr-d:last-of-type'):$('rtYk'); if(t) t.scrollIntoView({behavior:'smooth',block:'start'}); });
-  $('rtGo').addEventListener('click',function(){ var city=s.value, o=$('rtOut'); YSEC=''; CIK={}; if(VZ.rtHrGun) VZ.rtHrGun(0); var L=eksik(); eksikYaz(L); if(L.length){ var x=L[0][1], k=x.closest('label,fieldset')||x; k.scrollIntoView({behavior:'smooth',block:'center'}); try{ x.focus({preventScroll:true}); }catch(z){} return; }
+    var cik=b.getAttribute('data-ykc')==='1', cur=[].slice.call(document.querySelectorAll('#rtYk li.on .vzr-ykb')).map(function(x){ return x.getAttribute('data-yk'); });
+    if(cik) cur=cur.filter(function(x){ return x!==n; }); else if(n&&cur.indexOf(n)<0) cur.push(n);
+    YSEL=cur; YDOK=true; var r=document.querySelector('input[name="rtY"][value="'+(cur.length?'gun':'tek')+'"]'); if(r) r.checked=true; plan();
+    var t=null; if(!cik&&n) [].slice.call(document.querySelectorAll('#rtOut .vzr-d h3')).forEach(function(h3){ if(!t&&h3.textContent.indexOf('günübirlik gezi: '+n)>=0) t=h3.closest('.vzr-d'); }); if(!t) t=$('rtYk'); if(t) t.scrollIntoView({behavior:'smooth',block:'start'}); });
+  $('rtGo').addEventListener('click',function(){ var city=s.value, o=$('rtOut'); YSEL=[]; YDOK=false; CIK={}; if(VZ.rtHrGun) VZ.rtHrGun(0); var L=eksik(); eksikYaz(L); if(L.length){ var x=L[0][1], k=x.closest('label,fieldset')||x; k.scrollIntoView({behavior:'smooth',block:'center'}); try{ x.focus({preventScroll:true}); }catch(z){} return; }
     function bitti(){ var ul=u.value; Promise.all([hazirDosya(UL[ul]),SV?null:VZ.jget('veri/sehirler.json').then(function(j){ SV=j; }).catch(function(){})]).then(function(){ YK=yakinlar(city,ul); }).catch(function(){ YK=[]; }).then(function(){ plan(); o.scrollIntoView({behavior:'smooth',block:'start'}); }); }
     if(R[city]&&!R[city].osm){ bitti(); return; }
     var c=SEH[city]; if(!c) return; o.hidden=false; o.innerHTML='<p class="note">'+e(city)+' için duraklar hazırlanıyor… Bu ilk seferde 20–30 saniye sürebilir.</p>'; o.scrollIntoView({behavior:'smooth',block:'start'});
@@ -4377,7 +4478,7 @@ setInterval(guncelle,700); guncelle();
       C.en=c.en; bolgele(C,+$('rtG').value); R[city]=C; bitti(); })
       .catch(function(){ o.innerHTML='<p class="note">Şehir verisine şu an ulaşılamadı. Biraz sonra tekrar dene.</p>'; }); });
   $('rtOut').addEventListener('click',function(ev){ var m=ev.target.closest&&ev.target.closest('.vzr-mb'); if(!m) return; var g=m.parentNode, a=g.classList.toggle('acik'); m.setAttribute('aria-expanded',a?'true':'false'); m.textContent=a?'Daha az göster':'Daha fazla göster ('+m.getAttribute('data-n')+')'; });
-  $('rtOut').addEventListener('click',function(ev){ if(ev.target.id==='rtKaydet'&&VZ.uyelik){ var c=s.value; VZ.uyelik.kaydet('rota',c+', '+$('rtG').value+' gün'+($('rtD').value?' · '+$('rtD').value:''),{sehir:c,gun:+$('rtG').value,tarih:$('rtD').value,kisi:+$('rtK').value,tempo:+$('rtT').value,butce:rad('rtB'),yakin:rad('rtY'),ikinci:YSEC,cikar:Object.keys(CIK).map(function(k){ return k.split('|').slice(1).join('|'); }),ilgi:[].slice.call(document.querySelectorAll('#rtI input:checked')).map(function(x){return x.value;})}); return; } var a=ev.target.closest('a[href="#butce"]'); if(!a) return; var u=R[s.value].ulke, x=$('tmU'); if(x){ for(var i=0;i<x.options.length;i++){ if(x.options[i].text===u){ x.value=u; x.dispatchEvent(new Event('change')); } } } });
+  $('rtOut').addEventListener('click',function(ev){ if(ev.target.id==='rtKaydet'&&VZ.uyelik){ var c=s.value; VZ.uyelik.kaydet('rota',c+', '+$('rtG').value+' gün'+($('rtD').value?' · '+$('rtD').value:''),{sehir:c,gun:+$('rtG').value,tarih:$('rtD').value,kisi:+$('rtK').value,tempo:+$('rtT').value,butce:rad('rtB'),yakin:rad('rtY'),ikinci:YDOK?YSEL.slice():null,cikar:Object.keys(CIK).map(function(k){ return k.split('|').slice(1).join('|'); }),ilgi:[].slice.call(document.querySelectorAll('#rtI input:checked')).map(function(x){return x.value;})}); return; } var a=ev.target.closest('a[href="#butce"]'); if(!a) return; var u=R[s.value].ulke, x=$('tmU'); if(x){ for(var i=0;i<x.options.length;i++){ if(x.options[i].text===u){ x.value=u; x.dispatchEvent(new Event('change')); } } } });
   window.VZ=window.VZ||{}; VZ.ROTA=R;
 })();
 </script>
