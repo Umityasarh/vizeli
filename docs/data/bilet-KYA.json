@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "KYA",
- "okundu": "2026-12-28T11:08+03:00",
+ "okundu": "2026-12-29T02:26+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -49,36 +49,7 @@
      "ad": "Stuttgart",
      "kod": "STR",
      "populer": false,
-     "aylar": {
-      "2027-04": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 15798,
-       "en_ucuz": 15798,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2027-04-01",
-         "fiyat": 15798
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2027-04-01",
-         "fiyat": 15798
-        }
-       ],
-       "gunler": {
-        "2027-04-01": 15798
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Perşembe",
-         "ortalama": 15798,
-         "n": 1
-        }
-       ]
-      }
-     }
+     "aylar": {}
     },
     {
      "ad": "Hannover",
@@ -97,127 +68,13 @@
   "Avusturya": {
    "sehir": "Viyana",
    "kod": "VIE",
-   "aylar": {
-    "2027-01": {
-     "gun_sayisi": 3,
-     "veri_az": true,
-     "ortalama": 11413,
-     "en_ucuz": 10381,
-     "en_ucuz_gunler": [
-      {
-       "tarih": "2027-01-12",
-       "fiyat": 10381
-      },
-      {
-       "tarih": "2027-01-15",
-       "fiyat": 11598
-      },
-      {
-       "tarih": "2027-01-11",
-       "fiyat": 12259
-      }
-     ],
-     "en_pahali_gunler": [
-      {
-       "tarih": "2027-01-11",
-       "fiyat": 12259
-      },
-      {
-       "tarih": "2027-01-15",
-       "fiyat": 11598
-      },
-      {
-       "tarih": "2027-01-12",
-       "fiyat": 10381
-      }
-     ],
-     "gunler": {
-      "2027-01-11": 12259,
-      "2027-01-12": 10381,
-      "2027-01-15": 11598
-     },
-     "hafta_gunu": [
-      {
-       "gun": "Pazartesi",
-       "ortalama": 12259,
-       "n": 1
-      },
-      {
-       "gun": "Salı",
-       "ortalama": 10381,
-       "n": 1
-      },
-      {
-       "gun": "Cuma",
-       "ortalama": 11598,
-       "n": 1
-      }
-     ]
-    }
-   },
+   "aylar": {},
    "sehirler": [
     {
      "ad": "Viyana",
      "kod": "VIE",
      "populer": true,
-     "aylar": {
-      "2027-01": {
-       "gun_sayisi": 3,
-       "veri_az": true,
-       "ortalama": 11413,
-       "en_ucuz": 10381,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2027-01-12",
-         "fiyat": 10381
-        },
-        {
-         "tarih": "2027-01-15",
-         "fiyat": 11598
-        },
-        {
-         "tarih": "2027-01-11",
-         "fiyat": 12259
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2027-01-11",
-         "fiyat": 12259
-        },
-        {
-         "tarih": "2027-01-15",
-         "fiyat": 11598
-        },
-        {
-         "tarih": "2027-01-12",
-         "fiyat": 10381
-        }
-       ],
-       "gunler": {
-        "2027-01-11": 12259,
-        "2027-01-12": 10381,
-        "2027-01-15": 11598
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Pazartesi",
-         "ortalama": 12259,
-         "n": 1
-        },
-        {
-         "gun": "Salı",
-         "ortalama": 10381,
-         "n": 1
-        },
-        {
-         "gun": "Cuma",
-         "ortalama": 11598,
-         "n": 1
-        }
-       ]
-      }
-     }
+     "aylar": {}
     },
     {
      "ad": "Salzburg",
@@ -657,7 +514,36 @@
      "ad": "Venedik",
      "kod": "VCE",
      "populer": true,
-     "aylar": {}
+     "aylar": {
+      "2027-03": {
+       "gun_sayisi": 1,
+       "veri_az": true,
+       "ortalama": 13829,
+       "en_ucuz": 13829,
+       "en_ucuz_gunler": [
+        {
+         "tarih": "2027-03-06",
+         "fiyat": 13829
+        }
+       ],
+       "en_pahali_gunler": [
+        {
+         "tarih": "2027-03-06",
+         "fiyat": 13829
+        }
+       ],
+       "gunler": {
+        "2027-03-06": 13829
+       },
+       "hafta_gunu": [
+        {
+         "gun": "Cumartesi",
+         "ortalama": 13829,
+         "n": 1
+        }
+       ]
+      }
+     }
     },
     {
      "ad": "Napoli",
@@ -1211,27 +1097,27 @@
       "2027-02": {
        "gun_sayisi": 1,
        "veri_az": true,
-       "ortalama": 10065,
-       "en_ucuz": 10065,
+       "ortalama": 9810,
+       "en_ucuz": 9810,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-02-08",
-         "fiyat": 10065
+         "fiyat": 9810
         }
        ],
        "en_pahali_gunler": [
         {
          "tarih": "2027-02-08",
-         "fiyat": 10065
+         "fiyat": 9810
         }
        ],
        "gunler": {
-        "2027-02-08": 10065
+        "2027-02-08": 9810
        },
        "hafta_gunu": [
         {
          "gun": "Pazartesi",
-         "ortalama": 10065,
+         "ortalama": 9810,
          "n": 1
         }
        ]
@@ -1446,13 +1332,127 @@
   "KKTC": {
    "sehir": "Ercan (KKTC)",
    "kod": "ECN",
-   "aylar": {},
+   "aylar": {
+    "2027-03": {
+     "gun_sayisi": 1,
+     "veri_az": true,
+     "ortalama": 9911,
+     "en_ucuz": 9911,
+     "en_ucuz_gunler": [
+      {
+       "tarih": "2027-03-06",
+       "fiyat": 9911
+      }
+     ],
+     "en_pahali_gunler": [
+      {
+       "tarih": "2027-03-06",
+       "fiyat": 9911
+      }
+     ],
+     "gunler": {
+      "2027-03-06": 9911
+     },
+     "hafta_gunu": [
+      {
+       "gun": "Cumartesi",
+       "ortalama": 9911,
+       "n": 1
+      }
+     ]
+    },
+    "2027-07": {
+     "gun_sayisi": 1,
+     "veri_az": true,
+     "ortalama": 9655,
+     "en_ucuz": 9655,
+     "en_ucuz_gunler": [
+      {
+       "tarih": "2027-07-01",
+       "fiyat": 9655
+      }
+     ],
+     "en_pahali_gunler": [
+      {
+       "tarih": "2027-07-01",
+       "fiyat": 9655
+      }
+     ],
+     "gunler": {
+      "2027-07-01": 9655
+     },
+     "hafta_gunu": [
+      {
+       "gun": "Perşembe",
+       "ortalama": 9655,
+       "n": 1
+      }
+     ]
+    }
+   },
    "sehirler": [
     {
      "ad": "Ercan (KKTC)",
      "kod": "ECN",
      "populer": true,
-     "aylar": {}
+     "aylar": {
+      "2027-03": {
+       "gun_sayisi": 1,
+       "veri_az": true,
+       "ortalama": 9911,
+       "en_ucuz": 9911,
+       "en_ucuz_gunler": [
+        {
+         "tarih": "2027-03-06",
+         "fiyat": 9911
+        }
+       ],
+       "en_pahali_gunler": [
+        {
+         "tarih": "2027-03-06",
+         "fiyat": 9911
+        }
+       ],
+       "gunler": {
+        "2027-03-06": 9911
+       },
+       "hafta_gunu": [
+        {
+         "gun": "Cumartesi",
+         "ortalama": 9911,
+         "n": 1
+        }
+       ]
+      },
+      "2027-07": {
+       "gun_sayisi": 1,
+       "veri_az": true,
+       "ortalama": 9655,
+       "en_ucuz": 9655,
+       "en_ucuz_gunler": [
+        {
+         "tarih": "2027-07-01",
+         "fiyat": 9655
+        }
+       ],
+       "en_pahali_gunler": [
+        {
+         "tarih": "2027-07-01",
+         "fiyat": 9655
+        }
+       ],
+       "gunler": {
+        "2027-07-01": 9655
+       },
+       "hafta_gunu": [
+        {
+         "gun": "Perşembe",
+         "ortalama": 9655,
+         "n": 1
+        }
+       ]
+      }
+     }
     }
    ]
   },

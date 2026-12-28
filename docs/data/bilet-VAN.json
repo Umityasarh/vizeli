@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "VAN",
- "okundu": "2026-12-28T11:08+03:00",
+ "okundu": "2026-12-29T02:26+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -1080,71 +1080,13 @@
   "Japonya": {
    "sehir": "Tokyo",
    "kod": "TYO",
-   "aylar": {
-    "2027-03": {
-     "gun_sayisi": 1,
-     "veri_az": true,
-     "ortalama": 71016,
-     "en_ucuz": 71016,
-     "en_ucuz_gunler": [
-      {
-       "tarih": "2027-03-15",
-       "fiyat": 71016
-      }
-     ],
-     "en_pahali_gunler": [
-      {
-       "tarih": "2027-03-15",
-       "fiyat": 71016
-      }
-     ],
-     "gunler": {
-      "2027-03-15": 71016
-     },
-     "hafta_gunu": [
-      {
-       "gun": "Pazartesi",
-       "ortalama": 71016,
-       "n": 1
-      }
-     ]
-    }
-   },
+   "aylar": {},
    "sehirler": [
     {
      "ad": "Tokyo",
      "kod": "TYO",
      "populer": true,
-     "aylar": {
-      "2027-03": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 71016,
-       "en_ucuz": 71016,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2027-03-15",
-         "fiyat": 71016
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2027-03-15",
-         "fiyat": 71016
-        }
-       ],
-       "gunler": {
-        "2027-03-15": 71016
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Pazartesi",
-         "ortalama": 71016,
-         "n": 1
-        }
-       ]
-      }
-     }
+     "aylar": {}
     }
    ]
   },
