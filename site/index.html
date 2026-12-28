@@ -4234,7 +4234,7 @@ setInterval(guncelle,700); guncelle();
     if(G>=2&&YM2==='gun'&&YK.length){
       var aday, k;
       if(YDOK){ aday=YSEL.map(function(n){ return YK.filter(function(y){ return y.n===n; })[0]; }).filter(Boolean); k=Math.min(aday.length,G-1); }
-      else { aday=YK.slice(); k=G>=8?3:(G>=5?2:(G>=4?1:0));
+      else { aday=YK.some(function(y){ return y.koy; })?YK.filter(function(y){ return y.koy||y.km<=150; }):YK.slice(); k=G>=8?3:(G>=5?2:(G>=4?1:0)); /* köyü olan şehirde uzak şehirler kendiliğinden eklenmez; listeden eklenebilir */
         var tot=L.reduce(function(t,o){ return t+(o.x.d?0:o.x.h); },0), need=Math.max(1,Math.ceil(tot/(cap*0.75)));
         var kmax=Math.max(k,G<=3?1:Math.ceil(G/2)); if(G>=3&&G-k>need) k=Math.min(G-need,kmax); k=Math.min(k,G-1,aday.length); }
       var ai=0; for(var q=0;q<k;q++){ var j=G-k+q, tt=null; while(ai<aday.length&&!tt){ var Y=aday[ai++]; if(mevsim(Y,j)) tt=mkT(Y,j); } if(tt) TR.push(tt); }
