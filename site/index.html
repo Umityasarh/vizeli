@@ -4236,7 +4236,7 @@ setInterval(guncelle,700); guncelle();
       if(YDOK){ aday=YSEL.map(function(n){ return YK.filter(function(y){ return y.n===n; })[0]; }).filter(Boolean); k=Math.min(aday.length,G-1); }
       else { aday=YK.slice(); k=G>=8?3:(G>=5?2:(G>=4?1:0));
         var tot=L.reduce(function(t,o){ return t+(o.x.d?0:o.x.h); },0), need=Math.max(1,Math.ceil(tot/(cap*0.75)));
-        if(G>=3&&G-k>need) k=G-need; k=Math.min(k,G-1,aday.length); }
+        var kmax=Math.max(k,G<=3?1:Math.ceil(G/2)); if(G>=3&&G-k>need) k=Math.min(G-need,kmax); k=Math.min(k,G-1,aday.length); }
       var ai=0; for(var q=0;q<k;q++){ var j=G-k+q, tt=null; while(ai<aday.length&&!tt){ var Y=aday[ai++]; if(mevsim(Y,j)) tt=mkT(Y,j); } if(tt) TR.push(tt); }
       if(TR.length){ nd=G-TR.length; trip=TR[TR.length-1]; YT=trip.yt; } }
     if(G>=4&&YM2==='gun'&&!TR.length){ trip=L.filter(function(o){return o.x.d&&!(D0&&kapali(o.x,tarih(D0,G-1)));})[0]; if(trip) nd=G-1; }
