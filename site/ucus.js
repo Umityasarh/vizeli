@@ -182,13 +182,18 @@ tik.home=function(t){tepe(t);YOL.forEach(function(y){y.uc();});};
   gv.innerHTML=AD.map(function(a){return '<div hidden style="--c:'+a[1]+'"><span>'+a[0]+'</span><b></b></div>';}).join('')+'<p hidden>Ülkeni seç, ücretler bavula girsin.</p>';
   var say=function(i){var v=parseFloat(String(($(i)||{}).value||'').replace(',','.'));return isFinite(v)&&v>0?v:0;},son='',tp=0,ra=0;
   ch.addEventListener('click',function(e){var b=e.target.closest('button');if(b) degis($('tmU'),b.getAttribute('data-n'));});
-  function hes(){var n=$('tmU').value,k=Math.max(1,Math.round(say('tmK'))||1),m=/1 € = ([\d.,]+)/.exec($('tmKurN').textContent),kur=say('tmKur')||(m?parseFloat(m[1].replace(/\./g,'').replace(',','.')):0),g=$('tmG').value,d=$('tmD').value,ge=g&&d?Math.max(0,Math.round((new Date(d)-new Date(g))/864e5)):0;
-    var eu=function(i){return /\(€\)/.test(($(i)||{}).textContent||'');},X=[[say('tmB')*k,0],[say('tmV')*k,eu('tmVL')],[say('tmS')*k,eu('tmSL')],[say('tmN')*ge,0],[say('tmSi')*k,0]],key=JSON.stringify([n,X,kur]);if(key===son) return;son=key;isaret(ch,n);
-    var t=0,e=0,W2=X.map(function(x){if(x[1]&&!kur){e+=x[0];return x[0]*50;}var v=x[1]?x[0]*kur:x[0];t+=v;return v;}),sum=W2.reduce(function(a,b){return a+b;},0)||1,ek2=[];
-    X.forEach(function(x,i){var c=gv.children[i];c.hidden=false;c.classList.toggle('bos',!x[0]);if(!x[0]) ek2.push(['uçak','vize ücreti','merkez hizmeti','konaklama','sigorta'][i]);c.style.setProperty('--f',x[0]?1+W2[i]/sum*3:1);c.lastChild.textContent=!x[0]?'—':x[1]&&!kur?(Math.round(x[0]*100)/100).toLocaleString('tr-TR')+' €':tl(W2[i])+' TL';});
+  /* Kalemler ve toplam, Bütçe kartıyla aynı kaynaktan (VZ.butceHesap): bavuldaki toplam kart toplamıyla birebir aynı */
+  var eus=function(n){return (Math.round(n*100)/100).toLocaleString('tr-TR');};
+  function sigdir(el,yazi){el.style.fontSize='';el.textContent=yazi;var w=el.clientWidth,sw=el.scrollWidth;if(w>0&&sw>w){var fs=parseFloat(getComputedStyle(el).fontSize)||48;el.style.fontSize=Math.max(22,Math.floor(fs*w/sw*0.96))+'px';}}
+  addEventListener('resize',function(){son='';});
+  function hes(){var H=window.VZ&&VZ.butceHesap?VZ.butceHesap():null;if(!H) return;var n=$('tmU').value,k=H.k,ge=H.ge,key=JSON.stringify([n,H.K.map(function(x){return [x.val,x.tl];}),H.kur,innerWidth]);if(key===son) return;son=key;isaret(ch,n);
+    var M={b:0,v:1,s:2,ko:3,si:4},X=[null,null,null,null,null];H.K.forEach(function(x){X[M[x.k]]=x;});
+    var W2=X.map(function(x){return !x||!x.val?0:(x.tl==null?x.val*50:x.tl);}),sum=W2.reduce(function(a,b){return a+b;},0)||1,ek2=[],NM=['uçak','vize ücreti','merkez hizmeti','konaklama','sigorta'];
+    X.forEach(function(x,i){var c=gv.children[i],v=x&&x.val;c.hidden=false;c.classList.toggle('bos',!v);if(!v) ek2.push(NM[i]);c.style.setProperty('--f',v?1+W2[i]/sum*3:1);c.lastChild.textContent=!v?'—':x.tl==null?eus(x.val)+' €':tl(x.tl)+' TL';});
     gv.lastChild.hidden=true;cancelAnimationFrame(ra);
-    var a=tp,t0=performance.now(),f=function(z){var p=still?1:cl((z-t0)/650);tp=lerp(a,t,1-Math.pow(1-p,3));top.textContent=e&&t?tl(tp)+' TL + '+tl(e)+' €':e?tl(e)+' €':tl(tp)+' TL';if(p<1) ra=requestAnimationFrame(f);};top.style.fontSize=e&&t?'clamp(2.1rem,10vw,4.4rem)':'';f(t0);
-    nt.textContent=(n?n+', '+k+' kişi'+(ge?', '+ge+' gece':'')+'. ':'')+(ek2.length?'Henüz eklenmedi: '+ek2.join(', ')+'.':'Hepsi bavulda.');
+    var t=H.tl,e=H.eur,yaz=function(v){return e&&t?tl(v)+' TL + '+eus(e)+' €':e?eus(e)+' €':tl(v)+' TL';};
+    sigdir(top,yaz(t));var a=tp,t0=performance.now(),f=function(z){var p=still?1:cl((z-t0)/650);tp=p>=1?t:lerp(a,t,1-Math.pow(1-p,3));top.textContent=yaz(tp);if(p<1) ra=requestAnimationFrame(f);};f(t0);
+    nt.textContent=(n?n+', '+k+' kişi'+(ge>0?', '+ge+' gece':'')+'. ':'')+(ek2.length?'Henüz eklenmedi: '+ek2.join(', ')+'.':'Hepsi bavulda.')+(H.yuv?' Kalemler tam liraya yuvarlandı; toplam kalemlerin toplamıdır.':'');
     gv.classList.remove('sal');void gv.offsetWidth;gv.classList.add('sal');}
   /* bilet verisi ülke listesinden önce gelirse alan boş kalıyor; ekran ilk açıldığında bir kez yeniden sordur */
   var z=0,bk=0;tik.butce=function(t){if(!bk) bk=t;if(bk>0&&t-bk>900){bk=-1;if(!$('tmB').value&&$('tmC')) $('tmC').dispatchEvent(new Event('change'));}if(t-z>350){z=t;hes();}};hes();
