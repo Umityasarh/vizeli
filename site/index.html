@@ -3820,7 +3820,7 @@ setInterval(guncelle,700); guncelle();
 .vzr-akt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--brand-soft,#efe9fb) 45%,var(--surface,#fff));font-size:.9rem;line-height:1.35}
 .vzr-akt[hidden]{display:none}.vzr-akt>span{flex:1 1 220px;min-width:0}
 .vzr-alt{position:sticky;bottom:calc(var(--vz-bb,0px) + 10px);z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--surface,#fff) 94%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 10px 26px -14px rgba(42,24,80,.45)}
-.vzr-alt[hidden]{display:none}.vzr-alt .lnk{margin-left:auto}.vzr-alt-k{font-weight:700;font-size:.9rem;color:var(--ok,#15803d)}
+.vzr-alt[hidden]{display:none}.vzr-alt .lnk,.vzr-akt .lnk{all:unset;cursor:pointer;margin-left:auto;padding:6px 4px;font:700 .85rem var(--f-body,inherit);color:var(--brand,#6a35c9)}.vzr-akt.yalniz{background:none;border:0;padding:0}.vzr-alt-k{font-weight:700;font-size:.9rem;color:var(--ok,#15803d)}
 .vzr-alt-u{flex:1 1 100%;min-width:0;font:inherit;font-size:.8rem;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface,#fff);color:var(--ink)}
 .vzr-tmp{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,#f59e0b 14%,var(--surface,#fff));font-size:.86rem;line-height:1.4}
 .vzr-ykp{display:inline-flex;align-items:center;color:var(--muted);cursor:default;border-style:dashed!important}
@@ -3853,7 +3853,7 @@ body.vz-sf .vzbar{z-index:58}
   VZ.kimlik=function(x){ return String(x==null?'':x).toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^\p{L}\p{N}]+/gu,' ').trim(); };
   /* Ekranın altında ne kadar yer kapalı: alt menü (.vz-bb) ve data-alt-cubuk işaretli yapışkan çubuklar */
   VZ.altBosluk=function(){ var H=window.innerHeight||document.documentElement.clientHeight, ust=H;
-    [].forEach.call(document.querySelectorAll('.vz-bb,[data-alt-cubuk]'),function(el){ if(!el.offsetParent&&getComputedStyle(el).position!=='fixed') return; var r=el.getBoundingClientRect(); if(!r.height||r.bottom<H-4||r.top<H*0.5) return; if(r.top<ust) ust=r.top; });
+    [].forEach.call(document.querySelectorAll('.vz-bb,[data-alt-cubuk]'),function(el){ if(!el.offsetParent&&getComputedStyle(el).position!=='fixed') return; var r=el.getBoundingClientRect(); if(!r.height||r.top>=H||r.bottom<=0||r.top<H*0.5) return; if(r.top<ust) ust=r.top; });
     return Math.max(0,Math.round(H-ust)); };
   var T=null, Z=0, DUR=false;
   function kapat(){ if(!T) return; T.classList.remove('on'); clearTimeout(Z); Z=setTimeout(function(){ if(T&&!T.classList.contains('on')) T.hidden=true; },220); }
@@ -4378,11 +4378,11 @@ body.vz-sf .vzbar{z-index:58}
     if(trip&&trip.st){ TR.forEach(function(t,q){ var td=D[G-TR.length+q]; td.st=t.st; td.h=t.x.h; td.trip=1; td.yt=t.yt; td.z={}; td.z[t.yt.n]=1; }); }
     else if(trip){ var td=D[G-1]; td.st.push(trip.x); td.h=trip.x.h; td.trip=1; td.z[trip.x.z]=1; }
     /* Gün temposu (her şehir ve tarih için aynı kural): bir şehir gününde birden fazla ağır etkinlik olmasın.
-       Ağır = büyük müze, 3 saat ve üstü yer ya da şehir merkezinden 15 km'den uzak dış çıkış. Önce puanı düşük olanı ağır etkinliği olmayan, yeri olan bir güne taşı;
+       Ağır = 2,5 saat ve üstü yer (büyük müze, uzun tur) ya da şehir merkezinden 15 km'den uzak dış çıkış. Önce puanı düşük olanı ağır etkinliği olmayan, yeri olan bir güne taşı;
        taşınamazsa gün kartında uyarı ve öneri gösterilir. Ada/bölge rotalarında günler bölgeye bağlı olduğu için taşıma yapılmaz, yalnız uyarı. */
     var MLa=C.lat!=null?C.lat:(MK&&MK[0]), MLo=C.lon!=null?C.lon:(MK&&MK[1]);
     var uzakX=function(x){ return !!x.d||(MLa!=null&&x.la!=null&&!x.bg&&hkm(MLa,MLo,x.la,x.lo)>15); };
-    var agir=function(x){ return bm(x)||x.h>=3||uzakX(x); }, agS=function(d){ return d.st.filter(agir).length; };
+    var agir=function(x){ return x.h>=2.5||uzakX(x); }, agS=function(d){ return d.st.filter(agir).length; };
     if(!BGR) for(var j5=0;j5<G;j5++){ var d5=D[j5], gv5=0; if(d5.trip||d5.yt) continue;
       while(agS(d5)>1&&gv5++<6){ var x5=d5.st.filter(agir).sort(function(a,b){ return (SC0.get(a)||0)-(SC0.get(b)||0); })[0], hd5=-1;
         for(var t5=0;t5<G;t5++){ var e5=D[t5]; if(t5===j5||e5.trip||e5.yt||agS(e5)>0||e5.h+x5.h>cap+0.5) continue; if(D0&&kapali(x5,tarih(D0,t5))) continue; if(hd5<0||e5.h<D[hd5].h) hd5=t5; }
@@ -4426,7 +4426,7 @@ body.vz-sf .vzbar{z-index:58}
       if(!d.yt) son=d.st[d.st.length-1]; var t=0;
       var zs=Object.keys(d.z); var dt=D0?tarih(D0,j):null;
       var klk=function(x){ var cy=x.she||x.sh||C.en||city; return 'https://tp.media/r?campaign_id=137&marker=820708&p=4110&trs=616871&u='+encodeURIComponent('https://www.klook.com/search/result/?query='+encodeURIComponent(x.kq||((x.en||x.n)+' '+cy))+(dt?'&date_range='+iso(dt):'')); }; /* Klook: o günün tarihiyle arar */ h+='<div class="vzr-d" data-j="'+j+'"><h3>'+(j+1)+'. gün'+(dt?' · '+dt.getDate()+' '+AY[dt.getMonth()]+' '+GUN[dt.getDay()]:'')+(d.yt?' · günübirlik gezi: '+e(VZ.baslik(d.yt.n)):(d.trip?' · günübirlik gezi':(zs.length?' · '+e(zs.slice(0,2).map(VZ.baslik).join(', ')):'')))+'</h3><span class="note">Yaklaşık '+String(Math.round(d.h*2)/2).replace('.',',')+' saat gezi'+(d.yol>=0.25?' ve '+String(Math.max(0.5,Math.round(d.yol*2)/2)).replace('.',',')+' saat yol':'')+' (mola hariç)</span>';
-      (function(){ var A=d.yt?d.st.filter(function(x){ return bm(x)||x.h>=3; }):d.st.filter(agir); if(A.length<2||d.trip) return; var bos=-1; D.forEach(function(q,t){ if(bos<0&&t!==j&&!q.trip&&!q.yt&&!q.st.filter(agir).length&&q.h+A[0].h<=cap+0.5) bos=t; });
+      (function(){ var A=d.yt?d.st.filter(function(x){ return x.h>=2.5; }):d.st.filter(agir); if(A.length<2||d.trip) return; var bos=-1; D.forEach(function(q,t){ if(bos<0&&t!==j&&!q.trip&&!q.yt&&!q.st.filter(agir).length&&q.h+A[0].h<=cap+0.5) bos=t; });
         h+='<p class="vzr-tmp">⚠️ Yoğun gün: '+A.slice(0,3).map(function(x){ return e(VZ.baslik(x.n)); }).join(' ve ')+(d.yt?' dış çıkışla aynı güne düştü':' aynı güne düştü')+'. '+(bos>=0?'İstersen birini '+(bos+1)+'. güne taşı ya da çıkar.':'İstersen birini “Rotadan çıkar” ile çıkar, gün sayısını artır ya da tempoyu “Sakin” seç.')+'</p>'; })();
       if(dt&&TTU[iso(dt)]) h+='<p class="vzr-tt">📅 '+e(VZ.baslik($('rtU').value))+' resmî tatil: '+e(TTU[iso(dt)])+'. Bazı müze ve dükkânlar kapalı ya da kısa saatli olabilir.</p>';
       if(d.yt&&d.yt.koy){ var Y1=d.yt; h+='<p class="vzr-ul">🚆 '+e(Y1.n)+': '+e(Y1.ul||'')+' Sabah erken çıkıp akşam dönmeyi planla; saatleri gitmeden kontrol et.<br><a href="https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(city+', '+$('rtU').value)+'&destination='+encodeURIComponent(Y1.en+', '+$('rtU').value)+'&travelmode=transit" target="_blank" rel="noopener">Toplu taşıma yolu ↗</a></p>'; }
@@ -4637,7 +4637,7 @@ body.vz-sf .vzbar{z-index:58}
     if(AKT) h='<span>📌 <b>'+e(AKT.baslik)+'</b> '+(AKT.degisti?'planından başladın; değişiklikler henüz kaydedilmedi.':'planın açık.')+'</span>';
     else if(T&&T.v&&T.v.sehir&&!TBAK&&!dolu()) h='<span>📝 Kaydetmediğin bir rota taslağın var: <b>'+e(rtBaslik(T.v))+'</b></span><button type="button" class="mini" data-rt="taslak">Taslağa dön</button><button type="button" class="lnk" data-rt="taslakx">Kapat</button>';
     if(AKT||dolu()) h+='<button type="button" class="mini" data-rt="yeni">+ Yeni rota oluştur</button>';
-    if(b.innerHTML!==h) b.innerHTML=h; b.hidden=!h; }
+    if(b.innerHTML!==h) b.innerHTML=h; b.hidden=!h; b.classList.toggle('yalniz',!AKT&&h.indexOf('<span>')<0); }
   function altYaz(){ var b=$('rtAlt'); if(!b) return; var kay=!!(AKT&&!AKT.degisti), uy=!!VZ.uyelik;
     b.innerHTML=(uy?(kay?'<span class="vzr-alt-k">✓ Kayıtlı planlarında</span>':'<button type="button" class="mini p" id="rtKaydet">💾 Bu rotayı kaydet</button>'):'')+((kay||!uy)?'<button type="button" class="mini" id="rtPaylas">🔗 Paylaş</button>':'')+'<button type="button" class="lnk" data-rt="yeni">+ Yeni rota</button>';
     b.hidden=false; }
