@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "SZF",
- "okundu": "2026-12-29T02:26+03:00",
+ "okundu": "2026-12-29T11:20+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -341,13 +341,71 @@
   "Hollanda": {
    "sehir": "Amsterdam",
    "kod": "AMS",
-   "aylar": {},
+   "aylar": {
+    "2027-01": {
+     "gun_sayisi": 1,
+     "veri_az": true,
+     "ortalama": 15092,
+     "en_ucuz": 15092,
+     "en_ucuz_gunler": [
+      {
+       "tarih": "2027-01-11",
+       "fiyat": 15092
+      }
+     ],
+     "en_pahali_gunler": [
+      {
+       "tarih": "2027-01-11",
+       "fiyat": 15092
+      }
+     ],
+     "gunler": {
+      "2027-01-11": 15092
+     },
+     "hafta_gunu": [
+      {
+       "gun": "Pazartesi",
+       "ortalama": 15092,
+       "n": 1
+      }
+     ]
+    }
+   },
    "sehirler": [
     {
      "ad": "Amsterdam",
      "kod": "AMS",
      "populer": true,
-     "aylar": {}
+     "aylar": {
+      "2027-01": {
+       "gun_sayisi": 1,
+       "veri_az": true,
+       "ortalama": 15092,
+       "en_ucuz": 15092,
+       "en_ucuz_gunler": [
+        {
+         "tarih": "2027-01-11",
+         "fiyat": 15092
+        }
+       ],
+       "en_pahali_gunler": [
+        {
+         "tarih": "2027-01-11",
+         "fiyat": 15092
+        }
+       ],
+       "gunler": {
+        "2027-01-11": 15092
+       },
+       "hafta_gunu": [
+        {
+         "gun": "Pazartesi",
+         "ortalama": 15092,
+         "n": 1
+        }
+       ]
+      }
+     }
     },
     {
      "ad": "Rotterdam",
@@ -760,9 +818,9 @@
    "kod": "BAK",
    "aylar": {
     "2027-01": {
-     "gun_sayisi": 12,
+     "gun_sayisi": 11,
      "veri_az": false,
-     "ortalama": 14261,
+     "ortalama": 14276,
      "en_ucuz": 12761,
      "en_ucuz_gunler": [
       {
@@ -813,7 +871,6 @@
       "2027-01-09": 13635,
       "2027-01-12": 14184,
       "2027-01-15": 13280,
-      "2027-01-16": 14088,
       "2027-01-18": 14192,
       "2027-01-24": 13949,
       "2027-01-25": 12761,
@@ -850,8 +907,8 @@
       },
       {
        "gun": "Cumartesi",
-       "ortalama": 15087,
-       "n": 3
+       "ortalama": 15586,
+       "n": 2
       },
       {
        "gun": "Pazar",
@@ -952,9 +1009,9 @@
      "populer": true,
      "aylar": {
       "2027-01": {
-       "gun_sayisi": 12,
+       "gun_sayisi": 11,
        "veri_az": false,
-       "ortalama": 14261,
+       "ortalama": 14276,
        "en_ucuz": 12761,
        "en_ucuz_gunler": [
         {
@@ -1005,7 +1062,6 @@
         "2027-01-09": 13635,
         "2027-01-12": 14184,
         "2027-01-15": 13280,
-        "2027-01-16": 14088,
         "2027-01-18": 14192,
         "2027-01-24": 13949,
         "2027-01-25": 12761,
@@ -1042,8 +1098,8 @@
         },
         {
          "gun": "Cumartesi",
-         "ortalama": 15087,
-         "n": 3
+         "ortalama": 15586,
+         "n": 2
         },
         {
          "gun": "Pazar",

@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "EZS",
- "okundu": "2026-12-29T02:26+03:00",
+ "okundu": "2026-12-29T11:20+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -44,34 +44,6 @@
      "kod": "CGN",
      "populer": false,
      "aylar": {
-      "2026-12": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 28758,
-       "en_ucuz": 28758,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2026-12-29",
-         "fiyat": 28758
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2026-12-29",
-         "fiyat": 28758
-        }
-       ],
-       "gunler": {
-        "2026-12-29": 28758
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Salı",
-         "ortalama": 28758,
-         "n": 1
-        }
-       ]
-      },
       "2027-01": {
        "gun_sayisi": 1,
        "veri_az": true,
@@ -809,27 +781,27 @@
     "2027-01": {
      "gun_sayisi": 1,
      "veri_az": true,
-     "ortalama": 14080,
-     "en_ucuz": 14080,
+     "ortalama": 14397,
+     "en_ucuz": 14397,
      "en_ucuz_gunler": [
       {
        "tarih": "2027-01-08",
-       "fiyat": 14080
+       "fiyat": 14397
       }
      ],
      "en_pahali_gunler": [
       {
        "tarih": "2027-01-08",
-       "fiyat": 14080
+       "fiyat": 14397
       }
      ],
      "gunler": {
-      "2027-01-08": 14080
+      "2027-01-08": 14397
      },
      "hafta_gunu": [
       {
        "gun": "Cuma",
-       "ortalama": 14080,
+       "ortalama": 14397,
        "n": 1
       }
      ]
@@ -844,27 +816,27 @@
       "2027-01": {
        "gun_sayisi": 1,
        "veri_az": true,
-       "ortalama": 14080,
-       "en_ucuz": 14080,
+       "ortalama": 14397,
+       "en_ucuz": 14397,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-01-08",
-         "fiyat": 14080
+         "fiyat": 14397
         }
        ],
        "en_pahali_gunler": [
         {
          "tarih": "2027-01-08",
-         "fiyat": 14080
+         "fiyat": 14397
         }
        ],
        "gunler": {
-        "2027-01-08": 14080
+        "2027-01-08": 14397
        },
        "hafta_gunu": [
         {
          "gun": "Cuma",
-         "ortalama": 14080,
+         "ortalama": 14397,
          "n": 1
         }
        ]
@@ -1011,13 +983,99 @@
   "Rusya": {
    "sehir": "Moskova",
    "kod": "MOW",
-   "aylar": {},
+   "aylar": {
+    "2027-01": {
+     "gun_sayisi": 2,
+     "veri_az": true,
+     "ortalama": 19155,
+     "en_ucuz": 18519,
+     "en_ucuz_gunler": [
+      {
+       "tarih": "2027-01-03",
+       "fiyat": 18519
+      },
+      {
+       "tarih": "2027-01-04",
+       "fiyat": 19791
+      }
+     ],
+     "en_pahali_gunler": [
+      {
+       "tarih": "2027-01-04",
+       "fiyat": 19791
+      },
+      {
+       "tarih": "2027-01-03",
+       "fiyat": 18519
+      }
+     ],
+     "gunler": {
+      "2027-01-03": 18519,
+      "2027-01-04": 19791
+     },
+     "hafta_gunu": [
+      {
+       "gun": "Pazartesi",
+       "ortalama": 19791,
+       "n": 1
+      },
+      {
+       "gun": "Pazar",
+       "ortalama": 18519,
+       "n": 1
+      }
+     ]
+    }
+   },
    "sehirler": [
     {
      "ad": "Moskova",
      "kod": "MOW",
      "populer": true,
-     "aylar": {}
+     "aylar": {
+      "2027-01": {
+       "gun_sayisi": 2,
+       "veri_az": true,
+       "ortalama": 19155,
+       "en_ucuz": 18519,
+       "en_ucuz_gunler": [
+        {
+         "tarih": "2027-01-03",
+         "fiyat": 18519
+        },
+        {
+         "tarih": "2027-01-04",
+         "fiyat": 19791
+        }
+       ],
+       "en_pahali_gunler": [
+        {
+         "tarih": "2027-01-04",
+         "fiyat": 19791
+        },
+        {
+         "tarih": "2027-01-03",
+         "fiyat": 18519
+        }
+       ],
+       "gunler": {
+        "2027-01-03": 18519,
+        "2027-01-04": 19791
+       },
+       "hafta_gunu": [
+        {
+         "gun": "Pazartesi",
+         "ortalama": 19791,
+         "n": 1
+        },
+        {
+         "gun": "Pazar",
+         "ortalama": 18519,
+         "n": 1
+        }
+       ]
+      }
+     }
     }
    ]
   },
