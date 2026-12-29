@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T20:51:02+00:00",
+ "generated_at": "2026-12-29T21:01:04+00:00",
  "countries": [
   {
    "slug": "ispanya",
@@ -30,7 +30,7 @@
     "2026-12-21"
    ],
    "open_count": 14,
-   "last_30_days": 4,
+   "last_30_days": 3,
    "mean_gap_days": 24,
    "next_estimate": "2027-01-14",
    "by_weekday": [
@@ -148,7 +148,7 @@
    "open_count": 3,
    "last_30_days": 3,
    "mean_gap_days": 1.5,
-   "next_estimate": "2026-12-29",
+   "next_estimate": "2026-12-31",
    "by_weekday": [
     0,
     0,
@@ -205,7 +205,7 @@
    "open_count": 3,
    "last_30_days": 1,
    "mean_gap_days": 6,
-   "next_estimate": "2026-12-29",
+   "next_estimate": "2027-01-04",
    "by_weekday": [
     1,
     0,
@@ -284,7 +284,7 @@
    "open_count": 25,
    "last_30_days": 1,
    "mean_gap_days": 12.4,
-   "next_estimate": "2026-12-29",
+   "next_estimate": "2027-01-10",
    "by_weekday": [
     9,
     5,
@@ -807,7 +807,7 @@
    "open_count": 3,
    "last_30_days": 3,
    "mean_gap_days": 1.5,
-   "next_estimate": "2026-12-29",
+   "next_estimate": "2026-12-31",
    "by_weekday": [
     1,
     1,
