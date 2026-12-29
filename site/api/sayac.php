@@ -1,6 +1,8 @@
 <?php
 /* Vizeli: çerezsiz ziyaret sayacı.
    Yalnızca günlük toplam tutulur: gün, sayfa ve gelinen sitenin alan adı (ör. google.com).
+   Kendi Instagram bağlantılarımız ?k=ig-dm (ManyChat mesajı), ?k=ig-bio (profil), ?k=ig-hikaye ile gelir;
+   bu etiketler gelinen site yerine yazılır, herkes için aynıdır.
    Çerez, IP adresi, tarayıcı bilgisi ya da kişiye bağlanan bir kimlik saklanmaz.
    GET /api/sayac.php?s=/almanya-vizesi/&k=www.google.com  → sayar (204)
    GET /api/sayac.php?t=klook.com&y=rota                   → ortak kartı tıklamasını sayar (204): gün, ortak, bölüm
