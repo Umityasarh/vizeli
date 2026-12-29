@@ -5763,7 +5763,7 @@ fieldset.adm{border:0;margin:0;padding:0;min-width:0}.sr{position:absolute;width
   new MutationObserver(tur).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
-<script>(function(){try{var r=document.referrer,k='';if(r){var h=new URL(r).hostname;if(h!==location.hostname)k=h;}fetch('/api/sayac.php?s='+encodeURIComponent(location.pathname)+'&k='+encodeURIComponent(k),{keepalive:true,credentials:'omit'}).catch(function(){});}catch(e){}})();</script>
+<script>(function(){try{var r=document.referrer,k='',e=/[?&]k=(ig-dm|ig-bio|ig-hikaye)(?:&|$)/.exec(location.search);if(r){var h=new URL(r).hostname;if(h!==location.hostname)k=h;}if(e)k=e[1];fetch('/api/sayac.php?s='+encodeURIComponent(location.pathname)+'&k='+encodeURIComponent(k),{keepalive:true,credentials:'omit'}).catch(function(){});}catch(e){}})();</script>
 <script src="/olcum.js" defer></script>
 <script src="ucus.js?v=10"></script>
 <script>
