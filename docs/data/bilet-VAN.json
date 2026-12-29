@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "VAN",
- "okundu": "2026-12-29T11:20+03:00",
+ "okundu": "2026-12-29T23:50+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -319,36 +319,7 @@
      "ad": "Göteborg",
      "kod": "GOT",
      "populer": true,
-     "aylar": {
-      "2027-01": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 27772,
-       "en_ucuz": 27772,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2027-01-10",
-         "fiyat": 27772
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2027-01-10",
-         "fiyat": 27772
-        }
-       ],
-       "gunler": {
-        "2027-01-10": 27772
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Pazar",
-         "ortalama": 27772,
-         "n": 1
-        }
-       ]
-      }
-     }
+     "aylar": {}
     }
    ]
   },
@@ -693,40 +664,26 @@
    "kod": "BAK",
    "aylar": {
     "2026-12": {
-     "gun_sayisi": 2,
+     "gun_sayisi": 1,
      "veri_az": true,
-     "ortalama": 16934,
+     "ortalama": 16226,
      "en_ucuz": 16226,
      "en_ucuz_gunler": [
       {
        "tarih": "2026-12-31",
        "fiyat": 16226
-      },
-      {
-       "tarih": "2026-12-29",
-       "fiyat": 17641
       }
      ],
      "en_pahali_gunler": [
-      {
-       "tarih": "2026-12-29",
-       "fiyat": 17641
-      },
       {
        "tarih": "2026-12-31",
        "fiyat": 16226
       }
      ],
      "gunler": {
-      "2026-12-29": 17641,
       "2026-12-31": 16226
      },
      "hafta_gunu": [
-      {
-       "gun": "Salı",
-       "ortalama": 17641,
-       "n": 1
-      },
       {
        "gun": "Perşembe",
        "ortalama": 16226,
@@ -770,40 +727,26 @@
      "populer": true,
      "aylar": {
       "2026-12": {
-       "gun_sayisi": 2,
+       "gun_sayisi": 1,
        "veri_az": true,
-       "ortalama": 16934,
+       "ortalama": 16226,
        "en_ucuz": 16226,
        "en_ucuz_gunler": [
         {
          "tarih": "2026-12-31",
          "fiyat": 16226
-        },
-        {
-         "tarih": "2026-12-29",
-         "fiyat": 17641
         }
        ],
        "en_pahali_gunler": [
-        {
-         "tarih": "2026-12-29",
-         "fiyat": 17641
-        },
         {
          "tarih": "2026-12-31",
          "fiyat": 16226
         }
        ],
        "gunler": {
-        "2026-12-29": 17641,
         "2026-12-31": 16226
        },
        "hafta_gunu": [
-        {
-         "gun": "Salı",
-         "ortalama": 17641,
-         "n": 1
-        },
         {
          "gun": "Perşembe",
          "ortalama": 16226,

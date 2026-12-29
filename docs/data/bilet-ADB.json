@@ -2,40 +2,12 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "ADB",
- "okundu": "2026-12-29T11:20+03:00",
+ "okundu": "2026-12-29T23:50+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
    "kod": "BER",
    "aylar": {
-    "2026-12": {
-     "gun_sayisi": 1,
-     "veri_az": true,
-     "ortalama": 10676,
-     "en_ucuz": 10676,
-     "en_ucuz_gunler": [
-      {
-       "tarih": "2026-12-29",
-       "fiyat": 10676
-      }
-     ],
-     "en_pahali_gunler": [
-      {
-       "tarih": "2026-12-29",
-       "fiyat": 10676
-      }
-     ],
-     "gunler": {
-      "2026-12-29": 10676
-     },
-     "hafta_gunu": [
-      {
-       "gun": "Salı",
-       "ortalama": 10676,
-       "n": 1
-      }
-     ]
-    },
     "2027-01": {
      "gun_sayisi": 4,
      "veri_az": true,
@@ -109,12 +81,12 @@
     "2027-02": {
      "gun_sayisi": 4,
      "veri_az": true,
-     "ortalama": 8186,
-     "en_ucuz": 7800,
+     "ortalama": 8190,
+     "en_ucuz": 7815,
      "en_ucuz_gunler": [
       {
        "tarih": "2027-02-17",
-       "fiyat": 7800
+       "fiyat": 7815
       },
       {
        "tarih": "2027-02-24",
@@ -144,19 +116,19 @@
       },
       {
        "tarih": "2027-02-17",
-       "fiyat": 7800
+       "fiyat": 7815
       }
      ],
      "gunler": {
       "2027-02-06": 8907,
-      "2027-02-17": 7800,
+      "2027-02-17": 7815,
       "2027-02-21": 8213,
       "2027-02-24": 7825
      },
      "hafta_gunu": [
       {
        "gun": "Çarşamba",
-       "ortalama": 7812,
+       "ortalama": 7820,
        "n": 2
       },
       {
@@ -172,14 +144,18 @@
      ]
     },
     "2027-03": {
-     "gun_sayisi": 2,
+     "gun_sayisi": 3,
      "veri_az": true,
-     "ortalama": 9824,
-     "en_ucuz": 8723,
+     "ortalama": 9351,
+     "en_ucuz": 8564,
      "en_ucuz_gunler": [
       {
        "tarih": "2027-03-01",
-       "fiyat": 8723
+       "fiyat": 8564
+      },
+      {
+       "tarih": "2027-03-02",
+       "fiyat": 8564
       },
       {
        "tarih": "2027-03-31",
@@ -193,17 +169,27 @@
       },
       {
        "tarih": "2027-03-01",
-       "fiyat": 8723
+       "fiyat": 8564
+      },
+      {
+       "tarih": "2027-03-02",
+       "fiyat": 8564
       }
      ],
      "gunler": {
-      "2027-03-01": 8723,
+      "2027-03-01": 8564,
+      "2027-03-02": 8564,
       "2027-03-31": 10924
      },
      "hafta_gunu": [
       {
        "gun": "Pazartesi",
-       "ortalama": 8723,
+       "ortalama": 8564,
+       "n": 1
+      },
+      {
+       "gun": "Salı",
+       "ortalama": 8564,
        "n": 1
       },
       {
@@ -258,27 +244,27 @@
     "2027-05": {
      "gun_sayisi": 1,
      "veri_az": true,
-     "ortalama": 9018,
-     "en_ucuz": 9018,
+     "ortalama": 9014,
+     "en_ucuz": 9014,
      "en_ucuz_gunler": [
       {
        "tarih": "2027-05-25",
-       "fiyat": 9018
+       "fiyat": 9014
       }
      ],
      "en_pahali_gunler": [
       {
        "tarih": "2027-05-25",
-       "fiyat": 9018
+       "fiyat": 9014
       }
      ],
      "gunler": {
-      "2027-05-25": 9018
+      "2027-05-25": 9014
      },
      "hafta_gunu": [
       {
        "gun": "Salı",
-       "ortalama": 9018,
+       "ortalama": 9014,
        "n": 1
       }
      ]
@@ -286,7 +272,7 @@
     "2027-07": {
      "gun_sayisi": 2,
      "veri_az": true,
-     "ortalama": 15264,
+     "ortalama": 14912,
      "en_ucuz": 14418,
      "en_ucuz_gunler": [
       {
@@ -295,13 +281,13 @@
       },
       {
        "tarih": "2027-07-31",
-       "fiyat": 16109
+       "fiyat": 15407
       }
      ],
      "en_pahali_gunler": [
       {
        "tarih": "2027-07-31",
-       "fiyat": 16109
+       "fiyat": 15407
       },
       {
        "tarih": "2027-07-01",
@@ -310,7 +296,7 @@
      ],
      "gunler": {
       "2027-07-01": 14418,
-      "2027-07-31": 16109
+      "2027-07-31": 15407
      },
      "hafta_gunu": [
       {
@@ -320,7 +306,7 @@
       },
       {
        "gun": "Cumartesi",
-       "ortalama": 16109,
+       "ortalama": 15407,
        "n": 1
       }
      ]
@@ -383,34 +369,6 @@
      "kod": "BER",
      "populer": true,
      "aylar": {
-      "2026-12": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 10676,
-       "en_ucuz": 10676,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2026-12-29",
-         "fiyat": 10676
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2026-12-29",
-         "fiyat": 10676
-        }
-       ],
-       "gunler": {
-        "2026-12-29": 10676
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Salı",
-         "ortalama": 10676,
-         "n": 1
-        }
-       ]
-      },
       "2027-01": {
        "gun_sayisi": 4,
        "veri_az": true,
@@ -484,12 +442,12 @@
       "2027-02": {
        "gun_sayisi": 4,
        "veri_az": true,
-       "ortalama": 8186,
-       "en_ucuz": 7800,
+       "ortalama": 8190,
+       "en_ucuz": 7815,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-02-17",
-         "fiyat": 7800
+         "fiyat": 7815
         },
         {
          "tarih": "2027-02-24",
@@ -519,19 +477,19 @@
         },
         {
          "tarih": "2027-02-17",
-         "fiyat": 7800
+         "fiyat": 7815
         }
        ],
        "gunler": {
         "2027-02-06": 8907,
-        "2027-02-17": 7800,
+        "2027-02-17": 7815,
         "2027-02-21": 8213,
         "2027-02-24": 7825
        },
        "hafta_gunu": [
         {
          "gun": "Çarşamba",
-         "ortalama": 7812,
+         "ortalama": 7820,
          "n": 2
         },
         {
@@ -547,14 +505,18 @@
        ]
       },
       "2027-03": {
-       "gun_sayisi": 2,
+       "gun_sayisi": 3,
        "veri_az": true,
-       "ortalama": 9824,
-       "en_ucuz": 8723,
+       "ortalama": 9351,
+       "en_ucuz": 8564,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-03-01",
-         "fiyat": 8723
+         "fiyat": 8564
+        },
+        {
+         "tarih": "2027-03-02",
+         "fiyat": 8564
         },
         {
          "tarih": "2027-03-31",
@@ -568,17 +530,27 @@
         },
         {
          "tarih": "2027-03-01",
-         "fiyat": 8723
+         "fiyat": 8564
+        },
+        {
+         "tarih": "2027-03-02",
+         "fiyat": 8564
         }
        ],
        "gunler": {
-        "2027-03-01": 8723,
+        "2027-03-01": 8564,
+        "2027-03-02": 8564,
         "2027-03-31": 10924
        },
        "hafta_gunu": [
         {
          "gun": "Pazartesi",
-         "ortalama": 8723,
+         "ortalama": 8564,
+         "n": 1
+        },
+        {
+         "gun": "Salı",
+         "ortalama": 8564,
          "n": 1
         },
         {
@@ -633,27 +605,27 @@
       "2027-05": {
        "gun_sayisi": 1,
        "veri_az": true,
-       "ortalama": 9018,
-       "en_ucuz": 9018,
+       "ortalama": 9014,
+       "en_ucuz": 9014,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-05-25",
-         "fiyat": 9018
+         "fiyat": 9014
         }
        ],
        "en_pahali_gunler": [
         {
          "tarih": "2027-05-25",
-         "fiyat": 9018
+         "fiyat": 9014
         }
        ],
        "gunler": {
-        "2027-05-25": 9018
+        "2027-05-25": 9014
        },
        "hafta_gunu": [
         {
          "gun": "Salı",
-         "ortalama": 9018,
+         "ortalama": 9014,
          "n": 1
         }
        ]
@@ -661,7 +633,7 @@
       "2027-07": {
        "gun_sayisi": 2,
        "veri_az": true,
-       "ortalama": 15264,
+       "ortalama": 14912,
        "en_ucuz": 14418,
        "en_ucuz_gunler": [
         {
@@ -670,13 +642,13 @@
         },
         {
          "tarih": "2027-07-31",
-         "fiyat": 16109
+         "fiyat": 15407
         }
        ],
        "en_pahali_gunler": [
         {
          "tarih": "2027-07-31",
-         "fiyat": 16109
+         "fiyat": 15407
         },
         {
          "tarih": "2027-07-01",
@@ -685,7 +657,7 @@
        ],
        "gunler": {
         "2027-07-01": 14418,
-        "2027-07-31": 16109
+        "2027-07-31": 15407
        },
        "hafta_gunu": [
         {
@@ -695,7 +667,7 @@
         },
         {
          "gun": "Cumartesi",
-         "ortalama": 16109,
+         "ortalama": 15407,
          "n": 1
         }
        ]
@@ -796,55 +768,55 @@
       "2027-02": {
        "gun_sayisi": 3,
        "veri_az": true,
-       "ortalama": 10475,
-       "en_ucuz": 9152,
+       "ortalama": 10473,
+       "en_ucuz": 9150,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-02-05",
-         "fiyat": 9152
+         "fiyat": 9150
         },
         {
          "tarih": "2027-02-06",
-         "fiyat": 11136
+         "fiyat": 11135
         },
         {
          "tarih": "2027-02-07",
-         "fiyat": 11136
+         "fiyat": 11135
         }
        ],
        "en_pahali_gunler": [
         {
          "tarih": "2027-02-06",
-         "fiyat": 11136
+         "fiyat": 11135
         },
         {
          "tarih": "2027-02-07",
-         "fiyat": 11136
+         "fiyat": 11135
         },
         {
          "tarih": "2027-02-05",
-         "fiyat": 9152
+         "fiyat": 9150
         }
        ],
        "gunler": {
-        "2027-02-05": 9152,
-        "2027-02-06": 11136,
-        "2027-02-07": 11136
+        "2027-02-05": 9150,
+        "2027-02-06": 11135,
+        "2027-02-07": 11135
        },
        "hafta_gunu": [
         {
          "gun": "Cuma",
-         "ortalama": 9152,
+         "ortalama": 9150,
          "n": 1
         },
         {
          "gun": "Cumartesi",
-         "ortalama": 11136,
+         "ortalama": 11135,
          "n": 1
         },
         {
          "gun": "Pazar",
-         "ortalama": 11136,
+         "ortalama": 11135,
          "n": 1
         }
        ]
@@ -852,27 +824,27 @@
       "2027-05": {
        "gun_sayisi": 1,
        "veri_az": true,
-       "ortalama": 9020,
-       "en_ucuz": 9020,
+       "ortalama": 9019,
+       "en_ucuz": 9019,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-05-04",
-         "fiyat": 9020
+         "fiyat": 9019
         }
        ],
        "en_pahali_gunler": [
         {
          "tarih": "2027-05-04",
-         "fiyat": 9020
+         "fiyat": 9019
         }
        ],
        "gunler": {
-        "2027-05-04": 9020
+        "2027-05-04": 9019
        },
        "hafta_gunu": [
         {
          "gun": "Salı",
-         "ortalama": 9020,
+         "ortalama": 9019,
          "n": 1
         }
        ]
@@ -1111,27 +1083,27 @@
       "2027-03": {
        "gun_sayisi": 1,
        "veri_az": true,
-       "ortalama": 11577,
-       "en_ucuz": 11577,
+       "ortalama": 11130,
+       "en_ucuz": 11130,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-03-08",
-         "fiyat": 11577
+         "fiyat": 11130
         }
        ],
        "en_pahali_gunler": [
         {
          "tarih": "2027-03-08",
-         "fiyat": 11577
+         "fiyat": 11130
         }
        ],
        "gunler": {
-        "2027-03-08": 11577
+        "2027-03-08": 11130
        },
        "hafta_gunu": [
         {
          "gun": "Pazartesi",
-         "ortalama": 11577,
+         "ortalama": 11130,
          "n": 1
         }
        ]
@@ -1146,7 +1118,7 @@
       "2027-01": {
        "gun_sayisi": 3,
        "veri_az": true,
-       "ortalama": 11446,
+       "ortalama": 11445,
        "en_ucuz": 9493,
        "en_ucuz_gunler": [
         {
@@ -1155,7 +1127,7 @@
         },
         {
          "tarih": "2027-01-29",
-         "fiyat": 9498
+         "fiyat": 9497
         },
         {
          "tarih": "2027-01-10",
@@ -1169,7 +1141,7 @@
         },
         {
          "tarih": "2027-01-29",
-         "fiyat": 9498
+         "fiyat": 9497
         },
         {
          "tarih": "2027-01-23",
@@ -1179,12 +1151,12 @@
        "gunler": {
         "2027-01-10": 15346,
         "2027-01-23": 9493,
-        "2027-01-29": 9498
+        "2027-01-29": 9497
        },
        "hafta_gunu": [
         {
          "gun": "Cuma",
-         "ortalama": 9498,
+         "ortalama": 9497,
          "n": 1
         },
         {
@@ -1289,34 +1261,6 @@
          "n": 1
         }
        ]
-      },
-      "2027-09": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 8198,
-       "en_ucuz": 8198,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2027-09-16",
-         "fiyat": 8198
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2027-09-16",
-         "fiyat": 8198
-        }
-       ],
-       "gunler": {
-        "2027-09-16": 8198
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Perşembe",
-         "ortalama": 8198,
-         "n": 1
-        }
-       ]
       }
      }
     },
@@ -1335,27 +1279,27 @@
     "2027-02": {
      "gun_sayisi": 1,
      "veri_az": true,
-     "ortalama": 8999,
-     "en_ucuz": 8999,
+     "ortalama": 8679,
+     "en_ucuz": 8679,
      "en_ucuz_gunler": [
       {
        "tarih": "2027-02-05",
-       "fiyat": 8999
+       "fiyat": 8679
       }
      ],
      "en_pahali_gunler": [
       {
        "tarih": "2027-02-05",
-       "fiyat": 8999
+       "fiyat": 8679
       }
      ],
      "gunler": {
-      "2027-02-05": 8999
+      "2027-02-05": 8679
      },
      "hafta_gunu": [
       {
        "gun": "Cuma",
-       "ortalama": 8999,
+       "ortalama": 8679,
        "n": 1
       }
      ]
@@ -1370,27 +1314,27 @@
       "2027-02": {
        "gun_sayisi": 1,
        "veri_az": true,
-       "ortalama": 8999,
-       "en_ucuz": 8999,
+       "ortalama": 8679,
+       "en_ucuz": 8679,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-02-05",
-         "fiyat": 8999
+         "fiyat": 8679
         }
        ],
        "en_pahali_gunler": [
         {
          "tarih": "2027-02-05",
-         "fiyat": 8999
+         "fiyat": 8679
         }
        ],
        "gunler": {
-        "2027-02-05": 8999
+        "2027-02-05": 8679
        },
        "hafta_gunu": [
         {
          "gun": "Cuma",
-         "ortalama": 8999,
+         "ortalama": 8679,
          "n": 1
         }
        ]
@@ -1583,34 +1527,6 @@
        "n": 1
       }
      ]
-    },
-    "2027-05": {
-     "gun_sayisi": 1,
-     "veri_az": true,
-     "ortalama": 11115,
-     "en_ucuz": 11115,
-     "en_ucuz_gunler": [
-      {
-       "tarih": "2027-05-01",
-       "fiyat": 11115
-      }
-     ],
-     "en_pahali_gunler": [
-      {
-       "tarih": "2027-05-01",
-       "fiyat": 11115
-      }
-     ],
-     "gunler": {
-      "2027-05-01": 11115
-     },
-     "hafta_gunu": [
-      {
-       "gun": "Cumartesi",
-       "ortalama": 11115,
-       "n": 1
-      }
-     ]
     }
    },
    "sehirler": [
@@ -1694,34 +1610,6 @@
         {
          "gun": "Çarşamba",
          "ortalama": 11476,
-         "n": 1
-        }
-       ]
-      },
-      "2027-05": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 11115,
-       "en_ucuz": 11115,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2027-05-01",
-         "fiyat": 11115
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2027-05-01",
-         "fiyat": 11115
-        }
-       ],
-       "gunler": {
-        "2027-05-01": 11115
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Cumartesi",
-         "ortalama": 11115,
          "n": 1
         }
        ]
@@ -1840,13 +1728,9 @@
     "2027-01": {
      "gun_sayisi": 4,
      "veri_az": true,
-     "ortalama": 14120,
-     "en_ucuz": 12307,
+     "ortalama": 15994,
+     "en_ucuz": 14303,
      "en_ucuz_gunler": [
-      {
-       "tarih": "2027-01-12",
-       "fiyat": 12307
-      },
       {
        "tarih": "2027-01-30",
        "fiyat": 14303
@@ -1858,10 +1742,18 @@
       {
        "tarih": "2027-01-22",
        "fiyat": 15156
+      },
+      {
+       "tarih": "2027-01-01",
+       "fiyat": 19800
       }
      ],
      "en_pahali_gunler": [
       {
+       "tarih": "2027-01-01",
+       "fiyat": 19800
+      },
+      {
        "tarih": "2027-01-22",
        "fiyat": 15156
       },
@@ -1872,28 +1764,19 @@
       {
        "tarih": "2027-01-30",
        "fiyat": 14303
-      },
-      {
-       "tarih": "2027-01-12",
-       "fiyat": 12307
       }
      ],
      "gunler": {
-      "2027-01-12": 12307,
+      "2027-01-01": 19800,
       "2027-01-22": 15156,
       "2027-01-29": 14715,
       "2027-01-30": 14303
      },
      "hafta_gunu": [
       {
-       "gun": "Salı",
-       "ortalama": 12307,
-       "n": 1
-      },
-      {
        "gun": "Cuma",
-       "ortalama": 14936,
-       "n": 2
+       "ortalama": 16557,
+       "n": 3
       },
       {
        "gun": "Cumartesi",
@@ -2010,44 +1893,76 @@
      ]
     },
     "2027-07": {
-     "gun_sayisi": 2,
-     "veri_az": true,
-     "ortalama": 18256,
-     "en_ucuz": 16865,
+     "gun_sayisi": 5,
+     "veri_az": false,
+     "ortalama": 16851,
+     "en_ucuz": 15547,
      "en_ucuz_gunler": [
+      {
+       "tarih": "2027-07-02",
+       "fiyat": 15547
+      },
+      {
+       "tarih": "2027-07-09",
+       "fiyat": 16584
+      },
       {
        "tarih": "2027-07-26",
        "fiyat": 16865
       },
       {
-       "tarih": "2027-07-09",
-       "fiyat": 19646
+       "tarih": "2027-07-01",
+       "fiyat": 17232
+      },
+      {
+       "tarih": "2027-07-12",
+       "fiyat": 18028
       }
      ],
      "en_pahali_gunler": [
       {
-       "tarih": "2027-07-09",
-       "fiyat": 19646
+       "tarih": "2027-07-12",
+       "fiyat": 18028
+      },
+      {
+       "tarih": "2027-07-01",
+       "fiyat": 17232
       },
       {
        "tarih": "2027-07-26",
        "fiyat": 16865
+      },
+      {
+       "tarih": "2027-07-09",
+       "fiyat": 16584
+      },
+      {
+       "tarih": "2027-07-02",
+       "fiyat": 15547
       }
      ],
      "gunler": {
-      "2027-07-09": 19646,
+      "2027-07-01": 17232,
+      "2027-07-02": 15547,
+      "2027-07-09": 16584,
+      "2027-07-12": 18028,
       "2027-07-26": 16865
      },
      "hafta_gunu": [
       {
        "gun": "Pazartesi",
-       "ortalama": 16865,
+       "ortalama": 17446,
+       "n": 2
+      },
+      {
+       "gun": "Perşembe",
+       "ortalama": 17232,
        "n": 1
       },
       {
        "gun": "Cuma",
-       "ortalama": 19646,
-       "n": 1
+       "ortalama": 16066,
+       "n": 2
       }
      ]
     },
@@ -2089,13 +2004,9 @@
       "2027-01": {
        "gun_sayisi": 4,
        "veri_az": true,
-       "ortalama": 14120,
-       "en_ucuz": 12307,
+       "ortalama": 15994,
+       "en_ucuz": 14303,
        "en_ucuz_gunler": [
-        {
-         "tarih": "2027-01-12",
-         "fiyat": 12307
-        },
         {
          "tarih": "2027-01-30",
          "fiyat": 14303
@@ -2107,10 +2018,18 @@
         {
          "tarih": "2027-01-22",
          "fiyat": 15156
+        },
+        {
+         "tarih": "2027-01-01",
+         "fiyat": 19800
         }
        ],
        "en_pahali_gunler": [
         {
+         "tarih": "2027-01-01",
+         "fiyat": 19800
+        },
+        {
          "tarih": "2027-01-22",
          "fiyat": 15156
         },
@@ -2121,28 +2040,19 @@
         {
          "tarih": "2027-01-30",
          "fiyat": 14303
-        },
-        {
-         "tarih": "2027-01-12",
-         "fiyat": 12307
         }
        ],
        "gunler": {
-        "2027-01-12": 12307,
+        "2027-01-01": 19800,
         "2027-01-22": 15156,
         "2027-01-29": 14715,
         "2027-01-30": 14303
        },
        "hafta_gunu": [
         {
-         "gun": "Salı",
-         "ortalama": 12307,
-         "n": 1
-        },
-        {
          "gun": "Cuma",
-         "ortalama": 14936,
-         "n": 2
+         "ortalama": 16557,
+         "n": 3
         },
         {
          "gun": "Cumartesi",
@@ -2259,44 +2169,76 @@
        ]
       },
       "2027-07": {
-       "gun_sayisi": 2,
-       "veri_az": true,
-       "ortalama": 18256,
-       "en_ucuz": 16865,
+       "gun_sayisi": 5,
+       "veri_az": false,
+       "ortalama": 16851,
+       "en_ucuz": 15547,
        "en_ucuz_gunler": [
+        {
+         "tarih": "2027-07-02",
+         "fiyat": 15547
+        },
+        {
+         "tarih": "2027-07-09",
+         "fiyat": 16584
+        },
         {
          "tarih": "2027-07-26",
          "fiyat": 16865
         },
         {
-         "tarih": "2027-07-09",
-         "fiyat": 19646
+         "tarih": "2027-07-01",
+         "fiyat": 17232
+        },
+        {
+         "tarih": "2027-07-12",
+         "fiyat": 18028
         }
        ],
        "en_pahali_gunler": [
         {
-         "tarih": "2027-07-09",
-         "fiyat": 19646
+         "tarih": "2027-07-12",
+         "fiyat": 18028
+        },
+        {
+         "tarih": "2027-07-01",
+         "fiyat": 17232
         },
         {
          "tarih": "2027-07-26",
          "fiyat": 16865
+        },
+        {
+         "tarih": "2027-07-09",
+         "fiyat": 16584
+        },
+        {
+         "tarih": "2027-07-02",
+         "fiyat": 15547
         }
        ],
        "gunler": {
-        "2027-07-09": 19646,
+        "2027-07-01": 17232,
+        "2027-07-02": 15547,
+        "2027-07-09": 16584,
+        "2027-07-12": 18028,
         "2027-07-26": 16865
        },
        "hafta_gunu": [
         {
          "gun": "Pazartesi",
-         "ortalama": 16865,
+         "ortalama": 17446,
+         "n": 2
+        },
+        {
+         "gun": "Perşembe",
+         "ortalama": 17232,
          "n": 1
         },
         {
          "gun": "Cuma",
-         "ortalama": 19646,
-         "n": 1
+         "ortalama": 16066,
+         "n": 2
         }
        ]
       },
@@ -2334,36 +2276,7 @@
      "ad": "Nice",
      "kod": "NCE",
      "populer": true,
-     "aylar": {
-      "2027-09": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 17723,
-       "en_ucuz": 17723,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2027-09-21",
-         "fiyat": 17723
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2027-09-21",
-         "fiyat": 17723
-        }
-       ],
-       "gunler": {
-        "2027-09-21": 17723
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Salı",
-         "ortalama": 17723,
-         "n": 1
-        }
-       ]
-      }
-     }
+     "aylar": {}
     },
     {
      "ad": "Lyon",
@@ -2415,9 +2328,9 @@
    "kod": "AMS",
    "aylar": {
     "2027-01": {
-     "gun_sayisi": 2,
+     "gun_sayisi": 3,
      "veri_az": true,
-     "ortalama": 12756,
+     "ortalama": 13999,
      "en_ucuz": 12379,
      "en_ucuz_gunler": [
       {
@@ -2427,9 +2340,17 @@
       {
        "tarih": "2027-01-08",
        "fiyat": 13132
+      },
+      {
+       "tarih": "2027-01-01",
+       "fiyat": 16485
       }
      ],
      "en_pahali_gunler": [
+      {
+       "tarih": "2027-01-01",
+       "fiyat": 16485
+      },
       {
        "tarih": "2027-01-08",
        "fiyat": 13132
@@ -2440,14 +2361,15 @@
       }
      ],
      "gunler": {
+      "2027-01-01": 16485,
       "2027-01-08": 13132,
       "2027-01-16": 12379
      },
      "hafta_gunu": [
       {
        "gun": "Cuma",
-       "ortalama": 13132,
-       "n": 1
+       "ortalama": 14808,
+       "n": 2
       },
       {
        "gun": "Cumartesi",
@@ -2510,7 +2432,7 @@
     "2027-03": {
      "gun_sayisi": 2,
      "veri_az": true,
-     "ortalama": 13576,
+     "ortalama": 13084,
      "en_ucuz": 11440,
      "en_ucuz_gunler": [
       {
@@ -2519,13 +2441,13 @@
       },
       {
        "tarih": "2027-03-08",
-       "fiyat": 15712
+       "fiyat": 14728
       }
      ],
      "en_pahali_gunler": [
       {
        "tarih": "2027-03-08",
-       "fiyat": 15712
+       "fiyat": 14728
       },
       {
        "tarih": "2027-03-16",
@@ -2533,13 +2455,13 @@
       }
      ],
      "gunler": {
-      "2027-03-08": 15712,
+      "2027-03-08": 14728,
       "2027-03-16": 11440
      },
      "hafta_gunu": [
       {
        "gun": "Pazartesi",
-       "ortalama": 15712,
+       "ortalama": 14728,
        "n": 1
       },
       {
@@ -2557,9 +2479,9 @@
      "populer": true,
      "aylar": {
       "2027-01": {
-       "gun_sayisi": 2,
+       "gun_sayisi": 3,
        "veri_az": true,
-       "ortalama": 12756,
+       "ortalama": 13999,
        "en_ucuz": 12379,
        "en_ucuz_gunler": [
         {
@@ -2569,9 +2491,17 @@
         {
          "tarih": "2027-01-08",
          "fiyat": 13132
+        },
+        {
+         "tarih": "2027-01-01",
+         "fiyat": 16485
         }
        ],
        "en_pahali_gunler": [
+        {
+         "tarih": "2027-01-01",
+         "fiyat": 16485
+        },
         {
          "tarih": "2027-01-08",
          "fiyat": 13132
@@ -2582,14 +2512,15 @@
         }
        ],
        "gunler": {
+        "2027-01-01": 16485,
         "2027-01-08": 13132,
         "2027-01-16": 12379
        },
        "hafta_gunu": [
         {
          "gun": "Cuma",
-         "ortalama": 13132,
-         "n": 1
+         "ortalama": 14808,
+         "n": 2
         },
         {
          "gun": "Cumartesi",
@@ -2652,7 +2583,7 @@
       "2027-03": {
        "gun_sayisi": 2,
        "veri_az": true,
-       "ortalama": 13576,
+       "ortalama": 13084,
        "en_ucuz": 11440,
        "en_ucuz_gunler": [
         {
@@ -2661,13 +2592,13 @@
         },
         {
          "tarih": "2027-03-08",
-         "fiyat": 15712
+         "fiyat": 14728
         }
        ],
        "en_pahali_gunler": [
         {
          "tarih": "2027-03-08",
-         "fiyat": 15712
+         "fiyat": 14728
         },
         {
          "tarih": "2027-03-16",
@@ -2675,13 +2606,13 @@
         }
        ],
        "gunler": {
-        "2027-03-08": 15712,
+        "2027-03-08": 14728,
         "2027-03-16": 11440
        },
        "hafta_gunu": [
         {
          "gun": "Pazartesi",
-         "ortalama": 15712,
+         "ortalama": 14728,
          "n": 1
         },
         {
@@ -2811,9 +2742,9 @@
      "populer": true,
      "aylar": {
       "2027-01": {
-       "gun_sayisi": 7,
+       "gun_sayisi": 8,
        "veri_az": false,
-       "ortalama": 12090,
+       "ortalama": 12523,
        "en_ucuz": 11093,
        "en_ucuz_gunler": [
         {
@@ -2833,42 +2764,48 @@
          "fiyat": 11921
         },
         {
-         "tarih": "2027-01-29",
-         "fiyat": 11979
+         "tarih": "2027-01-09",
+         "fiyat": 12545
         }
        ],
        "en_pahali_gunler": [
+        {
+         "tarih": "2027-01-25",
+         "fiyat": 14284
+        },
         {
          "tarih": "2027-01-06",
          "fiyat": 14209
         },
         {
-         "tarih": "2027-01-09",
-         "fiyat": 12051
+         "tarih": "2027-01-29",
+         "fiyat": 12756
         },
         {
-         "tarih": "2027-01-29",
-         "fiyat": 11979
+         "tarih": "2027-01-09",
+         "fiyat": 12545
         },
         {
          "tarih": "2027-01-14",
          "fiyat": 11921
-        },
-        {
-         "tarih": "2027-01-15",
-         "fiyat": 11796
         }
        ],
        "gunler": {
         "2027-01-06": 14209,
-        "2027-01-09": 12051,
+        "2027-01-09": 12545,
         "2027-01-14": 11921,
         "2027-01-15": 11796,
         "2027-01-16": 11578,
         "2027-01-17": 11093,
-        "2027-01-29": 11979
+        "2027-01-25": 14284,
+        "2027-01-29": 12756
        },
        "hafta_gunu": [
+        {
+         "gun": "Pazartesi",
+         "ortalama": 14284,
+         "n": 1
+        },
         {
          "gun": "Çarşamba",
          "ortalama": 14209,
@@ -2881,12 +2818,12 @@
         },
         {
          "gun": "Cuma",
-         "ortalama": 11888,
+         "ortalama": 12276,
          "n": 2
         },
         {
          "gun": "Cumartesi",
-         "ortalama": 11814,
+         "ortalama": 12062,
          "n": 2
         },
         {
@@ -2899,12 +2836,12 @@
       "2027-02": {
        "gun_sayisi": 2,
        "veri_az": true,
-       "ortalama": 11320,
-       "en_ucuz": 10535,
+       "ortalama": 11007,
+       "en_ucuz": 9910,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-02-21",
-         "fiyat": 10535
+         "fiyat": 9910
         },
         {
          "tarih": "2027-02-01",
@@ -2918,12 +2855,12 @@
         },
         {
          "tarih": "2027-02-21",
-         "fiyat": 10535
+         "fiyat": 9910
         }
        ],
        "gunler": {
         "2027-02-01": 12104,
-        "2027-02-21": 10535
+        "2027-02-21": 9910
        },
        "hafta_gunu": [
         {
@@ -2933,7 +2870,7 @@
         },
         {
          "gun": "Pazar",
-         "ortalama": 10535,
+         "ortalama": 9910,
          "n": 1
         }
        ]
@@ -3048,12 +2985,12 @@
       "2027-06": {
        "gun_sayisi": 3,
        "veri_az": true,
-       "ortalama": 13304,
-       "en_ucuz": 10592,
+       "ortalama": 13285,
+       "en_ucuz": 10534,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-06-01",
-         "fiyat": 10592
+         "fiyat": 10534
         },
         {
          "tarih": "2027-06-11",
@@ -3075,18 +3012,18 @@
         },
         {
          "tarih": "2027-06-01",
-         "fiyat": 10592
+         "fiyat": 10534
         }
        ],
        "gunler": {
-        "2027-06-01": 10592,
+        "2027-06-01": 10534,
         "2027-06-10": 15126,
         "2027-06-11": 14194
        },
        "hafta_gunu": [
         {
          "gun": "Salı",
-         "ortalama": 10592,
+         "ortalama": 10534,
          "n": 1
         },
         {
@@ -3097,6 +3034,76 @@
         {
          "gun": "Cuma",
          "ortalama": 14194,
+         "n": 1
+        }
+       ]
+      },
+      "2027-09": {
+       "gun_sayisi": 2,
+       "veri_az": true,
+       "ortalama": 14389,
+       "en_ucuz": 13875,
+       "en_ucuz_gunler": [
+        {
+         "tarih": "2027-09-14",
+         "fiyat": 13875
+        },
+        {
+         "tarih": "2027-09-01",
+         "fiyat": 14903
+        }
+       ],
+       "en_pahali_gunler": [
+        {
+         "tarih": "2027-09-01",
+         "fiyat": 14903
+        },
+        {
+         "tarih": "2027-09-14",
+         "fiyat": 13875
+        }
+       ],
+       "gunler": {
+        "2027-09-01": 14903,
+        "2027-09-14": 13875
+       },
+       "hafta_gunu": [
+        {
+         "gun": "Salı",
+         "ortalama": 13875,
+         "n": 1
+        },
+        {
+         "gun": "Çarşamba",
+         "ortalama": 14903,
+         "n": 1
+        }
+       ]
+      },
+      "2027-11": {
+       "gun_sayisi": 1,
+       "veri_az": true,
+       "ortalama": 24752,
+       "en_ucuz": 24752,
+       "en_ucuz_gunler": [
+        {
+         "tarih": "2027-11-01",
+         "fiyat": 24752
+        }
+       ],
+       "en_pahali_gunler": [
+        {
+         "tarih": "2027-11-01",
+         "fiyat": 24752
+        }
+       ],
+       "gunler": {
+        "2027-11-01": 24752
+       },
+       "hafta_gunu": [
+        {
+         "gun": "Pazartesi",
+         "ortalama": 24752,
          "n": 1
         }
        ]
@@ -3203,7 +3210,7 @@
     "2027-01": {
      "gun_sayisi": 3,
      "veri_az": true,
-     "ortalama": 11546,
+     "ortalama": 11499,
      "en_ucuz": 11046,
      "en_ucuz_gunler": [
       {
@@ -3216,13 +3223,13 @@
       },
       {
        "tarih": "2027-01-08",
-       "fiyat": 11998
+       "fiyat": 11856
       }
      ],
      "en_pahali_gunler": [
       {
        "tarih": "2027-01-08",
-       "fiyat": 11998
+       "fiyat": 11856
       },
       {
        "tarih": "2027-01-17",
@@ -3234,7 +3241,7 @@
       }
      ],
      "gunler": {
-      "2027-01-08": 11998,
+      "2027-01-08": 11856,
       "2027-01-14": 11046,
       "2027-01-17": 11594
      },
@@ -3246,7 +3253,7 @@
       },
       {
        "gun": "Cuma",
-       "ortalama": 11998,
+       "ortalama": 11856,
        "n": 1
       },
       {
@@ -3392,7 +3399,7 @@
       "2027-01": {
        "gun_sayisi": 3,
        "veri_az": true,
-       "ortalama": 11546,
+       "ortalama": 11499,
        "en_ucuz": 11046,
        "en_ucuz_gunler": [
         {
@@ -3405,13 +3412,13 @@
         },
         {
          "tarih": "2027-01-08",
-         "fiyat": 11998
+         "fiyat": 11856
         }
        ],
        "en_pahali_gunler": [
         {
          "tarih": "2027-01-08",
-         "fiyat": 11998
+         "fiyat": 11856
         },
         {
          "tarih": "2027-01-17",
@@ -3423,7 +3430,7 @@
         }
        ],
        "gunler": {
-        "2027-01-08": 11998,
+        "2027-01-08": 11856,
         "2027-01-14": 11046,
         "2027-01-17": 11594
        },
@@ -3435,7 +3442,7 @@
         },
         {
          "gun": "Cuma",
-         "ortalama": 11998,
+         "ortalama": 11856,
          "n": 1
         },
         {
@@ -3649,26 +3656,40 @@
        ]
       },
       "2027-02": {
-       "gun_sayisi": 1,
+       "gun_sayisi": 2,
        "veri_az": true,
-       "ortalama": 8396,
+       "ortalama": 9348,
        "en_ucuz": 8396,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-02-20",
          "fiyat": 8396
+        },
+        {
+         "tarih": "2027-02-04",
+         "fiyat": 10301
         }
        ],
        "en_pahali_gunler": [
+        {
+         "tarih": "2027-02-04",
+         "fiyat": 10301
+        },
         {
          "tarih": "2027-02-20",
          "fiyat": 8396
         }
        ],
        "gunler": {
+        "2027-02-04": 10301,
         "2027-02-20": 8396
        },
        "hafta_gunu": [
+        {
+         "gun": "Perşembe",
+         "ortalama": 10301,
+         "n": 1
+        },
         {
          "gun": "Cumartesi",
          "ortalama": 8396,
@@ -3684,29 +3705,43 @@
      "populer": true,
      "aylar": {
       "2027-01": {
-       "gun_sayisi": 1,
+       "gun_sayisi": 2,
        "veri_az": true,
-       "ortalama": 11743,
-       "en_ucuz": 11743,
+       "ortalama": 11369,
+       "en_ucuz": 11266,
        "en_ucuz_gunler": [
         {
+         "tarih": "2027-01-14",
+         "fiyat": 11266
+        },
+        {
          "tarih": "2027-01-15",
-         "fiyat": 11743
+         "fiyat": 11472
         }
        ],
        "en_pahali_gunler": [
         {
          "tarih": "2027-01-15",
-         "fiyat": 11743
+         "fiyat": 11472
+        },
+        {
+         "tarih": "2027-01-14",
+         "fiyat": 11266
         }
        ],
        "gunler": {
-        "2027-01-15": 11743
+        "2027-01-14": 11266,
+        "2027-01-15": 11472
        },
        "hafta_gunu": [
         {
+         "gun": "Perşembe",
+         "ortalama": 11266,
+         "n": 1
+        },
+        {
          "gun": "Cuma",
-         "ortalama": 11743,
+         "ortalama": 11472,
          "n": 1
         }
        ]
@@ -4060,12 +4095,12 @@
     "2027-03": {
      "gun_sayisi": 5,
      "veri_az": false,
-     "ortalama": 15451,
-     "en_ucuz": 14108,
+     "ortalama": 15439,
+     "en_ucuz": 14046,
      "en_ucuz_gunler": [
       {
        "tarih": "2027-03-13",
-       "fiyat": 14108
+       "fiyat": 14046
       },
       {
        "tarih": "2027-03-17",
@@ -4103,14 +4138,14 @@
       },
       {
        "tarih": "2027-03-13",
-       "fiyat": 14108
+       "fiyat": 14046
       }
      ],
      "gunler": {
       "2027-03-01": 15488,
       "2027-03-03": 16189,
       "2027-03-09": 17322,
-      "2027-03-13": 14108,
+      "2027-03-13": 14046,
       "2027-03-17": 14150
      },
      "hafta_gunu": [
@@ -4131,35 +4166,35 @@
       },
       {
        "gun": "Cumartesi",
-       "ortalama": 14108,
+       "ortalama": 14046,
        "n": 1
       }
      ]
     },
-    "2027-06": {
+    "2027-10": {
      "gun_sayisi": 1,
      "veri_az": true,
-     "ortalama": 16538,
-     "en_ucuz": 16538,
+     "ortalama": 14450,
+     "en_ucuz": 14450,
      "en_ucuz_gunler": [
       {
-       "tarih": "2027-06-21",
-       "fiyat": 16538
+       "tarih": "2027-10-01",
+       "fiyat": 14450
       }
      ],
      "en_pahali_gunler": [
       {
-       "tarih": "2027-06-21",
-       "fiyat": 16538
+       "tarih": "2027-10-01",
+       "fiyat": 14450
       }
      ],
      "gunler": {
-      "2027-06-21": 16538
+      "2027-10-01": 14450
      },
      "hafta_gunu": [
       {
-       "gun": "Pazartesi",
-       "ortalama": 16538,
+       "gun": "Cuma",
+       "ortalama": 14450,
        "n": 1
       }
      ]
@@ -4174,12 +4209,12 @@
       "2027-03": {
        "gun_sayisi": 5,
        "veri_az": false,
-       "ortalama": 15451,
-       "en_ucuz": 14108,
+       "ortalama": 15439,
+       "en_ucuz": 14046,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-03-13",
-         "fiyat": 14108
+         "fiyat": 14046
         },
         {
          "tarih": "2027-03-17",
@@ -4217,14 +4252,14 @@
         },
         {
          "tarih": "2027-03-13",
-         "fiyat": 14108
+         "fiyat": 14046
         }
        ],
        "gunler": {
         "2027-03-01": 15488,
         "2027-03-03": 16189,
         "2027-03-09": 17322,
-        "2027-03-13": 14108,
+        "2027-03-13": 14046,
         "2027-03-17": 14150
        },
        "hafta_gunu": [
@@ -4245,35 +4280,35 @@
         },
         {
          "gun": "Cumartesi",
-         "ortalama": 14108,
+         "ortalama": 14046,
          "n": 1
         }
        ]
       },
-      "2027-06": {
+      "2027-10": {
        "gun_sayisi": 1,
        "veri_az": true,
-       "ortalama": 16538,
-       "en_ucuz": 16538,
+       "ortalama": 14450,
+       "en_ucuz": 14450,
        "en_ucuz_gunler": [
         {
-         "tarih": "2027-06-21",
-         "fiyat": 16538
+         "tarih": "2027-10-01",
+         "fiyat": 14450
         }
        ],
        "en_pahali_gunler": [
         {
-         "tarih": "2027-06-21",
-         "fiyat": 16538
+         "tarih": "2027-10-01",
+         "fiyat": 14450
         }
        ],
        "gunler": {
-        "2027-06-21": 16538
+        "2027-10-01": 14450
        },
        "hafta_gunu": [
         {
-         "gun": "Pazartesi",
-         "ortalama": 16538,
+         "gun": "Cuma",
+         "ortalama": 14450,
          "n": 1
         }
        ]
@@ -5066,6 +5101,34 @@
       }
      ]
     },
+    "2027-05": {
+     "gun_sayisi": 1,
+     "veri_az": true,
+     "ortalama": 6765,
+     "en_ucuz": 6765,
+     "en_ucuz_gunler": [
+      {
+       "tarih": "2027-05-01",
+       "fiyat": 6765
+      }
+     ],
+     "en_pahali_gunler": [
+      {
+       "tarih": "2027-05-01",
+       "fiyat": 6765
+      }
+     ],
+     "gunler": {
+      "2027-05-01": 6765
+     },
+     "hafta_gunu": [
+      {
+       "gun": "Cumartesi",
+       "ortalama": 6765,
+       "n": 1
+      }
+     ]
+    },
     "2027-06": {
      "gun_sayisi": 2,
      "veri_az": true,
@@ -5279,6 +5342,34 @@
         }
        ]
       },
+      "2027-05": {
+       "gun_sayisi": 1,
+       "veri_az": true,
+       "ortalama": 6765,
+       "en_ucuz": 6765,
+       "en_ucuz_gunler": [
+        {
+         "tarih": "2027-05-01",
+         "fiyat": 6765
+        }
+       ],
+       "en_pahali_gunler": [
+        {
+         "tarih": "2027-05-01",
+         "fiyat": 6765
+        }
+       ],
+       "gunler": {
+        "2027-05-01": 6765
+       },
+       "hafta_gunu": [
+        {
+         "gun": "Cumartesi",
+         "ortalama": 6765,
+         "n": 1
+        }
+       ]
+      },
       "2027-06": {
        "gun_sayisi": 2,
        "veri_az": true,
@@ -5386,12 +5477,12 @@
     "2027-01": {
      "gun_sayisi": 10,
      "veri_az": false,
-     "ortalama": 21931,
-     "en_ucuz": 17769,
+     "ortalama": 21722,
+     "en_ucuz": 15682,
      "en_ucuz_gunler": [
       {
-       "tarih": "2027-01-13",
-       "fiyat": 17769
+       "tarih": "2027-01-11",
+       "fiyat": 15682
       },
       {
        "tarih": "2027-01-15",
@@ -5413,7 +5504,7 @@
      "en_pahali_gunler": [
       {
        "tarih": "2027-01-02",
-       "fiyat": 25118
+       "fiyat": 25115
       },
       {
        "tarih": "2027-01-30",
@@ -5433,8 +5524,8 @@
       }
      ],
      "gunler": {
-      "2027-01-02": 25118,
-      "2027-01-13": 17769,
+      "2027-01-02": 25115,
+      "2027-01-11": 15682,
       "2027-01-15": 18216,
       "2027-01-25": 21638,
       "2027-01-26": 21337,
@@ -5447,8 +5538,8 @@
      "hafta_gunu": [
       {
        "gun": "Pazartesi",
-       "ortalama": 21638,
-       "n": 1
+       "ortalama": 18660,
+       "n": 2
       },
       {
        "gun": "Salı",
@@ -5457,8 +5548,8 @@
       },
       {
        "gun": "Çarşamba",
-       "ortalama": 19876,
-       "n": 2
+       "ortalama": 21982,
+       "n": 1
       },
       {
        "gun": "Perşembe",
@@ -5472,7 +5563,7 @@
       },
       {
        "gun": "Cumartesi",
-       "ortalama": 24956,
+       "ortalama": 24954,
        "n": 2
       },
       {
@@ -5485,16 +5576,16 @@
     "2027-02": {
      "gun_sayisi": 14,
      "veri_az": false,
-     "ortalama": 15077,
-     "en_ucuz": 10140,
+     "ortalama": 15468,
+     "en_ucuz": 10069,
      "en_ucuz_gunler": [
+      {
+       "tarih": "2027-02-15",
+       "fiyat": 10069
+      },
       {
        "tarih": "2027-02-24",
        "fiyat": 10140
-      },
-      {
-       "tarih": "2027-02-15",
-       "fiyat": 10903
       },
       {
        "tarih": "2027-02-13",
@@ -5505,8 +5596,8 @@
        "fiyat": 12980
       },
       {
-       "tarih": "2027-02-09",
-       "fiyat": 13326
+       "tarih": "2027-02-06",
+       "fiyat": 14597
       }
      ],
      "en_pahali_gunler": [
@@ -5519,43 +5610,43 @@
        "fiyat": 21229
       },
       {
-       "tarih": "2027-02-07",
-       "fiyat": 15952
+       "tarih": "2027-02-09",
+       "fiyat": 18539
       },
       {
        "tarih": "2027-02-11",
-       "fiyat": 15870
+       "fiyat": 16957
       },
       {
-       "tarih": "2027-02-05",
-       "fiyat": 15114
+       "tarih": "2027-02-07",
+       "fiyat": 15952
       }
      ],
      "gunler": {
       "2027-02-01": 24283,
       "2027-02-02": 21229,
       "2027-02-03": 15087,
-      "2027-02-04": 14823,
+      "2027-02-04": 14829,
       "2027-02-05": 15114,
       "2027-02-06": 14597,
       "2027-02-07": 15952,
       "2027-02-08": 12980,
-      "2027-02-09": 13326,
+      "2027-02-09": 18539,
       "2027-02-10": 14936,
-      "2027-02-11": 15870,
+      "2027-02-11": 16957,
       "2027-02-13": 11836,
-      "2027-02-15": 10903,
+      "2027-02-15": 10069,
       "2027-02-24": 10140
      },
      "hafta_gunu": [
       {
        "gun": "Pazartesi",
-       "ortalama": 16055,
+       "ortalama": 15777,
        "n": 3
       },
       {
        "gun": "Salı",
-       "ortalama": 17278,
+       "ortalama": 19884,
        "n": 2
       },
       {
@@ -5565,7 +5656,7 @@
       },
       {
        "gun": "Perşembe",
-       "ortalama": 15346,
+       "ortalama": 15893,
        "n": 2
       },
       {
@@ -5586,14 +5677,18 @@
      ]
     },
     "2027-03": {
-     "gun_sayisi": 3,
+     "gun_sayisi": 4,
      "veri_az": true,
-     "ortalama": 19598,
+     "ortalama": 18892,
      "en_ucuz": 16595,
      "en_ucuz_gunler": [
       {
        "tarih": "2027-03-03",
        "fiyat": 16595
+      },
+      {
+       "tarih": "2027-03-09",
+       "fiyat": 16775
       },
       {
        "tarih": "2027-03-20",
@@ -5614,6 +5709,10 @@
        "fiyat": 18045
       },
       {
+       "tarih": "2027-03-09",
+       "fiyat": 16775
+      },
+      {
        "tarih": "2027-03-03",
        "fiyat": 16595
       }
@@ -5621,12 +5720,18 @@
      "gunler": {
       "2027-03-03": 16595,
       "2027-03-08": 24155,
+      "2027-03-09": 16775,
       "2027-03-20": 18045
      },
      "hafta_gunu": [
       {
        "gun": "Pazartesi",
        "ortalama": 24155,
+       "n": 1
+      },
+      {
+       "gun": "Salı",
+       "ortalama": 16775,
        "n": 1
       },
       {
@@ -5763,12 +5868,12 @@
       "2027-01": {
        "gun_sayisi": 10,
        "veri_az": false,
-       "ortalama": 21931,
-       "en_ucuz": 17769,
+       "ortalama": 21722,
+       "en_ucuz": 15682,
        "en_ucuz_gunler": [
         {
-         "tarih": "2027-01-13",
-         "fiyat": 17769
+         "tarih": "2027-01-11",
+         "fiyat": 15682
         },
         {
          "tarih": "2027-01-15",
@@ -5790,7 +5895,7 @@
        "en_pahali_gunler": [
         {
          "tarih": "2027-01-02",
-         "fiyat": 25118
+         "fiyat": 25115
         },
         {
          "tarih": "2027-01-30",
@@ -5810,8 +5915,8 @@
         }
        ],
        "gunler": {
-        "2027-01-02": 25118,
-        "2027-01-13": 17769,
+        "2027-01-02": 25115,
+        "2027-01-11": 15682,
         "2027-01-15": 18216,
         "2027-01-25": 21638,
         "2027-01-26": 21337,
@@ -5824,8 +5929,8 @@
        "hafta_gunu": [
         {
          "gun": "Pazartesi",
-         "ortalama": 21638,
-         "n": 1
+         "ortalama": 18660,
+         "n": 2
         },
         {
          "gun": "Salı",
@@ -5834,8 +5939,8 @@
         },
         {
          "gun": "Çarşamba",
-         "ortalama": 19876,
-         "n": 2
+         "ortalama": 21982,
+         "n": 1
         },
         {
          "gun": "Perşembe",
@@ -5849,7 +5954,7 @@
         },
         {
          "gun": "Cumartesi",
-         "ortalama": 24956,
+         "ortalama": 24954,
          "n": 2
         },
         {
@@ -5862,16 +5967,16 @@
       "2027-02": {
        "gun_sayisi": 14,
        "veri_az": false,
-       "ortalama": 15077,
-       "en_ucuz": 10140,
+       "ortalama": 15468,
+       "en_ucuz": 10069,
        "en_ucuz_gunler": [
+        {
+         "tarih": "2027-02-15",
+         "fiyat": 10069
+        },
         {
          "tarih": "2027-02-24",
          "fiyat": 10140
-        },
-        {
-         "tarih": "2027-02-15",
-         "fiyat": 10903
         },
         {
          "tarih": "2027-02-13",
@@ -5882,8 +5987,8 @@
          "fiyat": 12980
         },
         {
-         "tarih": "2027-02-09",
-         "fiyat": 13326
+         "tarih": "2027-02-06",
+         "fiyat": 14597
         }
        ],
        "en_pahali_gunler": [
@@ -5896,43 +6001,43 @@
          "fiyat": 21229
         },
         {
-         "tarih": "2027-02-07",
-         "fiyat": 15952
+         "tarih": "2027-02-09",
+         "fiyat": 18539
         },
         {
          "tarih": "2027-02-11",
-         "fiyat": 15870
+         "fiyat": 16957
         },
         {
-         "tarih": "2027-02-05",
-         "fiyat": 15114
+         "tarih": "2027-02-07",
+         "fiyat": 15952
         }
        ],
        "gunler": {
         "2027-02-01": 24283,
         "2027-02-02": 21229,
         "2027-02-03": 15087,
-        "2027-02-04": 14823,
+        "2027-02-04": 14829,
         "2027-02-05": 15114,
         "2027-02-06": 14597,
         "2027-02-07": 15952,
         "2027-02-08": 12980,
-        "2027-02-09": 13326,
+        "2027-02-09": 18539,
         "2027-02-10": 14936,
-        "2027-02-11": 15870,
+        "2027-02-11": 16957,
         "2027-02-13": 11836,
-        "2027-02-15": 10903,
+        "2027-02-15": 10069,
         "2027-02-24": 10140
        },
        "hafta_gunu": [
         {
          "gun": "Pazartesi",
-         "ortalama": 16055,
+         "ortalama": 15777,
          "n": 3
         },
         {
          "gun": "Salı",
-         "ortalama": 17278,
+         "ortalama": 19884,
          "n": 2
         },
         {
@@ -5942,7 +6047,7 @@
         },
         {
          "gun": "Perşembe",
-         "ortalama": 15346,
+         "ortalama": 15893,
          "n": 2
         },
         {
@@ -5963,14 +6068,18 @@
        ]
       },
       "2027-03": {
-       "gun_sayisi": 3,
+       "gun_sayisi": 4,
        "veri_az": true,
-       "ortalama": 19598,
+       "ortalama": 18892,
        "en_ucuz": 16595,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-03-03",
          "fiyat": 16595
+        },
+        {
+         "tarih": "2027-03-09",
+         "fiyat": 16775
         },
         {
          "tarih": "2027-03-20",
@@ -5991,6 +6100,10 @@
          "fiyat": 18045
         },
         {
+         "tarih": "2027-03-09",
+         "fiyat": 16775
+        },
+        {
          "tarih": "2027-03-03",
          "fiyat": 16595
         }
@@ -5998,12 +6111,18 @@
        "gunler": {
         "2027-03-03": 16595,
         "2027-03-08": 24155,
+        "2027-03-09": 16775,
         "2027-03-20": 18045
        },
        "hafta_gunu": [
         {
          "gun": "Pazartesi",
          "ortalama": 24155,
+         "n": 1
+        },
+        {
+         "gun": "Salı",
+         "ortalama": 16775,
          "n": 1
         },
         {
@@ -6147,7 +6266,7 @@
     "2027-01": {
      "gun_sayisi": 9,
      "veri_az": false,
-     "ortalama": 12499,
+     "ortalama": 12565,
      "en_ucuz": 10556,
      "en_ucuz_gunler": [
       {
@@ -6159,12 +6278,12 @@
        "fiyat": 10728
       },
       {
-       "tarih": "2027-01-20",
-       "fiyat": 11147
-      },
-      {
        "tarih": "2027-01-27",
        "fiyat": 11416
+      },
+      {
+       "tarih": "2027-01-20",
+       "fiyat": 11735
       },
       {
        "tarih": "2027-01-03",
@@ -6198,7 +6317,7 @@
       "2027-01-04": 17241,
       "2027-01-05": 11955,
       "2027-01-07": 15598,
-      "2027-01-20": 11147,
+      "2027-01-20": 11735,
       "2027-01-22": 10556,
       "2027-01-24": 10728,
       "2027-01-25": 12058,
@@ -6217,7 +6336,7 @@
       },
       {
        "gun": "Çarşamba",
-       "ortalama": 11282,
+       "ortalama": 11576,
        "n": 2
       },
       {
@@ -6368,7 +6487,7 @@
       "2027-01": {
        "gun_sayisi": 9,
        "veri_az": false,
-       "ortalama": 12499,
+       "ortalama": 12565,
        "en_ucuz": 10556,
        "en_ucuz_gunler": [
         {
@@ -6380,12 +6499,12 @@
          "fiyat": 10728
         },
         {
-         "tarih": "2027-01-20",
-         "fiyat": 11147
-        },
-        {
          "tarih": "2027-01-27",
          "fiyat": 11416
+        },
+        {
+         "tarih": "2027-01-20",
+         "fiyat": 11735
         },
         {
          "tarih": "2027-01-03",
@@ -6419,7 +6538,7 @@
         "2027-01-04": 17241,
         "2027-01-05": 11955,
         "2027-01-07": 15598,
-        "2027-01-20": 11147,
+        "2027-01-20": 11735,
         "2027-01-22": 10556,
         "2027-01-24": 10728,
         "2027-01-25": 12058,
@@ -6438,7 +6557,7 @@
         },
         {
          "gun": "Çarşamba",
-         "ortalama": 11282,
+         "ortalama": 11576,
          "n": 2
         },
         {
@@ -6623,9 +6742,9 @@
    "kod": "BAK",
    "aylar": {
     "2026-12": {
-     "gun_sayisi": 3,
+     "gun_sayisi": 2,
      "veri_az": true,
-     "ortalama": 15575,
+     "ortalama": 13684,
      "en_ucuz": 12987,
      "en_ucuz_gunler": [
       {
@@ -6635,17 +6754,9 @@
       {
        "tarih": "2026-12-30",
        "fiyat": 14382
-      },
-      {
-       "tarih": "2026-12-29",
-       "fiyat": 19355
       }
      ],
      "en_pahali_gunler": [
-      {
-       "tarih": "2026-12-29",
-       "fiyat": 19355
-      },
       {
        "tarih": "2026-12-30",
        "fiyat": 14382
@@ -6656,16 +6767,10 @@
       }
      ],
      "gunler": {
-      "2026-12-29": 19355,
       "2026-12-30": 14382,
       "2026-12-31": 12987
      },
      "hafta_gunu": [
-      {
-       "gun": "Salı",
-       "ortalama": 19355,
-       "n": 1
-      },
       {
        "gun": "Çarşamba",
        "ortalama": 14382,
@@ -6679,9 +6784,9 @@
      ]
     },
     "2027-01": {
-     "gun_sayisi": 29,
+     "gun_sayisi": 31,
      "veri_az": false,
-     "ortalama": 11738,
+     "ortalama": 11873,
      "en_ucuz": 9268,
      "en_ucuz_gunler": [
       {
@@ -6689,23 +6794,27 @@
        "fiyat": 9268
       },
       {
-       "tarih": "2027-01-05",
-       "fiyat": 10076
+       "tarih": "2027-01-09",
+       "fiyat": 10062
       },
       {
-       "tarih": "2027-01-10",
-       "fiyat": 10191
+       "tarih": "2027-01-05",
+       "fiyat": 10076
       },
       {
        "tarih": "2027-01-07",
        "fiyat": 10322
       },
       {
-       "tarih": "2027-01-09",
-       "fiyat": 10322
+       "tarih": "2027-01-10",
+       "fiyat": 10327
       }
      ],
      "en_pahali_gunler": [
+      {
+       "tarih": "2027-01-20",
+       "fiyat": 17509
+      },
       {
        "tarih": "2027-01-03",
        "fiyat": 15343
@@ -6715,16 +6824,12 @@
        "fiyat": 14080
       },
       {
-       "tarih": "2027-01-12",
-       "fiyat": 13683
+       "tarih": "2027-01-06",
+       "fiyat": 13284
       },
       {
-       "tarih": "2027-01-28",
-       "fiyat": 13074
-      },
-      {
-       "tarih": "2027-01-01",
-       "fiyat": 12895
+       "tarih": "2027-01-11",
+       "fiyat": 13193
       }
      ],
      "gunler": {
@@ -6733,46 +6838,48 @@
       "2027-01-03": 15343,
       "2027-01-04": 14080,
       "2027-01-05": 10076,
+      "2027-01-06": 13284,
       "2027-01-07": 10322,
       "2027-01-08": 9268,
-      "2027-01-09": 10322,
-      "2027-01-10": 10191,
-      "2027-01-11": 12631,
-      "2027-01-12": 13683,
+      "2027-01-09": 10062,
+      "2027-01-10": 10327,
+      "2027-01-11": 13193,
+      "2027-01-12": 12454,
       "2027-01-13": 12558,
       "2027-01-14": 11401,
       "2027-01-15": 11793,
-      "2027-01-16": 11855,
+      "2027-01-16": 11704,
       "2027-01-17": 10350,
       "2027-01-18": 11767,
       "2027-01-19": 11155,
-      "2027-01-21": 10882,
-      "2027-01-22": 11870,
-      "2027-01-23": 11773,
-      "2027-01-24": 10524,
-      "2027-01-25": 11872,
-      "2027-01-26": 11555,
-      "2027-01-27": 12508,
+      "2027-01-20": 17509,
+      "2027-01-21": 10881,
+      "2027-01-22": 12341,
+      "2027-01-23": 11833,
+      "2027-01-24": 10522,
+      "2027-01-25": 11458,
+      "2027-01-26": 11448,
+      "2027-01-27": 11128,
       "2027-01-28": 13074,
-      "2027-01-29": 11793,
-      "2027-01-30": 11193,
-      "2027-01-31": 11167
+      "2027-01-29": 11567,
+      "2027-01-30": 11146,
+      "2027-01-31": 10619
      },
      "hafta_gunu": [
       {
        "gun": "Pazartesi",
-       "ortalama": 12588,
+       "ortalama": 12624,
        "n": 4
       },
       {
        "gun": "Salı",
-       "ortalama": 11617,
+       "ortalama": 11283,
        "n": 4
       },
       {
        "gun": "Çarşamba",
-       "ortalama": 12533,
-       "n": 2
+       "ortalama": 13620,
+       "n": 4
       },
       {
        "gun": "Perşembe",
@@ -6781,25 +6888,25 @@
       },
       {
        "gun": "Cuma",
-       "ortalama": 11524,
+       "ortalama": 11573,
        "n": 5
       },
       {
        "gun": "Cumartesi",
-       "ortalama": 11527,
+       "ortalama": 11447,
        "n": 5
       },
       {
        "gun": "Pazar",
-       "ortalama": 11515,
+       "ortalama": 11432,
        "n": 5
       }
      ]
     },
     "2027-02": {
-     "gun_sayisi": 17,
+     "gun_sayisi": 15,
      "veri_az": false,
-     "ortalama": 10980,
+     "ortalama": 10543,
      "en_ucuz": 8600,
      "en_ucuz_gunler": [
       {
@@ -6829,31 +6936,29 @@
        "fiyat": 15332
       },
       {
-       "tarih": "2027-02-10",
-       "fiyat": 14312
-      },
-      {
-       "tarih": "2027-02-02",
-       "fiyat": 13827
-      },
-      {
        "tarih": "2027-02-17",
        "fiyat": 12234
       },
       {
        "tarih": "2027-02-01",
        "fiyat": 12226
+      },
+      {
+       "tarih": "2027-02-27",
+       "fiyat": 11381
+      },
+      {
+       "tarih": "2027-02-26",
+       "fiyat": 11287
       }
      ],
      "gunler": {
       "2027-02-01": 12226,
-      "2027-02-02": 13827,
       "2027-02-03": 11020,
       "2027-02-04": 10076,
       "2027-02-05": 9110,
-      "2027-02-07": 11008,
+      "2027-02-07": 10639,
       "2027-02-09": 9124,
-      "2027-02-10": 14312,
       "2027-02-12": 9110,
       "2027-02-13": 9151,
       "2027-02-15": 15332,
@@ -6872,13 +6977,13 @@
       },
       {
        "gun": "Salı",
-       "ortalama": 10687,
-       "n": 3
+       "ortalama": 9117,
+       "n": 2
       },
       {
        "gun": "Çarşamba",
-       "ortalama": 12522,
-       "n": 3
+       "ortalama": 11627,
+       "n": 2
       },
       {
        "gun": "Perşembe",
@@ -6897,15 +7002,15 @@
       },
       {
        "gun": "Pazar",
-       "ortalama": 10376,
+       "ortalama": 10192,
        "n": 2
       }
      ]
     },
     "2027-03": {
-     "gun_sayisi": 12,
+     "gun_sayisi": 13,
      "veri_az": false,
-     "ortalama": 14759,
+     "ortalama": 14910,
      "en_ucuz": 11303,
      "en_ucuz_gunler": [
       {
@@ -6939,16 +7044,16 @@
        "fiyat": 16850
       },
       {
+       "tarih": "2027-03-09",
+       "fiyat": 16730
+      },
+      {
        "tarih": "2027-03-06",
        "fiyat": 16149
       },
       {
        "tarih": "2027-03-13",
        "fiyat": 15680
-      },
-      {
-       "tarih": "2027-03-16",
-       "fiyat": 15626
       }
      ],
      "gunler": {
@@ -6959,6 +7064,7 @@
       "2027-03-06": 16149,
       "2027-03-07": 15400,
       "2027-03-08": 15544,
+      "2027-03-09": 16730,
       "2027-03-13": 15680,
       "2027-03-14": 13337,
       "2027-03-16": 15626,
@@ -6973,8 +7079,8 @@
       },
       {
        "gun": "Salı",
-       "ortalama": 14034,
-       "n": 2
+       "ortalama": 14933,
+       "n": 3
       },
       {
        "gun": "Çarşamba",
@@ -7006,7 +7112,7 @@
     "2027-04": {
      "gun_sayisi": 6,
      "veri_az": false,
-     "ortalama": 14478,
+     "ortalama": 14453,
      "en_ucuz": 13028,
      "en_ucuz_gunler": [
       {
@@ -7033,7 +7139,7 @@
      "en_pahali_gunler": [
       {
        "tarih": "2027-04-29",
-       "fiyat": 15967
+       "fiyat": 15816
       },
       {
        "tarih": "2027-04-20",
@@ -7057,7 +7163,7 @@
       "2027-04-03": 14326,
       "2027-04-04": 14359,
       "2027-04-20": 14602,
-      "2027-04-29": 15967,
+      "2027-04-29": 15816,
       "2027-04-30": 14586
      },
      "hafta_gunu": [
@@ -7068,7 +7174,7 @@
       },
       {
        "gun": "Perşembe",
-       "ortalama": 14498,
+       "ortalama": 14422,
        "n": 2
       },
       {
@@ -7145,9 +7251,9 @@
      ]
     },
     "2027-06": {
-     "gun_sayisi": 3,
+     "gun_sayisi": 2,
      "veri_az": true,
-     "ortalama": 16852,
+     "ortalama": 15654,
      "en_ucuz": 14330,
      "en_ucuz_gunler": [
       {
@@ -7157,17 +7263,9 @@
       {
        "tarih": "2027-06-12",
        "fiyat": 16978
-      },
-      {
-       "tarih": "2027-06-08",
-       "fiyat": 19248
       }
      ],
      "en_pahali_gunler": [
-      {
-       "tarih": "2027-06-08",
-       "fiyat": 19248
-      },
       {
        "tarih": "2027-06-12",
        "fiyat": 16978
@@ -7179,14 +7277,13 @@
      ],
      "gunler": {
       "2027-06-01": 14330,
-      "2027-06-08": 19248,
       "2027-06-12": 16978
      },
      "hafta_gunu": [
       {
        "gun": "Salı",
-       "ortalama": 16789,
-       "n": 2
+       "ortalama": 14330,
+       "n": 1
       },
       {
        "gun": "Cumartesi",
@@ -7224,71 +7321,29 @@
      ]
     },
     "2027-08": {
-     "gun_sayisi": 2,
+     "gun_sayisi": 1,
      "veri_az": true,
-     "ortalama": 23390,
+     "ortalama": 21276,
      "en_ucuz": 21276,
      "en_ucuz_gunler": [
       {
        "tarih": "2027-08-16",
        "fiyat": 21276
-      },
-      {
-       "tarih": "2027-08-01",
-       "fiyat": 25505
       }
      ],
      "en_pahali_gunler": [
-      {
-       "tarih": "2027-08-01",
-       "fiyat": 25505
-      },
       {
        "tarih": "2027-08-16",
        "fiyat": 21276
       }
      ],
      "gunler": {
-      "2027-08-01": 25505,
       "2027-08-16": 21276
      },
      "hafta_gunu": [
       {
        "gun": "Pazartesi",
        "ortalama": 21276,
-       "n": 1
-      },
-      {
-       "gun": "Pazar",
-       "ortalama": 25505,
-       "n": 1
-      }
-     ]
-    },
-    "2027-09": {
-     "gun_sayisi": 1,
-     "veri_az": true,
-     "ortalama": 14164,
-     "en_ucuz": 14164,
-     "en_ucuz_gunler": [
-      {
-       "tarih": "2027-09-21",
-       "fiyat": 14164
-      }
-     ],
-     "en_pahali_gunler": [
-      {
-       "tarih": "2027-09-21",
-       "fiyat": 14164
-      }
-     ],
-     "gunler": {
-      "2027-09-21": 14164
-     },
-     "hafta_gunu": [
-      {
-       "gun": "Salı",
-       "ortalama": 14164,
        "n": 1
       }
      ]
@@ -7301,9 +7356,9 @@
      "populer": true,
      "aylar": {
       "2026-12": {
-       "gun_sayisi": 3,
+       "gun_sayisi": 2,
        "veri_az": true,
-       "ortalama": 15575,
+       "ortalama": 13684,
        "en_ucuz": 12987,
        "en_ucuz_gunler": [
         {
@@ -7313,17 +7368,9 @@
         {
          "tarih": "2026-12-30",
          "fiyat": 14382
-        },
-        {
-         "tarih": "2026-12-29",
-         "fiyat": 19355
         }
        ],
        "en_pahali_gunler": [
-        {
-         "tarih": "2026-12-29",
-         "fiyat": 19355
-        },
         {
          "tarih": "2026-12-30",
          "fiyat": 14382
@@ -7334,16 +7381,10 @@
         }
        ],
        "gunler": {
-        "2026-12-29": 19355,
         "2026-12-30": 14382,
         "2026-12-31": 12987
        },
        "hafta_gunu": [
-        {
-         "gun": "Salı",
-         "ortalama": 19355,
-         "n": 1
-        },
         {
          "gun": "Çarşamba",
          "ortalama": 14382,
@@ -7357,9 +7398,9 @@
        ]
       },
       "2027-01": {
-       "gun_sayisi": 29,
+       "gun_sayisi": 31,
        "veri_az": false,
-       "ortalama": 11738,
+       "ortalama": 11873,
        "en_ucuz": 9268,
        "en_ucuz_gunler": [
         {
@@ -7367,23 +7408,27 @@
          "fiyat": 9268
         },
         {
-         "tarih": "2027-01-05",
-         "fiyat": 10076
+         "tarih": "2027-01-09",
+         "fiyat": 10062
         },
         {
-         "tarih": "2027-01-10",
-         "fiyat": 10191
+         "tarih": "2027-01-05",
+         "fiyat": 10076
         },
         {
          "tarih": "2027-01-07",
          "fiyat": 10322
         },
         {
-         "tarih": "2027-01-09",
-         "fiyat": 10322
+         "tarih": "2027-01-10",
+         "fiyat": 10327
         }
        ],
        "en_pahali_gunler": [
+        {
+         "tarih": "2027-01-20",
+         "fiyat": 17509
+        },
         {
          "tarih": "2027-01-03",
          "fiyat": 15343
@@ -7393,16 +7438,12 @@
          "fiyat": 14080
         },
         {
-         "tarih": "2027-01-12",
-         "fiyat": 13683
+         "tarih": "2027-01-06",
+         "fiyat": 13284
         },
         {
-         "tarih": "2027-01-28",
-         "fiyat": 13074
-        },
-        {
-         "tarih": "2027-01-01",
-         "fiyat": 12895
+         "tarih": "2027-01-11",
+         "fiyat": 13193
         }
        ],
        "gunler": {
@@ -7411,46 +7452,48 @@
         "2027-01-03": 15343,
         "2027-01-04": 14080,
         "2027-01-05": 10076,
+        "2027-01-06": 13284,
         "2027-01-07": 10322,
         "2027-01-08": 9268,
-        "2027-01-09": 10322,
-        "2027-01-10": 10191,
-        "2027-01-11": 12631,
-        "2027-01-12": 13683,
+        "2027-01-09": 10062,
+        "2027-01-10": 10327,
+        "2027-01-11": 13193,
+        "2027-01-12": 12454,
         "2027-01-13": 12558,
         "2027-01-14": 11401,
         "2027-01-15": 11793,
-        "2027-01-16": 11855,
+        "2027-01-16": 11704,
         "2027-01-17": 10350,
         "2027-01-18": 11767,
         "2027-01-19": 11155,
-        "2027-01-21": 10882,
-        "2027-01-22": 11870,
-        "2027-01-23": 11773,
-        "2027-01-24": 10524,
-        "2027-01-25": 11872,
-        "2027-01-26": 11555,
-        "2027-01-27": 12508,
+        "2027-01-20": 17509,
+        "2027-01-21": 10881,
+        "2027-01-22": 12341,
+        "2027-01-23": 11833,
+        "2027-01-24": 10522,
+        "2027-01-25": 11458,
+        "2027-01-26": 11448,
+        "2027-01-27": 11128,
         "2027-01-28": 13074,
-        "2027-01-29": 11793,
-        "2027-01-30": 11193,
-        "2027-01-31": 11167
+        "2027-01-29": 11567,
+        "2027-01-30": 11146,
+        "2027-01-31": 10619
        },
        "hafta_gunu": [
         {
          "gun": "Pazartesi",
-         "ortalama": 12588,
+         "ortalama": 12624,
          "n": 4
         },
         {
          "gun": "Salı",
-         "ortalama": 11617,
+         "ortalama": 11283,
          "n": 4
         },
         {
          "gun": "Çarşamba",
-         "ortalama": 12533,
-         "n": 2
+         "ortalama": 13620,
+         "n": 4
         },
         {
          "gun": "Perşembe",
@@ -7459,25 +7502,25 @@
         },
         {
          "gun": "Cuma",
-         "ortalama": 11524,
+         "ortalama": 11573,
          "n": 5
         },
         {
          "gun": "Cumartesi",
-         "ortalama": 11527,
+         "ortalama": 11447,
          "n": 5
         },
         {
          "gun": "Pazar",
-         "ortalama": 11515,
+         "ortalama": 11432,
          "n": 5
         }
        ]
       },
       "2027-02": {
-       "gun_sayisi": 17,
+       "gun_sayisi": 15,
        "veri_az": false,
-       "ortalama": 10980,
+       "ortalama": 10543,
        "en_ucuz": 8600,
        "en_ucuz_gunler": [
         {
@@ -7507,31 +7550,29 @@
          "fiyat": 15332
         },
         {
-         "tarih": "2027-02-10",
-         "fiyat": 14312
-        },
-        {
-         "tarih": "2027-02-02",
-         "fiyat": 13827
-        },
-        {
          "tarih": "2027-02-17",
          "fiyat": 12234
         },
         {
          "tarih": "2027-02-01",
          "fiyat": 12226
+        },
+        {
+         "tarih": "2027-02-27",
+         "fiyat": 11381
+        },
+        {
+         "tarih": "2027-02-26",
+         "fiyat": 11287
         }
        ],
        "gunler": {
         "2027-02-01": 12226,
-        "2027-02-02": 13827,
         "2027-02-03": 11020,
         "2027-02-04": 10076,
         "2027-02-05": 9110,
-        "2027-02-07": 11008,
+        "2027-02-07": 10639,
         "2027-02-09": 9124,
-        "2027-02-10": 14312,
         "2027-02-12": 9110,
         "2027-02-13": 9151,
         "2027-02-15": 15332,
@@ -7550,13 +7591,13 @@
         },
         {
          "gun": "Salı",
-         "ortalama": 10687,
-         "n": 3
+         "ortalama": 9117,
+         "n": 2
         },
         {
          "gun": "Çarşamba",
-         "ortalama": 12522,
-         "n": 3
+         "ortalama": 11627,
+         "n": 2
         },
         {
          "gun": "Perşembe",
@@ -7575,15 +7616,15 @@
         },
         {
          "gun": "Pazar",
-         "ortalama": 10376,
+         "ortalama": 10192,
          "n": 2
         }
        ]
       },
       "2027-03": {
-       "gun_sayisi": 12,
+       "gun_sayisi": 13,
        "veri_az": false,
-       "ortalama": 14759,
+       "ortalama": 14910,
        "en_ucuz": 11303,
        "en_ucuz_gunler": [
         {
@@ -7617,16 +7658,16 @@
          "fiyat": 16850
         },
         {
+         "tarih": "2027-03-09",
+         "fiyat": 16730
+        },
+        {
          "tarih": "2027-03-06",
          "fiyat": 16149
         },
         {
          "tarih": "2027-03-13",
          "fiyat": 15680
-        },
-        {
-         "tarih": "2027-03-16",
-         "fiyat": 15626
         }
        ],
        "gunler": {
@@ -7637,6 +7678,7 @@
         "2027-03-06": 16149,
         "2027-03-07": 15400,
         "2027-03-08": 15544,
+        "2027-03-09": 16730,
         "2027-03-13": 15680,
         "2027-03-14": 13337,
         "2027-03-16": 15626,
@@ -7651,8 +7693,8 @@
         },
         {
          "gun": "Salı",
-         "ortalama": 14034,
-         "n": 2
+         "ortalama": 14933,
+         "n": 3
         },
         {
          "gun": "Çarşamba",
@@ -7684,7 +7726,7 @@
       "2027-04": {
        "gun_sayisi": 6,
        "veri_az": false,
-       "ortalama": 14478,
+       "ortalama": 14453,
        "en_ucuz": 13028,
        "en_ucuz_gunler": [
         {
@@ -7711,7 +7753,7 @@
        "en_pahali_gunler": [
         {
          "tarih": "2027-04-29",
-         "fiyat": 15967
+         "fiyat": 15816
         },
         {
          "tarih": "2027-04-20",
@@ -7735,7 +7777,7 @@
         "2027-04-03": 14326,
         "2027-04-04": 14359,
         "2027-04-20": 14602,
-        "2027-04-29": 15967,
+        "2027-04-29": 15816,
         "2027-04-30": 14586
        },
        "hafta_gunu": [
@@ -7746,7 +7788,7 @@
         },
         {
          "gun": "Perşembe",
-         "ortalama": 14498,
+         "ortalama": 14422,
          "n": 2
         },
         {
@@ -7823,9 +7865,9 @@
        ]
       },
       "2027-06": {
-       "gun_sayisi": 3,
+       "gun_sayisi": 2,
        "veri_az": true,
-       "ortalama": 16852,
+       "ortalama": 15654,
        "en_ucuz": 14330,
        "en_ucuz_gunler": [
         {
@@ -7835,17 +7877,9 @@
         {
          "tarih": "2027-06-12",
          "fiyat": 16978
-        },
-        {
-         "tarih": "2027-06-08",
-         "fiyat": 19248
         }
        ],
        "en_pahali_gunler": [
-        {
-         "tarih": "2027-06-08",
-         "fiyat": 19248
-        },
         {
          "tarih": "2027-06-12",
          "fiyat": 16978
@@ -7857,14 +7891,13 @@
        ],
        "gunler": {
         "2027-06-01": 14330,
-        "2027-06-08": 19248,
         "2027-06-12": 16978
        },
        "hafta_gunu": [
         {
          "gun": "Salı",
-         "ortalama": 16789,
-         "n": 2
+         "ortalama": 14330,
+         "n": 1
         },
         {
          "gun": "Cumartesi",
@@ -7902,71 +7935,29 @@
        ]
       },
       "2027-08": {
-       "gun_sayisi": 2,
+       "gun_sayisi": 1,
        "veri_az": true,
-       "ortalama": 23390,
+       "ortalama": 21276,
        "en_ucuz": 21276,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-08-16",
          "fiyat": 21276
-        },
-        {
-         "tarih": "2027-08-01",
-         "fiyat": 25505
         }
        ],
        "en_pahali_gunler": [
-        {
-         "tarih": "2027-08-01",
-         "fiyat": 25505
-        },
         {
          "tarih": "2027-08-16",
          "fiyat": 21276
         }
        ],
        "gunler": {
-        "2027-08-01": 25505,
         "2027-08-16": 21276
        },
        "hafta_gunu": [
         {
          "gun": "Pazartesi",
          "ortalama": 21276,
-         "n": 1
-        },
-        {
-         "gun": "Pazar",
-         "ortalama": 25505,
-         "n": 1
-        }
-       ]
-      },
-      "2027-09": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 14164,
-       "en_ucuz": 14164,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2027-09-21",
-         "fiyat": 14164
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2027-09-21",
-         "fiyat": 14164
-        }
-       ],
-       "gunler": {
-        "2027-09-21": 14164
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Salı",
-         "ortalama": 14164,
          "n": 1
         }
        ]
@@ -7980,14 +7971,18 @@
    "kod": "CAI",
    "aylar": {
     "2027-01": {
-     "gun_sayisi": 3,
+     "gun_sayisi": 4,
      "veri_az": true,
-     "ortalama": 13204,
+     "ortalama": 12180,
      "en_ucuz": 6536,
      "en_ucuz_gunler": [
       {
        "tarih": "2027-01-12",
        "fiyat": 6536
+      },
+      {
+       "tarih": "2027-01-05",
+       "fiyat": 9106
       },
       {
        "tarih": "2027-01-27",
@@ -8008,11 +8003,16 @@
        "fiyat": 15465
       },
       {
+       "tarih": "2027-01-05",
+       "fiyat": 9106
+      },
+      {
        "tarih": "2027-01-12",
        "fiyat": 6536
       }
      ],
      "gunler": {
+      "2027-01-05": 9106,
       "2027-01-12": 6536,
       "2027-01-25": 17611,
       "2027-01-27": 15465
@@ -8025,8 +8025,8 @@
       },
       {
        "gun": "Salı",
-       "ortalama": 6536,
-       "n": 1
+       "ortalama": 7821,
+       "n": 2
       },
       {
        "gun": "Çarşamba",
@@ -8043,14 +8043,18 @@
      "populer": true,
      "aylar": {
       "2027-01": {
-       "gun_sayisi": 3,
+       "gun_sayisi": 4,
        "veri_az": true,
-       "ortalama": 13204,
+       "ortalama": 12180,
        "en_ucuz": 6536,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-01-12",
          "fiyat": 6536
+        },
+        {
+         "tarih": "2027-01-05",
+         "fiyat": 9106
         },
         {
          "tarih": "2027-01-27",
@@ -8071,11 +8075,16 @@
          "fiyat": 15465
         },
         {
+         "tarih": "2027-01-05",
+         "fiyat": 9106
+        },
+        {
          "tarih": "2027-01-12",
          "fiyat": 6536
         }
        ],
        "gunler": {
+        "2027-01-05": 9106,
         "2027-01-12": 6536,
         "2027-01-25": 17611,
         "2027-01-27": 15465
@@ -8088,8 +8097,8 @@
         },
         {
          "gun": "Salı",
-         "ortalama": 6536,
-         "n": 1
+         "ortalama": 7821,
+         "n": 2
         },
         {
          "gun": "Çarşamba",
@@ -8105,95 +8114,44 @@
      "kod": "SSH",
      "populer": true,
      "aylar": {
-      "2027-01": {
-       "gun_sayisi": 4,
-       "veri_az": true,
-       "ortalama": 11478,
-       "en_ucuz": 7604,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2027-01-03",
-         "fiyat": 7604
-        },
-        {
-         "tarih": "2027-01-24",
-         "fiyat": 11068
-        },
-        {
-         "tarih": "2027-01-29",
-         "fiyat": 13019
-        },
-        {
-         "tarih": "2027-01-23",
-         "fiyat": 14223
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2027-01-23",
-         "fiyat": 14223
-        },
-        {
-         "tarih": "2027-01-29",
-         "fiyat": 13019
-        },
-        {
-         "tarih": "2027-01-24",
-         "fiyat": 11068
-        },
-        {
-         "tarih": "2027-01-03",
-         "fiyat": 7604
-        }
-       ],
-       "gunler": {
-        "2027-01-03": 7604,
-        "2027-01-23": 14223,
-        "2027-01-24": 11068,
-        "2027-01-29": 13019
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Cuma",
-         "ortalama": 13019,
-         "n": 1
-        },
-        {
-         "gun": "Cumartesi",
-         "ortalama": 14223,
-         "n": 1
-        },
-        {
-         "gun": "Pazar",
-         "ortalama": 9336,
-         "n": 2
-        }
-       ]
-      },
       "2027-02": {
-       "gun_sayisi": 1,
+       "gun_sayisi": 2,
        "veri_az": true,
-       "ortalama": 12649,
+       "ortalama": 13105,
        "en_ucuz": 12649,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-02-01",
          "fiyat": 12649
+        },
+        {
+         "tarih": "2027-02-03",
+         "fiyat": 13561
         }
        ],
        "en_pahali_gunler": [
+        {
+         "tarih": "2027-02-03",
+         "fiyat": 13561
+        },
         {
          "tarih": "2027-02-01",
          "fiyat": 12649
         }
        ],
        "gunler": {
-        "2027-02-01": 12649
+        "2027-02-01": 12649,
+        "2027-02-03": 13561
        },
        "hafta_gunu": [
         {
          "gun": "Pazartesi",
          "ortalama": 12649,
+         "n": 1
+        },
+        {
+         "gun": "Çarşamba",
+         "ortalama": 13561,
          "n": 1
         }
        ]
@@ -8337,13 +8295,71 @@
   "Fas": {
    "sehir": "Marakeş",
    "kod": "RAK",
-   "aylar": {},
+   "aylar": {
+    "2027-05": {
+     "gun_sayisi": 1,
+     "veri_az": true,
+     "ortalama": 14774,
+     "en_ucuz": 14774,
+     "en_ucuz_gunler": [
+      {
+       "tarih": "2027-05-01",
+       "fiyat": 14774
+      }
+     ],
+     "en_pahali_gunler": [
+      {
+       "tarih": "2027-05-01",
+       "fiyat": 14774
+      }
+     ],
+     "gunler": {
+      "2027-05-01": 14774
+     },
+     "hafta_gunu": [
+      {
+       "gun": "Cumartesi",
+       "ortalama": 14774,
+       "n": 1
+      }
+     ]
+    }
+   },
    "sehirler": [
     {
      "ad": "Marakeş",
      "kod": "RAK",
      "populer": true,
-     "aylar": {}
+     "aylar": {
+      "2027-05": {
+       "gun_sayisi": 1,
+       "veri_az": true,
+       "ortalama": 14774,
+       "en_ucuz": 14774,
+       "en_ucuz_gunler": [
+        {
+         "tarih": "2027-05-01",
+         "fiyat": 14774
+        }
+       ],
+       "en_pahali_gunler": [
+        {
+         "tarih": "2027-05-01",
+         "fiyat": 14774
+        }
+       ],
+       "gunler": {
+        "2027-05-01": 14774
+       },
+       "hafta_gunu": [
+        {
+         "gun": "Cumartesi",
+         "ortalama": 14774,
+         "n": 1
+        }
+       ]
+      }
+     }
     },
     {
      "ad": "Kazablanka",
@@ -8360,16 +8376,16 @@
     "2027-01": {
      "gun_sayisi": 7,
      "veri_az": false,
-     "ortalama": 14301,
-     "en_ucuz": 12410,
+     "ortalama": 14255,
+     "en_ucuz": 12299,
      "en_ucuz_gunler": [
+      {
+       "tarih": "2027-01-03",
+       "fiyat": 12299
+      },
       {
        "tarih": "2027-01-31",
        "fiyat": 12410
-      },
-      {
-       "tarih": "2027-01-03",
-       "fiyat": 12623
       },
       {
        "tarih": "2027-01-30",
@@ -8381,7 +8397,7 @@
       },
       {
        "tarih": "2027-01-29",
-       "fiyat": 14399
+       "fiyat": 14398
       }
      ],
      "en_pahali_gunler": [
@@ -8395,7 +8411,7 @@
       },
       {
        "tarih": "2027-01-29",
-       "fiyat": 14399
+       "fiyat": 14398
       },
       {
        "tarih": "2027-01-25",
@@ -8408,10 +8424,10 @@
      ],
      "gunler": {
       "2027-01-01": 18114,
-      "2027-01-03": 12623,
+      "2027-01-03": 12299,
       "2027-01-25": 14334,
       "2027-01-28": 14725,
-      "2027-01-29": 14399,
+      "2027-01-29": 14398,
       "2027-01-30": 13504,
       "2027-01-31": 12410
      },
@@ -8438,7 +8454,7 @@
       },
       {
        "gun": "Pazar",
-       "ortalama": 12516,
+       "ortalama": 12354,
        "n": 2
       }
      ]
@@ -8711,16 +8727,16 @@
       "2027-01": {
        "gun_sayisi": 7,
        "veri_az": false,
-       "ortalama": 14301,
-       "en_ucuz": 12410,
+       "ortalama": 14255,
+       "en_ucuz": 12299,
        "en_ucuz_gunler": [
+        {
+         "tarih": "2027-01-03",
+         "fiyat": 12299
+        },
         {
          "tarih": "2027-01-31",
          "fiyat": 12410
-        },
-        {
-         "tarih": "2027-01-03",
-         "fiyat": 12623
         },
         {
          "tarih": "2027-01-30",
@@ -8732,7 +8748,7 @@
         },
         {
          "tarih": "2027-01-29",
-         "fiyat": 14399
+         "fiyat": 14398
         }
        ],
        "en_pahali_gunler": [
@@ -8746,7 +8762,7 @@
         },
         {
          "tarih": "2027-01-29",
-         "fiyat": 14399
+         "fiyat": 14398
         },
         {
          "tarih": "2027-01-25",
@@ -8759,10 +8775,10 @@
        ],
        "gunler": {
         "2027-01-01": 18114,
-        "2027-01-03": 12623,
+        "2027-01-03": 12299,
         "2027-01-25": 14334,
         "2027-01-28": 14725,
-        "2027-01-29": 14399,
+        "2027-01-29": 14398,
         "2027-01-30": 13504,
         "2027-01-31": 12410
        },
@@ -8789,7 +8805,7 @@
         },
         {
          "gun": "Pazar",
-         "ortalama": 12516,
+         "ortalama": 12354,
          "n": 2
         }
        ]
@@ -9266,7 +9282,7 @@
       },
       {
        "tarih": "2027-03-11",
-       "fiyat": 9128
+       "fiyat": 9127
       },
       {
        "tarih": "2027-03-10",
@@ -9296,7 +9312,7 @@
       },
       {
        "tarih": "2027-03-11",
-       "fiyat": 9128
+       "fiyat": 9127
       }
      ],
      "gunler": {
@@ -9305,7 +9321,7 @@
       "2027-03-06": 13626,
       "2027-03-08": 18243,
       "2027-03-10": 10714,
-      "2027-03-11": 9128,
+      "2027-03-11": 9127,
       "2027-03-19": 7980
      },
      "hafta_gunu": [
@@ -9321,7 +9337,7 @@
       },
       {
        "gun": "Perşembe",
-       "ortalama": 9128,
+       "ortalama": 9127,
        "n": 1
       },
       {
@@ -9684,7 +9700,7 @@
         },
         {
          "tarih": "2027-03-11",
-         "fiyat": 9128
+         "fiyat": 9127
         },
         {
          "tarih": "2027-03-10",
@@ -9714,7 +9730,7 @@
         },
         {
          "tarih": "2027-03-11",
-         "fiyat": 9128
+         "fiyat": 9127
         }
        ],
        "gunler": {
@@ -9723,7 +9739,7 @@
         "2027-03-06": 13626,
         "2027-03-08": 18243,
         "2027-03-10": 10714,
-        "2027-03-11": 9128,
+        "2027-03-11": 9127,
         "2027-03-19": 7980
        },
        "hafta_gunu": [
@@ -9739,7 +9755,7 @@
         },
         {
          "gun": "Perşembe",
-         "ortalama": 9128,
+         "ortalama": 9127,
          "n": 1
         },
         {
@@ -9898,11 +9914,15 @@
    "kod": "SKP",
    "aylar": {
     "2027-01": {
-     "gun_sayisi": 9,
+     "gun_sayisi": 10,
      "veri_az": false,
-     "ortalama": 6533,
-     "en_ucuz": 5465,
+     "ortalama": 6344,
+     "en_ucuz": 5324,
      "en_ucuz_gunler": [
+      {
+       "tarih": "2027-01-22",
+       "fiyat": 5324
+      },
       {
        "tarih": "2027-01-08",
        "fiyat": 5465
@@ -9912,16 +9932,12 @@
        "fiyat": 5704
       },
       {
+       "tarih": "2027-01-19",
+       "fiyat": 5799
+      },
+      {
        "tarih": "2027-01-29",
        "fiyat": 6093
-      },
-      {
-       "tarih": "2027-01-26",
-       "fiyat": 6368
-      },
-      {
-       "tarih": "2027-01-22",
-       "fiyat": 6473
       }
      ],
      "en_pahali_gunler": [
@@ -9942,8 +9958,8 @@
        "fiyat": 6906
       },
       {
-       "tarih": "2027-01-22",
-       "fiyat": 6473
+       "tarih": "2027-01-26",
+       "fiyat": 6368
       }
      ],
      "gunler": {
@@ -9951,7 +9967,8 @@
       "2027-01-08": 5465,
       "2027-01-15": 5704,
       "2027-01-16": 7525,
-      "2027-01-22": 6473,
+      "2027-01-19": 5799,
+      "2027-01-22": 5324,
       "2027-01-24": 7052,
       "2027-01-25": 7207,
       "2027-01-26": 6368,
@@ -9965,12 +9982,12 @@
       },
       {
        "gun": "Salı",
-       "ortalama": 6368,
-       "n": 1
+       "ortalama": 6084,
+       "n": 2
       },
       {
        "gun": "Cuma",
-       "ortalama": 5934,
+       "ortalama": 5646,
        "n": 4
       },
       {
@@ -10030,27 +10047,83 @@
     "2027-05": {
      "gun_sayisi": 1,
      "veri_az": true,
-     "ortalama": 7005,
-     "en_ucuz": 7005,
+     "ortalama": 7011,
+     "en_ucuz": 7011,
      "en_ucuz_gunler": [
       {
        "tarih": "2027-05-24",
-       "fiyat": 7005
+       "fiyat": 7011
       }
      ],
      "en_pahali_gunler": [
       {
        "tarih": "2027-05-24",
-       "fiyat": 7005
+       "fiyat": 7011
       }
      ],
      "gunler": {
-      "2027-05-24": 7005
+      "2027-05-24": 7011
      },
      "hafta_gunu": [
       {
        "gun": "Pazartesi",
-       "ortalama": 7005,
+       "ortalama": 7011,
+       "n": 1
+      }
+     ]
+    },
+    "2027-06": {
+     "gun_sayisi": 1,
+     "veri_az": true,
+     "ortalama": 7254,
+     "en_ucuz": 7254,
+     "en_ucuz_gunler": [
+      {
+       "tarih": "2027-06-19",
+       "fiyat": 7254
+      }
+     ],
+     "en_pahali_gunler": [
+      {
+       "tarih": "2027-06-19",
+       "fiyat": 7254
+      }
+     ],
+     "gunler": {
+      "2027-06-19": 7254
+     },
+     "hafta_gunu": [
+      {
+       "gun": "Cumartesi",
+       "ortalama": 7254,
+       "n": 1
+      }
+     ]
+    },
+    "2027-11": {
+     "gun_sayisi": 1,
+     "veri_az": true,
+     "ortalama": 13096,
+     "en_ucuz": 13096,
+     "en_ucuz_gunler": [
+      {
+       "tarih": "2027-11-21",
+       "fiyat": 13096
+      }
+     ],
+     "en_pahali_gunler": [
+      {
+       "tarih": "2027-11-21",
+       "fiyat": 13096
+      }
+     ],
+     "gunler": {
+      "2027-11-21": 13096
+     },
+     "hafta_gunu": [
+      {
+       "gun": "Pazar",
+       "ortalama": 13096,
        "n": 1
       }
      ]
@@ -10063,11 +10136,15 @@
      "populer": true,
      "aylar": {
       "2027-01": {
-       "gun_sayisi": 9,
+       "gun_sayisi": 10,
        "veri_az": false,
-       "ortalama": 6533,
-       "en_ucuz": 5465,
+       "ortalama": 6344,
+       "en_ucuz": 5324,
        "en_ucuz_gunler": [
+        {
+         "tarih": "2027-01-22",
+         "fiyat": 5324
+        },
         {
          "tarih": "2027-01-08",
          "fiyat": 5465
@@ -10077,16 +10154,12 @@
          "fiyat": 5704
         },
         {
+         "tarih": "2027-01-19",
+         "fiyat": 5799
+        },
+        {
          "tarih": "2027-01-29",
          "fiyat": 6093
-        },
-        {
-         "tarih": "2027-01-26",
-         "fiyat": 6368
-        },
-        {
-         "tarih": "2027-01-22",
-         "fiyat": 6473
         }
        ],
        "en_pahali_gunler": [
@@ -10107,8 +10180,8 @@
          "fiyat": 6906
         },
         {
-         "tarih": "2027-01-22",
-         "fiyat": 6473
+         "tarih": "2027-01-26",
+         "fiyat": 6368
         }
        ],
        "gunler": {
@@ -10116,7 +10189,8 @@
         "2027-01-08": 5465,
         "2027-01-15": 5704,
         "2027-01-16": 7525,
-        "2027-01-22": 6473,
+        "2027-01-19": 5799,
+        "2027-01-22": 5324,
         "2027-01-24": 7052,
         "2027-01-25": 7207,
         "2027-01-26": 6368,
@@ -10130,12 +10204,12 @@
         },
         {
          "gun": "Salı",
-         "ortalama": 6368,
-         "n": 1
+         "ortalama": 6084,
+         "n": 2
         },
         {
          "gun": "Cuma",
-         "ortalama": 5934,
+         "ortalama": 5646,
          "n": 4
         },
         {
@@ -10195,27 +10269,83 @@
       "2027-05": {
        "gun_sayisi": 1,
        "veri_az": true,
-       "ortalama": 7005,
-       "en_ucuz": 7005,
+       "ortalama": 7011,
+       "en_ucuz": 7011,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-05-24",
-         "fiyat": 7005
+         "fiyat": 7011
         }
        ],
        "en_pahali_gunler": [
         {
          "tarih": "2027-05-24",
-         "fiyat": 7005
+         "fiyat": 7011
         }
        ],
        "gunler": {
-        "2027-05-24": 7005
+        "2027-05-24": 7011
        },
        "hafta_gunu": [
         {
          "gun": "Pazartesi",
-         "ortalama": 7005,
+         "ortalama": 7011,
+         "n": 1
+        }
+       ]
+      },
+      "2027-06": {
+       "gun_sayisi": 1,
+       "veri_az": true,
+       "ortalama": 7254,
+       "en_ucuz": 7254,
+       "en_ucuz_gunler": [
+        {
+         "tarih": "2027-06-19",
+         "fiyat": 7254
+        }
+       ],
+       "en_pahali_gunler": [
+        {
+         "tarih": "2027-06-19",
+         "fiyat": 7254
+        }
+       ],
+       "gunler": {
+        "2027-06-19": 7254
+       },
+       "hafta_gunu": [
+        {
+         "gun": "Cumartesi",
+         "ortalama": 7254,
+         "n": 1
+        }
+       ]
+      },
+      "2027-11": {
+       "gun_sayisi": 1,
+       "veri_az": true,
+       "ortalama": 13096,
+       "en_ucuz": 13096,
+       "en_ucuz_gunler": [
+        {
+         "tarih": "2027-11-21",
+         "fiyat": 13096
+        }
+       ],
+       "en_pahali_gunler": [
+        {
+         "tarih": "2027-11-21",
+         "fiyat": 13096
+        }
+       ],
+       "gunler": {
+        "2027-11-21": 13096
+       },
+       "hafta_gunu": [
+        {
+         "gun": "Pazar",
+         "ortalama": 13096,
          "n": 1
         }
        ]
@@ -10257,41 +10387,41 @@
     "2026-12": {
      "gun_sayisi": 2,
      "veri_az": true,
-     "ortalama": 9294,
-     "en_ucuz": 7899,
+     "ortalama": 6540,
+     "en_ucuz": 5881,
      "en_ucuz_gunler": [
       {
-       "tarih": "2026-12-31",
-       "fiyat": 7899
+       "tarih": "2026-12-30",
+       "fiyat": 5881
       },
       {
-       "tarih": "2026-12-30",
-       "fiyat": 10690
+       "tarih": "2026-12-31",
+       "fiyat": 7200
       }
      ],
      "en_pahali_gunler": [
       {
-       "tarih": "2026-12-30",
-       "fiyat": 10690
+       "tarih": "2026-12-31",
+       "fiyat": 7200
       },
       {
-       "tarih": "2026-12-31",
-       "fiyat": 7899
+       "tarih": "2026-12-30",
+       "fiyat": 5881
       }
      ],
      "gunler": {
-      "2026-12-30": 10690,
-      "2026-12-31": 7899
+      "2026-12-30": 5881,
+      "2026-12-31": 7200
      },
      "hafta_gunu": [
       {
        "gun": "Çarşamba",
-       "ortalama": 10690,
+       "ortalama": 5881,
        "n": 1
       },
       {
        "gun": "Perşembe",
-       "ortalama": 7899,
+       "ortalama": 7200,
        "n": 1
       }
      ]
@@ -10390,9 +10520,9 @@
      ]
     },
     "2027-02": {
-     "gun_sayisi": 7,
+     "gun_sayisi": 6,
      "veri_az": false,
-     "ortalama": 3456,
+     "ortalama": 3391,
      "en_ucuz": 3063,
      "en_ucuz_gunler": [
       {
@@ -10422,10 +10552,6 @@
        "fiyat": 4009
       },
       {
-       "tarih": "2027-02-01",
-       "fiyat": 3844
-      },
-      {
        "tarih": "2027-02-19",
        "fiyat": 3703
       },
@@ -10436,10 +10562,13 @@
       {
        "tarih": "2027-02-21",
        "fiyat": 3103
+      },
+      {
+       "tarih": "2027-02-23",
+       "fiyat": 3095
       }
      ],
      "gunler": {
-      "2027-02-01": 3844,
       "2027-02-10": 3373,
       "2027-02-12": 4009,
       "2027-02-19": 3703,
@@ -10448,11 +10577,6 @@
       "2027-02-28": 3063
      },
      "hafta_gunu": [
-      {
-       "gun": "Pazartesi",
-       "ortalama": 3844,
-       "n": 1
-      },
       {
        "gun": "Salı",
        "ortalama": 3095,
@@ -10583,41 +10707,41 @@
       "2026-12": {
        "gun_sayisi": 2,
        "veri_az": true,
-       "ortalama": 9294,
-       "en_ucuz": 7899,
+       "ortalama": 6540,
+       "en_ucuz": 5881,
        "en_ucuz_gunler": [
         {
-         "tarih": "2026-12-31",
-         "fiyat": 7899
+         "tarih": "2026-12-30",
+         "fiyat": 5881
         },
         {
-         "tarih": "2026-12-30",
-         "fiyat": 10690
+         "tarih": "2026-12-31",
+         "fiyat": 7200
         }
        ],
        "en_pahali_gunler": [
         {
-         "tarih": "2026-12-30",
-         "fiyat": 10690
+         "tarih": "2026-12-31",
+         "fiyat": 7200
         },
         {
-         "tarih": "2026-12-31",
-         "fiyat": 7899
+         "tarih": "2026-12-30",
+         "fiyat": 5881
         }
        ],
        "gunler": {
-        "2026-12-30": 10690,
-        "2026-12-31": 7899
+        "2026-12-30": 5881,
+        "2026-12-31": 7200
        },
        "hafta_gunu": [
         {
          "gun": "Çarşamba",
-         "ortalama": 10690,
+         "ortalama": 5881,
          "n": 1
         },
         {
          "gun": "Perşembe",
-         "ortalama": 7899,
+         "ortalama": 7200,
          "n": 1
         }
        ]
@@ -10716,9 +10840,9 @@
        ]
       },
       "2027-02": {
-       "gun_sayisi": 7,
+       "gun_sayisi": 6,
        "veri_az": false,
-       "ortalama": 3456,
+       "ortalama": 3391,
        "en_ucuz": 3063,
        "en_ucuz_gunler": [
         {
@@ -10748,10 +10872,6 @@
          "fiyat": 4009
         },
         {
-         "tarih": "2027-02-01",
-         "fiyat": 3844
-        },
-        {
          "tarih": "2027-02-19",
          "fiyat": 3703
         },
@@ -10762,10 +10882,13 @@
         {
          "tarih": "2027-02-21",
          "fiyat": 3103
+        },
+        {
+         "tarih": "2027-02-23",
+         "fiyat": 3095
         }
        ],
        "gunler": {
-        "2027-02-01": 3844,
         "2027-02-10": 3373,
         "2027-02-12": 4009,
         "2027-02-19": 3703,
@@ -10774,11 +10897,6 @@
         "2027-02-28": 3063
        },
        "hafta_gunu": [
-        {
-         "gun": "Pazartesi",
-         "ortalama": 3844,
-         "n": 1
-        },
         {
          "gun": "Salı",
          "ortalama": 3095,
@@ -10908,18 +11026,14 @@
    "kod": "MOW",
    "aylar": {
     "2026-12": {
-     "gun_sayisi": 3,
+     "gun_sayisi": 2,
      "veri_az": true,
-     "ortalama": 14469,
+     "ortalama": 14161,
      "en_ucuz": 13089,
      "en_ucuz_gunler": [
       {
        "tarih": "2026-12-31",
        "fiyat": 13089
-      },
-      {
-       "tarih": "2026-12-29",
-       "fiyat": 15086
       },
       {
        "tarih": "2026-12-30",
@@ -10932,25 +11046,15 @@
        "fiyat": 15233
       },
       {
-       "tarih": "2026-12-29",
-       "fiyat": 15086
-      },
-      {
        "tarih": "2026-12-31",
        "fiyat": 13089
       }
      ],
      "gunler": {
-      "2026-12-29": 15086,
       "2026-12-30": 15233,
       "2026-12-31": 13089
      },
      "hafta_gunu": [
-      {
-       "gun": "Salı",
-       "ortalama": 15086,
-       "n": 1
-      },
       {
        "gun": "Çarşamba",
        "ortalama": 15233,
@@ -10966,12 +11070,16 @@
     "2027-01": {
      "gun_sayisi": 28,
      "veri_az": false,
-     "ortalama": 14757,
-     "en_ucuz": 11000,
+     "ortalama": 14899,
+     "en_ucuz": 10338,
      "en_ucuz_gunler": [
       {
        "tarih": "2027-01-02",
-       "fiyat": 11000
+       "fiyat": 10338
+      },
+      {
+       "tarih": "2027-01-24",
+       "fiyat": 11867
       },
       {
        "tarih": "2027-01-03",
@@ -10984,13 +11092,13 @@
       {
        "tarih": "2027-01-20",
        "fiyat": 12573
-      },
-      {
-       "tarih": "2027-01-14",
-       "fiyat": 12835
       }
      ],
      "en_pahali_gunler": [
+      {
+       "tarih": "2027-01-15",
+       "fiyat": 24283
+      },
       {
        "tarih": "2027-01-10",
        "fiyat": 22192
@@ -11006,15 +11114,11 @@
       {
        "tarih": "2027-01-11",
        "fiyat": 16986
-      },
-      {
-       "tarih": "2027-01-27",
-       "fiyat": 16561
       }
      ],
      "gunler": {
-      "2027-01-01": 13007,
-      "2027-01-02": 11000,
+      "2027-01-01": 13005,
+      "2027-01-02": 10338,
       "2027-01-03": 12083,
       "2027-01-04": 13607,
       "2027-01-05": 14271,
@@ -11023,21 +11127,21 @@
       "2027-01-10": 22192,
       "2027-01-11": 16986,
       "2027-01-12": 15025,
-      "2027-01-13": 15843,
+      "2027-01-13": 15841,
       "2027-01-14": 12835,
-      "2027-01-15": 14585,
-      "2027-01-16": 13721,
-      "2027-01-17": 13698,
+      "2027-01-15": 24283,
+      "2027-01-16": 14015,
+      "2027-01-17": 14444,
       "2027-01-18": 13839,
       "2027-01-19": 13905,
       "2027-01-20": 12573,
       "2027-01-21": 12957,
       "2027-01-22": 18912,
       "2027-01-23": 12332,
-      "2027-01-24": 14430,
+      "2027-01-24": 11867,
       "2027-01-25": 15669,
       "2027-01-26": 13890,
-      "2027-01-27": 16561,
+      "2027-01-27": 13023,
       "2027-01-28": 13648,
       "2027-01-30": 14565,
       "2027-01-31": 13106
@@ -11055,7 +11159,7 @@
       },
       {
        "gun": "Çarşamba",
-       "ortalama": 15370,
+       "ortalama": 14484,
        "n": 4
       },
       {
@@ -11065,30 +11169,34 @@
       },
       {
        "gun": "Cuma",
-       "ortalama": 16990,
+       "ortalama": 19414,
        "n": 4
       },
       {
        "gun": "Cumartesi",
-       "ortalama": 12904,
+       "ortalama": 12812,
        "n": 4
       },
       {
        "gun": "Pazar",
-       "ortalama": 15102,
+       "ortalama": 14738,
        "n": 5
       }
      ]
     },
     "2027-02": {
-     "gun_sayisi": 7,
+     "gun_sayisi": 8,
      "veri_az": false,
-     "ortalama": 14940,
-     "en_ucuz": 12616,
+     "ortalama": 15006,
+     "en_ucuz": 12802,
      "en_ucuz_gunler": [
       {
        "tarih": "2027-02-02",
-       "fiyat": 12616
+       "fiyat": 12802
+      },
+      {
+       "tarih": "2027-02-09",
+       "fiyat": 13763
       },
       {
        "tarih": "2027-02-19",
@@ -11099,12 +11207,8 @@
        "fiyat": 13830
       },
       {
-       "tarih": "2027-02-09",
-       "fiyat": 14353
-      },
-      {
        "tarih": "2027-02-28",
-       "fiyat": 16457
+       "fiyat": 15875
       }
      ],
      "en_pahali_gunler": [
@@ -11117,12 +11221,12 @@
        "fiyat": 16538
       },
       {
-       "tarih": "2027-02-28",
-       "fiyat": 16457
+       "tarih": "2027-02-04",
+       "fiyat": 16461
       },
       {
-       "tarih": "2027-02-09",
-       "fiyat": 14353
+       "tarih": "2027-02-28",
+       "fiyat": 15875
       },
       {
        "tarih": "2027-02-21",
@@ -11130,13 +11234,14 @@
       }
      ],
      "gunler": {
-      "2027-02-02": 12616,
-      "2027-02-09": 14353,
+      "2027-02-02": 12802,
+      "2027-02-04": 16461,
+      "2027-02-09": 13763,
       "2027-02-15": 16538,
       "2027-02-19": 13793,
       "2027-02-21": 13830,
       "2027-02-27": 16990,
-      "2027-02-28": 16457
+      "2027-02-28": 15875
      },
      "hafta_gunu": [
       {
@@ -11146,8 +11251,13 @@
       },
       {
        "gun": "Salı",
-       "ortalama": 13484,
+       "ortalama": 13282,
        "n": 2
+      },
+      {
+       "gun": "Perşembe",
+       "ortalama": 16461,
+       "n": 1
       },
       {
        "gun": "Cuma",
@@ -11161,7 +11271,7 @@
       },
       {
        "gun": "Pazar",
-       "ortalama": 15144,
+       "ortalama": 14852,
        "n": 2
       }
      ]
@@ -11360,9 +11470,9 @@
      ]
     },
     "2027-05": {
-     "gun_sayisi": 9,
+     "gun_sayisi": 10,
      "veri_az": false,
-     "ortalama": 16761,
+     "ortalama": 16822,
      "en_ucuz": 15506,
      "en_ucuz_gunler": [
       {
@@ -11396,22 +11506,23 @@
        "fiyat": 17749
       },
       {
+       "tarih": "2027-05-12",
+       "fiyat": 17373
+      },
+      {
        "tarih": "2027-05-23",
        "fiyat": 17088
       },
       {
        "tarih": "2027-05-24",
        "fiyat": 16764
-      },
-      {
-       "tarih": "2027-05-14",
-       "fiyat": 16754
       }
      ],
      "gunler": {
       "2027-05-01": 16286,
       "2027-05-02": 15506,
       "2027-05-11": 15911,
+      "2027-05-12": 17373,
       "2027-05-14": 16754,
       "2027-05-15": 17749,
       "2027-05-19": 16472,
@@ -11432,8 +11543,8 @@
       },
       {
        "gun": "Çarşamba",
-       "ortalama": 16472,
-       "n": 1
+       "ortalama": 16922,
+       "n": 2
       },
       {
        "gun": "Cuma",
@@ -11453,14 +11564,18 @@
      ]
     },
     "2027-06": {
-     "gun_sayisi": 2,
+     "gun_sayisi": 3,
      "veri_az": true,
-     "ortalama": 19624,
+     "ortalama": 19633,
      "en_ucuz": 19009,
      "en_ucuz_gunler": [
       {
        "tarih": "2027-06-17",
        "fiyat": 19009
+      },
+      {
+       "tarih": "2027-06-09",
+       "fiyat": 19650
       },
       {
        "tarih": "2027-06-22",
@@ -11473,11 +11588,16 @@
        "fiyat": 20240
       },
       {
+       "tarih": "2027-06-09",
+       "fiyat": 19650
+      },
+      {
        "tarih": "2027-06-17",
        "fiyat": 19009
       }
      ],
      "gunler": {
+      "2027-06-09": 19650,
       "2027-06-17": 19009,
       "2027-06-22": 20240
      },
@@ -11488,6 +11608,11 @@
        "n": 1
       },
       {
+       "gun": "Çarşamba",
+       "ortalama": 19650,
+       "n": 1
+      },
+      {
        "gun": "Perşembe",
        "ortalama": 19009,
        "n": 1
@@ -11495,14 +11620,18 @@
      ]
     },
     "2027-07": {
-     "gun_sayisi": 2,
+     "gun_sayisi": 3,
      "veri_az": true,
-     "ortalama": 21887,
+     "ortalama": 21764,
      "en_ucuz": 21507,
      "en_ucuz_gunler": [
       {
        "tarih": "2027-07-08",
        "fiyat": 21507
+      },
+      {
+       "tarih": "2027-07-07",
+       "fiyat": 21517
       },
       {
        "tarih": "2027-07-20",
@@ -11515,11 +11644,16 @@
        "fiyat": 22267
       },
       {
+       "tarih": "2027-07-07",
+       "fiyat": 21517
+      },
+      {
        "tarih": "2027-07-08",
        "fiyat": 21507
       }
      ],
      "gunler": {
+      "2027-07-07": 21517,
       "2027-07-08": 21507,
       "2027-07-20": 22267
      },
@@ -11530,6 +11664,11 @@
        "n": 1
       },
       {
+       "gun": "Çarşamba",
+       "ortalama": 21517,
+       "n": 1
+      },
+      {
        "gun": "Perşembe",
        "ortalama": 21507,
        "n": 1
@@ -11537,14 +11676,18 @@
      ]
     },
     "2027-08": {
-     "gun_sayisi": 3,
+     "gun_sayisi": 4,
      "veri_az": true,
-     "ortalama": 22435,
+     "ortalama": 22395,
      "en_ucuz": 21507,
      "en_ucuz_gunler": [
       {
        "tarih": "2027-08-01",
        "fiyat": 21507
+      },
+      {
+       "tarih": "2027-08-04",
+       "fiyat": 22276
       },
       {
        "tarih": "2027-08-13",
@@ -11565,16 +11708,26 @@
        "fiyat": 22899
       },
       {
+       "tarih": "2027-08-04",
+       "fiyat": 22276
+      },
+      {
        "tarih": "2027-08-01",
        "fiyat": 21507
       }
      ],
      "gunler": {
       "2027-08-01": 21507,
+      "2027-08-04": 22276,
       "2027-08-13": 22899,
       "2027-08-14": 22899
      },
      "hafta_gunu": [
+      {
+       "gun": "Çarşamba",
+       "ortalama": 22276,
+       "n": 1
+      },
       {
        "gun": "Cuma",
        "ortalama": 22899,
@@ -11588,6 +11741,34 @@
       {
        "gun": "Pazar",
        "ortalama": 21507,
+       "n": 1
+      }
+     ]
+    },
+    "2027-09": {
+     "gun_sayisi": 1,
+     "veri_az": true,
+     "ortalama": 21623,
+     "en_ucuz": 21623,
+     "en_ucuz_gunler": [
+      {
+       "tarih": "2027-09-01",
+       "fiyat": 21623
+      }
+     ],
+     "en_pahali_gunler": [
+      {
+       "tarih": "2027-09-01",
+       "fiyat": 21623
+      }
+     ],
+     "gunler": {
+      "2027-09-01": 21623
+     },
+     "hafta_gunu": [
+      {
+       "gun": "Çarşamba",
+       "ortalama": 21623,
        "n": 1
       }
      ]
@@ -11628,18 +11809,14 @@
      "populer": true,
      "aylar": {
       "2026-12": {
-       "gun_sayisi": 3,
+       "gun_sayisi": 2,
        "veri_az": true,
-       "ortalama": 14469,
+       "ortalama": 14161,
        "en_ucuz": 13089,
        "en_ucuz_gunler": [
         {
          "tarih": "2026-12-31",
          "fiyat": 13089
-        },
-        {
-         "tarih": "2026-12-29",
-         "fiyat": 15086
         },
         {
          "tarih": "2026-12-30",
@@ -11652,25 +11829,15 @@
          "fiyat": 15233
         },
         {
-         "tarih": "2026-12-29",
-         "fiyat": 15086
-        },
-        {
          "tarih": "2026-12-31",
          "fiyat": 13089
         }
        ],
        "gunler": {
-        "2026-12-29": 15086,
         "2026-12-30": 15233,
         "2026-12-31": 13089
        },
        "hafta_gunu": [
-        {
-         "gun": "Salı",
-         "ortalama": 15086,
-         "n": 1
-        },
         {
          "gun": "Çarşamba",
          "ortalama": 15233,
@@ -11686,12 +11853,16 @@
       "2027-01": {
        "gun_sayisi": 28,
        "veri_az": false,
-       "ortalama": 14757,
-       "en_ucuz": 11000,
+       "ortalama": 14899,
+       "en_ucuz": 10338,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-01-02",
-         "fiyat": 11000
+         "fiyat": 10338
+        },
+        {
+         "tarih": "2027-01-24",
+         "fiyat": 11867
         },
         {
          "tarih": "2027-01-03",
@@ -11704,13 +11875,13 @@
         {
          "tarih": "2027-01-20",
          "fiyat": 12573
-        },
-        {
-         "tarih": "2027-01-14",
-         "fiyat": 12835
         }
        ],
        "en_pahali_gunler": [
+        {
+         "tarih": "2027-01-15",
+         "fiyat": 24283
+        },
         {
          "tarih": "2027-01-10",
          "fiyat": 22192
@@ -11726,15 +11897,11 @@
         {
          "tarih": "2027-01-11",
          "fiyat": 16986
-        },
-        {
-         "tarih": "2027-01-27",
-         "fiyat": 16561
         }
        ],
        "gunler": {
-        "2027-01-01": 13007,
-        "2027-01-02": 11000,
+        "2027-01-01": 13005,
+        "2027-01-02": 10338,
         "2027-01-03": 12083,
         "2027-01-04": 13607,
         "2027-01-05": 14271,
@@ -11743,21 +11910,21 @@
         "2027-01-10": 22192,
         "2027-01-11": 16986,
         "2027-01-12": 15025,
-        "2027-01-13": 15843,
+        "2027-01-13": 15841,
         "2027-01-14": 12835,
-        "2027-01-15": 14585,
-        "2027-01-16": 13721,
-        "2027-01-17": 13698,
+        "2027-01-15": 24283,
+        "2027-01-16": 14015,
+        "2027-01-17": 14444,
         "2027-01-18": 13839,
         "2027-01-19": 13905,
         "2027-01-20": 12573,
         "2027-01-21": 12957,
         "2027-01-22": 18912,
         "2027-01-23": 12332,
-        "2027-01-24": 14430,
+        "2027-01-24": 11867,
         "2027-01-25": 15669,
         "2027-01-26": 13890,
-        "2027-01-27": 16561,
+        "2027-01-27": 13023,
         "2027-01-28": 13648,
         "2027-01-30": 14565,
         "2027-01-31": 13106
@@ -11775,7 +11942,7 @@
         },
         {
          "gun": "Çarşamba",
-         "ortalama": 15370,
+         "ortalama": 14484,
          "n": 4
         },
         {
@@ -11785,30 +11952,34 @@
         },
         {
          "gun": "Cuma",
-         "ortalama": 16990,
+         "ortalama": 19414,
          "n": 4
         },
         {
          "gun": "Cumartesi",
-         "ortalama": 12904,
+         "ortalama": 12812,
          "n": 4
         },
         {
          "gun": "Pazar",
-         "ortalama": 15102,
+         "ortalama": 14738,
          "n": 5
         }
        ]
       },
       "2027-02": {
-       "gun_sayisi": 7,
+       "gun_sayisi": 8,
        "veri_az": false,
-       "ortalama": 14940,
-       "en_ucuz": 12616,
+       "ortalama": 15006,
+       "en_ucuz": 12802,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-02-02",
-         "fiyat": 12616
+         "fiyat": 12802
+        },
+        {
+         "tarih": "2027-02-09",
+         "fiyat": 13763
         },
         {
          "tarih": "2027-02-19",
@@ -11819,12 +11990,8 @@
          "fiyat": 13830
         },
         {
-         "tarih": "2027-02-09",
-         "fiyat": 14353
-        },
-        {
          "tarih": "2027-02-28",
-         "fiyat": 16457
+         "fiyat": 15875
         }
        ],
        "en_pahali_gunler": [
@@ -11837,12 +12004,12 @@
          "fiyat": 16538
         },
         {
-         "tarih": "2027-02-28",
-         "fiyat": 16457
+         "tarih": "2027-02-04",
+         "fiyat": 16461
         },
         {
-         "tarih": "2027-02-09",
-         "fiyat": 14353
+         "tarih": "2027-02-28",
+         "fiyat": 15875
         },
         {
          "tarih": "2027-02-21",
@@ -11850,13 +12017,14 @@
         }
        ],
        "gunler": {
-        "2027-02-02": 12616,
-        "2027-02-09": 14353,
+        "2027-02-02": 12802,
+        "2027-02-04": 16461,
+        "2027-02-09": 13763,
         "2027-02-15": 16538,
         "2027-02-19": 13793,
         "2027-02-21": 13830,
         "2027-02-27": 16990,
-        "2027-02-28": 16457
+        "2027-02-28": 15875
        },
        "hafta_gunu": [
         {
@@ -11866,8 +12034,13 @@
         },
         {
          "gun": "Salı",
-         "ortalama": 13484,
+         "ortalama": 13282,
          "n": 2
+        },
+        {
+         "gun": "Perşembe",
+         "ortalama": 16461,
+         "n": 1
         },
         {
          "gun": "Cuma",
@@ -11881,7 +12054,7 @@
         },
         {
          "gun": "Pazar",
-         "ortalama": 15144,
+         "ortalama": 14852,
          "n": 2
         }
        ]
@@ -12080,9 +12253,9 @@
        ]
       },
       "2027-05": {
-       "gun_sayisi": 9,
+       "gun_sayisi": 10,
        "veri_az": false,
-       "ortalama": 16761,
+       "ortalama": 16822,
        "en_ucuz": 15506,
        "en_ucuz_gunler": [
         {
@@ -12116,22 +12289,23 @@
          "fiyat": 17749
         },
         {
+         "tarih": "2027-05-12",
+         "fiyat": 17373
+        },
+        {
          "tarih": "2027-05-23",
          "fiyat": 17088
         },
         {
          "tarih": "2027-05-24",
          "fiyat": 16764
-        },
-        {
-         "tarih": "2027-05-14",
-         "fiyat": 16754
         }
        ],
        "gunler": {
         "2027-05-01": 16286,
         "2027-05-02": 15506,
         "2027-05-11": 15911,
+        "2027-05-12": 17373,
         "2027-05-14": 16754,
         "2027-05-15": 17749,
         "2027-05-19": 16472,
@@ -12152,8 +12326,8 @@
         },
         {
          "gun": "Çarşamba",
-         "ortalama": 16472,
-         "n": 1
+         "ortalama": 16922,
+         "n": 2
         },
         {
          "gun": "Cuma",
@@ -12173,14 +12347,18 @@
        ]
       },
       "2027-06": {
-       "gun_sayisi": 2,
+       "gun_sayisi": 3,
        "veri_az": true,
-       "ortalama": 19624,
+       "ortalama": 19633,
        "en_ucuz": 19009,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-06-17",
          "fiyat": 19009
+        },
+        {
+         "tarih": "2027-06-09",
+         "fiyat": 19650
         },
         {
          "tarih": "2027-06-22",
@@ -12193,11 +12371,16 @@
          "fiyat": 20240
         },
         {
+         "tarih": "2027-06-09",
+         "fiyat": 19650
+        },
+        {
          "tarih": "2027-06-17",
          "fiyat": 19009
         }
        ],
        "gunler": {
+        "2027-06-09": 19650,
         "2027-06-17": 19009,
         "2027-06-22": 20240
        },
@@ -12208,6 +12391,11 @@
          "n": 1
         },
         {
+         "gun": "Çarşamba",
+         "ortalama": 19650,
+         "n": 1
+        },
+        {
          "gun": "Perşembe",
          "ortalama": 19009,
          "n": 1
@@ -12215,14 +12403,18 @@
        ]
       },
       "2027-07": {
-       "gun_sayisi": 2,
+       "gun_sayisi": 3,
        "veri_az": true,
-       "ortalama": 21887,
+       "ortalama": 21764,
        "en_ucuz": 21507,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-07-08",
          "fiyat": 21507
+        },
+        {
+         "tarih": "2027-07-07",
+         "fiyat": 21517
         },
         {
          "tarih": "2027-07-20",
@@ -12235,11 +12427,16 @@
          "fiyat": 22267
         },
         {
+         "tarih": "2027-07-07",
+         "fiyat": 21517
+        },
+        {
          "tarih": "2027-07-08",
          "fiyat": 21507
         }
        ],
        "gunler": {
+        "2027-07-07": 21517,
         "2027-07-08": 21507,
         "2027-07-20": 22267
        },
@@ -12250,6 +12447,11 @@
          "n": 1
         },
         {
+         "gun": "Çarşamba",
+         "ortalama": 21517,
+         "n": 1
+        },
+        {
          "gun": "Perşembe",
          "ortalama": 21507,
          "n": 1
@@ -12257,14 +12459,18 @@
        ]
       },
       "2027-08": {
-       "gun_sayisi": 3,
+       "gun_sayisi": 4,
        "veri_az": true,
-       "ortalama": 22435,
+       "ortalama": 22395,
        "en_ucuz": 21507,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-08-01",
          "fiyat": 21507
+        },
+        {
+         "tarih": "2027-08-04",
+         "fiyat": 22276
         },
         {
          "tarih": "2027-08-13",
@@ -12285,16 +12491,26 @@
          "fiyat": 22899
         },
         {
+         "tarih": "2027-08-04",
+         "fiyat": 22276
+        },
+        {
          "tarih": "2027-08-01",
          "fiyat": 21507
         }
        ],
        "gunler": {
         "2027-08-01": 21507,
+        "2027-08-04": 22276,
         "2027-08-13": 22899,
         "2027-08-14": 22899
        },
        "hafta_gunu": [
+        {
+         "gun": "Çarşamba",
+         "ortalama": 22276,
+         "n": 1
+        },
         {
          "gun": "Cuma",
          "ortalama": 22899,
@@ -12308,6 +12524,34 @@
         {
          "gun": "Pazar",
          "ortalama": 21507,
+         "n": 1
+        }
+       ]
+      },
+      "2027-09": {
+       "gun_sayisi": 1,
+       "veri_az": true,
+       "ortalama": 21623,
+       "en_ucuz": 21623,
+       "en_ucuz_gunler": [
+        {
+         "tarih": "2027-09-01",
+         "fiyat": 21623
+        }
+       ],
+       "en_pahali_gunler": [
+        {
+         "tarih": "2027-09-01",
+         "fiyat": 21623
+        }
+       ],
+       "gunler": {
+        "2027-09-01": 21623
+       },
+       "hafta_gunu": [
+        {
+         "gun": "Çarşamba",
+         "ortalama": 21623,
          "n": 1
         }
        ]
@@ -12712,34 +12956,6 @@
        "n": 1
       }
      ]
-    },
-    "2027-11": {
-     "gun_sayisi": 1,
-     "veri_az": true,
-     "ortalama": 59996,
-     "en_ucuz": 59996,
-     "en_ucuz_gunler": [
-      {
-       "tarih": "2027-11-01",
-       "fiyat": 59996
-      }
-     ],
-     "en_pahali_gunler": [
-      {
-       "tarih": "2027-11-01",
-       "fiyat": 59996
-      }
-     ],
-     "gunler": {
-      "2027-11-01": 59996
-     },
-     "hafta_gunu": [
-      {
-       "gun": "Pazartesi",
-       "ortalama": 59996,
-       "n": 1
-      }
-     ]
     }
    },
    "sehirler": [
@@ -12814,34 +13030,6 @@
         {
          "gun": "Pazar",
          "ortalama": 44957,
-         "n": 1
-        }
-       ]
-      },
-      "2027-11": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 59996,
-       "en_ucuz": 59996,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2027-11-01",
-         "fiyat": 59996
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2027-11-01",
-         "fiyat": 59996
-        }
-       ],
-       "gunler": {
-        "2027-11-01": 59996
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Pazartesi",
-         "ortalama": 59996,
          "n": 1
         }
        ]
@@ -13024,11 +13212,15 @@
      ]
     },
     "2027-11": {
-     "gun_sayisi": 1,
+     "gun_sayisi": 2,
      "veri_az": true,
-     "ortalama": 58114,
-     "en_ucuz": 58114,
+     "ortalama": 54464,
+     "en_ucuz": 50815,
      "en_ucuz_gunler": [
+      {
+       "tarih": "2027-11-21",
+       "fiyat": 50815
+      },
       {
        "tarih": "2027-11-18",
        "fiyat": 58114
@@ -13038,15 +13230,25 @@
       {
        "tarih": "2027-11-18",
        "fiyat": 58114
+      },
+      {
+       "tarih": "2027-11-21",
+       "fiyat": 50815
       }
      ],
      "gunler": {
-      "2027-11-18": 58114
+      "2027-11-18": 58114,
+      "2027-11-21": 50815
      },
      "hafta_gunu": [
       {
        "gun": "Perşembe",
        "ortalama": 58114,
+       "n": 1
+      },
+      {
+       "gun": "Pazar",
+       "ortalama": 50815,
        "n": 1
       }
      ]
@@ -13228,11 +13430,15 @@
        ]
       },
       "2027-11": {
-       "gun_sayisi": 1,
+       "gun_sayisi": 2,
        "veri_az": true,
-       "ortalama": 58114,
-       "en_ucuz": 58114,
+       "ortalama": 54464,
+       "en_ucuz": 50815,
        "en_ucuz_gunler": [
+        {
+         "tarih": "2027-11-21",
+         "fiyat": 50815
+        },
         {
          "tarih": "2027-11-18",
          "fiyat": 58114
@@ -13242,15 +13448,25 @@
         {
          "tarih": "2027-11-18",
          "fiyat": 58114
+        },
+        {
+         "tarih": "2027-11-21",
+         "fiyat": 50815
         }
        ],
        "gunler": {
-        "2027-11-18": 58114
+        "2027-11-18": 58114,
+        "2027-11-21": 50815
        },
        "hafta_gunu": [
         {
          "gun": "Perşembe",
          "ortalama": 58114,
+         "n": 1
+        },
+        {
+         "gun": "Pazar",
+         "ortalama": 50815,
          "n": 1
         }
        ]
@@ -13545,7 +13761,7 @@
     "2027-05": {
      "gun_sayisi": 2,
      "veri_az": true,
-     "ortalama": 43674,
+     "ortalama": 43672,
      "en_ucuz": 40372,
      "en_ucuz_gunler": [
       {
@@ -13554,13 +13770,13 @@
       },
       {
        "tarih": "2027-05-15",
-       "fiyat": 46977
+       "fiyat": 46971
       }
      ],
      "en_pahali_gunler": [
       {
        "tarih": "2027-05-15",
-       "fiyat": 46977
+       "fiyat": 46971
       },
       {
        "tarih": "2027-05-10",
@@ -13569,7 +13785,7 @@
      ],
      "gunler": {
       "2027-05-10": 40372,
-      "2027-05-15": 46977
+      "2027-05-15": 46971
      },
      "hafta_gunu": [
       {
@@ -13579,7 +13795,7 @@
       },
       {
        "gun": "Cumartesi",
-       "ortalama": 46977,
+       "ortalama": 46971,
        "n": 1
       }
      ]
@@ -13594,7 +13810,7 @@
       "2027-05": {
        "gun_sayisi": 2,
        "veri_az": true,
-       "ortalama": 43674,
+       "ortalama": 43672,
        "en_ucuz": 40372,
        "en_ucuz_gunler": [
         {
@@ -13603,13 +13819,13 @@
         },
         {
          "tarih": "2027-05-15",
-         "fiyat": 46977
+         "fiyat": 46971
         }
        ],
        "en_pahali_gunler": [
         {
          "tarih": "2027-05-15",
-         "fiyat": 46977
+         "fiyat": 46971
         },
         {
          "tarih": "2027-05-10",
@@ -13618,7 +13834,7 @@
        ],
        "gunler": {
         "2027-05-10": 40372,
-        "2027-05-15": 46977
+        "2027-05-15": 46971
        },
        "hafta_gunu": [
         {
@@ -13628,7 +13844,7 @@
         },
         {
          "gun": "Cumartesi",
-         "ortalama": 46977,
+         "ortalama": 46971,
          "n": 1
         }
        ]
