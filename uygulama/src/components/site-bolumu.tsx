@@ -20,8 +20,9 @@ html body nav.tabs, html body.vz-sf .wrap>nav.tabs.tabs.tabs.tabs, html body.mod
 html body, html body.vz-rail-open { padding-left:14px !important; padding-right:14px !important; padding-bottom:28px !important; }
 `;
 
-function hazirlik(hedef?: string) {
+function hazirlik(hedef?: string, plan?: unknown) {
   return `(function(){
+    ${plan ? `window.VZ_PLAN_YUKLE=${JSON.stringify(plan)};` : ''}
     function ekle(){ if(document.getElementById('vz-uyg')) return; var s=document.createElement('style'); s.id='vz-uyg'; s.textContent=${JSON.stringify(CSS)}; (document.head||document.documentElement).appendChild(s); }
     ekle(); document.addEventListener('DOMContentLoaded', ekle);
     ${hedef ? `window.addEventListener('load', function(){ setTimeout(function(){ var el=document.getElementById(${JSON.stringify(hedef)}); if(el){ if(el.tagName==='DETAILS') el.open=true; el.scrollIntoView({block:'start'}); } }, 350); });` : ''}
@@ -30,7 +31,8 @@ function hazirlik(hedef?: string) {
 
 const KOK = new URL(SITE).host;
 
-export function SiteBolumu({ bolum, hedef }: { bolum: string; hedef?: string }) {
+/* plan: Hesabım'da dokunulan kayıtlı plan; site onu Rotamı çıkar (ya da Kişisel plan) ekranına yükler */
+export function SiteBolumu({ bolum, hedef, plan }: { bolum: string; hedef?: string; plan?: unknown }) {
   const [hata, setHata] = useState(false);
   const [anahtar, setAnahtar] = useState(0);
 
@@ -68,7 +70,7 @@ export function SiteBolumu({ bolum, hedef }: { bolum: string; hedef?: string }) 
       source={{ uri: `${SITE}/#${bolum}` }}
       style={{ flex: 1, backgroundColor: '#f6f4fb' }}
       containerStyle={{ backgroundColor: '#f6f4fb' }}
-      injectedJavaScriptBeforeContentLoaded={hazirlik(hedef)}
+      injectedJavaScriptBeforeContentLoaded={hazirlik(hedef, plan)}
       onShouldStartLoadWithRequest={izin}
       setSupportMultipleWindows={false}
       startInLoadingState

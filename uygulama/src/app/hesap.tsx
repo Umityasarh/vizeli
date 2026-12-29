@@ -185,9 +185,19 @@ export default function HesapEkrani() {
         <Kart>
           <ThemedText type="smallBold">{t('hesap.planlar')}</ThemedText>
           {uye.planlar.map((p) => (
-            <ThemedText key={p.id} type="small" themeColor="textSecondary">
-              • {p.baslik}
-            </ThemedText>
+            <Pressable
+              key={p.id}
+              accessibilityRole="button"
+              accessibilityLabel={t('hesap.planAc', { ad: p.baslik })}
+              onPress={() => router.push({ pathname: '/site/[bolum]', params: { bolum: p.tur === 'plan' ? 'kvp' : 'rota', plan: String(p.id) } })}
+              style={({ pressed }) => [styles.plan, { borderColor: tema.line, opacity: pressed ? 0.6 : 1 }]}>
+              <ThemedText type="small" style={{ flex: 1 }}>
+                {p.tur === 'plan' ? '🗺️' : '🧭'} {p.baslik}
+              </ThemedText>
+              <ThemedText type="smallBold" themeColor="textSecondary">
+                {t('hesap.ac')}
+              </ThemedText>
+            </Pressable>
           ))}
           <ThemedText type="tiny" themeColor="textSecondary" style={{ marginTop: 6 }}>
             {t('hesap.planNotu')}
@@ -222,6 +232,7 @@ export default function HesapEkrani() {
 }
 
 const styles = StyleSheet.create({
+  plan: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 10, paddingHorizontal: 12, borderWidth: 1, borderRadius: 12, marginTop: 6 },
   dil: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two },
   cip: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, borderWidth: 1 },
 });
