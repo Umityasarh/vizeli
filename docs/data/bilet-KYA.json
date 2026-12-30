@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "KYA",
- "okundu": "2026-12-30T10:57+03:00",
+ "okundu": "2026-12-30T23:17+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -1012,11 +1012,15 @@
    "kod": "BAK",
    "aylar": {
     "2027-01": {
-     "gun_sayisi": 1,
+     "gun_sayisi": 2,
      "veri_az": true,
-     "ortalama": 16965,
-     "en_ucuz": 16965,
+     "ortalama": 15442,
+     "en_ucuz": 13919,
      "en_ucuz_gunler": [
+      {
+       "tarih": "2027-01-10",
+       "fiyat": 13919
+      },
       {
        "tarih": "2027-01-06",
        "fiyat": 16965
@@ -1026,15 +1030,25 @@
       {
        "tarih": "2027-01-06",
        "fiyat": 16965
+      },
+      {
+       "tarih": "2027-01-10",
+       "fiyat": 13919
       }
      ],
      "gunler": {
-      "2027-01-06": 16965
+      "2027-01-06": 16965,
+      "2027-01-10": 13919
      },
      "hafta_gunu": [
       {
        "gun": "Çarşamba",
        "ortalama": 16965,
+       "n": 1
+      },
+      {
+       "gun": "Pazar",
+       "ortalama": 13919,
        "n": 1
       }
      ]
@@ -1047,11 +1061,15 @@
      "populer": true,
      "aylar": {
       "2027-01": {
-       "gun_sayisi": 1,
+       "gun_sayisi": 2,
        "veri_az": true,
-       "ortalama": 16965,
-       "en_ucuz": 16965,
+       "ortalama": 15442,
+       "en_ucuz": 13919,
        "en_ucuz_gunler": [
+        {
+         "tarih": "2027-01-10",
+         "fiyat": 13919
+        },
         {
          "tarih": "2027-01-06",
          "fiyat": 16965
@@ -1061,15 +1079,25 @@
         {
          "tarih": "2027-01-06",
          "fiyat": 16965
+        },
+        {
+         "tarih": "2027-01-10",
+         "fiyat": 13919
         }
        ],
        "gunler": {
-        "2027-01-06": 16965
+        "2027-01-06": 16965,
+        "2027-01-10": 13919
        },
        "hafta_gunu": [
         {
          "gun": "Çarşamba",
          "ortalama": 16965,
+         "n": 1
+        },
+        {
+         "gun": "Pazar",
+         "ortalama": 13919,
          "n": 1
         }
        ]
@@ -1460,6 +1488,34 @@
    "sehir": "Moskova",
    "kod": "MOW",
    "aylar": {
+    "2026-12": {
+     "gun_sayisi": 1,
+     "veri_az": true,
+     "ortalama": 38123,
+     "en_ucuz": 38123,
+     "en_ucuz_gunler": [
+      {
+       "tarih": "2026-12-31",
+       "fiyat": 38123
+      }
+     ],
+     "en_pahali_gunler": [
+      {
+       "tarih": "2026-12-31",
+       "fiyat": 38123
+      }
+     ],
+     "gunler": {
+      "2026-12-31": 38123
+     },
+     "hafta_gunu": [
+      {
+       "gun": "Perşembe",
+       "ortalama": 38123,
+       "n": 1
+      }
+     ]
+    },
     "2027-01": {
      "gun_sayisi": 4,
      "veri_az": true,
@@ -1537,6 +1593,34 @@
      "kod": "MOW",
      "populer": true,
      "aylar": {
+      "2026-12": {
+       "gun_sayisi": 1,
+       "veri_az": true,
+       "ortalama": 38123,
+       "en_ucuz": 38123,
+       "en_ucuz_gunler": [
+        {
+         "tarih": "2026-12-31",
+         "fiyat": 38123
+        }
+       ],
+       "en_pahali_gunler": [
+        {
+         "tarih": "2026-12-31",
+         "fiyat": 38123
+        }
+       ],
+       "gunler": {
+        "2026-12-31": 38123
+       },
+       "hafta_gunu": [
+        {
+         "gun": "Perşembe",
+         "ortalama": 38123,
+         "n": 1
+        }
+       ]
+      },
       "2027-01": {
        "gun_sayisi": 4,
        "veri_az": true,
