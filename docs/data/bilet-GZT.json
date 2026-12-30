@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "GZT",
- "okundu": "2026-12-29T23:50+03:00",
+ "okundu": "2026-12-30T10:57+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -483,36 +483,7 @@
      "ad": "Cenevre",
      "kod": "GVA",
      "populer": true,
-     "aylar": {
-      "2027-01": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 22296,
-       "en_ucuz": 22296,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2027-01-05",
-         "fiyat": 22296
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2027-01-05",
-         "fiyat": 22296
-        }
-       ],
-       "gunler": {
-        "2027-01-05": 22296
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Salı",
-         "ortalama": 22296,
-         "n": 1
-        }
-       ]
-      }
-     }
+     "aylar": {}
     },
     {
      "ad": "Basel",
