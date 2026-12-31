@@ -4493,6 +4493,12 @@ body.uc .us-bv{margin-bottom:calc(26px + var(--vz-bb,0px))}
       T.forEach(function(t){ mp[t]=t; }); (q.normalized||[]).forEach(function(n){ Object.keys(mp).forEach(function(k){ if(mp[k]===n.from) mp[k]=n.to; }); }); (q.redirects||[]).forEach(function(n){ Object.keys(mp).forEach(function(k){ if(mp[k]===n.from) mp[k]=n.to; }); });
       var pg={}; (q.pages||[]).forEach(function(p){ pg[p.title]=p; });
       Object.keys(mp).forEach(function(k){ var p=pg[mp[k]]; if(p&&!p.missing&&p.pageimage&&!(p.pageprops&&'disambiguation' in p.pageprops)&&!/\.svg$|logo|stemma|coat[_ ]of[_ ]arms|wappen|emblem|signet|^map[_ ]|[_ ]map\.|locator/i.test(p.pageimage)) out[k]={f:p.pageimage,c:p.coordinates&&p.coordinates[0]}; }); }).catch(function(){}); })).then(function(){ return out; }); }
+  /* Wikimedia bazen bir küçük resmi o an vermiyor (yoğunlukta geri çeviriyor); fotoğraf kırık simgeyle kalmasın:
+     önce biraz bekleyip diğer Wikimedia adresinden bir kez daha dene, yine olmazsa boş kutu kalsın. */
+  function wdiger(u){ return /^https:\/\/thumb\.wikimedia\.org\//.test(u)?u.replace('https://thumb.wikimedia.org/','https://upload.wikimedia.org/').replace(/\?.*$/,''):/^https:\/\/upload\.wikimedia\.org\/[^?]*\/thumb\//.test(u)?u.replace('https://upload.wikimedia.org/','https://thumb.wikimedia.org/'):u; }
+  document.addEventListener('error',function(ev){ var t=ev.target; if(!t||t.tagName!=='IMG'||!t.closest||!t.closest('.vzr-ph')) return;
+    if(!t.vzTekrar){ t.vzTekrar=1; var u=t.currentSrc||t.src, d=wdiger(u); setTimeout(function(){ t.src=d!==u?d:u+(u.indexOf('?')<0?'?':'&')+'r=1'; },1500); return; }
+    t.style.visibility='hidden'; },true);
   function wbilgi(files){ var out={}, parts=[]; for(var i=0;i<files.length;i+=40) parts.push(files.slice(i,i+40));
     return Promise.all(parts.map(function(F){ return wapi('commons.wikimedia.org','prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=1000&iiextmetadatafilter=Artist|LicenseShortName|LicenseUrl&titles='+encodeURIComponent(F.map(function(f){ return 'File:'+f; }).join('|'))).then(function(j){ var q=j.query||{}, mp={};
       F.forEach(function(f){ mp['File:'+f]=f; }); (q.normalized||[]).forEach(function(n){ if(mp[n.from]!=null){ mp[n.to]=mp[n.from]; } });
