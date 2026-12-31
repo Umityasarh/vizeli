@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "GZT",
- "okundu": "2026-12-31T11:02+03:00",
+ "okundu": "2026-12-31T23:37+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -925,9 +925,9 @@
    "kod": "BAK",
    "aylar": {
     "2027-01": {
-     "gun_sayisi": 6,
+     "gun_sayisi": 7,
      "veri_az": false,
-     "ortalama": 15234,
+     "ortalama": 15183,
      "en_ucuz": 13638,
      "en_ucuz_gunler": [
       {
@@ -939,16 +939,16 @@
        "fiyat": 14018
       },
       {
+       "tarih": "2027-01-08",
+       "fiyat": 14878
+      },
+      {
        "tarih": "2027-01-15",
        "fiyat": 15306
       },
       {
        "tarih": "2027-01-10",
        "fiyat": 15583
-      },
-      {
-       "tarih": "2027-01-06",
-       "fiyat": 16249
       }
      ],
      "en_pahali_gunler": [
@@ -969,13 +969,14 @@
        "fiyat": 15306
       },
       {
-       "tarih": "2027-01-19",
-       "fiyat": 14018
+       "tarih": "2027-01-08",
+       "fiyat": 14878
       }
      ],
      "gunler": {
       "2027-01-06": 16249,
       "2027-01-07": 16611,
+      "2027-01-08": 14878,
       "2027-01-10": 15583,
       "2027-01-13": 13638,
       "2027-01-15": 15306,
@@ -999,8 +1000,8 @@
       },
       {
        "gun": "Cuma",
-       "ortalama": 15306,
-       "n": 1
+       "ortalama": 15092,
+       "n": 2
       },
       {
        "gun": "Pazar",
@@ -1097,9 +1098,9 @@
      "populer": true,
      "aylar": {
       "2027-01": {
-       "gun_sayisi": 6,
+       "gun_sayisi": 7,
        "veri_az": false,
-       "ortalama": 15234,
+       "ortalama": 15183,
        "en_ucuz": 13638,
        "en_ucuz_gunler": [
         {
@@ -1111,16 +1112,16 @@
          "fiyat": 14018
         },
         {
+         "tarih": "2027-01-08",
+         "fiyat": 14878
+        },
+        {
          "tarih": "2027-01-15",
          "fiyat": 15306
         },
         {
          "tarih": "2027-01-10",
          "fiyat": 15583
-        },
-        {
-         "tarih": "2027-01-06",
-         "fiyat": 16249
         }
        ],
        "en_pahali_gunler": [
@@ -1141,13 +1142,14 @@
          "fiyat": 15306
         },
         {
-         "tarih": "2027-01-19",
-         "fiyat": 14018
+         "tarih": "2027-01-08",
+         "fiyat": 14878
         }
        ],
        "gunler": {
         "2027-01-06": 16249,
         "2027-01-07": 16611,
+        "2027-01-08": 14878,
         "2027-01-10": 15583,
         "2027-01-13": 13638,
         "2027-01-15": 15306,
@@ -1171,8 +1173,8 @@
         },
         {
          "gun": "Cuma",
-         "ortalama": 15306,
-         "n": 1
+         "ortalama": 15092,
+         "n": 2
         },
         {
          "gun": "Pazar",

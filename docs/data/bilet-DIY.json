@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "DIY",
- "okundu": "2026-12-31T11:02+03:00",
+ "okundu": "2026-12-31T23:37+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -854,99 +854,13 @@
   "BAE": {
    "sehir": "Dubai",
    "kod": "DXB",
-   "aylar": {
-    "2027-02": {
-     "gun_sayisi": 2,
-     "veri_az": true,
-     "ortalama": 17610,
-     "en_ucuz": 17300,
-     "en_ucuz_gunler": [
-      {
-       "tarih": "2027-02-16",
-       "fiyat": 17300
-      },
-      {
-       "tarih": "2027-02-17",
-       "fiyat": 17919
-      }
-     ],
-     "en_pahali_gunler": [
-      {
-       "tarih": "2027-02-17",
-       "fiyat": 17919
-      },
-      {
-       "tarih": "2027-02-16",
-       "fiyat": 17300
-      }
-     ],
-     "gunler": {
-      "2027-02-16": 17300,
-      "2027-02-17": 17919
-     },
-     "hafta_gunu": [
-      {
-       "gun": "Salı",
-       "ortalama": 17300,
-       "n": 1
-      },
-      {
-       "gun": "Çarşamba",
-       "ortalama": 17919,
-       "n": 1
-      }
-     ]
-    }
-   },
+   "aylar": {},
    "sehirler": [
     {
      "ad": "Dubai",
      "kod": "DXB",
      "populer": true,
-     "aylar": {
-      "2027-02": {
-       "gun_sayisi": 2,
-       "veri_az": true,
-       "ortalama": 17610,
-       "en_ucuz": 17300,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2027-02-16",
-         "fiyat": 17300
-        },
-        {
-         "tarih": "2027-02-17",
-         "fiyat": 17919
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2027-02-17",
-         "fiyat": 17919
-        },
-        {
-         "tarih": "2027-02-16",
-         "fiyat": 17300
-        }
-       ],
-       "gunler": {
-        "2027-02-16": 17300,
-        "2027-02-17": 17919
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Salı",
-         "ortalama": 17300,
-         "n": 1
-        },
-        {
-         "gun": "Çarşamba",
-         "ortalama": 17919,
-         "n": 1
-        }
-       ]
-      }
-     }
+     "aylar": {}
     },
     {
      "ad": "Abu Dabi",
@@ -963,12 +877,12 @@
     "2027-01": {
      "gun_sayisi": 3,
      "veri_az": true,
-     "ortalama": 14520,
-     "en_ucuz": 11561,
+     "ortalama": 14525,
+     "en_ucuz": 11575,
      "en_ucuz_gunler": [
       {
        "tarih": "2027-01-20",
-       "fiyat": 11561
+       "fiyat": 11575
       },
       {
        "tarih": "2027-01-31",
@@ -990,18 +904,18 @@
       },
       {
        "tarih": "2027-01-20",
-       "fiyat": 11561
+       "fiyat": 11575
       }
      ],
      "gunler": {
       "2027-01-02": 17792,
-      "2027-01-20": 11561,
+      "2027-01-20": 11575,
       "2027-01-31": 14208
      },
      "hafta_gunu": [
       {
        "gun": "Çarşamba",
-       "ortalama": 11561,
+       "ortalama": 11575,
        "n": 1
       },
       {
@@ -1054,12 +968,12 @@
       "2027-01": {
        "gun_sayisi": 3,
        "veri_az": true,
-       "ortalama": 14520,
-       "en_ucuz": 11561,
+       "ortalama": 14525,
+       "en_ucuz": 11575,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-01-20",
-         "fiyat": 11561
+         "fiyat": 11575
         },
         {
          "tarih": "2027-01-31",
@@ -1081,18 +995,18 @@
         },
         {
          "tarih": "2027-01-20",
-         "fiyat": 11561
+         "fiyat": 11575
         }
        ],
        "gunler": {
         "2027-01-02": 17792,
-        "2027-01-20": 11561,
+        "2027-01-20": 11575,
         "2027-01-31": 14208
        },
        "hafta_gunu": [
         {
          "gun": "Çarşamba",
-         "ortalama": 11561,
+         "ortalama": 11575,
          "n": 1
         },
         {
@@ -1537,71 +1451,13 @@
   "KKTC": {
    "sehir": "Ercan (KKTC)",
    "kod": "ECN",
-   "aylar": {
-    "2026-12": {
-     "gun_sayisi": 1,
-     "veri_az": true,
-     "ortalama": 13053,
-     "en_ucuz": 13053,
-     "en_ucuz_gunler": [
-      {
-       "tarih": "2026-12-31",
-       "fiyat": 13053
-      }
-     ],
-     "en_pahali_gunler": [
-      {
-       "tarih": "2026-12-31",
-       "fiyat": 13053
-      }
-     ],
-     "gunler": {
-      "2026-12-31": 13053
-     },
-     "hafta_gunu": [
-      {
-       "gun": "Perşembe",
-       "ortalama": 13053,
-       "n": 1
-      }
-     ]
-    }
-   },
+   "aylar": {},
    "sehirler": [
     {
      "ad": "Ercan (KKTC)",
      "kod": "ECN",
      "populer": true,
-     "aylar": {
-      "2026-12": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 13053,
-       "en_ucuz": 13053,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2026-12-31",
-         "fiyat": 13053
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2026-12-31",
-         "fiyat": 13053
-        }
-       ],
-       "gunler": {
-        "2026-12-31": 13053
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Perşembe",
-         "ortalama": 13053,
-         "n": 1
-        }
-       ]
-      }
-     }
+     "aylar": {}
     }
    ]
   },

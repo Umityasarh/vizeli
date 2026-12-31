@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "KYA",
- "okundu": "2026-12-31T11:02+03:00",
+ "okundu": "2026-12-31T23:37+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -753,12 +753,12 @@
     "2027-01": {
      "gun_sayisi": 2,
      "veri_az": true,
-     "ortalama": 15440,
-     "en_ucuz": 13914,
+     "ortalama": 15480,
+     "en_ucuz": 13994,
      "en_ucuz_gunler": [
       {
        "tarih": "2027-01-10",
-       "fiyat": 13914
+       "fiyat": 13994
       },
       {
        "tarih": "2027-01-06",
@@ -772,12 +772,12 @@
       },
       {
        "tarih": "2027-01-10",
-       "fiyat": 13914
+       "fiyat": 13994
       }
      ],
      "gunler": {
       "2027-01-06": 16965,
-      "2027-01-10": 13914
+      "2027-01-10": 13994
      },
      "hafta_gunu": [
       {
@@ -787,7 +787,7 @@
       },
       {
        "gun": "Pazar",
-       "ortalama": 13914,
+       "ortalama": 13994,
        "n": 1
       }
      ]
@@ -802,12 +802,12 @@
       "2027-01": {
        "gun_sayisi": 2,
        "veri_az": true,
-       "ortalama": 15440,
-       "en_ucuz": 13914,
+       "ortalama": 15480,
+       "en_ucuz": 13994,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-01-10",
-         "fiyat": 13914
+         "fiyat": 13994
         },
         {
          "tarih": "2027-01-06",
@@ -821,12 +821,12 @@
         },
         {
          "tarih": "2027-01-10",
-         "fiyat": 13914
+         "fiyat": 13994
         }
        ],
        "gunler": {
         "2027-01-06": 16965,
-        "2027-01-10": 13914
+        "2027-01-10": 13994
        },
        "hafta_gunu": [
         {
@@ -836,7 +836,7 @@
         },
         {
          "gun": "Pazar",
-         "ortalama": 13914,
+         "ortalama": 13994,
          "n": 1
         }
        ]
@@ -990,34 +990,6 @@
    "sehir": "Saraybosna",
    "kod": "SJJ",
    "aylar": {
-    "2026-12": {
-     "gun_sayisi": 1,
-     "veri_az": true,
-     "ortalama": 17266,
-     "en_ucuz": 17266,
-     "en_ucuz_gunler": [
-      {
-       "tarih": "2026-12-31",
-       "fiyat": 17266
-      }
-     ],
-     "en_pahali_gunler": [
-      {
-       "tarih": "2026-12-31",
-       "fiyat": 17266
-      }
-     ],
-     "gunler": {
-      "2026-12-31": 17266
-     },
-     "hafta_gunu": [
-      {
-       "gun": "Perşembe",
-       "ortalama": 17266,
-       "n": 1
-      }
-     ]
-    },
     "2027-01": {
      "gun_sayisi": 1,
      "veri_az": true,
@@ -1053,34 +1025,6 @@
      "kod": "SJJ",
      "populer": true,
      "aylar": {
-      "2026-12": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 17266,
-       "en_ucuz": 17266,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2026-12-31",
-         "fiyat": 17266
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2026-12-31",
-         "fiyat": 17266
-        }
-       ],
-       "gunler": {
-        "2026-12-31": 17266
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Perşembe",
-         "ortalama": 17266,
-         "n": 1
-        }
-       ]
-      },
       "2027-01": {
        "gun_sayisi": 1,
        "veri_az": true,
@@ -1283,34 +1227,6 @@
    "sehir": "Moskova",
    "kod": "MOW",
    "aylar": {
-    "2026-12": {
-     "gun_sayisi": 1,
-     "veri_az": true,
-     "ortalama": 61227,
-     "en_ucuz": 61227,
-     "en_ucuz_gunler": [
-      {
-       "tarih": "2026-12-31",
-       "fiyat": 61227
-      }
-     ],
-     "en_pahali_gunler": [
-      {
-       "tarih": "2026-12-31",
-       "fiyat": 61227
-      }
-     ],
-     "gunler": {
-      "2026-12-31": 61227
-     },
-     "hafta_gunu": [
-      {
-       "gun": "Perşembe",
-       "ortalama": 61227,
-       "n": 1
-      }
-     ]
-    },
     "2027-01": {
      "gun_sayisi": 4,
      "veri_az": true,
@@ -1388,34 +1304,6 @@
      "kod": "MOW",
      "populer": true,
      "aylar": {
-      "2026-12": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 61227,
-       "en_ucuz": 61227,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2026-12-31",
-         "fiyat": 61227
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2026-12-31",
-         "fiyat": 61227
-        }
-       ],
-       "gunler": {
-        "2026-12-31": 61227
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Perşembe",
-         "ortalama": 61227,
-         "n": 1
-        }
-       ]
-      },
       "2027-01": {
        "gun_sayisi": 4,
        "veri_az": true,
