@@ -4493,11 +4493,16 @@ body.uc .us-bv{margin-bottom:calc(26px + var(--vz-bb,0px))}
       T.forEach(function(t){ mp[t]=t; }); (q.normalized||[]).forEach(function(n){ Object.keys(mp).forEach(function(k){ if(mp[k]===n.from) mp[k]=n.to; }); }); (q.redirects||[]).forEach(function(n){ Object.keys(mp).forEach(function(k){ if(mp[k]===n.from) mp[k]=n.to; }); });
       var pg={}; (q.pages||[]).forEach(function(p){ pg[p.title]=p; });
       Object.keys(mp).forEach(function(k){ var p=pg[mp[k]]; if(p&&!p.missing&&p.pageimage&&!(p.pageprops&&'disambiguation' in p.pageprops)&&!/\.svg$|logo|stemma|coat[_ ]of[_ ]arms|wappen|emblem|signet|^map[_ ]|[_ ]map\.|locator/i.test(p.pageimage)) out[k]={f:p.pageimage,c:p.coordinates&&p.coordinates[0]}; }); }).catch(function(){}); })).then(function(){ return out; }); }
+  /* Wikimedia artık küçük resimleri thumb.wikimedia.org adresiyle ve ?utm_ ekiyle veriyor; bu adres başka sitelerin içinde açılmıyor (1000 pikselden büyük dosyalar kırık görünüyordu).
+     Aynı dosya upload.wikimedia.org/…/thumb/ yolunda da var: oraya çevir, eki at. */
+  function wurl(u){ return String(u||'').replace(/^https?:\/\/thumb\.wikimedia\.org\//,'https://upload.wikimedia.org/').replace(/[?#].*$/,''); }
+  /* Bir fotoğraf yine de açılmazsa kırık simge yerine boş kutu kalsın */
+  document.addEventListener('error',function(ev){ var t=ev.target; if(!t||t.tagName!=='IMG'||!t.closest||!t.closest('.vzr-ph')) return; t.style.visibility='hidden'; },true);
   function wbilgi(files){ var out={}, parts=[]; for(var i=0;i<files.length;i+=40) parts.push(files.slice(i,i+40));
     return Promise.all(parts.map(function(F){ return wapi('commons.wikimedia.org','prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=1000&iiextmetadatafilter=Artist|LicenseShortName|LicenseUrl&titles='+encodeURIComponent(F.map(function(f){ return 'File:'+f; }).join('|'))).then(function(j){ var q=j.query||{}, mp={};
       F.forEach(function(f){ mp['File:'+f]=f; }); (q.normalized||[]).forEach(function(n){ if(mp[n.from]!=null){ mp[n.to]=mp[n.from]; } });
       (q.pages||[]).forEach(function(p){ var ii=p.imageinfo&&p.imageinfo[0], f=mp[p.title]; if(!ii||f==null||p.missing) return; var m=ii.extmetadata||{}, ad=String((m.Artist&&m.Artist.value)||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim(), li=(m.LicenseShortName&&m.LicenseShortName.value)||'';
-        if(!li) return; var bt=ii.thumburl||ii.url; out[f]={k:/\/\d+px-/.test(bt)?bt.replace(/\/\d+px-/,'/250px-'):bt,b:bt,s:ii.descriptionurl,a:ad.slice(0,120)||'Bilinmiyor',l:li.replace(/<[^>]*>/g,''),lu:(m.LicenseUrl&&m.LicenseUrl.value)||''}; }); }).catch(function(){}); })).then(function(){ return out; }); }
+        if(!li) return; var bt=wurl(ii.thumburl||ii.url); out[f]={k:/\/\d+px-/.test(bt)?bt.replace(/\/\d+px-/,'/250px-'):bt,b:bt,s:ii.descriptionurl,a:ad.slice(0,120)||'Bilinmiyor',l:li.replace(/<[^>]*>/g,''),lu:(m.LicenseUrl&&m.LicenseUrl.value)||''}; }); }).catch(function(){}); })).then(function(){ return out; }); }
   function uzak(c,ll,sh){ if(!c) return false; var a=ll?ll.split(',').map(Number):null, ref=a||(function(){ var x=SEH[sh||s.value]; return x?[x.lat,x.lon]:null; })(); if(!ref) return false; return hkm(ref[0],ref[1],c.lat,c.lon)>(a?3:45); }
   function phBtn(i,ad){ return '<button type="button" class="vzr-ph" data-ad="'+e(ad)+'" aria-label="'+e(ad)+' fotoğrafını büyüt"><img src="'+e(i.k)+'" alt="" loading="lazy" referrerpolicy="no-referrer"></button>'; }
   /* Vikipedi'de görsel yoksa: Commons'ta adla arama (yalnızca fotoğraf dosyaları) */
