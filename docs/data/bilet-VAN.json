@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "VAN",
- "okundu": "2026-12-30T23:17+03:00",
+ "okundu": "2026-12-31T11:02+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -666,27 +666,27 @@
     "2026-12": {
      "gun_sayisi": 1,
      "veri_az": true,
-     "ortalama": 16226,
-     "en_ucuz": 16226,
+     "ortalama": 17580,
+     "en_ucuz": 17580,
      "en_ucuz_gunler": [
       {
        "tarih": "2026-12-31",
-       "fiyat": 16226
+       "fiyat": 17580
       }
      ],
      "en_pahali_gunler": [
       {
        "tarih": "2026-12-31",
-       "fiyat": 16226
+       "fiyat": 17580
       }
      ],
      "gunler": {
-      "2026-12-31": 16226
+      "2026-12-31": 17580
      },
      "hafta_gunu": [
       {
        "gun": "Perşembe",
-       "ortalama": 16226,
+       "ortalama": 17580,
        "n": 1
       }
      ]
@@ -701,27 +701,27 @@
       "2026-12": {
        "gun_sayisi": 1,
        "veri_az": true,
-       "ortalama": 16226,
-       "en_ucuz": 16226,
+       "ortalama": 17580,
+       "en_ucuz": 17580,
        "en_ucuz_gunler": [
         {
          "tarih": "2026-12-31",
-         "fiyat": 16226
+         "fiyat": 17580
         }
        ],
        "en_pahali_gunler": [
         {
          "tarih": "2026-12-31",
-         "fiyat": 16226
+         "fiyat": 17580
         }
        ],
        "gunler": {
-        "2026-12-31": 16226
+        "2026-12-31": 17580
        },
        "hafta_gunu": [
         {
          "gun": "Perşembe",
-         "ortalama": 16226,
+         "ortalama": 17580,
          "n": 1
         }
        ]
