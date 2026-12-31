@@ -659,5 +659,39 @@
   "La Cocoșatu'": "https://www.bucharest.ro/article/eat-like-a-local-traditional-romanian-dishes-you-must-try-and-where-to-find-them-in-bucharest-254",
   "La Copac": "https://www.bucharest.ro/article/eat-like-a-local-traditional-romanian-dishes-you-must-try-and-where-to-find-them-in-bucharest-254",
   "Hanu' lui Manuc": "https://www.bucharest.ro/article/eat-like-a-local-traditional-romanian-dishes-you-must-try-and-where-to-find-them-in-bucharest-254"
+ },
+ "GR/Sakız": {
+  "Kronos": "https://cdn.fodors.com/world/europe/greece/the-northern-aegean-islands/places/chios/chios-town/restaurants",
+  "Papamichalakis Limani Meston": "https://cdn.fodors.com/world/europe/greece/the-northern-aegean-islands/places/chios/chios-town/restaurants",
+  "O Hotzas": "https://cdn.fodors.com/world/europe/greece/the-northern-aegean-islands/places/chios/chios-town/restaurants"
+ },
+ "GR/Midilli": {
+  "Balouhanas": "https://travel.gr/en/food-and-drink-en/where-to-eat-on-the-north-aegean-island-of-lesvos",
+  "Koutsomitis": "https://travel.gr/en/food-and-drink-en/where-to-eat-on-the-north-aegean-island-of-lesvos",
+  "Antonis": "https://travel.gr/en/food-and-drink-en/where-to-eat-on-the-north-aegean-island-of-lesvos",
+  "Ermis": "https://travel.gr/en/food-and-drink-en/where-to-eat-on-the-north-aegean-island-of-lesvos",
+  "Smyrni": "https://travel.gr/en/food-and-drink-en/where-to-eat-on-the-north-aegean-island-of-lesvos"
+ },
+ "GR/Sisam (Samos)": {
+  "Aphrodite Garden": "https://www.travel.gr/en/food-and-drink-en/restaurants-en/flavours-of-samos-from-traditional-tavernas-to-modern-gourmet-restaurants/",
+  "Alisavo": "https://www.travel.gr/en/food-and-drink-en/restaurants-en/flavours-of-samos-from-traditional-tavernas-to-modern-gourmet-restaurants/",
+  "Orizontas": "https://www.travel.gr/en/food-and-drink-en/restaurants-en/flavours-of-samos-from-traditional-tavernas-to-modern-gourmet-restaurants/",
+  "Triantafyllos": "https://www.travel.gr/en/food-and-drink-en/restaurants-en/flavours-of-samos-from-traditional-tavernas-to-modern-gourmet-restaurants/"
+ },
+ "GR/İstanköy (Kos)": {
+  "Arap": "https://www.travel.gr/en/food-and-drink-en/discover-diverse-dodecanese-dining-on-the-island-of-kos/",
+  "Oromedon": "https://www.travel.gr/en/food-and-drink-en/discover-diverse-dodecanese-dining-on-the-island-of-kos/",
+  "Barbouni Kos": "https://www.travel.gr/en/food-and-drink-en/discover-diverse-dodecanese-dining-on-the-island-of-kos/"
+ },
+ "GR/Santorini": {
+  "Kokkalo": "https://www.2foodtrippers.com/santorini-food-favorites/",
+  "To Psaraki": "https://www.2foodtrippers.com/santorini-food-favorites/",
+  "Venetsanos Winery": "https://www.2foodtrippers.com/santorini-food-favorites/",
+  "Lucky's Souvlakis": "https://www.2foodtrippers.com/santorini-food-favorites/",
+  "Pitogyros": "https://www.2foodtrippers.com/santorini-food-favorites/"
+ },
+ "GR/Mykonos": {
+  "Tyrokomio Mykonou": "https://www.theculturetrip.com/europe/greece/articles/top-5-local-specialties-to-taste-in-mykonos/",
+  "O Markaras": "https://www.theculturetrip.com/europe/greece/articles/top-5-local-specialties-to-taste-in-mykonos/"
  }
 }
