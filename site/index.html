@@ -4087,6 +4087,8 @@ body.uc .us-bv{margin-bottom:calc(26px + var(--vz-bb,0px))}
   var ADA={'ES/Palma':'mallorca','ES/Las Palmas de Gran Canaria':'gran-canaria','GR/Rodos':'rodos','GR/Hanya':'girit','GR/Irákleion':'girit','GR/Corfu':'korfu','GR/Mykonos':'mikonos','GR/Sakız':'sakiz','GR/Midilli':'midilli','GR/Sisam (Samos)':'sisam','GR/İstanköy (Kos)':'istankoy','GR/Santorini':'santorini','IT/Palermo':'sicilya','JP/Sapporo':'hokkaido','KR/Jeju City':'jeju','EE/Kuressaare':'saaremaa','CA/Victoria':'vancouver-adasi',"CA/St. John's":'newfoundland','GB/Belfast':'irlanda','PT/Funchal':'madeira',
     'ID/Bali (Denpasar)':'bali','ID/Ubud':'bali','ID/Jakarta':'cava','ID/Yogyakarta':'cava','ID/Bandung':'cava','ID/Surabaya':'cava','ID/Semarang':'cava','ID/Medan':'sumatra','ID/Palembang':'sumatra','ID/Padang':'sumatra','ID/Bandar Lampung':'sumatra','ID/Pekanbaru':'sumatra','ID/Makassar':'sulavesi','ID/Banjarmasin':'kalimantan','ID/Pontianak':'kalimantan'};
   function ada(iso,n){ return ADA[iso+'/'+n]||''; }
+  /* Haritada aç: Google'ın tanımadığı Türkçe ada adları yerine yerel ad */
+  var HAD={'Sakız':'Chios','Midilli':'Mytilene','Sisam (Samos)':'Samos','İstanköy (Kos)':'Kos'}; VZ.haritaAd=function(n){ return HAD[n]||n; };
   /* Hızlı trenle gidip dönmesi kolay şehirler: yaklaşık en kısa tren süresi (saat, tek yön). 280 km'den uzak olsa da günübirlik önerilir. */
   var HT={ES:[['Barcelona','Madrid',2.5],['Barcelona','Zaragoza',1.5],['Madrid','Zaragoza',1.25],['Madrid','Toledo',0.5],['Madrid','Córdoba',1.75],['Madrid','Valencia',1.75],['Madrid','Sevilla',2.5],['Madrid','Málaga',2.5],['Madrid','Valladolid',1],['Madrid','Alicante',2.25],['Sevilla','Córdoba',0.75],['Málaga','Córdoba',1],['Valencia','Alicante',1.75]],
     FR:[['Paris','Lille',1],['Paris','Lyon',2],['Paris','Strasbourg',1.75],['Paris','Rennes',1.5],['Paris','Nantes',2],['Paris','Bordeaux',2],['Paris','Dijon',1.5],['Lyon','Marseille',1.75],['Lyon','Dijon',1.5],['Lyon','Avignon',1.25]],
@@ -4238,7 +4240,7 @@ body.uc .us-bv{margin-bottom:calc(26px + var(--vz-bb,0px))}
     if(!LZ){ if(!LZp) LZp=fetch('veri/lezzet.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){ LZ=j; }).catch(function(){ LZ={}; });
       LZp.then(function(){ if($('rtLz')===el) lezzet(iso,sh); }); return; }
     var L=LZ[iso+'/'+sh]; if(!L){ el.hidden=true; return; }
-    var mp=function(n){ return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(n+', '+sh); }, ay=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'], k=(LZ._kontrol||'').split('-');
+    var mp=function(n){ return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(n+', '+VZ.haritaAd(sh)); }, ay=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'], k=(LZ._kontrol||'').split('-');
     var gor={}; L.y.forEach(function(x){ ((x[2]||{}).yer||[]).forEach(function(m){ gor[m[0]]=1; }); });
     var Lm=(L.m||[]).filter(function(x){ return !gor[x[0]]; });
     el.innerHTML='<h3>🍽️ Mutlaka dene: '+e(sh)+'</h3><ul class="vzr-lzl">'+L.y.map(function(x,i){ var Y=(x[2]||{}).yer||[];
@@ -4284,7 +4286,7 @@ body.uc .us-bv{margin-bottom:calc(26px + var(--vz-bb,0px))}
   function ymk(L,z){ var P=L.filter(function(x){return x.la!=null;}), sh=s.value; if(!P.length) P=L.map(function(x){return {n:x.n,q:1};}); if(!P.length) return '';
     var ul=($('rtU')&&$('rtU').value)||'', Y=YM[ul]||['Yerel bir fırın ya da kafede kahvaltı','Günün menüsü sunan bir lokanta','Yakındaki bir kafede kahve molası','Yöresel mutfak sunan bir restoranda akşam yemeği'];
     var nk=function(x){ return x.la.toFixed(5)+','+x.lo.toFixed(5); }, a=P[0], o=P[Math.min(1,P.length-1)], k=P[Math.floor(P.length/2)], s2=P[P.length-1];
-    var lnk=function(q,x){ return x.q?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+' near '+x.n+', '+sh):'https://www.google.com/maps/search/'+encodeURIComponent(q)+'/@'+nk(x)+',16z'; };
+    var lnk=function(q,x){ return x.q?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+' near '+x.n+', '+VZ.haritaAd(sh)):'https://www.google.com/maps/search/'+encodeURIComponent(q)+'/@'+nk(x)+',16z'; };
     var R2=[['☕ Kahvaltı',Y[0],'breakfast',a,a.n],['🍽️ Öğle',Y[1],'lunch restaurant',o,o.n],['🧁 Kahve',Y[2],'cafe',k,k.n],['🌙 Akşam',Y[3],'dinner restaurant',s2,s2.n]];
     return '<details class="ymk"><summary>🍴 Bu gün için yemek önerileri</summary><ul>'+R2.map(function(r){ return '<li><b>'+r[0]+'</b> '+e(r[1])+' · <a href="'+lnk(r[2],r[3])+'" target="_blank" rel="noopener">'+e(r[4])+' yakınındakiler ↗</a></li>'; }).join('')+'</ul><p class="note" style="margin:4px 0 0">Öneriler genel fikirdir; yerleri harita uygulamasındaki güncel yorumlara bakarak seç.</p></details>'; }
   function plan(){
@@ -4400,7 +4402,7 @@ body.uc .us-bv{margin-bottom:calc(26px + var(--vz-bb,0px))}
     var GZK={}; D.forEach(function(d){ if(d.yt||d.trip) d.st.forEach(function(x){ GZK[VZ.kimlik(x.en||x.n)]=1; GZK[VZ.kimlik(x.n)]=1; }); });
     D.forEach(function(d){ if(d.yt||d.trip) return; var n0=d.st.length; d.st=d.st.filter(function(x){ return !GZK[VZ.kimlik(x.en||x.n)]&&!GZK[VZ.kimlik(x.n)]; }); if(d.st.length<n0) d.h=d.st.reduce(function(t,x){ return t+x.h; },0); });
     var ord=function(x){ return x.k.indexOf('gece')>=0?3:(x.k.indexOf('yemek')>=0?1.5:(x.k.indexOf('muze')>=0||x.k.indexOf('tarih')>=0?0:1)); };
-    var h='', mp=function(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+', '+city);};
+    var h='', mp=function(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+', '+VZ.haritaAd(city));};
     /* Yağmurlu gün planı: açık havadaki duraklar için yakındaki kapalı yerler (müze yalnızca ilgi alanında seçildiyse; kapalı günler hariç) */
     var KUL={}, YGK={}; D.forEach(function(d){ d.st.forEach(function(x){ KUL[x.n]=1; }); });
     var ACIK=function(x){ return ['doga','sokak','manzara'].indexOf(x.k[0])>=0&&x.k.indexOf('muze')<0&&x.k.indexOf('alis')<0; };
