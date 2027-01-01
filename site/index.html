@@ -4905,7 +4905,10 @@ body.uc .us-bv{margin-bottom:calc(26px + var(--vz-bb,0px))}
   if(!acik||!D||!B){ VZ.uyelik=null; return; }
   B.hidden=false;
   function e(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-  function api(o){ return fetch(API,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(function(r){ return r.json().catch(function(){ return {hata:'Sunucuya ulaşılamadı.'}; }).then(function(j){ if(!r.ok&&!j.hata) j.hata='Bir sorun oldu, tekrar dene.'; return j; }); },function(){ return {hata:'Sunucuya ulaşılamadı. İnternetini kontrol et.'}; }); }
+  /* YALNIZCA ÖNİZLEME: sahte üye (bu dal yayına girmez) */
+  var SAHTE={eposta:'deneme@ornek.com',ad:'Deneme',bulten:false,hava:false,cihaz:false,yonetici:false,ulkeler:['İspanya'],planlar:[{id:7,tur:'rota',baslik:'Barcelona, 4 gün · 2027-01-09',veri:{ulke:'İspanya',sehir:'Barcelona',gun:4,tarih:'2027-01-09'},tarih:1798800000}]};
+  function api(o){ if(o.is==='ben') return Promise.resolve({uye:SAHTE}); if(o.is==='tercih'){ if('hava' in o) SAHTE.hava=!!o.hava; if('bulten' in o) SAHTE.bulten=!!o.bulten; return Promise.resolve({tamam:true}); } if(o.is==='plan_kaydet'){ SAHTE.planlar.unshift({id:8,tur:o.tur,baslik:o.baslik,veri:o.veri,tarih:Math.floor(Date.now()/1e3)}); return Promise.resolve({tamam:true,id:8}); } return Promise.resolve({tamam:true}); }
+  function api_gercek(o){ return fetch(API,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(function(r){ return r.json().catch(function(){ return {hata:'Sunucuya ulaşılamadı.'}; }).then(function(j){ if(!r.ok&&!j.hata) j.hata='Bir sorun oldu, tekrar dene.'; return j; }); },function(){ return {hata:'Sunucuya ulaşılamadı. İnternetini kontrol et.'}; }); }
   var DK=null; function dKap(){ if(DK){ var k=DK; DK=null; if(VZ.katman) VZ.katman.kapandi(k); } }
   function ac(){ if(!D.open){ D.showModal(); if(VZ.katman&&!DK) DK=VZ.katman.ac(function(){ DK=null; if(D.open) D.close(); }); } }
   function kapat(){ if(D.open) D.close(); dKap(); }
