@@ -1,0 +1,50 @@
+name: Kayıtlı rotalara hava uyarısı (günlük)
+
+# Her sabah 09:00'da (TR) gidişine 15, 7 ve 3 gün kalan kayıtlı rotaları bulur; hava uyarısını açan üyelere
+# uygulama bildirimi ya da e-posta gönderir (site/api/hava.php). Şehir başına tek hava sorgusu yapılır,
+# aynı uyarı aynı rotaya iki kez gitmez.
+#
+# Güvenlik: depo değişkeni HAVA_UYARI "acik" olmadıkça hiçbir şey gönderilmez, yalnızca "kuru" deneme yapılır
+# (kaç uyarı gideceği sayılır). Elle başlatırken "kuru" seçeneği her zaman gönderimsiz çalıştırır.
+# Üyelik sırları (DB_PASS) yoksa hiçbir şey yapmaz.
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      kuru:
+        description: "Gönderme, yalnızca say"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hava-uyari
+  cancel-in-progress: false
+
+jobs:
+  uyar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Hava uyarısı isteği gönder
+        env:
+          DB_PASS: ${{ secrets.DB_PASS }}
+          ACIK: ${{ vars.HAVA_UYARI }}
+          ELLE_KURU: ${{ github.event_name == 'workflow_dispatch' && inputs.kuru }}
+        run: |
+          if [ -z "$DB_PASS" ]; then echo "Üyelik henüz kurulmamış."; exit 0; fi
+          KURU=true
+          if [ "$ACIK" = "acik" ] && [ "$ELLE_KURU" != "true" ]; then KURU=false; fi
+          echo "Gönderim: $([ "$KURU" = true ] && echo 'kapalı (yalnızca sayım)' || echo 'açık')"
+          K=$(printf '%s' "$DB_PASS|tetik" | sha256sum | cut -d' ' -f1)
+          # Aynı gün tekrar çalışsa da zararı yok: gönderilen uyarılar işaretlenir.
+          # Depo herkese açık: kayıtlara yalnızca sayılar yazılır (şehir ya da üye bilgisi yazılmaz).
+          Y=$(curl -fsS --connect-timeout 20 --max-time 600 --retry 2 --retry-all-errors --retry-delay 30 \
+            -X POST -H "X-Vizeli-Anahtar: $K" -H "Content-Type: application/json" -d "{\"kuru\":$KURU}" \
+            https://vizeli.online/api/hava.php) \
+            || { echo "Bağlanamadı: $(date -u +%FT%TZ)"; exit 1; }
+          echo "$Y" | jq -c 'del(.ornek)'
