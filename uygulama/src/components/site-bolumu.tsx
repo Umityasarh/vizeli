@@ -62,13 +62,6 @@ export function SiteBolumu({ bolum, hedef }: { bolum: string; hedef?: string }) 
     );
   }
 
-  if (!kopru.hazir) {
-    return (
-      <View style={[styles.orta, { backgroundColor: tema.background }]}>
-        <ActivityIndicator color={tema.brand} />
-      </View>
-    );
-  }
 
   return (
     <WebView

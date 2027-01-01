@@ -1,6 +1,6 @@
 /* Görünüm: açık, koyu (sitenin koyu moru) ya da telefona göre. Seçim bu telefonda saklanır, Hesabım'dan değişir.
-   Varsayılan: telefona göre (Ümit 1 Ocak 2027'de koyu moru denemeyi seçti). Hep açık renk istenirse VARSAYILAN = 'acik' yapılır.
-   Uygulamanın içinde açılan site sayfaları da aynı seçime uyar (site-kopru.ts, data-theme). */
+   Varsayılan: telefona göre (Ümit 1 Ocak 2027'de koyu moru denemeyi seçti). Hep açık renk istenirse VARSAYILAN = 'acik' yapılır. */
+/* Site sayfaları sitenin kendi rengiyle (açık) açılır; bu seçim uygulamanın kendi ekranları içindir. */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { useColorScheme } from 'react-native';

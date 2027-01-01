@@ -74,6 +74,25 @@ export async function pushKaydet(): Promise<KayitSonucu> {
   return 'tamam';
 }
 
+/* Bildirim izni ister ve bu telefonun Expo bildirim adresini verir; sunucuya kaydı site yapar (site-kopru.ts). */
+export async function pushAdresiAl(): Promise<{ token: string; platform: string } | null> {
+  if (!pushDurumu().destek) return null;
+  const N = modul();
+  if (Platform.OS === 'android') {
+    await N.setNotificationChannelAsync('randevu', {
+      name: t('push.kanal'),
+      importance: N.AndroidImportance.HIGH,
+      vibrationPattern: [0, 250, 250, 250],
+    });
+  }
+  let izin = await N.getPermissionsAsync();
+  if (!izin.granted && izin.canAskAgain) izin = await N.requestPermissionsAsync();
+  if (!izin.granted) return null;
+  const { data: token } = await N.getExpoPushTokenAsync({ projectId: projeKimligi() });
+  await AsyncStorage.setItem(KAYITLI, token);
+  return { token, platform: Platform.OS };
+}
+
 /* Çıkışta ve hesap silinirken: bu cihaza artık bildirim gitmesin. */
 export async function pushKaydiniSil(): Promise<void> {
   const token = await AsyncStorage.getItem(KAYITLI);
