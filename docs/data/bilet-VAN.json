@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "VAN",
- "okundu": "2026-12-31T23:37+03:00",
+ "okundu": "2027-01-01T11:12+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -801,27 +801,27 @@
     "2027-04": {
      "gun_sayisi": 1,
      "veri_az": true,
-     "ortalama": 8726,
-     "en_ucuz": 8726,
+     "ortalama": 8727,
+     "en_ucuz": 8727,
      "en_ucuz_gunler": [
       {
        "tarih": "2027-04-01",
-       "fiyat": 8726
+       "fiyat": 8727
       }
      ],
      "en_pahali_gunler": [
       {
        "tarih": "2027-04-01",
-       "fiyat": 8726
+       "fiyat": 8727
       }
      ],
      "gunler": {
-      "2027-04-01": 8726
+      "2027-04-01": 8727
      },
      "hafta_gunu": [
       {
        "gun": "Perşembe",
-       "ortalama": 8726,
+       "ortalama": 8727,
        "n": 1
       }
      ]
@@ -836,27 +836,27 @@
       "2027-04": {
        "gun_sayisi": 1,
        "veri_az": true,
-       "ortalama": 8726,
-       "en_ucuz": 8726,
+       "ortalama": 8727,
+       "en_ucuz": 8727,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-04-01",
-         "fiyat": 8726
+         "fiyat": 8727
         }
        ],
        "en_pahali_gunler": [
         {
          "tarih": "2027-04-01",
-         "fiyat": 8726
+         "fiyat": 8727
         }
        ],
        "gunler": {
-        "2027-04-01": 8726
+        "2027-04-01": 8727
        },
        "hafta_gunu": [
         {
          "gun": "Perşembe",
-         "ortalama": 8726,
+         "ortalama": 8727,
          "n": 1
         }
        ]

@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "KYA",
- "okundu": "2026-12-31T23:37+03:00",
+ "okundu": "2027-01-01T11:12+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -125,71 +125,13 @@
   "Çekya": {
    "sehir": "Prag",
    "kod": "PRG",
-   "aylar": {
-    "2027-01": {
-     "gun_sayisi": 1,
-     "veri_az": true,
-     "ortalama": 11703,
-     "en_ucuz": 11703,
-     "en_ucuz_gunler": [
-      {
-       "tarih": "2027-01-07",
-       "fiyat": 11703
-      }
-     ],
-     "en_pahali_gunler": [
-      {
-       "tarih": "2027-01-07",
-       "fiyat": 11703
-      }
-     ],
-     "gunler": {
-      "2027-01-07": 11703
-     },
-     "hafta_gunu": [
-      {
-       "gun": "Perşembe",
-       "ortalama": 11703,
-       "n": 1
-      }
-     ]
-    }
-   },
+   "aylar": {},
    "sehirler": [
     {
      "ad": "Prag",
      "kod": "PRG",
      "populer": true,
-     "aylar": {
-      "2027-01": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 11703,
-       "en_ucuz": 11703,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2027-01-07",
-         "fiyat": 11703
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2027-01-07",
-         "fiyat": 11703
-        }
-       ],
-       "gunler": {
-        "2027-01-07": 11703
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Perşembe",
-         "ortalama": 11703,
-         "n": 1
-        }
-       ]
-      }
-     }
+     "aylar": {}
     }
    ]
   },
@@ -754,11 +696,11 @@
      "gun_sayisi": 2,
      "veri_az": true,
      "ortalama": 15480,
-     "en_ucuz": 13994,
+     "en_ucuz": 13996,
      "en_ucuz_gunler": [
       {
        "tarih": "2027-01-10",
-       "fiyat": 13994
+       "fiyat": 13996
       },
       {
        "tarih": "2027-01-06",
@@ -772,12 +714,12 @@
       },
       {
        "tarih": "2027-01-10",
-       "fiyat": 13994
+       "fiyat": 13996
       }
      ],
      "gunler": {
       "2027-01-06": 16965,
-      "2027-01-10": 13994
+      "2027-01-10": 13996
      },
      "hafta_gunu": [
       {
@@ -787,7 +729,7 @@
       },
       {
        "gun": "Pazar",
-       "ortalama": 13994,
+       "ortalama": 13996,
        "n": 1
       }
      ]
@@ -803,11 +745,11 @@
        "gun_sayisi": 2,
        "veri_az": true,
        "ortalama": 15480,
-       "en_ucuz": 13994,
+       "en_ucuz": 13996,
        "en_ucuz_gunler": [
         {
          "tarih": "2027-01-10",
-         "fiyat": 13994
+         "fiyat": 13996
         },
         {
          "tarih": "2027-01-06",
@@ -821,12 +763,12 @@
         },
         {
          "tarih": "2027-01-10",
-         "fiyat": 13994
+         "fiyat": 13996
         }
        ],
        "gunler": {
         "2027-01-06": 16965,
-        "2027-01-10": 13994
+        "2027-01-10": 13996
        },
        "hafta_gunu": [
         {
@@ -836,7 +778,7 @@
         },
         {
          "gun": "Pazar",
-         "ortalama": 13994,
+         "ortalama": 13996,
          "n": 1
         }
        ]
