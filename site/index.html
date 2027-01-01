@@ -196,6 +196,7 @@ body.mode-vizeli .vzm-b[aria-selected="true"]{color:#3b2300}body.mode-vizeli .vz
 .vzt-st:nth-child(odd) .vzt-dot{right:auto;left:-19px}
 .vzt-st.in .vzt-dot{transform:scale(1)}
 .vzt-st.open .vzt-dot{background:#f59e0b}
+.vzt-dot{cursor:pointer}
 .vzt-c{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:linear-gradient(160deg,var(--surface),var(--brand-soft));border:1px solid var(--line);border-radius:18px;padding:14px 16px;cursor:pointer;transition:transform .3s,box-shadow .3s,border-color .3s}
 .vzt-c:hover{transform:translateY(-3px);box-shadow:0 14px 28px -16px rgba(74,47,138,.55);border-color:var(--brand)}
 .vzt-top{display:flex;gap:12px;align-items:center}
@@ -369,6 +370,7 @@ dialog.vzg.alt::backdrop{background:rgba(20,18,26,.45);backdrop-filter:none}
 .vzw{margin-bottom:14px}body:has(#p-home[hidden]) .vzw{display:none}
 body:not(.mode-vizeli) .vzt-vizeli{display:none}
 body.mode-vizeli .vzt-vize,body.mode-vizeli nav.tabs,body.mode-vizeli #p-home>*{display:none}
+body.mode-vizeli #pickRes{display:none!important}
 .vzm-out{animation:vzmOut .28s ease forwards}
 .vzm-in{animation:vzmIn .6s cubic-bezier(.2,.8,.2,1)}
 @keyframes vzmOut{to{opacity:0;transform:translateX(var(--vzx,-40px)) scale(.98);filter:blur(4px)}}
@@ -1102,38 +1104,6 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
         <div class="vzt-x"><div><p>AB kurallarına göre AB'den kalkan ya da bir AB havayoluyla AB'ye inen uçuşun 3 saatten fazla geç vardıysa veya iptal edildiyse 250–600 € tazminat hakkın olabilir (Kaynak: Avrupa Birliği Your Europe yolcu hakları sayfası). Başvuruyu senin yerine yapan hizmetler kazanırsan komisyon alır.</p><a class="vzt-go" id="vzsTz" href="#" target="_blank" rel="sponsored noopener">Tazminatımı kontrol et ↗</a></div></div></li>
     </ol>
   </section>
-  <section class="card tkv" id="tkv" aria-labelledby="tkvH">
-    <div class="tkh"><div><p class="kick2 urun">Randevu Takvimi <span class="betab">Beta</span></p><h2 id="tkvH">Ne zaman randevu aramalısın?</h2></div>
-      <label class="tksel">Seyahat ayın<select id="tkAy"></select></label></div>
-    <p class="note" id="tkSum" aria-live="polite"></p>
-    <div class="cal tkcal" id="tkCal"></div>
-    <div class="lg"><span><i class="l go"></i>Aramaya başla</span><span><i class="l win"></i>Başvuru penceresi açık</span><span><i class="l fly"></i>Seyahat ayın</span><span><i class="l dot"></i>Topluluk randevu bildirimi (veri toplanıyor)</span></div>
-    <div class="tkst">
-      <div><b>1,27 milyon</b><span>Türkiye'den Schengen başvurusu (2025)</span></div>
-      <div><b>2.</b><span>Dünyada en çok başvuran ülke, Çin'den sonra</span></div>
-      <div><b>%14,6</b><span>Türkiye'de ret oranı (2025), dünya ortalamasıyla aynı</span></div>
-    </div>
-    <div class="tkcta"><button type="button" class="mini" data-go="plan">📡 Randevu Radarına git</button></div>
-    <p class="src">Pencereler resmî kurallardan hesaplanır: Schengen için seyahatten en erken 6 ay, en geç 15 gün önce (Avrupa Komisyonu); İngiltere için en erken 3 ay önce (GOV.UK). Randevunun hangi gün açılacağı resmî olarak yayınlanmaz; topluluk bildirimleri geldikçe tabloya işlenecek. İstatistik: Avrupa Komisyonu 2025 konsolosluk bazında vize istatistikleri (1.268.376 başvuru, 183.196 verilmeyen).</p>
-  </section>
-
-  <section class="card krn" id="krn" aria-labelledby="krnH">
-    <div class="tkh"><div><p class="kick2 urun">Vizeli Karnesi <span class="betab ok">Resmî veri</span></p><h2 id="krnH">Türkiye'de hangi ülke ne kadar ret verdi?</h2></div>
-      <label class="tksel">Konsolosluk şehri<select id="krCity"><option value="">Tüm Türkiye</option><option>İstanbul</option><option>Ankara</option><option>İzmir</option><option>Edirne</option><option>Bursa</option></select></label></div>
-    <div class="seg" role="radiogroup" aria-label="Sıralama ölçütü" id="krMet"><label><input type="radio" name="krm" value="r" checked><span>Ret oranı</span></label><label><input type="radio" name="krm" value="m"><span>Çok girişli vize payı</span></label><label><input type="radio" name="krm" value="a"><span>Başvuru sayısı</span></label></div>
-    <p id="krDef" style="margin:0;font-size:.9rem;line-height:1.45"></p>
-    <p class="note" id="krSum" aria-live="polite" style="margin:0"></p>
-    <ol class="krl" id="krList"></ol>
-    <div class="krb"><button type="button" class="mini" id="krMore">Tümünü göster</button><button type="button" class="mini" id="krRev">Sırayı çevir ↕</button></div>
-    <div class="krw"><b>Nasıl okunmalı?</b> Ret oranı, o konsolosluğa kimlerin başvurduğuna da bağlıdır; düşük oran senin için kolay olacağı anlamına gelmez. Başvuruyu ana varış ülkene (en uzun kalacağın ülke) yaparsın, ret oranı düşük diye başka ülkeye başvurmak kurala aykırıdır. Çok girişli vize payı, verilen vizelerin ne kadarının birden fazla girişe izin verdiğini gösterir.</div>
-    <p class="src"><b>Kaynak:</b> Avrupa Komisyonu, 2025 Schengen vize istatistikleri, konsolosluk bazında tablo (Türkiye'deki 47 konsolosluk). Ret oranı = verilmeyen vize ÷ (verilen + verilmeyen), Komisyon'un kendi hesabı. * 2.000'den az başvuru, oran oynak olabilir. İzlanda ve Lihtenştayn'ın Türkiye'de kendi konsolosluk verisi yok; Kıbrıs Schengen'e tam dahil değil.</p>
-  </section>
-
-  <section class="dyk" id="dykS" aria-label="Biliyor muydun?">
-    <div class="dykh"><h2>Biliyor muydun?</h2>
-      <div class="dykn"><button type="button" id="dykP" aria-label="Önceki kart">‹</button><button type="button" id="dykN" aria-label="Sonraki kart">›</button></div></div>
-    <div class="dyks" id="dyk" tabindex="0"></div>
-  </section>
 
 
   </section>
@@ -1179,6 +1149,20 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
     </div>
     <p class="src" style="border:0;margin:0;padding:0"><b>Kaynak (kurallar):</b> Avrupa Komisyonu "Applying for a Schengen visa" (başvuru en erken 6 ay, en geç 15 gün önce; işlem normalde 15 gün, en fazla 45 gün); GOV.UK Standard Visitor (en erken 3 ay önce; karar genellikle 3 hafta). Bazı konsolosluk sayfalarında farklı süreler yazabilir (örn. Yunanistan Ankara sayfasında en erken 3 ay), başvuracağın temsilciliği kontrol et.</p>
   
+  <section class="card tkv" id="tkv" aria-labelledby="tkvH">
+    <div class="tkh"><div><p class="kick2 urun">Randevu Takvimi <span class="betab">Beta</span></p><h2 id="tkvH">Ne zaman randevu aramalısın?</h2></div>
+      <label class="tksel">Seyahat ayın<select id="tkAy"></select></label></div>
+    <p class="note" id="tkSum" aria-live="polite"></p>
+    <div class="cal tkcal" id="tkCal"></div>
+    <div class="lg"><span><i class="l go"></i>Aramaya başla</span><span><i class="l win"></i>Başvuru penceresi açık</span><span><i class="l fly"></i>Seyahat ayın</span><span><i class="l dot"></i>Topluluk randevu bildirimi (veri toplanıyor)</span></div>
+    <div class="tkst">
+      <div><b>1,27 milyon</b><span>Türkiye'den Schengen başvurusu (2025)</span></div>
+      <div><b>2.</b><span>Dünyada en çok başvuran ülke, Çin'den sonra</span></div>
+      <div><b>%14,6</b><span>Türkiye'de ret oranı (2025), dünya ortalamasıyla aynı</span></div>
+    </div>
+    <div class="tkcta"><button type="button" class="mini" data-go="plan">📡 Randevu Radarına git</button></div>
+    <p class="src">Pencereler resmî kurallardan hesaplanır: Schengen için seyahatten en erken 6 ay, en geç 15 gün önce (Avrupa Komisyonu); İngiltere için en erken 3 ay önce (GOV.UK). Randevunun hangi gün açılacağı resmî olarak yayınlanmaz; topluluk bildirimleri geldikçe tabloya işlenecek. İstatistik: Avrupa Komisyonu 2025 konsolosluk bazında vize istatistikleri (1.268.376 başvuru, 183.196 verilmeyen).</p>
+  </section>
   </section>
 
   <!-- MERKEZLER -->
@@ -1262,6 +1246,17 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
       </ul>
       <p class="src"><b>Kaynak:</b> VFS Global Türkiye basın bülteni (16 Şubat 2026).</p>
     </div>
+  <section class="card krn" id="krn" aria-labelledby="krnH">
+    <div class="tkh"><div><p class="kick2 urun">Vizeli Karnesi <span class="betab ok">Resmî veri</span></p><h2 id="krnH">Türkiye'de hangi ülke ne kadar ret verdi?</h2></div>
+      <label class="tksel">Konsolosluk şehri<select id="krCity"><option value="">Tüm Türkiye</option><option>İstanbul</option><option>Ankara</option><option>İzmir</option><option>Edirne</option><option>Bursa</option></select></label></div>
+    <div class="seg" role="radiogroup" aria-label="Sıralama ölçütü" id="krMet"><label><input type="radio" name="krm" value="r" checked><span>Ret oranı</span></label><label><input type="radio" name="krm" value="m"><span>Çok girişli vize payı</span></label><label><input type="radio" name="krm" value="a"><span>Başvuru sayısı</span></label></div>
+    <p id="krDef" style="margin:0;font-size:.9rem;line-height:1.45"></p>
+    <p class="note" id="krSum" aria-live="polite" style="margin:0"></p>
+    <ol class="krl" id="krList"></ol>
+    <div class="krb"><button type="button" class="mini" id="krMore">Tümünü göster</button><button type="button" class="mini" id="krRev">Sırayı çevir ↕</button></div>
+    <div class="krw"><b>Nasıl okunmalı?</b> Ret oranı, o konsolosluğa kimlerin başvurduğuna da bağlıdır; düşük oran senin için kolay olacağı anlamına gelmez. Başvuruyu ana varış ülkene (en uzun kalacağın ülke) yaparsın, ret oranı düşük diye başka ülkeye başvurmak kurala aykırıdır. Çok girişli vize payı, verilen vizelerin ne kadarının birden fazla girişe izin verdiğini gösterir.</div>
+    <p class="src"><b>Kaynak:</b> Avrupa Komisyonu, 2025 Schengen vize istatistikleri, konsolosluk bazında tablo (Türkiye'deki 47 konsolosluk). Ret oranı = verilmeyen vize ÷ (verilen + verilmeyen), Komisyon'un kendi hesabı. * 2.000'den az başvuru, oran oynak olabilir. İzlanda ve Lihtenştayn'ın Türkiye'de kendi konsolosluk verisi yok; Kıbrıs Schengen'e tam dahil değil.</p>
+  </section>
   </section>
 
   <!-- ATAMA -->
@@ -1626,11 +1621,6 @@ button,a,label,summary{-webkit-tap-highlight-color:transparent;touch-action:mani
       <p class="src"><b>Kaynak:</b> IRCC ücret listesi (güncelleme 1 Aralık 2026); canada.ca "Apply for a visitor visa" (16 Kasım 2026) ve "Biometrics" (19 Kasım 2026); VFS Global Kanada Türkiye sayfası ve hizmet bedelleri (yürürlük 1 Mayıs 2026). Hepsi 10 Aralık 2026'da okundu.</p>
     </div>
   </section>
-<script>
-(function(){ var r=document.getElementById('radar'), k=document.getElementById('tkv'), h=document.getElementById('p-home'), p=document.getElementById('p-plan'); if(r&&k&&h&&p){ h.insertBefore(r,h.firstChild);
-  function place(){ if(!p.hidden){ if(r.parentNode!==p) p.insertBefore(r,p.firstChild); } else if(r.parentNode!==h) h.insertBefore(r,h.firstChild); }
-  new MutationObserver(place).observe(p,{attributes:true,attributeFilter:['hidden']}); place(); } })();
-</script>
 
   <script>(function(){
 var KB={
@@ -3315,7 +3305,7 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
       var st=VZ.ecAgg('')[name], sr=st?[['2025 ret oranı (Türkiye)',VZ.pct(st.r)+' · '+VZ.num(st.a)+' başvuru'],['Verilen vizelerde çok girişli',VZ.pct(st.mv)]]:[];
       h+=c?rows([['Başvuru merkezi',c.m],['Konsolosluk ücreti',String(c.v).split('. ')[0]],['Merkez hizmet bedeli',c.s],['Ödeme',c.y]].concat(sr)):rows([['Başvuru merkezi',R]].concat(sr));
       h+='<p class="note" style="margin-top:10px">Türk vatandaşları için Schengen vizesi gerekir. Seyahatten en erken 6 ay, en geç 15 gün önce başvurulur.</p>';
-      acts=btn('Ne zaman başvurmalıyım?','plan','','pri')+btn('Merkez ve ödeme','merkez','m:'+name)+btn('Ret karnesi','home','krn')+btn('Bütçe hesapla','butce')+btn('Sigortanı ayarla','sigorta','','ins');
+      acts=btn('Ne zaman başvurmalıyım?','plan','','pri')+btn('Merkez ve ödeme','merkez','m:'+name)+btn('Ret karnesi','merkez','krn')+btn('Bütçe hesapla','butce')+btn('Sigortanı ayarla','sigorta','','ins');
     } else if(name==='İngiltere'){
       h='<h3>İngiltere <span class="bd" style="--c:#dc2626">Vize gerekli</span></h3>'+rows([['Vize türü','Standard Visitor'],['6 aylık vize','£135 (GOV.UK)'],['Başvuru','GOV.UK online form, sonra VFS merkezinde biyometri']]);
       acts=btn('İngiltere ayrıntıları','ukusa','','pri');
@@ -3341,41 +3331,15 @@ VZ.num=function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); };
     }
     r.innerHTML=h+'<div class="pacts">'+acts+'</div>'; r.hidden=false;
   }
-  $('pick').addEventListener('submit',function(ev){ ev.preventDefault(); var n=find($('pickIn').value); if(n){ $('pickIn').value=n; show(n);} });
-  $('pickIn').addEventListener('change',function(){ var n=find(this.value); if(n&&NAMES.indexOf(n)>=0) show(n); });
-  $('pop').addEventListener('click',function(ev){ var b=ev.target.closest('[data-p]'); if(b){ $('pickIn').value=b.getAttribute('data-p'); show(b.getAttribute('data-p')); } });
+  /* Vizeli oldum modunda vize bilgisi yerine o ülkenin rotası açılır */
+  function sec(n){ if(document.body.classList.contains('mode-vizeli')&&VZ.rtUlkeSec){ $('pickRes').hidden=true; VZ.rtUlkeSec(n); return; } show(n); }
+  $('pick').addEventListener('submit',function(ev){ ev.preventDefault(); var n=find($('pickIn').value); if(n){ $('pickIn').value=n; sec(n);} });
+  $('pickIn').addEventListener('change',function(){ var n=find(this.value); if(n&&NAMES.indexOf(n)>=0) sec(n); });
+  $('pop').addEventListener('click',function(ev){ var b=ev.target.closest('[data-p]'); if(b){ $('pickIn').value=b.getAttribute('data-p'); sec(b.getAttribute('data-p')); } });
   $('pickRes').addEventListener('click',function(ev){ var b=ev.target.closest('[data-t]'); if(!b) return; var t=b.getAttribute('data-t'), to=b.getAttribute('data-to')||'';
     if(to.indexOf('m:')===0){ var nm=to.slice(2); if(VZ.showMerkez){ VZ.showMerkez(nm); go('merkez','mSel'); return; } go('merkez','mara'); setTimeout(function(){ var m=$('mara'); m.value=nm; m.dispatchEvent(new Event('input')); var d=document.querySelector('#mlist details'); if(d) d.open=true; },80); return; }
     go(t,to||null); });
 
-  // ---- Biliyor muydun?
-  var F=[
-   ['Güncel · Kasım sonu','#e8821a','Norveç\'te Ekim başvurularının sonucu 40–50 gün sürdü; her 4 kişiden biri 45 günü aştı. En az 2 ay önce başvur (kullanıcı bildirimleri).','atama',''],
-   ['Güncel · 2 Aralık','#e8821a','Avusturya\'da davet gelince randevuyu 24 saat içinde oluşturman gerekebiliyor; 6 ayda davet gelmezse listeden çıkarılabiliyorsun (kullanıcı bildirimleri).','atama',''],
-   ['Güncel · Aralık','#e8821a','Almanya\'da ziyaret vizesi daha hızlı: daveti gelenlerde ortalama ≈7 ay, turistikte ≈10,5 ay (kullanıcı bildirimleri).','atama',''],
-   ['Güncel · 25 Aralık','#e8821a','Çekya\'da 7 Aralık\'ta Beyoğlu listesine girenlere davet 1–2,5 haftada geldi; Altunizade ve İzmir daha yavaş (kullanıcı bildirimleri).','atama',''],
-   ['Resmî veri','#475569','2025\'te Türkiye\'den 1.268.376 Schengen başvurusu yapıldı; Çin\'den sonra dünyada 2. sıra.','home','krn'],
-   ['Resmî veri','#b3362d','Litvanya\'nın merkez ücreti en düşüklerden ama 2025\'te Türkiye\'de en çok ret veren ülke oldu: %35,5.','home','krn'],
-   ['Resmî veri','#b3362d','Almanya\'nın Ankara konsolosluğunda ret oranı %44,1, İstanbul\'da %15,5 (2025).','home','krn'],
-   ['Resmî veri','#16a34a','2025\'te Türkiye\'de en az ret: Portekiz %3,5, Slovakya %6,5, İspanya ve Romanya %7,4.','home','krn'],
-   ['Resmî veri','#475569','2025\'te Türkiye\'de verilen Schengen vizelerinin %68,7\'si çok girişliydi; dünya geneli %51,7.','cascade',''],
-   ['E-vize','#0d9488','Tayvan e-vizesi Türkiye vatandaşlarına ücretsiz.','kapida','ev-tayvan'],
-   ['Randevu Radarı','#6a35c9','Schengen vizesine seyahatten 6 ay önce başvurabilirsin.','plan',''],
-   ['Ödeme','#6d4aff','Litvanya başvurusunda vize ve VFS ücreti yalnızca nakit Euro ile ödeniyor.','merkez',''],
-   ['Cascade','#0ea5e9','İkinci Schengen vizen 90 gün / 6 ay çok girişli olabilir.','cascade',''],
-   ['E-vize','#0d9488','Sri Lanka ETA 25 Mayıs 2026\'dan beri ücretsiz ve 30 gün geçerli.','kapida','ev-sri-lanka'],
-   ['Ödeme','#6d4aff','Danimarka\'da vize ücreti merkezde değil, ApplyVisa\'da online ödeniyor.','merkez',''],
-   ['Sigorta','#0891b2','Schengen sağlık sigortası en az 30.000 € teminatlı olmalı.','sigorta',''],
-   ['E-vize','#0d9488','Zanzibar e-vizesi 50 USD; işlem 10 güne kadar sürüyor.','kapida','ev-tanzanya'],
-   ['Vizesiz','#16a34a','Tayland\'a 30 gün vizesiz gidiliyor ama girişten önce TDAC formu şart.','kapida',GID.tayland||''],
-   ['Ödeme','#6d4aff','Almanya\'da 12 yaş altı Türk vatandaşı çocuklar vize ücreti ödemiyor; 12 yaş üstü 90 € yalnızca nakit Euro, 200 €\'luk banknot alınmıyor.','merkez',''],
-   ['Ödeme','#6d4aff','İtalya\'da 12 yaş üstü vize ücreti 5.049 TL ve yalnızca nakit ödeniyor; iDATA ücreti 2.182 TL ayrıca.','merkez','']
-  ];
-  $('dyk').innerHTML=F.map(function(f){return '<article class="fact" style="--c:'+f[1]+'"><span class="ft">'+e(f[0])+'</span><p>'+e(f[2])+'</p><button type="button" data-t="'+f[3]+'" data-to="'+f[4]+'">Ayrıntı →</button></article>';}).join('');
-  $('dyk').addEventListener('click',function(ev){ var b=ev.target.closest('[data-t]'); if(b) go(b.getAttribute('data-t'),b.getAttribute('data-to')||null); });
-  function step(d){ var s=$('dyk'), w=(s.querySelector('.fact')||{}).offsetWidth||260; s.scrollBy({left:d*(w+10),behavior:'smooth'}); }
-  $('dykP').addEventListener('click',function(){step(-1);}); $('dykN').addEventListener('click',function(){step(1);});
-  $('dyk').addEventListener('keydown',function(ev){ if(ev.key==='ArrowRight'){ev.preventDefault();step(1);} if(ev.key==='ArrowLeft'){ev.preventDefault();step(-1);} });
 })();
 
 (function(){
@@ -4863,6 +4827,13 @@ body.uc .us-bv{margin-bottom:calc(26px + var(--vz-bb,0px))}
   function kalkisAc(s){ ac(s,'6. adım','Nereden uçuyorsun?',grp('',opts(s).map(function(o){
       return '<button type="button" class="rtsh-t rtsh-kk'+(s.value===o.value?' on':'')+'" data-v="'+e(o.value)+'" data-a="'+e(az(o.textContent+' '+o.value))+'"><b>'+e(o.value)+'</b><span>'+e(o.textContent)+'</span></button>'; }).join(''),'rtsh-g-s')+'<p class="rtsh-yok" hidden>Bu şehirden kalkış listede yok.</p>','Şehir ara'); }
   var AC={rtU:ulkeAc,rtS:sehirAc,rtG:gunAc,rtK:kisiAc,rtF:kalkisAc};
+  /* Ana sayfadaki "Nereye gidiyorsun?" kutusu (Vizeli oldum modu): ülkeyi seçip rotanın şehir adımını açar */
+  var UAD={'Endonezya (Bali)':'Endonezya'}, USON='', UZAM=0;
+  VZ.rtUlkeSec=function(n){ n=UAD[n]||n; var t=Date.now(); if(n===USON&&t-UZAM<1500) return; USON=n; UZAM=t;
+    var u=$('rtU'), ok_=[].some.call(u.options,function(o){ return o.value===n&&!o.disabled; });
+    if(VZ.sayfa) VZ.sayfa('rota'); else location.hash='#rota';
+    if(ok_&&u.value!==n){ u.value=n; u.dispatchEvent(new Event('change',{bubbles:true})); }
+    setTimeout(function(){ var r=$('rota'); if(r) r.scrollIntoView({behavior:HAR?'smooth':'auto',block:'start'}); if(ok_) sehirAc($('rtS')); else ulkeAc(u); },HAR?350:60); };
   F.addEventListener('click',function(ev){ var lb=ev.target.closest('label'); if(!lb||!F.contains(lb)) return; var s=lb.querySelector('select'); if(!s||!AC[s.id]) return; ev.preventDefault(); ev.stopPropagation(); AC[s.id](s); },true);
   F.addEventListener('keydown',function(ev){ var s=ev.target; if(!s||!AC[s.id]) return; if(ev.key==='Enter'||ev.key===' '||ev.key==='ArrowDown'||ev.key==='ArrowUp'){ ev.preventDefault(); KLAVYE=true; AC[s.id](s); } },true);
   F.addEventListener('mousedown',function(ev){ var s=ev.target.closest&&ev.target.closest('select'); if(s&&AC[s.id]) ev.preventDefault(); },true);
@@ -4894,6 +4865,8 @@ body.uc .us-bv{margin-bottom:calc(26px + var(--vz-bb,0px))}
   document.querySelectorAll('.vzt-c').forEach(function(c){ c.addEventListener('click',function(){ var li=c.parentNode, o=!li.classList.contains('open');
     li.parentNode.querySelectorAll('.vzt-st.open').forEach(function(x){ if(x!==li){ x.classList.remove('open'); x.firstChild.setAttribute('aria-expanded','false'); } });
     li.classList.toggle('open',o); c.setAttribute('aria-expanded',String(o)); }); });
+  /* numara dairesine dokununca da aynı adım açılır */
+  document.querySelectorAll('.vzt-dot').forEach(function(d){ d.addEventListener('click',function(){ var c=d.parentNode.querySelector('.vzt-c'); if(c) c.click(); }); });
   /* kaydırınca beliren adımlar */
   var io=('IntersectionObserver' in window)&&!RM?new IntersectionObserver(function(es){ es.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }); },{rootMargin:'0px 0px -12% 0px',threshold:.15}):null;
   function reveal(){ document.querySelectorAll('.vzt-st').forEach(function(li,i){ if(io){ li.classList.remove('in'); li.style.transitionDelay=(i%8)*40+'ms'; io.observe(li); } else li.classList.add('in'); }); }
@@ -5531,7 +5504,7 @@ function sil(){ try{localStorage.removeItem(ANAH);}catch(_){} }
 function hatirlaKutu(id){ var k=$(id); var d=document.createElement('div'); d.className='hatirla';
   d.innerHTML='<label class="hsw"><input type="checkbox" class="hchk"><span><b>Bilgilerimi bu cihazda hatırla</b><small>Kapalıyken hiçbir bilgi saklanmaz. Açarsan yalnızca bu tarayıcıda tutulur; Vizeli\'ye ya da başka bir yere gönderilmez. Ortak kullanılan bilgisayarda açma.</small></span></label><button type="button" class="lnkb hsil" hidden>Kayıtlı bilgilerimi sil</button>';
   var ad=k.querySelector('.adimlar'); k.insertBefore(d,ad); }
-function hatirlaGuncelle(){ var a=acikMi(); document.querySelectorAll('.hchk').forEach(function(c){c.checked=a;}); var var_=false; try{var_=!!localStorage.getItem(ANAH);}catch(_){} document.querySelectorAll('.hsil').forEach(function(b){b.hidden=!var_;}); }
+function hatirlaGuncelle(){ var a=acikMi(); document.querySelectorAll('.hchk').forEach(function(c){c.checked=a;}); var ok_=false; try{ok_=!!localStorage.getItem(ANAH);}catch(_){} document.querySelectorAll('.hsil').forEach(function(b){b.hidden=!ok_;}); }
 document.addEventListener('change',function(e){ if(e.target.classList&&e.target.classList.contains('hchk')){ try{ if(e.target.checked) localStorage.setItem(ACIK,'1'); else { localStorage.removeItem(ACIK); sil(); } }catch(_){} kaydet(); hatirlaGuncelle(); } });
 document.addEventListener('click',function(e){ if(e.target.classList&&e.target.classList.contains('hsil')){ if(!confirm('Bu cihazda kayıtlı dilekçe ve niyet mektubu bilgilerin silinsin mi?')) return; sil(); try{localStorage.removeItem(ACIK);}catch(_){} hatirlaGuncelle(); e.target.insertAdjacentHTML('afterend','<span class="note hsm"> Silindi.</span>'); setTimeout(function(){var m=document.querySelector('.hsm');if(m)m.remove();},2500); } });
 var zz; ['input','change'].forEach(function(t){ document.addEventListener(t,function(e){ if(e.target.closest&&e.target.closest('#dlk,#nmk')&&!e.target.classList.contains('hchk')){ clearTimeout(zz); zz=setTimeout(function(){kaydet();hatirlaGuncelle();},400); } }); });
