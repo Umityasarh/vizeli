@@ -5,12 +5,12 @@ import { SiteBolumu } from '@/components/site-bolumu';
 import { t, type Anahtar } from '@/dil';
 
 export default function SiteSayfasi() {
-  const { bolum, hedef } = useLocalSearchParams<{ bolum: string; hedef?: string }>();
+  const { bolum, hedef, plan } = useLocalSearchParams<{ bolum: string; hedef?: string; plan?: string }>();
   const ad = t(`bolum.${bolum}` as Anahtar);
   return (
     <>
       <Stack.Screen options={{ title: ad.startsWith('bolum.') ? 'Vizeli' : ad }} />
-      <SiteBolumu bolum={bolum} hedef={hedef} />
+      <SiteBolumu bolum={bolum} hedef={hedef} plan={plan} />
     </>
   );
 }

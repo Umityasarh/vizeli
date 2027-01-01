@@ -88,7 +88,15 @@ function Gezinme() {
 function BildirimYonlendir() {
   const { sonuc } = useRadar();
   const [bekleyen, setBekleyen] = useState<string | null>(null);
-  useEffect(() => bildirimDokunusunuDinle(setBekleyen), []);
+  useEffect(
+    () =>
+      bildirimDokunusunuDinle((d) => {
+        /* Hava uyarısı: kayıtlı rotayı sitenin Rotamı Çıkar bölümünde aç */
+        if ('plan' in d) router.push({ pathname: '/site/[bolum]', params: { bolum: 'rota', plan: String(d.plan) } });
+        else setBekleyen(d.ulke);
+      }),
+    []
+  );
   useEffect(() => {
     if (!bekleyen || !sonuc) return;
     const u = siraliUlkeler(sonuc.radar).find((x) => x.name.toLocaleLowerCase('tr') === bekleyen.toLocaleLowerCase('tr'));

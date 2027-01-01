@@ -23,6 +23,8 @@ export function kopruBetigi() {
     function uyeMi(){ try{ return !!(window.VZ&&VZ.uyelik&&VZ.uyelik.ben&&VZ.uyelik.ben()); }catch(e){ return false; } }
     document.addEventListener('click',function(ev){
       var t=ev.target&&ev.target.closest?ev.target:null; if(!t) return;
+      /* Rota kaydı ya da Hesabım'da hava uyarısını açmak: gezi öncesi hava bildirimi için telefonu hesaba bağla */
+      if(t.closest('#rtKaydet')||(t.matches&&t.matches('input[name=hava]')&&t.checked)){ yolla({haber:'hava', uye:uyeMi()}); return; }
       if(t.closest('#rdHaber')){ var u=document.getElementById('rdU'); yolla({haber:u&&u.selectedIndex>=0?u.options[u.selectedIndex].text.trim():'', uye:uyeMi()}); }
     },true);
     /* Uygulama bildirim adresini verince sitenin oturumuyla hesaba kaydet */

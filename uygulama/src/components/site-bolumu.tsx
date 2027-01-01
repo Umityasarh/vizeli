@@ -30,7 +30,7 @@ function hazirlik(hedef?: string) {
 
 const KOK = new URL(SITE).host;
 
-export function SiteBolumu({ bolum, hedef }: { bolum: string; hedef?: string }) {
+export function SiteBolumu({ bolum, hedef, plan }: { bolum: string; hedef?: string; plan?: string }) {
   const tema = useTheme();
   const ref = useRef<SiteRef>(null);
   const [hata, setHata] = useState<null | 'ag' | 'sunucu'>(null);
@@ -67,7 +67,8 @@ export function SiteBolumu({ bolum, hedef }: { bolum: string; hedef?: string }) 
     <WebView
       ref={ref as never}
       key={anahtar}
-      source={{ uri: `${SITE}/#${bolum}` }}
+      /* plan: hava uyarısından gelen kayıtlı rota kimliği; site girişten sonra o rotayı açar */
+      source={{ uri: plan && /^\d+$/.test(plan) ? `${SITE}/#hesap=plan&id=${plan}` : `${SITE}/#${bolum}` }}
       style={{ flex: 1, backgroundColor: tema.background }}
       containerStyle={{ backgroundColor: tema.background }}
       injectedJavaScriptBeforeContentLoaded={kopru.betik + hazirlik(hedef)}

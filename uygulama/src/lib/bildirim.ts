@@ -108,13 +108,16 @@ export async function pushKayitliMi(): Promise<boolean> {
   return !!(await AsyncStorage.getItem(KAYITLI));
 }
 
-/* Bildirime dokununca: sunucu bildirime ülke adını koyar ({ ulke: "Hollanda" }). Uygulama kapalıyken gelen dokunuş da yakalanır. */
-export function bildirimDokunusunuDinle(ac: (ulkeAdi: string) => void): () => void {
+/* Bildirime dokununca: randevu bildiriminde ülke adı ({ ulke: "Hollanda" }), hava uyarısında kayıtlı rota ({ sayfa: "rota", plan: 12 }).
+   Uygulama kapalıyken gelen dokunuş da yakalanır. */
+export type Dokunus = { ulke: string } | { plan: number };
+export function bildirimDokunusunuDinle(ac: (d: Dokunus) => void): () => void {
   if (!pushDurumu().destek) return () => {};
   const N = modul();
   const isle = (y: { notification: { request: { content: { data?: Record<string, unknown> | null } } } } | null | undefined) => {
-    const ad = y?.notification.request.content.data?.ulke;
-    if (typeof ad === 'string' && ad) ac(ad);
+    const v = y?.notification.request.content.data;
+    if (v?.sayfa === 'rota' && typeof v.plan === 'number') ac({ plan: v.plan });
+    else if (typeof v?.ulke === 'string' && v.ulke) ac({ ulke: v.ulke });
   };
   isle(N.getLastNotificationResponse());
   const abone = N.addNotificationResponseReceivedListener(isle);
