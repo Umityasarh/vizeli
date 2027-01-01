@@ -3,20 +3,21 @@
  * Böylece site her güncellendiğinde uygulama da aynı anda güncel olur; ayrıca kod yazmak gerekmez.
  * Sitenin kendi alt menüsü ve sol menüsü gizlenir, onların yerini uygulamanın alt menüsü alır.
  * Sitenin üst başlığı ve bölümlerdeki "geri" çubuğu kalır; sayfa içinde dolaşmak sitedeki gibi çalışır.
+ * Giriş uygulamanınkidir (site-kopru.ts). Site açık ya da koyu temayı telefonun ayarından alır.
  * vizeli.online dışındaki bağlantılar (bilet, otel, resmî siteler) telefonun tarayıcısında açılır.
  */
 import { useIsFocused } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { openBrowserAsync } from 'expo-web-browser';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { WebView, type WebViewMessageEvent, type WebViewNavigation } from 'react-native-webview';
+import { WebView, type WebViewNavigation } from 'react-native-webview';
 
-import { ThemedText } from '@/components/themed-text';
-import { Dugme } from '@/components/ui';
+import { BaglantiYok } from '@/components/baglanti-yok';
+import { useTheme } from '@/hooks/use-theme';
 import { SITE } from '@/lib/ayar';
-import { t } from '@/dil';
+import { useSiteKopru, type SiteMesaji, type SiteRef } from '@/lib/site-kopru';
 
 /* vize ve vizeli: ana sayfa, ilgili mod seçili. Diğerleri: sitedeki bölüm kimliği. */
 export type SekmeAcilis = 'vize' | 'vizeli' | 'ucak' | 'plan' | 'butce';
@@ -44,7 +45,6 @@ function hazirlik(acilis: SekmeAcilis) {
 }
 
 const KOK = new URL(SITE).host;
-const ACIK = '#f6f4fb';
 /* Ana sayfanın tepesi gökyüzü renginde (Vize'de gündüz mavisi, Vizeli'de gece moru); durum çubuğunun arkası da öyle olsun */
 const GOK = '#63b7ff';
 const GECE = '#3d1f8f';
@@ -59,11 +59,18 @@ function koyu(renk: string) {
 }
 
 export function SiteSekme({ acilis }: { acilis: SekmeAcilis }) {
+  const tema = useTheme();
   const ic = useSafeAreaInsets();
   const odakta = useIsFocused();
-  const [hata, setHata] = useState(false);
+  const ref = useRef<SiteRef>(null);
+  const [hata, setHata] = useState<null | 'ag' | 'sunucu'>(null);
   const [anahtar, setAnahtar] = useState(0);
-  const [ust, setUst] = useState(acilis === 'vize' ? GOK : acilis === 'vizeli' ? GECE : ACIK);
+  const [ust, setUst] = useState<string>(acilis === 'vize' ? GOK : acilis === 'vizeli' ? GECE : tema.background);
+
+  const kopru = useSiteKopru(ref, (m: SiteMesaji) => {
+    if (m.ev) setUst(m.vizeli ? GECE : GOK);
+    else if (m.renk && m.renk !== 'rgba(0, 0, 0, 0)') setUst(m.renk);
+  });
 
   const adres = acilis === 'vize' || acilis === 'vizeli' ? `${SITE}/` : `${SITE}/#${acilis}`;
 
@@ -79,24 +86,15 @@ export function SiteSekme({ acilis }: { acilis: SekmeAcilis }) {
     return false;
   }
 
-  function mesaj(e: WebViewMessageEvent) {
-    try {
-      const m = JSON.parse(e.nativeEvent.data) as { renk?: string; ev?: boolean; vizeli?: boolean };
-      if (m.ev) setUst(m.vizeli ? GECE : GOK);
-      else if (m.renk && m.renk !== 'rgba(0, 0, 0, 0)') setUst(m.renk);
-    } catch {
-      /* siteden beklenmeyen ileti: yok say */
-    }
-  }
-
   if (hata) {
     return (
-      <View style={[styles.orta, { padding: 24, gap: 14, paddingTop: ic.top + 24 }]}>
-        <ThemedText style={{ textAlign: 'center' }}>{t('site.hata')}</ThemedText>
-        <Dugme
-          baslik={t('site.yeniden')}
-          onPress={() => {
-            setHata(false);
+      <View style={{ flex: 1, paddingBottom: ic.bottom + 50 }}>
+        {odakta ? <StatusBar style="auto" /> : null}
+        <BaglantiYok
+          sunucu={hata === 'sunucu'}
+          ustBosluk={ic.top}
+          onYeniden={() => {
+            setHata(null);
             setAnahtar((k) => k + 1);
           }}
         />
@@ -108,30 +106,40 @@ export function SiteSekme({ acilis }: { acilis: SekmeAcilis }) {
     <View style={{ flex: 1, backgroundColor: ust }}>
       {odakta ? <StatusBar style={koyu(ust) ? 'light' : 'dark'} /> : null}
       <View style={{ height: ic.top, backgroundColor: ust }} />
-      <View style={{ flex: 1, paddingBottom: ic.bottom + 50, backgroundColor: ACIK }}>
-        <WebView
-          key={anahtar}
-          source={{ uri: adres }}
-          style={{ flex: 1, backgroundColor: ACIK }}
-          containerStyle={{ backgroundColor: ACIK }}
-          injectedJavaScriptBeforeContentLoaded={hazirlik(acilis)}
-          onMessage={mesaj}
-          onShouldStartLoadWithRequest={izin}
-          setSupportMultipleWindows={false}
-          contentInsetAdjustmentBehavior="never"
-          automaticallyAdjustContentInsets={false}
-          startInLoadingState
-          renderLoading={() => (
-            <View style={[StyleSheet.absoluteFill, styles.orta, { backgroundColor: ACIK }]}>
-              <ActivityIndicator color="#6a35c9" />
-            </View>
-          )}
-          onError={() => setHata(true)}
-          allowsBackForwardNavigationGestures
-          pullToRefreshEnabled
-          sharedCookiesEnabled
-          decelerationRate="normal"
-        />
+      <View style={{ flex: 1, paddingBottom: ic.bottom + 50, backgroundColor: tema.background }}>
+        {kopru.hazir ? (
+          <WebView
+            ref={ref as never}
+            key={anahtar}
+            source={{ uri: adres }}
+            style={{ flex: 1, backgroundColor: tema.background }}
+            containerStyle={{ backgroundColor: tema.background }}
+            injectedJavaScriptBeforeContentLoaded={kopru.betik + hazirlik(acilis)}
+            onMessage={kopru.mesaj}
+            onShouldStartLoadWithRequest={izin}
+            setSupportMultipleWindows={false}
+            contentInsetAdjustmentBehavior="never"
+            automaticallyAdjustContentInsets={false}
+            startInLoadingState
+            renderLoading={() => (
+              <View style={[StyleSheet.absoluteFill, styles.orta, { backgroundColor: tema.background }]}>
+                <ActivityIndicator color={tema.brand} />
+              </View>
+            )}
+            onError={() => setHata('ag')}
+            onHttpError={(e) => {
+              if (e.nativeEvent.statusCode >= 500) setHata('sunucu');
+            }}
+            allowsBackForwardNavigationGestures
+            pullToRefreshEnabled
+            sharedCookiesEnabled
+            decelerationRate="normal"
+          />
+        ) : (
+          <View style={[styles.orta, { backgroundColor: tema.background }]}>
+            <ActivityIndicator color={tema.brand} />
+          </View>
+        )}
       </View>
     </View>
   );

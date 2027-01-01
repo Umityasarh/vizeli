@@ -4,16 +4,16 @@
  * vizeli.online dışındaki bağlantılar (bilet, otel, resmî siteler) telefonun tarayıcısında açılır.
  */
 import { openBrowserAsync } from 'expo-web-browser';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { WebView, type WebViewNavigation } from 'react-native-webview';
 
-import { ThemedText } from '@/components/themed-text';
-import { Dugme } from '@/components/ui';
+import { BaglantiYok } from '@/components/baglanti-yok';
+import { useTheme } from '@/hooks/use-theme';
 import { SITE } from '@/lib/ayar';
-import { t } from '@/dil';
+import { useSiteKopru, type SiteRef } from '@/lib/site-kopru';
 
-/* Site hep gündüz renginde; kenar boşlukları ve gizlenen parçalar */
+/* Kenar boşlukları ve gizlenen parçalar. Site açık ya da koyu temayı telefonun ayarından alır. */
 const CSS = `
 html body nav.tabs, html body.vz-sf .wrap>nav.tabs.tabs.tabs.tabs, html body.mode-vizeli nav.tabs.tabs.tabs.tabs,
 .vz-bb, .vzbar, .vz-scrim, .wrap>.top { display:none !important; }
@@ -31,8 +31,11 @@ function hazirlik(hedef?: string) {
 const KOK = new URL(SITE).host;
 
 export function SiteBolumu({ bolum, hedef }: { bolum: string; hedef?: string }) {
-  const [hata, setHata] = useState(false);
+  const tema = useTheme();
+  const ref = useRef<SiteRef>(null);
+  const [hata, setHata] = useState<null | 'ag' | 'sunucu'>(null);
   const [anahtar, setAnahtar] = useState(0);
+  const kopru = useSiteKopru(ref);
 
   function izin(istek: WebViewNavigation) {
     let host = '';
@@ -49,37 +52,48 @@ export function SiteBolumu({ bolum, hedef }: { bolum: string; hedef?: string }) 
 
   if (hata) {
     return (
-      <View style={[styles.orta, { padding: 24, gap: 14 }]}>
-        <ThemedText style={{ textAlign: 'center' }}>{t('site.hata')}</ThemedText>
-        <Dugme
-          baslik={t('site.yeniden')}
-          onPress={() => {
-            setHata(false);
-            setAnahtar((k) => k + 1);
-          }}
-        />
+      <BaglantiYok
+        sunucu={hata === 'sunucu'}
+        onYeniden={() => {
+          setHata(null);
+          setAnahtar((k) => k + 1);
+        }}
+      />
+    );
+  }
+
+  if (!kopru.hazir) {
+    return (
+      <View style={[styles.orta, { backgroundColor: tema.background }]}>
+        <ActivityIndicator color={tema.brand} />
       </View>
     );
   }
 
   return (
     <WebView
+      ref={ref as never}
       key={anahtar}
       source={{ uri: `${SITE}/#${bolum}` }}
-      style={{ flex: 1, backgroundColor: '#f6f4fb' }}
-      containerStyle={{ backgroundColor: '#f6f4fb' }}
-      injectedJavaScriptBeforeContentLoaded={hazirlik(hedef)}
+      style={{ flex: 1, backgroundColor: tema.background }}
+      containerStyle={{ backgroundColor: tema.background }}
+      injectedJavaScriptBeforeContentLoaded={kopru.betik + hazirlik(hedef)}
+      onMessage={kopru.mesaj}
       onShouldStartLoadWithRequest={izin}
       setSupportMultipleWindows={false}
       startInLoadingState
       renderLoading={() => (
-        <View style={[StyleSheet.absoluteFill, styles.orta, { backgroundColor: '#f6f4fb' }]}>
-          <ActivityIndicator color="#6a35c9" />
+        <View style={[StyleSheet.absoluteFill, styles.orta, { backgroundColor: tema.background }]}>
+          <ActivityIndicator color={tema.brand} />
         </View>
       )}
-      onError={() => setHata(true)}
+      onError={() => setHata('ag')}
+      onHttpError={(e) => {
+        if (e.nativeEvent.statusCode >= 500) setHata('sunucu');
+      }}
       allowsBackForwardNavigationGestures
       pullToRefreshEnabled
+      sharedCookiesEnabled
       decelerationRate="normal"
     />
   );

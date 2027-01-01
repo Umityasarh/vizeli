@@ -75,6 +75,10 @@ export const en: Sozluk = {
   },
   satir: { azalt: '{ad}: one less', artir: '{ad}: one more' },
   site: {
+    yokBaslik: 'No internet connection',
+    yokMetin: 'The page will open here once you are online.',
+    sunucuBaslik: "This page can't open right now",
+    sunucuMetin: "Vizeli's server didn't respond. Try again in a moment.",
     hata: "The page couldn't open. Check your internet connection and try again.",
     yeniden: 'Try again',
   },

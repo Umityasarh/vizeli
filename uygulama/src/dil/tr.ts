@@ -77,6 +77,10 @@ export const tr = {
   },
   satir: { azalt: '{ad}: bir azalt', artir: '{ad}: bir artır' },
   site: {
+    yokBaslik: 'İnternet bağlantısı yok',
+    yokMetin: 'İnternete bağlanınca sayfa burada açılacak.',
+    sunucuBaslik: 'Sayfa şu an açılamadı',
+    sunucuMetin: 'Vizeli sunucusu cevap vermedi. Birazdan yeniden dene.',
     hata: 'Sayfa açılamadı. İnternet bağlantını kontrol edip yeniden dene.',
     yeniden: 'Yeniden dene',
   },

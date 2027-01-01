@@ -45,9 +45,10 @@ function Satir({ ikon, emoji, renk, ad, alt, onPress, son }: { ikon?: string; em
 }
 
 /* Sitedeki menünün grupları ve sırası */
-const GRUPLAR: { ad: Anahtar; k: BolumAnahtar[] }[] = [
-  { ad: 'tumu.grupVize', k: ['plan', 'merkez', 'atama', 'basvuru', 'evrak', 'sigorta', 'butce'] },
-  { ad: 'tumu.grupVizeli', k: ['rota', 'ucak', 'arac', 'cascade'] },
+/* Sitedeki gibi "Vize yolculuğu" ve "Vizeli oldum" grubun başında durur ve ana sayfayı o adımda açar. */
+const GRUPLAR: { ad: Anahtar; k: BolumAnahtar[]; bas?: { emoji: string; renk: string; yol: Href } }[] = [
+  { ad: 'tumu.grupVize', k: ['plan', 'merkez', 'atama', 'basvuru', 'evrak', 'sigorta', 'butce'], bas: { emoji: '🛂', renk: '#6a35c9', yol: '/' } },
+  { ad: 'tumu.grupVizeli', k: ['rota', 'ucak', 'arac', 'cascade'], bas: { emoji: '😎', renk: '#f59e0b', yol: '/vizeli' } },
   { ad: 'tumu.grupDiger', k: ['kapida', 'ukusa', 'rehber'] },
 ];
 
@@ -77,6 +78,7 @@ export default function Tumu() {
               {t(g.ad)}
             </ThemedText>
             <Kart style={styles.kart}>
+              {g.bas ? <Satir emoji={g.bas.emoji} renk={g.bas.renk} ad={t(g.ad)} onPress={() => router.navigate(g.bas!.yol)} /> : null}
               {liste.map((b, i) => (
                 <Satir key={b.k} ikon={b.ikon} renk={b.renk} ad={t(`bolum.${b.k}` as Anahtar)} son={i === liste.length - 1} onPress={() => bolumAc(b.k)} />
               ))}
