@@ -13,26 +13,21 @@ import type { WebViewMessageEvent } from 'react-native-webview';
 
 import { oturumAnahtari } from '@/lib/api';
 import { pushKaydet } from '@/lib/bildirim';
-import { useGorunum } from '@/lib/gorunum';
 import { useOturum } from '@/lib/oturum';
 
 /* WebView'in yalnızca kullandığımız yüzü (sınıf bileşeninin ref tipi React 19 tipleriyle uyuşmuyor) */
 export type SiteRef = { injectJavaScript: (betik: string) => void };
 
-export type SiteMesaji = { git?: 'giris'; haber?: string; renk?: string; ev?: boolean; vizeli?: boolean };
+export type SiteMesaji = { git?: 'giris' | 'takip' | 'vizelerim'; haber?: string; renk?: string; ev?: boolean; vizeli?: boolean };
 
 /* Sayfa yüklenmeden çalışır. anahtar: uygulamadaki oturum anahtarı, yoksa boş. */
-export function kopruBetigi(anahtar: string, sema: 'light' | 'dark') {
+export function kopruBetigi(anahtar: string) {
   return `(function(){
-    /* Site, uygulamadaki açık/koyu seçimine uysun. Site kendi gece modunu kapatıp açık renge zorluyor;
-       o satır sayfa okunurken çalıştığı için seçimi sayfa yüklendikten sonra yeniden yazarız. */
-    var sema=${JSON.stringify(sema)};
-    function tema(){ try{ document.documentElement.setAttribute('data-theme', sema); }catch(e){} }
-    tema(); document.addEventListener('DOMContentLoaded', tema); window.addEventListener('load', tema);
+    /* Site kendi renklerini (açık) kendisi seçer; uygulama karışmaz. */
     var yolla=function(o){ try{ window.ReactNativeWebView.postMessage(JSON.stringify(o)); }catch(e){} };
     function cerez(k){ try{ document.cookie = k ? 'vz_oturum='+k+'; path=/; max-age=2592000; secure; samesite=Lax' : 'vz_oturum=; path=/; max-age=0; secure; samesite=Lax'; }catch(e){} }
     cerez(${JSON.stringify(anahtar)});
-    window.vzUygulama={ oturum:function(k){ cerez(k); location.reload(); }, sema:function(m){ sema=m; tema(); } };
+    window.vzUygulama={ oturum:function(k){ cerez(k); location.reload(); } };
     function uyeMi(){ try{ return !!(window.VZ&&VZ.uyelik&&VZ.uyelik.ben&&VZ.uyelik.ben()); }catch(e){ return false; } }
     /* Sitenin Giriş / Hesabım düğmesi uygulamanın ekranını açsın */
     document.addEventListener('click',function(ev){
@@ -56,14 +51,6 @@ export function kopruBetigi(anahtar: string, sema: 'light' | 'dark') {
    uygulamada giriş ya da çıkış olunca sayfayı yeni oturumla yeniler. */
 export function useSiteKopru(ref: RefObject<SiteRef | null>, ekMesaj?: (m: SiteMesaji) => void) {
   const { uye, yenile } = useOturum();
-  const { sema } = useGorunum();
-  const ilkSema = useRef(sema);
-
-  useEffect(() => {
-    if (ilkSema.current === sema) return;
-    ilkSema.current = sema;
-    ref.current?.injectJavaScript(`window.vzUygulama&&vzUygulama.sema(${JSON.stringify(sema)}); true;`);
-  }, [sema, ref]);
   const [anahtar, setAnahtar] = useState<string | null>(null);
   const ilk = useRef<string | null>(null);
 
@@ -95,6 +82,10 @@ export function useSiteKopru(ref: RefObject<SiteRef | null>, ekMesaj?: (m: SiteM
       router.push(uye ? '/hesap' : '/giris');
       return;
     }
+    if (m.git === 'takip' || m.git === 'vizelerim') {
+      router.push(m.git === 'takip' ? '/takip' : '/vizelerim');
+      return;
+    }
     if (typeof m.haber === 'string') {
       if (!uye) return; // site giriş penceresi açmak isteyecek; köprü onu uygulamanın girişine çevirir
       pushKaydet()
@@ -107,5 +98,5 @@ export function useSiteKopru(ref: RefObject<SiteRef | null>, ekMesaj?: (m: SiteM
     ekMesaj?.(m);
   }
 
-  return { hazir: anahtar !== null, betik: kopruBetigi(anahtar ?? '', ilkSema.current), mesaj };
+  return { hazir: anahtar !== null, betik: kopruBetigi(anahtar ?? ''), mesaj };
 }

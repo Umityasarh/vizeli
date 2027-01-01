@@ -66,7 +66,7 @@ function Gezinme() {
               headerShadowVisible: false,
               headerBackTitle: t('baslik.geri'),
             }}>
-            <Stack.Screen name="(sekmeler)" options={{ headerShown: false, title: 'Vizeli' }} />
+            <Stack.Screen name="index" options={{ headerShown: false, title: 'Vizeli' }} />
             <Stack.Screen name="ulke/[slug]" options={{ title: '' }} />
             <Stack.Screen name="vizeli-oldum" options={{ title: t('sekme.vizeliOldum') }} />
             <Stack.Screen name="takip" options={{ title: '' }} />
