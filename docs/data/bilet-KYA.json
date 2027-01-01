@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "KYA",
- "okundu": "2027-01-01T11:12+03:00",
+ "okundu": "2027-01-01T23:54+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -931,71 +931,13 @@
   "Bosna-Hersek": {
    "sehir": "Saraybosna",
    "kod": "SJJ",
-   "aylar": {
-    "2027-01": {
-     "gun_sayisi": 1,
-     "veri_az": true,
-     "ortalama": 10681,
-     "en_ucuz": 10681,
-     "en_ucuz_gunler": [
-      {
-       "tarih": "2027-01-01",
-       "fiyat": 10681
-      }
-     ],
-     "en_pahali_gunler": [
-      {
-       "tarih": "2027-01-01",
-       "fiyat": 10681
-      }
-     ],
-     "gunler": {
-      "2027-01-01": 10681
-     },
-     "hafta_gunu": [
-      {
-       "gun": "Cuma",
-       "ortalama": 10681,
-       "n": 1
-      }
-     ]
-    }
-   },
+   "aylar": {},
    "sehirler": [
     {
      "ad": "Saraybosna",
      "kod": "SJJ",
      "populer": true,
-     "aylar": {
-      "2027-01": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 10681,
-       "en_ucuz": 10681,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2027-01-01",
-         "fiyat": 10681
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2027-01-01",
-         "fiyat": 10681
-        }
-       ],
-       "gunler": {
-        "2027-01-01": 10681
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Cuma",
-         "ortalama": 10681,
-         "n": 1
-        }
-       ]
-      }
-     }
+     "aylar": {}
     }
    ]
   },

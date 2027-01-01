@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "VAN",
- "okundu": "2027-01-01T11:12+03:00",
+ "okundu": "2027-01-01T23:54+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -643,13 +643,71 @@
   "Gürcistan": {
    "sehir": "Tiflis",
    "kod": "TBS",
-   "aylar": {},
+   "aylar": {
+    "2027-02": {
+     "gun_sayisi": 1,
+     "veri_az": true,
+     "ortalama": 12587,
+     "en_ucuz": 12587,
+     "en_ucuz_gunler": [
+      {
+       "tarih": "2027-02-17",
+       "fiyat": 12587
+      }
+     ],
+     "en_pahali_gunler": [
+      {
+       "tarih": "2027-02-17",
+       "fiyat": 12587
+      }
+     ],
+     "gunler": {
+      "2027-02-17": 12587
+     },
+     "hafta_gunu": [
+      {
+       "gun": "Çarşamba",
+       "ortalama": 12587,
+       "n": 1
+      }
+     ]
+    }
+   },
    "sehirler": [
     {
      "ad": "Tiflis",
      "kod": "TBS",
      "populer": true,
-     "aylar": {}
+     "aylar": {
+      "2027-02": {
+       "gun_sayisi": 1,
+       "veri_az": true,
+       "ortalama": 12587,
+       "en_ucuz": 12587,
+       "en_ucuz_gunler": [
+        {
+         "tarih": "2027-02-17",
+         "fiyat": 12587
+        }
+       ],
+       "en_pahali_gunler": [
+        {
+         "tarih": "2027-02-17",
+         "fiyat": 12587
+        }
+       ],
+       "gunler": {
+        "2027-02-17": 12587
+       },
+       "hafta_gunu": [
+        {
+         "gun": "Çarşamba",
+         "ortalama": 12587,
+         "n": 1
+        }
+       ]
+      }
+     }
     },
     {
      "ad": "Batum",
@@ -662,13 +720,89 @@
   "Azerbaycan": {
    "sehir": "Bakü",
    "kod": "BAK",
-   "aylar": {},
+   "aylar": {
+    "2027-01": {
+     "gun_sayisi": 2,
+     "veri_az": true,
+     "ortalama": 18183,
+     "en_ucuz": 14224,
+     "en_ucuz_gunler": [
+      {
+       "tarih": "2027-01-31",
+       "fiyat": 14224
+      },
+      {
+       "tarih": "2027-01-03",
+       "fiyat": 22142
+      }
+     ],
+     "en_pahali_gunler": [
+      {
+       "tarih": "2027-01-03",
+       "fiyat": 22142
+      },
+      {
+       "tarih": "2027-01-31",
+       "fiyat": 14224
+      }
+     ],
+     "gunler": {
+      "2027-01-03": 22142,
+      "2027-01-31": 14224
+     },
+     "hafta_gunu": [
+      {
+       "gun": "Pazar",
+       "ortalama": 18183,
+       "n": 2
+      }
+     ]
+    }
+   },
    "sehirler": [
     {
      "ad": "Bakü",
      "kod": "BAK",
      "populer": true,
-     "aylar": {}
+     "aylar": {
+      "2027-01": {
+       "gun_sayisi": 2,
+       "veri_az": true,
+       "ortalama": 18183,
+       "en_ucuz": 14224,
+       "en_ucuz_gunler": [
+        {
+         "tarih": "2027-01-31",
+         "fiyat": 14224
+        },
+        {
+         "tarih": "2027-01-03",
+         "fiyat": 22142
+        }
+       ],
+       "en_pahali_gunler": [
+        {
+         "tarih": "2027-01-03",
+         "fiyat": 22142
+        },
+        {
+         "tarih": "2027-01-31",
+         "fiyat": 14224
+        }
+       ],
+       "gunler": {
+        "2027-01-03": 22142,
+        "2027-01-31": 14224
+       },
+       "hafta_gunu": [
+        {
+         "gun": "Pazar",
+         "ortalama": 18183,
+         "n": 2
+        }
+       ]
+      }
+     }
     }
    ]
   },

@@ -2,7 +2,7 @@
  "kaynak": "Aviasales arama önbelleği (Travelpayouts Data API), son 48 saatteki kullanıcı aramaları",
  "not": "Tahmini fiyat, resmî değil. Gidiş-dönüş, kişi başı, TL.",
  "kalkis": "EZS",
- "okundu": "2027-01-01T11:12+03:00",
+ "okundu": "2027-01-01T23:54+03:00",
  "ulkeler": {
   "Almanya": {
    "sehir": "Berlin",
@@ -302,71 +302,13 @@
   "Hollanda": {
    "sehir": "Amsterdam",
    "kod": "AMS",
-   "aylar": {
-    "2027-04": {
-     "gun_sayisi": 1,
-     "veri_az": true,
-     "ortalama": 23563,
-     "en_ucuz": 23563,
-     "en_ucuz_gunler": [
-      {
-       "tarih": "2027-04-01",
-       "fiyat": 23563
-      }
-     ],
-     "en_pahali_gunler": [
-      {
-       "tarih": "2027-04-01",
-       "fiyat": 23563
-      }
-     ],
-     "gunler": {
-      "2027-04-01": 23563
-     },
-     "hafta_gunu": [
-      {
-       "gun": "Perşembe",
-       "ortalama": 23563,
-       "n": 1
-      }
-     ]
-    }
-   },
+   "aylar": {},
    "sehirler": [
     {
      "ad": "Amsterdam",
      "kod": "AMS",
      "populer": true,
-     "aylar": {
-      "2027-04": {
-       "gun_sayisi": 1,
-       "veri_az": true,
-       "ortalama": 23563,
-       "en_ucuz": 23563,
-       "en_ucuz_gunler": [
-        {
-         "tarih": "2027-04-01",
-         "fiyat": 23563
-        }
-       ],
-       "en_pahali_gunler": [
-        {
-         "tarih": "2027-04-01",
-         "fiyat": 23563
-        }
-       ],
-       "gunler": {
-        "2027-04-01": 23563
-       },
-       "hafta_gunu": [
-        {
-         "gun": "Perşembe",
-         "ortalama": 23563,
-         "n": 1
-        }
-       ]
-      }
-     }
+     "aylar": {}
     },
     {
      "ad": "Rotterdam",
