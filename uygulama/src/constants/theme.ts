@@ -1,5 +1,5 @@
 /* Vizeli renkleri ve yazı tipleri: sitenin (vizeli.online, site/index.html) açık ve koyu temasından alındı.
- * Site varsayılan olarak açık temayla açılır; uygulama da öyle. */
+ * Telefon koyu moddaysa site de uygulama da koyu mora geçer. */
 
 export const Colors = {
   light: {
@@ -29,31 +29,32 @@ export const Colors = {
     hero: ['#2a1850', '#3d2676', '#5b3a9a'],
   },
   dark: {
-    /* Koyu tema: mor değil, sade grafit. Marka rengi yalnızca düğme ve vurgu olarak kalır. */
-    text: '#f4f4f5',
-    background: '#111113',
-    backgroundElement: '#1b1b1f',
-    backgroundSelected: '#26262c',
-    textSecondary: '#a1a1aa',
-    line: '#2c2c33',
-    brand: '#b9a3f6',
-    brandText: '#111113',
-    brandSoft: '#24222c',
+    /* Koyu tema: sitenin koyu moru (site/index.html, prefers-color-scheme: dark). Ümit 1 Ocak 2027'de seçti;
+       "insanın içini açsın" dedi, beğenmezse lib/gorunum.tsx'de VARSAYILAN = 'acik' ile uygulama hep açık açılır. */
+    text: '#ffffff',
+    background: '#3d3266',
+    backgroundElement: '#4b3f7a',
+    backgroundSelected: '#584a8c',
+    textSecondary: '#d6cdee',
+    line: '#65579c',
+    brand: '#c4a8ff',
+    brandText: '#18122b',
+    brandSoft: '#584a8c',
     sun: '#ffc93c',
-    navy: '#17171b',
+    navy: '#2e2552',
     ok: '#69d49c',
     bad: '#ff9a92',
     acik: '#34d399',
     acikYazi: '#06281b',
     bekleme: '#fbbf24',
     beklemeYazi: '#2a1d00',
-    gorulen: '#cfe0ff',
-    gorulenZemin: '#1e3358',
-    tahminZemin: '#25222e',
-    tahminYazi: '#d9ccff',
-    tahminCizgi: '#9b85e0',
+    gorulen: '#d6e6ff',
+    gorulenZemin: '#2a4c86',
+    tahminZemin: '#544585',
+    tahminYazi: '#ddd0ff',
+    tahminCizgi: '#a78bfa',
     golge: '#000000',
-    hero: ['#17171b', '#1f1f25', '#2b2b33'],
+    hero: ['#36246a', '#4a2f8a', '#6e48c4'],
   },
 } as const;
 

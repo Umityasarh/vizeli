@@ -1,17 +1,20 @@
-/* Görünüm: açık (sitedeki gibi, varsayılan), koyu ya da telefona göre. Seçim bu telefonda saklanır. */
+/* Görünüm: açık, koyu (sitenin koyu moru) ya da telefona göre. Seçim bu telefonda saklanır, Hesabım'dan değişir.
+   Varsayılan: telefona göre (Ümit 1 Ocak 2027'de koyu moru denemeyi seçti). Hep açık renk istenirse VARSAYILAN = 'acik' yapılır.
+   Uygulamanın içinde açılan site sayfaları da aynı seçime uyar (site-kopru.ts, data-theme). */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { useColorScheme } from 'react-native';
 
 export type Gorunum = 'acik' | 'koyu' | 'sistem';
 const ANAHTAR = 'vizeli_gorunum';
+export const VARSAYILAN: Gorunum = 'sistem';
 
 type Baglam = { secim: Gorunum; sema: 'light' | 'dark'; degistir: (g: Gorunum) => void };
-const GorunumBaglami = createContext<Baglam>({ secim: 'acik', sema: 'light', degistir: () => {} });
+const GorunumBaglami = createContext<Baglam>({ secim: VARSAYILAN, sema: 'light', degistir: () => {} });
 
 export function GorunumSaglayici({ children }: { children: ReactNode }) {
   const telefon = useColorScheme();
-  const [secim, setSecim] = useState<Gorunum>('acik');
+  const [secim, setSecim] = useState<Gorunum>(VARSAYILAN);
   useEffect(() => {
     AsyncStorage.getItem(ANAHTAR)
       .then((v) => {
