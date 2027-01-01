@@ -8,15 +8,17 @@ import type { ExpoConfig } from 'expo/config';
 const UYGULAMA_ADI = 'Vizeli';
 const PAKET_KIMLIGI = 'online.vizeli.app';
 
-/* Expo hesabı açılıp proje bağlanınca (eas init) Expo'nun verdiği proje kimliği buraya ya da EAS_PROJE_KIMLIGI ortam değişkenine yazılır.
-   Telefona bildirim (push) göndermek için gerekir; Expo Go denemesi için gerekmez. */
-const EAS_PROJE_KIMLIGI = process.env.EAS_PROJE_KIMLIGI ?? '';
+/* Expo projesi: @vizeli/vizeli (Ümit'in kişisel "vizeli" hesabı, eas init 1 Ocak 2027).
+   Proje kimliği telefona bildirim (push) göndermek ve EAS ile derlemek için gerekir; gizli değildir. */
+const EXPO_HESABI = 'vizeli';
+const EAS_PROJE_KIMLIGI = process.env.EAS_PROJE_KIMLIGI ?? 'ad8224e4-bb72-42bb-b3fd-4c412d762a2f';
 
 const LACIVERT = '#2a1850';
 
 const config: ExpoConfig = {
   name: UYGULAMA_ADI,
   slug: 'vizeli',
+  owner: EXPO_HESABI,
   version: '0.1.0',
   orientation: 'portrait',
   icon: './assets/images/icon.png',
