@@ -98,7 +98,7 @@
       if(t===null&&/[^.]\.$/.test(c)){ var c1=c.slice(0,-1); t=bak(c1); if(t===null) t=sablon(c1); if(t!==null) t+='.'; }
       if(t===null) t=kalip(c);
       if(t===null) t=cumleler(c);
-      if(t===null&&DER<3){ var e2=/^([^:]{2,40}):\s+([\s\S]+)$/.exec(c); if(e2){ DER++; var h=bak(e2[1]+':'), g2=h!==null?cevir(e2[2]):null; DER--; if(h!==null&&g2!==null) t=h+' '+g2.trim(); } }
+      if(t===null&&DER<3){ var e2=/^([^:]{2,40}):\s+([\s\S]+)$/.exec(c); if(e2){ DER++; var h=bak(e2[1]+':'); if(h===null&&e2[1].length<=30&&!/[çğıöşüÇĞİÖŞÜ]/.test(e2[1])){ var y0=YAP, hh=cevir(e2[1]); YAP=y0; h=(hh===null?e2[1]:hh.trim())+':'; } var g2=h!==null?cevir(e2[2]):null; DER--; if(h!==null&&g2!==null) t=h+' '+g2.trim(); } }
       if(t===null) t=parca(c);
       if(t===null) return null;
     }
