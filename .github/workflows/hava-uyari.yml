@@ -33,17 +33,26 @@ jobs:
       - name: Hava uyarısı isteği gönder
         env:
           DB_PASS: ${{ secrets.DB_PASS }}
-          ACIK: ${{ vars.HAVA_UYARI }}
+          ACIK_DEGISKEN: ${{ vars.HAVA_UYARI }}
+          ACIK_GIZLI: ${{ secrets.HAVA_UYARI }}
           ELLE_KURU: ${{ github.event_name == 'workflow_dispatch' && inputs.kuru }}
         run: |
           if [ -z "$DB_PASS" ]; then echo "Üyelik henüz kurulmamış."; exit 0; fi
+          # Ayar değişken ya da gizli (secret) olarak eklenmiş olabilir; "acik", "açık", "true", "1", "evet" hepsi geçerli.
+          acik_mi() { v=$(printf '%s' "$1" | tr -d '[:space:]' | tr '[:upper:]' '[:lower:]'); case "$v" in acik|açık|açik|acık|true|1|evet|on) return 0;; *) return 1;; esac; }
+          KAYNAK=yok
+          if [ -n "$ACIK_DEGISKEN" ]; then KAYNAK=degisken; elif [ -n "$ACIK_GIZLI" ]; then KAYNAK=gizli; fi
+          ACIK=false
+          if acik_mi "$ACIK_DEGISKEN" || acik_mi "$ACIK_GIZLI"; then ACIK=true; fi
+          echo "HAVA_UYARI ayarı: $KAYNAK, açık: $ACIK"
           KURU=true
-          if [ "$ACIK" = "acik" ] && [ "$ELLE_KURU" != "true" ]; then KURU=false; fi
+          if [ "$ACIK" = true ] && [ "$ELLE_KURU" != "true" ]; then KURU=false; fi
           echo "Gönderim: $([ "$KURU" = true ] && echo 'kapalı (yalnızca sayım)' || echo 'açık')"
           K=$(printf '%s' "$DB_PASS|tetik" | sha256sum | cut -d' ' -f1)
           # Aynı gün tekrar çalışsa da zararı yok: gönderilen uyarılar işaretlenir.
-          # Depo herkese açık: kayıtlara yalnızca sayılar yazılır (şehir ya da üye bilgisi yazılmaz).
-          Y=$(curl -fsS --connect-timeout 20 --max-time 600 --retry 2 --retry-all-errors --retry-delay 30 \
+          # Depo herkese açık: kayıtlara yalnızca sayılar yazılır (şehir ya da üye bilgisi, ayarın değeri yazılmaz).
+          # Sunucuya bağlantı bazen hiç açılmıyor: 20 sn'de vazgeçip 5 kez dener.
+          Y=$(curl -fsS --connect-timeout 20 --max-time 600 --retry 4 --retry-all-errors --retry-delay 30 \
             -X POST -H "X-Vizeli-Anahtar: $K" -H "Content-Type: application/json" -d "{\"kuru\":$KURU}" \
             https://vizeli.online/api/hava.php) \
             || { echo "Bağlanamadı: $(date -u +%FT%TZ)"; exit 1; }
