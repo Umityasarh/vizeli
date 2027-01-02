@@ -435,7 +435,7 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:#6e48c4!import
       document.head.appendChild(script);
   })();
 </script>
-<link rel="stylesheet" href="ucus.css?v=13"></head><body class="uc">
+<link rel="stylesheet" href="ucus.css?v=14"></head><body class="uc">
 <title>Vizeli · Vize ücretleri, randevu radarı ve gezi planı</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:search" content="Vizeli: Schengen, İngiltere, ABD ve Kanada vizesi için resmî kaynaklı rehber. Başvuru merkezleri, ülke bazlı bütçe hesaplayıcı, Almanya iDATA bekleme listesi raporları, kendini güncelleyen randevu radarı, kapıda vize ve vizesiz ülkeler, Bali rehberi, evrak kontrol listesi.">
@@ -5009,7 +5009,7 @@ body.uc .us-bv{margin-bottom:calc(26px + var(--vz-bb,0px))}
       var fl=function(k){ var c=VZ.flagCss&&VZ.flagCss(k,'linear-gradient(transparent,transparent)'); return '<i class="hsp-fl" aria-hidden="true"'+(c?' style="'+c+'"':'')+'></i>'; };
       var tar=function(t){ return t?new Date(t*1e3).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}):''; };
       return '<div class="hsp-hero"><div class="hsp-hb"><span class="hsp-av" aria-hidden="true">'+e(bas)+'</span><div><small>Hesabım</small><h2 id="vzgH">'+e(ad||'Hesabım')+'</h2><p class="hsp-ep">'+e(u.eposta)+'</p></div></div>'+
-      '<ul class="hsp-oz"><li>📡 '+sec.length+' ülke takipte</li><li>🧭 '+PL.length+' kayıtlı plan</li><li>✉️ Bülten '+(u.bulten?'açık':'kapalı')+'</li></ul></div>'+
+      '<ul class="hsp-oz"><li><i aria-hidden="true">📡</i><b>'+sec.length+'</b> ülke takipte</li><li><i aria-hidden="true">🧭</i><b>'+PL.length+'</b> kayıtlı plan</li><li><i aria-hidden="true">✉️</i><b>'+(u.bulten?'Açık':'Kapalı')+'</b> bülten</li></ul></div>'+
       '<div class="hsp-ic">'+(m||'')+
       '<form data-f="tercih" class="hsp-f">'+
       '<section class="hsp-k"><label class="hsp-ad">Adın<input type="text" name="ad" maxlength="60" autocomplete="given-name" placeholder="Sana nasıl seslenelim?" value="'+e(u.ad||'')+'"></label></section>'+
@@ -5894,7 +5894,7 @@ dialog.vzg.hsp .vzg-x:focus-visible,dialog.vzg.alt .vzg-x:focus-visible{outline:
 </script>
 <script>(function(){try{var r=document.referrer,k='',e=/[?&]k=(ig-dm|ig-bio|ig-hikaye)(?:&|$)/.exec(location.search);if(r){var h=new URL(r).hostname;if(h!==location.hostname)k=h;}if(e)k=e[1];fetch('/api/sayac.php?s='+encodeURIComponent(location.pathname)+'&k='+encodeURIComponent(k),{keepalive:true,credentials:'omit'}).catch(function(){});}catch(e){}})();</script>
 <script src="/olcum.js" defer></script>
-<script src="ucus.js?v=12"></script>
+<script src="ucus.js?v=13"></script>
 <script>
 /* Rotamı çıkar: günün duraklarını haritada sırayla, çizgiyle gösterir. MapLibre (BSD) siteyle birlikte gelir; harita OpenFreeMap / OpenStreetMap verisi. */
 (function(){

@@ -537,3 +537,42 @@ body.uc .form>label{min-width:0}
 }
 body.uc #tkv.tkv-ic.ozet{max-height:210px}
 body.uc #tkv.tkv-ic+.ozet-ac{margin-top:12px!important;position:relative;z-index:1}
+
+/* ==== 2 Oca 2027: Hesabım (Profil) uçuş görünümü ==== */
+body.uc dialog.vzg.hsp{background:var(--bg);border-radius:32px}
+body.uc .vzg.hsp .vzg-x{background:rgba(255,255,255,.16);color:#fff}
+body.uc .vzg.hsp .vzg-x:hover{background:rgba(255,255,255,.28)}
+body.uc .hsp-hero{padding:30px 22px 22px;border-radius:0 0 32px 32px;background:linear-gradient(165deg,#2a1454 0%,#4a2596 60%,#6a35c9 100%)}
+body.uc .hsp-hero::after{right:-38px;top:-38px;width:150px;height:150px;opacity:1;
+  background:radial-gradient(circle,var(--sun) 0 30%,transparent 31%),repeating-conic-gradient(from 0deg,rgba(255,201,60,.55) 0 7deg,transparent 7deg 30deg);
+  -webkit-mask:radial-gradient(circle,#000 0 48%,transparent 49%);mask:radial-gradient(circle,#000 0 48%,transparent 49%)}
+body.uc .hsp-av{width:60px;height:60px;font-size:1.6rem;color:var(--k);box-shadow:0 0 0 5px rgba(255,201,60,.22)}
+body.uc .vzg.hsp .hsp-hb h2{font-size:1.5rem}
+body.uc .hsp-oz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+body.uc .hsp-oz li{display:grid;justify-items:start;gap:1px;padding:10px 11px;border:0;border-radius:18px;background:rgba(255,255,255,.12);font-size:.72rem;font-weight:600;color:rgba(255,255,255,.82);line-height:1.25}
+body.uc .hsp-oz li i{font-style:normal;font-size:1rem}
+body.uc .hsp-oz li b{font:800 1.3rem/1.1 var(--f-display);color:#fff;letter-spacing:-.02em}
+body.uc .hsp-ic{padding:16px 14px 18px;gap:10px}
+body.uc .hsp-k{border:0;border-radius:24px;background:#fff;box-shadow:none;padding:16px}
+body.uc .hsp-kh h3{font:700 1.05rem/1.25 var(--f-display);color:var(--k)}
+body.uc .hsp-e{width:34px;height:34px;border-radius:12px;font-size:1rem;background:#c9d6ff}
+body.uc #hspRd .hsp-e{background:#c9d6ff}
+body.uc .hsp-k:has(.hsp-pl) .hsp-kh .hsp-e,body.uc .hsp-k:has(.hsp-bos) .hsp-kh .hsp-e{background:#a9e59a}
+body.uc .hsp-k:has(.hsp-yb) .hsp-e{background:#ffd7c2}
+body.uc .hsp-c span{border:0;background:var(--bg);min-height:38px}
+body.uc .hsp-c input:checked+span{background:var(--k);color:#fff;box-shadow:none}
+body.uc .hsp-c input:checked+span::after{background:var(--sun);color:var(--k)}
+body.uc .hsp-say b{color:var(--k)}
+body.uc .hsp-dt i.on{background:var(--k)}
+body.uc .hsp-not{background:var(--bg);border-radius:16px}
+body.uc .hsp-not svg{color:var(--k)}
+body.uc .hsp-sw input:checked~.hsp-tg{background:var(--k)}
+body.uc .hsp-sw input:checked~.hsp-tg::after{background:var(--sun)}
+body.uc .hsp-kay{margin:0 -14px -6px;padding:10px 14px 12px;background:linear-gradient(180deg,transparent,var(--bg) 38%)}
+body.uc .vzg.hsp .hsp-kay .ana{border-radius:999px;background:var(--sun);color:var(--k);box-shadow:none;font-weight:800}
+body.uc .vzg.hsp .hsp-pl li{border:0;border-radius:18px;background:var(--bg)}
+body.uc .hsp-pl .hsp-e{background:#fff}
+body.uc .vzg.hsp .hsp-pl .lnk{border:0;background:#fff}
+body.uc .hsp-bos{border:0;background:var(--bg);border-radius:18px}
+body.uc .hsp-yb button{border:0;border-radius:18px;background:var(--bg)}
+body.uc .hsp-yb button:hover{background:#ffd7c2}
