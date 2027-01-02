@@ -84,7 +84,7 @@ var hero=document.querySelector('.hero'),cv=el('<canvas id="us-tepe" aria-hidden
 
   /* kalkış da varışla birlikte döner; ülke seçilince kişinin kendi kalkış şehrinde durur */
   function cevir(k,n,son){clearInterval(zs[son]);var a=0,c=function(){k.innerHTML=n.split('').map(function(h,j){return '<b>'+(a>=4+j*2||still?h:A[Math.random()*A.length|0])+'</b>';}).join('');if(a++>4+n.length*2||still) clearInterval(zs[son]);};zs[son]=setInterval(c,50);c();}
-  function yaz(n,ner){n=n.toLocaleUpperCase('tr');if(n.length>10) n=n.split(/[\s,]/)[0].slice(0,10);ner=ner.toLocaleUpperCase('tr');K.setAttribute('aria-label',n);
+  function yaz(n,ner){var DL=window.VZDIL;if(DL&&DL.aktif){n=DL.cevir(n);ner=DL.cevir(ner);}var UL=DL&&DL.aktif?'en':'tr';n=n.toLocaleUpperCase(UL);if(n.length>10) n=n.split(/[\s,]/)[0].slice(0,10);ner=ner.toLocaleUpperCase(UL);K.setAttribute('aria-label',n);
     var w=kart.clientWidth-36,g=Math.min(40,Math.floor(w/Math.max(n.length,7))-3);K.parentNode.style.setProperty('--h',g+'px');N.parentNode.style.setProperty('--h',Math.min(28,Math.floor((w-40)/Math.max(ner.length,8))-3)+'px');
     N.parentNode.style.display=ner?'':'none';cevir(N,ner,'n');cevir(K,n,'k');}
   setTimeout(function(){yaz(L[0],'İstanbul');},50);
