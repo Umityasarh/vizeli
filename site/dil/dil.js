@@ -40,7 +40,7 @@
   function tarihEn(g,d,a,y){ return d+' '+(a.length>3?AYU[a]:AY[a])+(y||''); }
   function esc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
   function kur(){
-    var ks=Object.keys(D.M).filter(function(k){ return k.indexOf('{')<0&&k.length>1; });
+    var ks=Object.keys(D.M).filter(function(k){ return k.indexOf('{')<0&&k.length>1&&!/\d/.test(k); });
     Object.keys(AYU).forEach(function(k){ if(!(k in D.M)) D.M[k]=AYU[k]; ks.push(k); });
     Object.keys(GUN).forEach(function(k){ if(k.length>3&&!(k in D.M)){ D.M[k]=GUN[k]; ks.push(k); } });
     ks.sort(function(a,b){ return b.length-a.length; });
@@ -66,6 +66,15 @@
     if(!deg||deg<harf*0.6) return null;
     return r.replace(/\s*\u0002/g,'');
   }
+  /* birden çok cümlelik yazı: her cümleyi ayrı çevir, hepsi çevrilirse birleştir */
+  var DER=0;
+  function cumleler(c){
+    if(DER>2) return null;
+    var p=c.split(/(?<=[.!?…)])\s+(?=[A-ZÇĞİÖŞÜ0-9"“(])/); if(p.length<2) return null;
+    DER++; var o=[];
+    for(var i=0;i<p.length;i++){ var t=cevir(p[i]); if(t===null){ DER--; return null; } o.push(t.trim()); }
+    DER--; var r=o.join(' ').replace(/ ([.,;:!?])(?= |$)/g,'$1'); if(/^[.,;:!?]/.test(r)) YAP=true; return r;
+  }
   function cevir(s){
     if(!s||!/[A-Za-zÇĞİÖŞÜçğıöşü]/.test(s)) return null;
     var c=nrm(s); if(!c) return null;
@@ -74,7 +83,10 @@
       var m=/^([^A-Za-zÇĞİÖŞÜçğıöşü0-9]*)([\s\S]*?)([^A-Za-zÇĞİÖŞÜçğıöşü0-9%]*)$/.exec(c), on=m[1], ic=m[2], son=m[3];
       if(on||son){ t=bak(ic+son); if(t!==null) t=on+t; else { t=bak(ic); if(t!==null) t=on+t+son; } }
       if(t===null){ t=sablon(c); if(t===null&&(on||son)){ t=sablon(ic); if(t!==null) t=on+t+son; } }
+      if(t===null&&/[^.]\.$/.test(c)){ var c1=c.slice(0,-1); t=bak(c1); if(t===null) t=sablon(c1); if(t!==null) t+='.'; }
       if(t===null) t=kalip(c);
+      if(t===null) t=cumleler(c);
+      if(t===null&&DER<3){ var e2=/^([^:]{2,40}):\s+([\s\S]+)$/.exec(c); if(e2){ DER++; var h=bak(e2[1]+':'), g2=h!==null?cevir(e2[2]):null; DER--; if(h!==null&&g2!==null) t=h+' '+g2.trim(); } }
       if(t===null) t=parca(c);
       if(t===null) return null;
     }
