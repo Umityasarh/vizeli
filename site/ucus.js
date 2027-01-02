@@ -330,7 +330,7 @@ Object.keys(P).forEach(function(k){if(k!=='home') [].forEach.call(P[k].querySele
   [].forEach.call(document.querySelectorAll('.vz-bb [data-a="md:vizeli"] .bi,.vz-md[data-md="vizeli"] .ic,.vzm-b[data-mode="vizeli"] .vzm-i'),function(e){e.innerHTML=RK.vizeli;});
   [['tab:ucak','ucak'],['tab:plan','plan'],['all','all']].forEach(function(k){var e=document.querySelector('.vz-bb [data-a="'+k[0]+'"] .bi');if(e) e.innerHTML=RK[k[1]];});
   /* Profil: yuvarlak içinde kişi; alt menüde ve Tümü'deki Hesabım satırında aynı simge */
-  var PRF='#7fd6e8',pr='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="'+PRF+'"/><circle cx="12" cy="9.800" r="3.300" fill="#2a1454"/><path d="M6 18.600a6.800 6.800 0 0 1 12 0A9.900 9.900 0 0 1 12 22a9.900 9.900 0 0 1-6-3.400z" fill="#2a1454"/></svg>';
+  var PRF='#a9e59a',pr='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="'+PRF+'"/><circle cx="12" cy="9.800" r="3.300" fill="#2a1454"/><path d="M6 18.600a6.800 6.800 0 0 1 12 0A9.900 9.900 0 0 1 12 22a9.900 9.900 0 0 1-6-3.400z" fill="#2a1454"/></svg>';
   [].forEach.call(document.querySelectorAll('.vz-bb [data-a="prof"] .bi,nav.tabs .vz-acc .ic'),function(e){e.innerHTML=pr;});})();
 
 /* ---- sol menü: duraklardan geçen yol, uçak seçili durağa yoldan uçar ---- */
