@@ -19,6 +19,11 @@ Options -Indexes
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+  # İngilizce adres: /en/ aynı sayfayı açar, dil/dil.js adrese bakıp İngilizce gösterir.
+  # /en/ altındaki dosyalar (ucus.js, veri/… gibi) kökteki asıllarından gelir.
+  RewriteRule ^en/?$ /index.html [L]
+  RewriteRule ^en/(.+)$ /$1 [L]
+
   # Sonu index.html ile biten adresler klasör adresine gider (/index.html -> /, /almanya-vizesi/index.html -> /almanya-vizesi/).
   # Yalnızca tarayıcının istediği adrese bakılır; sunucunun kendi iç yönlendirmesi döngüye girmez.
   RewriteCond %{THE_REQUEST} ^[A-Z]+\s/+(\S*/)?index\.html[\s?] [NC]

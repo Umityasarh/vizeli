@@ -1,6 +1,6 @@
 <?php
 /* Vizeli üyelik API'si. Site ve ileride mobil uygulamalar aynı uç noktayı kullanır.
-   POST /api/hesap.php  {"is":"kod_iste"|"kod_gir"|"kod_kayit"|"kayit"|"giris"|"cikis"|"ben"|"sifre_unuttum"|"sifre_yenile"|"tercih"|"plan_kaydet"|"plan_sil"|"sifre_degistir"|"sil"|"cihaz_kaydet"|"cihaz_sil", ...}
+   POST /api/hesap.php  {"is":"kod_iste"|"kod_gir"|"kod_kayit"|"kayit"|"giris"|"cikis"|"ben"|"sifre_unuttum"|"sifre_yenile"|"tercih" (ad, bulten, hava, dil, ulkeler)|"plan_kaydet"|"plan_sil"|"sifre_degistir"|"sil"|"cihaz_kaydet"|"cihaz_sil", ...}
    GET  /api/hesap.php?is=onay&k=...   (e-postadaki onay bağlantısı)
    GET  /api/hesap.php?is=indir         (verilerimi indir) */
 declare(strict_types=1);
@@ -131,7 +131,7 @@ case 'ben': {
   $u = uye(); if (!$u) cevap(['uye' => null]);
   $s = $p->prepare('SELECT ulke FROM ulke WHERE uye_id = ? ORDER BY ulke'); $s->execute([$u['id']]);
   $pl = $p->prepare('SELECT id, tur, baslik, veri, olusma FROM plan WHERE uye_id = ? ORDER BY olusma DESC'); $pl->execute([$u['id']]);
-  cevap(['uye' => ['eposta' => $u['eposta'], 'ad' => $u['ad'], 'bulten' => (bool)$u['bulten'], 'hava' => (bool)($u['hava'] ?? 0), 'cihaz' => cihaz_var((int)$u['id']), 'yonetici' => yonetici($u), 'ulkeler' => array_column($s->fetchAll(), 'ulke'),
+  cevap(['uye' => ['eposta' => $u['eposta'], 'ad' => $u['ad'], 'bulten' => (bool)$u['bulten'], 'hava' => (bool)($u['hava'] ?? 0), 'dil' => $u['dil'] ?? null, 'cihaz' => cihaz_var((int)$u['id']), 'yonetici' => yonetici($u), 'ulkeler' => array_column($s->fetchAll(), 'ulke'),
     'planlar' => array_map(fn($r) => ['id' => (int)$r['id'], 'tur' => $r['tur'], 'baslik' => $r['baslik'], 'veri' => json_decode($r['veri'], true), 'tarih' => (int)$r['olusma']], $pl->fetchAll())]]);
 }
 
@@ -168,6 +168,7 @@ case 'tercih': {
   if (isset($G['bulten'])) { $b = !empty($G['bulten']) ? 1 : 0; $p->prepare('UPDATE uye SET bulten = ?, bulten_at = ? WHERE id = ?')->execute([$b, $b ? time() : null, $u['id']]); }
   // Kayıtlı rotalara hava uyarısı (e-posta ve uygulama bildirimi): yalnızca üye açarsa gider
   if (isset($G['hava'])) $p->prepare('UPDATE uye SET hava = ? WHERE id = ?')->execute([!empty($G['hava']) ? 1 : 0, $u['id']]);
+  if (isset($G['dil']) && in_array($G['dil'], ['tr', 'en'], true)) $p->prepare('UPDATE uye SET dil = ? WHERE id = ?')->execute([$G['dil'], $u['id']]);
   if (isset($G['ulkeler']) && is_array($G['ulkeler'])) {
     $l = array_values(array_unique(array_filter(array_map(fn($x) => trim(mb_substr((string)$x, 0, 40)), $G['ulkeler']))));
     if (count($l) > ULKE_SINIR) hata('En fazla ' . ULKE_SINIR . ' ülke seçebilirsin.');

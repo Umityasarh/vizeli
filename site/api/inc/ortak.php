@@ -61,6 +61,8 @@ function sema(PDO $p): void {
   try { $p->query('SELECT tarihler FROM rbildir LIMIT 0'); } catch (Throwable $e) { $p->exec('ALTER TABLE rbildir ADD COLUMN tarihler VARCHAR(400) NULL'); }
   // Hava uyarısı izni (üye kendisi açar) ve rotanın gidiş tarihi (YYYY-AA-GG; tarihsiz rota için boş). Günlük kontrol yalnızca bu sütuna bakar.
   try { $p->query('SELECT hava FROM uye LIMIT 0'); } catch (Throwable $e) { $p->exec('ALTER TABLE uye ADD COLUMN hava TINYINT NOT NULL DEFAULT 0'); }
+  // Sitenin dili (tr/en); üye Hesabım'dan seçer, boşsa tarayıcıdaki seçim geçerli.
+  try { $p->query('SELECT dil FROM uye LIMIT 0'); } catch (Throwable $e) { $p->exec('ALTER TABLE uye ADD COLUMN dil VARCHAR(5) NULL'); }
   try { $p->query('SELECT gidis FROM plan LIMIT 0'); } catch (Throwable $e) { $p->exec('ALTER TABLE plan ADD COLUMN gidis VARCHAR(10) NULL'); try { $p->exec('CREATE INDEX plan_gidis ON plan (gidis)'); } catch (Throwable $e2) {} }
 }
 
