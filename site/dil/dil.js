@@ -26,6 +26,12 @@
   D.ekle=function(o){ for(var k in o){ var t=o[k]; if(typeof t!=='string'||!t) continue; var n=nrm(k); D.M[n]=t;
       var b=buyukIlk(n); if(b!==n&&!(b in D.M)) D.M[b]=buyukIlkEn(t); }
     RX=null; };
+  /* veri dosyalarındaki durak adları: {n:'Türkçe ad', en:'English name'} çiftleri sözlüğe eklenir (elle çevrilenler korunur) */
+  D.veri=function(j){ var o={}; (function w(x,d){ if(!x||typeof x!=='object'||d>8) return;
+      if(Array.isArray(x)){ for(var i=0;i<x.length;i++) w(x[i],d+1); return; }
+      if(typeof x.n==='string'&&typeof x.en==='string'&&x.en!==x.n&&/[A-Za-zÇĞİÖŞÜçğıöşü]{2}/.test(x.n)&&!(nrm(x.n) in D.M)){ var e=x.en.replace(/\s*\([^)]*\)\s*$/,'').trim(); if(e) o[x.n]=e; }
+      for(var k in x) if(typeof x[k]==='object') w(x[k],d+1); })(j,0);
+    if(Object.keys(o).length) D.ekle(o); return j; };
   var KL=[];
   D.kalip=function(l){ l.forEach(function(x){ KL.push([new RegExp('^'+x[0]+'$'),x[1]]); }); };
   function kalip(c){ for(var i=0;i<KL.length;i++){ var m=KL[i][0].exec(c); if(m){ DER++; var r=KL[i][1].replace(/\$(\d)/g,function(_,n){ var v=m[+n]||''; if(/^[\d.,–-]+$/.test(v)) return sayiEn(v); var y=YAP, t=DER<4?cevir(v):null; YAP=y; return t===null?v:t.trim(); }); DER--; return r; } } return null; }

@@ -4019,9 +4019,9 @@ body.uc .us-bv{margin-bottom:calc(26px + var(--vz-bb,0px))}
     return {k:['sokak','tarih'],h:1}; }
   /* Önce önceden hazırlanmış dosya (site/veri/duraklar/<ÜLKE>.json, ayda bir GitHub'da üretilir); yoksa canlı sorgu */
   var DS={};
-  function hazirDosya(iso){ if(DS[iso]) return Promise.resolve(DS[iso]); return VZ.jget('veri/duraklar/'+iso+'.json').then(function(j){ DS[iso]=j||{}; return DS[iso]; },function(){ return {}; }); }
+  function hazirDosya(iso){ if(DS[iso]) return Promise.resolve(DS[iso]); return VZ.jget('veri/duraklar/'+iso+'.json').then(function(j){ DS[iso]=j||{}; if(window.VZDIL) VZDIL.veri(DS[iso]); return DS[iso]; },function(){ return {}; }); }
   /* Ada ve bölge rotaları (Bali gibi): gezilecek yerler şehir merkezinden çok uzakta, bölgelere yayılmış; elle derlenmiş bölge durakları site/veri/bolgeler.json'dan eklenir ve 12 km sınırına takılmaz */
-  var BG=null; function bolgeY(){ if(BG) return Promise.resolve(BG); return VZ.jget('veri/bolgeler.json').then(function(j){ BG=j||{}; return BG; },function(){ return {}; }); }
+  var BG=null; function bolgeY(){ if(BG) return Promise.resolve(BG); return VZ.jget('veri/bolgeler.json').then(function(j){ BG=j||{}; if(window.VZDIL) VZDIL.veri(BG); return BG; },function(){ return {}; }); }
   function bolgeEkle(c,ulke,C){ return bolgeY().then(function(B){ var b=B[(UL[ulke]||'')+'/'+c.n]; if(!b||!C) return C; C.bnot=b.not||''; C.bkap=b.kapali||null; C.s=C.s.filter(function(x){ return /[A-Za-zÀ-ɏ]/.test(x.n||''); }); /* bölge rotasında okunamayan (Latin harfi olmayan) şehir durakları gösterilmez */ var ad={}; C.s.forEach(function(x){ ad[(x.en||x.n||'').toLowerCase()]=x; });
       b.s.forEach(function(x){ var y=JSON.parse(JSON.stringify(x)); y.bg=1; y.m=1; y.hz=b.hz||30; var v=ad[(x.en||'').toLowerCase()]; if(v){ var f=v.f; Object.assign(v,y); if(f) v.f=f; return; } C.s.push(y); }); return C; }); }
   function duraklar(c,ulke){ return Promise.all([hazirDosya(UL[ulke]),bolgeY()]).then(function(R2){ var H=R2[0], h=H[c.n], bv=R2[1][(UL[ulke]||'')+'/'+c.n]; if((h&&h.s&&h.s.length>=3)||bv) return {ulke:ulke,iata:(h&&h.iata)||'',t:'OpenStreetMap',osm:1,lat:c.lat,lon:c.lon,s:JSON.parse(JSON.stringify((h&&h.s)||[]))}; return canli(c,ulke); }).then(function(C){ return bolgeEkle(c,ulke,C); }); }
@@ -4894,7 +4894,7 @@ body.uc .us-bv{margin-bottom:calc(26px + var(--vz-bb,0px))}
       if(CUR===s){ B.innerHTML=h+'<p class="rtsh-yok" hidden>Bu adla bir şehir bulamadık. Yakındaki büyük bir şehri dene.</p>'; Q.dispatchEvent(new Event('input')); } else ac(s,'2. adım',u.value+' içinde hangi şehir?',h+'<p class="rtsh-yok" hidden>Bu adla bir şehir bulamadık. Yakındaki büyük bir şehri dene.</p>','Şehir ara');
       fotoKoy(); }
     ciz();
-    Promise.all([DUR[iso]?null:js('veri/duraklar/'+iso+'.json').then(function(j){ if(j) DUR[iso]=j; }),SV?null:js('veri/sehirler.json').then(function(j){ if(j) SV=j; })]).then(function(){ if(CUR===s) ciz(); }); }
+    Promise.all([DUR[iso]?null:js('veri/duraklar/'+iso+'.json').then(function(j){ if(j){ DUR[iso]=j; if(window.VZDIL) VZDIL.veri(j); } }),SV?null:js('veri/sehirler.json').then(function(j){ if(j) SV=j; })]).then(function(){ if(CUR===s) ciz(); }); }
   new MutationObserver(function(){ if(CUR&&CUR.id==='rtS') sehirAc(CUR); }).observe($('rtS'),{childList:true});
   B.addEventListener('click',function(ev){ var t=ev.target.closest&&ev.target.closest('.rtsh-tekrar'); if(!t) return; t.disabled=true; t.textContent='Deneniyor…'; if(VZ.rtSehirTekrar) VZ.rtSehirTekrar(); });
   /* Gün, kişi ve kalkış: büyük sayılı kartlar */
