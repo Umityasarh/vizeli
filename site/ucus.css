@@ -535,3 +535,5 @@ body.uc .form>label{min-width:0}
   body.uc .hero>.us-sl{top:26svh}
   body.uc.mode-vizeli .hero>.us-sl{top:29svh}
 }
+body.uc #tkv.tkv-ic.ozet{max-height:210px}
+body.uc #tkv.tkv-ic+.ozet-ac{margin-top:12px!important;position:relative;z-index:1}
