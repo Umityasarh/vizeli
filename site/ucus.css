@@ -530,7 +530,7 @@ body.uc .form>label{min-width:0}
 }
 /* Telefonda "Vize yolculuğu / Vizeli oldum" seçimi ilk ekranda, alt menünün üstünde görünsün */
 @media (max-width:640px){
-  body.uc .hero{min-height:max(540px,calc(100svh - 168px))}
+  body.uc .hero{min-height:max(540px,calc(100svh - 178px))}
   body.uc .us-kart{margin-bottom:16px}
   body.uc .hero>.us-sl{top:26svh}
   body.uc.mode-vizeli .hero>.us-sl{top:29svh}
