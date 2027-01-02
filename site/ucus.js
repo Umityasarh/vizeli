@@ -16,7 +16,7 @@ var W={
  home:['linear-gradient(#62b6ff,#a5dcff 30%,#ffe1bd 54%,#ffd08a 72%)',0],
  plan:['#c9d6ff',0,'Kim açtı?'], merkez:['#a9e59a',0,'Nereye başvuruyorsun?'], atama:['#ff7d6e',0,'Ne kadar beklerim?'],
  basvuru:['#c4a8ff',0,'Dilekçeni yaz'], evrak:['#f7a3bd',0,'Evrakın tamam mı?'], sigorta:['#8fc4ff',0,'Ya bir şey olursa?'],
- butce:['#7fd6e8',0,'Bavulun ağırlığı'], cascade:['#7fe0b4',0,'Sıradaki vizen hangisi?'], arac:['#8fe9df',0,'Kaç günün kaldı?'],
+ butce:['#7fd6e8',0,'Tahmini toplam'], cascade:['#7fe0b4',0,'Sıradaki vizen hangisi?'], arac:['#8fe9df',0,'Kaç günün kaldı?'],
  kapida:['#ffc79c',0,'Vizesiz nereye?'], ukusa:['#ff9b85',0,'Denizi aşalım'], rehber:['#ffe2b0',0,'Aklına ne takıldı?'],
  kvp:['#c6ec6a',0,'Planın 30 saniyede'], rota:['#7cc9ff',0,'Vizeyi aldın, gezelim'], ucak:['#8fd3ff',0,'Ucuz günü yakala']};
 var bg=el('<div id="us-bg" aria-hidden="true"></div>'),BG={};
@@ -192,8 +192,11 @@ tik.home=function(t){tepe(t);YOL.forEach(function(y){y.uc();});};
     X.forEach(function(x,i){var c=gv.children[i],v=x&&x.val;c.hidden=false;c.classList.toggle('bos',!v);if(!v) ek2.push(NM[i]);c.style.setProperty('--f',v?1+W2[i]/sum*3:1);c.lastChild.textContent=!v?'—':x.tl==null?eus(x.val)+' €':tl(x.tl)+' TL';});
     gv.lastChild.hidden=true;cancelAnimationFrame(ra);
     var t=H.tl,e=H.eur,yaz=function(v){return e&&t?tl(v)+' TL + '+eus(e)+' €':e?eus(e)+' €':tl(v)+' TL';};
-    sigdir(top,yaz(t));var a=tp,t0=performance.now(),f=function(z){var p=still?1:cl((z-t0)/650);tp=p>=1?t:lerp(a,t,1-Math.pow(1-p,3));top.textContent=yaz(tp);if(p<1) ra=requestAnimationFrame(f);};f(t0);
-    nt.textContent=(n?n+', '+k+' kişi'+(ge>0?', '+ge+' gece':'')+'. ':'')+(ek2.length?'Henüz eklenmedi: '+ek2.join(', ')+'.':'Hepsi bavulda.')+(H.yuv?' Kalemler tam liraya yuvarlandı; toplam kalemlerin toplamıdır.':'');
+    sigdir(top,yaz(t));var a=tp,t0=performance.now();clearTimeout(hes.z);
+    /* ilk açılışta 0'dan saymaz, toplam hemen görünür; sonraki değişikliklerde kısa sayma. Kare gelmezse (arka plan sekmesi) 0,8 sn sonra son tutar yazılır. */
+    if(!a||still){tp=t;}else{var f=function(z){var p=cl((z-t0)/650);tp=p>=1?t:lerp(a,t,1-Math.pow(1-p,3));top.textContent=yaz(tp);if(p<1) ra=requestAnimationFrame(f);};ra=requestAnimationFrame(f);hes.z=setTimeout(function(){cancelAnimationFrame(ra);tp=t;top.textContent=yaz(t);},800);}
+    var var2=NM.filter(function(m){return ek2.indexOf(m)<0;}),bir=function(L){return L.length>1?L.slice(0,-1).join(', ')+' ve '+L[L.length-1]:L.join('');};
+    nt.textContent=(n?n+', '+k+' kişi'+(ge>0?', '+ge+' gece':'')+'. ':'')+(!var2.length?'Ülkeni seç, ücretler eklensin.':ek2.length?'Şimdilik '+bir(var2)+' dahil; '+bir(ek2)+' eklenince toplam güncellenir.':'Tüm kalemler dahil.')+(H.yuv?' Kalemler tam liraya yuvarlandı; toplam kalemlerin toplamıdır.':'');
     gv.classList.remove('sal');void gv.offsetWidth;gv.classList.add('sal');}
   /* bilet verisi ülke listesinden önce gelirse alan boş kalıyor; ekran ilk açıldığında bir kez yeniden sordur */
   var z=0,bk=0;tik.butce=function(t){if(!bk) bk=t;if(bk>0&&t-bk>900){bk=-1;if(!$('tmB').value&&$('tmC')) $('tmC').dispatchEvent(new Event('change'));}if(t-z>350){z=t;hes();}};hes();
@@ -383,4 +386,15 @@ Object.keys(P).forEach(function(k){new MutationObserver(bak).observe(P[k],{attri
     gV.style.opacity=1;an=gV.animate([{clipPath:y?k0:k1},{clipPath:y?k1:k0}],{duration:900,easing:'cubic-bezier(.6,0,.2,1)'});
     an.onfinish=function(){an=null;gV.style.opacity=v?1:0;};S.uc=performance.now()+1100;}).observe(B,{attributes:true,attributeFilter:['class']});})();
 bak();requestAnimationFrame(kare);if(ek!=='home'){var bas0=function(){setTimeout(function(){scrollTo(0,0);},80);};if(document.readyState==='complete') bas0();else addEventListener('load',bas0);}if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){YOL.forEach(function(y){y.ciz();});});
+})();
+
+/* Radar: arama takvimi (ay tablosu) ayrı bölüm değil, "Ne zaman başvurmalıyım?" kartının parçası */
+(function(){
+  var tkv=document.getElementById('tkv'),pn=document.getElementById('pnot');if(!tkv||!pn) return;
+  var kart=pn.closest('.card');if(!kart||kart.contains(tkv)) return;
+  var ac=tkv.nextElementSibling&&tkv.nextElementSibling.classList.contains('ozet-ac')?tkv.nextElementSibling:null;
+  tkv.classList.add('tkv-ic');kart.appendChild(tkv);if(ac) kart.appendChild(ac);
+  var k=tkv.querySelector('.tkh .kick2');if(k) k.remove();
+  var h=document.getElementById('tkvH');if(h) h.textContent='Aylara göre arama takvimi';
+  var c=tkv.querySelector('.tkcta');if(c) c.remove();
 })();
