@@ -5477,10 +5477,7 @@ nav.tabs .tab{transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .
   bar.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; var a=b.getAttribute('data-a');
     if(a==='all'){ if(window.VZrail) VZrail.set(!nav.classList.contains('open')); return; }
     if(window.VZrail) VZrail.set(false);
-    if(a.indexOf('md:')===0){ var src=document.getElementById(a==='md:vize'?'mVize':'mVizeli'); if(document.body.classList.contains('vz-sf')) home(); setTimeout(function(){ var ayni=src&&src.getAttribute('aria-selected')==='true'; if(src) src.click(); sync();
-      /* Moda dokununca değişen içeriğe in: başlık alt menünün üstünde, ekranın üst kısmında görünür. Zaten o moddaysa ve sayfanın başındaysa yine iner. */
-      setTimeout(function(){ var hd=document.querySelector('.vzt-'+(a==='md:vize'?'vize':'vizeli')+' .vzt-h'); if(!hd||!hd.offsetHeight) hd=document.querySelector('.vzm'); if(!hd) return; var y=hd.getBoundingClientRect().top+scrollY-16;
-        if(ayni&&Math.abs(scrollY-y)<40) y=0; window.scrollTo({top:Math.max(0,y),behavior:rm?'auto':'smooth'}); },ayni?0:340); },30); }
+    if(a.indexOf('md:')===0){ var src=document.getElementById(a==='md:vize'?'mVize':'mVizeli'); if(document.body.classList.contains('vz-sf')) home(); setTimeout(function(){ if(src) src.click(); sync(); },30); }
     else { var t=document.getElementById('t-'+a.slice(4)); if(t) t.click(); }
   });
   var last=null;
