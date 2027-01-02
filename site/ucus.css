@@ -576,3 +576,11 @@ body.uc .vzg.hsp .hsp-pl .lnk{border:0;background:#fff}
 body.uc .hsp-bos{border:0;background:var(--bg);border-radius:18px}
 body.uc .hsp-yb button{border:0;border-radius:18px;background:var(--bg)}
 body.uc .hsp-yb button:hover{background:#ffd7c2}
+
+/* ==== 2 Oca 2027: Vizeli yolunun sonu, valize asılı etiket ==== */
+#us-etiket{display:block;width:190px;max-width:60%;margin:6px auto 36px;opacity:0;transform:translateY(-14px) scale(.9);transition:opacity .35s,transform .5s cubic-bezier(.34,1.6,.64,1)}
+#us-etiket.in{opacity:1;transform:none}
+#us-etiket .us-et-s{transform-box:view-box;transform-origin:88px 48px}
+#us-etiket.in .us-et-s{animation:usEt 2.6s ease-in-out .5s infinite}
+@keyframes usEt{0%,100%{transform:rotate(0)}30%{transform:rotate(-7deg)}65%{transform:rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){#us-etiket{transition:none}#us-etiket.in .us-et-s{animation:none}}
