@@ -528,3 +528,8 @@ body.uc .form>label{min-width:0}
   body.uc .us-h1{font-size:clamp(1.8rem,11vw,2.4rem)}
   body.uc .vz-bb button{font-size:.66rem}
 }
+/* Telefonda "Vize yolculuğu / Vizeli oldum" seçimi ilk ekranda, alt menünün üstünde görünsün */
+@media (max-width:640px){
+  body.uc .hero{min-height:max(540px,calc(100svh - 168px))}
+  body.uc .us-kart{margin-bottom:16px}
+}
