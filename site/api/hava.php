@@ -121,35 +121,61 @@ function kapali_yerler(array $y, array $gunler): array {
 function gun_adi(string $g): string { global $AYLAR, $GUNLER; $d = new DateTimeImmutable($g); return (int)$d->format('j') . ' ' . $AYLAR[(int)$d->format('n')] . ' ' . $GUNLER[(int)$d->format('w')]; }
 function kisa_gun(string $g): string { global $AYLAR; $d = new DateTimeImmutable($g); return (int)$d->format('j') . ' ' . $AYLAR[(int)$d->format('n')]; }
 
-/* Tek bir uyarının metinleri: ['konu','eposta','bildirim'] ya da tahmin yoksa null (ertesi gün yeniden denenir) */
+/* Tek bir uyarının metinleri: ['konu','eposta','bildirim'] ya da tahmin yoksa null (ertesi gün yeniden denenir).
+   Ton (Ümit, 2 Oca 2027): sıcak ve yanında; hava programı bozacaksa "sorun değil, şöyle değiştirelim" diye somut gün önerisi. */
 function uyari_metni(array $r, array $y, int $esik, int $kalan, ?array $T): ?array {
   $v = json_decode((string)$r['veri'], true) ?: []; $sehir = $y['ad'];
   $gun = max(1, min(30, (int)($v['gun'] ?? 1))); $d0 = new DateTimeImmutable($r['gidis']);
   $gunler = []; for ($i = 0; $i < $gun; $i++) $gunler[] = $d0->modify("+$i day")->format('Y-m-d');
   $ara = kisa_gun($gunler[0]) . ($gun > 1 ? ' – ' . kisa_gun(end($gunler)) : '');
   $rota = site_adresi() . '/#hesap=plan&id=' . (int)$r['id'];
+  $imza = "\n\nDilersen rotanı güncel hava durumuyla birlikte yeniden gözden geçirelim: $rota\n\nHer zaman yanındayız ☀️\nVizeli";
   if ($esik === 15) {
-    $konu = "$sehir gezine $kalan gün kaldı";
-    $m = "$sehir gezine $kalan gün kaldı ($ara).\n\nBu kadar önceden hava tahmini güvenilir değil, o yüzden şimdilik rakam vermiyoruz. Gezine 7 gün kala güncel tahmini göndereceğiz; yağmur görünürse programını kapalı mekânlarla nasıl değiştirebileceğini de yazacağız.\n\nRotanı açmak için: $rota";
-    return ['konu' => $konu, 'eposta' => $m, 'bildirim' => 'Hava tahminini gezine 7 gün kala göndereceğiz.'];
+    $konu = "$sehir gezine $kalan gün kaldı ✈️";
+    $m = "$sehir gezine $kalan gün kaldı ($ara), heyecan başlıyor!\n\nBu kadar önceden hava tahmini çok değişiyor, o yüzden şimdilik rakam vermiyoruz. Gezine 7 gün kala tahmine birlikte bakacağız. Yağmur ya da kar görünürse hiç dert etme; programını havaya göre nasıl düzenleyebileceğimizi biz söyleyeceğiz.\n\nRotanı açmak istersen: $rota\n\nHer zaman yanındayız ☀️\nVizeli";
+    return ['konu' => $konu, 'eposta' => $m, 'bildirim' => 'Heyecan başlıyor! Gezine 7 gün kala hava tahminine birlikte bakacağız.'];
   }
   if (!$T) return null;
-  $S = []; foreach ($gunler as $g) if (isset($T[$g]) && $T[$g]['adim'] >= 3 && $T[$g]['min'] !== null) $S[$g] = gun_durum($T[$g]);
+  $S = []; foreach ($gunler as $i => $g) if (isset($T[$g]) && $T[$g]['adim'] >= 3 && $T[$g]['min'] !== null) $S[$g] = gun_durum($T[$g]) + ['no' => $i + 1];
   if (!$S) return null;
-  $Y = array_keys(array_filter($S, fn($x) => $x['yagis']));
-  $satir = array_map(fn($g, $x) => '• ' . gun_adi($g) . ': ' . ($x['min'] === $x['max'] ? $x['min'] : $x['min'] . '–' . $x['max']) . '°C, ' . $x['metin'] . ($x['yagis'] ? ' (' . str_replace('.', ',', (string)$x['mm']) . ' mm)' : ''), array_keys($S), $S);
-  $konu = $Y ? "$sehir gezin: " . (count($Y) === 1 ? kisa_gun($Y[0]) . ' yağışlı görünüyor' : count($Y) . ' gün yağış görünüyor') : "$sehir gezin için hava iyi görünüyor";
-  $m = "$sehir gezine $kalan gün kaldı ($ara). Güncel tahmin:\n\n" . implode("\n", $satir);
-  if (count($S) < $gun) $m .= "\n\nSonraki günlerin tahmini henüz çıkmadı.";
-  if ($Y) {
-    $K = kapali_yerler($y, $Y);
-    $m .= "\n\nYağışlı günlerde açık havadaki durakları kapalı mekânlarla değiştirebilirsin." . ($K ? ' Yakındaki kapalı yerlerden bazıları: ' . implode(', ', $K) . '.' : '')
-      . "\nRotanı açınca her yağışlı gün için “Hava bozarsa” önerilerini görürsün: $rota";
-  } else $m .= "\n\nRotanı açmak için: $rota";
-  $m .= $esik === 7 ? "\n\nTahminler değişebilir. Gezine 3 gün kala son durumu yeniden göndereceğiz." : "\n\nİyi yolculuklar!";
-  $m .= "\n\nHava verisi: MET Norway (api.met.no), CC BY 4.0";
-  $b = $Y ? (count($Y) === 1 ? 'Yağışlı gün: ' : 'Yağışlı günler: ') . implode(', ', array_map('kisa_gun', $Y)) . '. İstersen programı kapalı mekânlarla değiştirelim.'
-    : 'Tahmine göre yağış görünmüyor. Rotana göz atmak için dokun.';
+  $Y = array_filter($S, fn($x) => $x['yagis']); $KAR = array_filter($Y, fn($x) => $x['metin'] === 'kar');
+  $KURU = array_filter($S, fn($x) => !$x['yagis']);
+  $gad = fn(string $g) => $S[$g]['no'] . '. gün (' . gun_adi($g) . ')';
+  $satir = array_map(fn($g, $x) => '• ' . $x['no'] . '. gün, ' . gun_adi($g) . ': ' . ($x['min'] === $x['max'] ? $x['min'] : $x['min'] . '–' . $x['max']) . '°C, ' . $x['metin'] . ($x['yagis'] ? ' (' . str_replace('.', ',', (string)$x['mm']) . ' mm)' : ''), array_keys($S), $S);
+  $m = "$sehir gezine $kalan gün kaldı ($ara). Güncel tahmine birlikte baktık:\n\n" . implode("\n", $satir);
+  if (count($S) < $gun) $m .= "\n\nSonraki günlerin tahmini henüz çıkmadı, onlara da " . ($esik === 7 ? '3 gün kala' : 'yakında') . " bakacağız.";
+  $oneri = []; $b = '';
+  if (!$Y) {
+    $konu = "$sehir gezin için hava çok güzel görünüyor ☀️";
+    $oneri[] = 'Güzel haber: gezin boyunca yağış görünmüyor. Programın olduğu gibi kalabilir, sen sadece tadını çıkar!';
+    $b = 'Güzel haber: gezin boyunca yağış görünmüyor. Programın olduğu gibi kalabilir ☀️';
+  } else {
+    $ilk = array_key_first($Y);
+    $konu = "$sehir gezin: " . (count($Y) === 1 ? $S[$ilk]['no'] . '. gün' : count($Y) . ' gün') . ' için küçük bir plan önerimiz var ' . ($KAR ? '❄️' : '☂️');
+    $oneri[] = 'Hava programına biraz karışabilir ama hiç sorun değil, birlikte hallederiz 🙂';
+    $kullanildi = [];
+    foreach ($Y as $g => $x) {
+      // En kuru, henüz önerilmemiş günü bul (yakın gün öncelikli)
+      $aday = array_filter($KURU, fn($k) => !isset($kullanildi[$k]), ARRAY_FILTER_USE_KEY);
+      uasort($aday, fn($p, $q) => [$p['mm'], abs($p['no'] - $x['no'])] <=> [$q['mm'], abs($q['no'] - $x['no'])]);
+      $k = array_key_first($aday);
+      $tur = $x['metin'] === 'kar' ? 'kar yağışı' : ($x['metin'] === 'gök gürültülü sağanak' ? 'sağanak' : $x['metin']);
+      if ($k !== null) {
+        $kullanildi[$k] = 1;
+        $oneri[] = '• ' . $gad($g) . " $tur görünüyor. " . $gad($k) . ' daha ' . ($S[$k]['metin'] === 'güneşli' ? 'güneşli' : 'kuru') . ' görünüyor; açık havadaki durakları o güne, müze gibi kapalı yerleri ' . $x['no'] . '. güne alalım mı?';
+        if ($b === '') $b = $x['no'] . '. gün ' . $tur . ' görünüyor. ' . $S[$k]['no'] . '. gün daha ' . ($S[$k]['metin'] === 'güneşli' ? 'güneşli' : 'kuru') . ', programı yer değiştirelim mi? 🙂';
+      } else {
+        $oneri[] = '• ' . $gad($g) . " $tur görünüyor. O gün için kapalı yerler iyi bir seçenek olur" . ($x['metin'] === 'kar' ? ', karlı sokaklar da çok güzeldir ama sıkı giyin' : ', şemsiyeyi de unutma') . '.';
+        if ($b === '') $b = $x['no'] . '. gün ' . $tur . ' görünüyor. O gün için kapalı yer önerilerimiz hazır 🙂';
+      }
+    }
+    $K = kapali_yerler($y, array_keys($Y));
+    if ($K) $oneri[] = 'Yakındaki kapalı yerlerden bazıları: ' . implode(', ', $K) . '.';
+    $oneri[] = 'Rotanı açınca her yağışlı gün için “Hava bozarsa” önerilerini de görürsün.';
+  }
+  $m .= "\n\n" . implode("\n", $oneri);
+  $m .= $esik === 7 ? "\n\nTahminler değişebilir; gezine 3 gün kala son duruma yeniden bakıp sana yazacağız." : "\n\nİyi yolculuklar!";
+  $m .= $imza . "\n\nHava verisi: MET Norway (api.met.no), CC BY 4.0";
   return ['konu' => $konu, 'eposta' => $m, 'bildirim' => $b];
 }
 
