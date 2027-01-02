@@ -133,7 +133,7 @@ function uyari_metni(array $r, array $y, int $esik, int $kalan, ?array $T): ?arr
   if ($esik === 15) {
     $konu = "$sehir gezine $kalan gün kaldı ✈️";
     $m = "$sehir gezine $kalan gün kaldı ($ara), heyecan başlıyor!\n\nBu kadar önceden hava tahmini çok değişiyor, o yüzden şimdilik rakam vermiyoruz. Gezine 7 gün kala tahmine birlikte bakacağız. Yağmur ya da kar görünürse hiç dert etme; programını havaya göre nasıl düzenleyebileceğimizi biz söyleyeceğiz.\n\nRotanı açmak istersen: $rota\n\nHer zaman yanındayız ☀️\nVizeli";
-    return ['konu' => $konu, 'eposta' => $m, 'bildirim' => 'Heyecan başlıyor! Gezine 7 gün kala hava tahminine birlikte bakacağız.'];
+    return ['konu' => $konu, 'baslik' => "✈️ $sehir gezine $kalan gün kaldı", 'eposta' => $m, 'bildirim' => 'Heyecan başlıyor! Gezine 7 gün kala hava tahminine birlikte bakacağız.'];
   }
   if (!$T) return null;
   $S = []; foreach ($gunler as $i => $g) if (isset($T[$g]) && $T[$g]['adim'] >= 3 && $T[$g]['min'] !== null) $S[$g] = gun_durum($T[$g]) + ['no' => $i + 1];
@@ -144,14 +144,17 @@ function uyari_metni(array $r, array $y, int $esik, int $kalan, ?array $T): ?arr
   $satir = array_map(fn($g, $x) => '• ' . $x['no'] . '. gün, ' . gun_adi($g) . ': ' . ($x['min'] === $x['max'] ? $x['min'] : $x['min'] . '–' . $x['max']) . '°C, ' . $x['metin'] . ($x['yagis'] ? ' (' . str_replace('.', ',', (string)$x['mm']) . ' mm)' : ''), array_keys($S), $S);
   $m = "$sehir gezine $kalan gün kaldı ($ara). Güncel tahmine birlikte baktık:\n\n" . implode("\n", $satir);
   if (count($S) < $gun) $m .= "\n\nSonraki günlerin tahmini henüz çıkmadı, onlara da " . ($esik === 7 ? '3 gün kala' : 'yakında') . " bakacağız.";
-  $oneri = []; $b = '';
+  $oneri = []; $b = ''; $bas = '';
   if (!$Y) {
-    $konu = "$sehir gezin için hava çok güzel görünüyor ☀️";
-    $oneri[] = 'Güzel haber: gezin boyunca yağış görünmüyor. Programın olduğu gibi kalabilir, sen sadece tadını çıkar!';
-    $b = 'Güzel haber: gezin boyunca yağış görünmüyor. Programın olduğu gibi kalabilir ☀️';
+    $konu = "$sehir gezinde hava güzel görünüyor ☀️";
+    $bas = "☀️ $sehir: hava güzel görünüyor";
+    $oneri[] = 'Güzel haber: gezin boyunca yağış beklenmiyor. Programın olduğu gibi kalabilir, sen sadece tadını çıkar!';
+    $b = 'Gezin boyunca yağış beklenmiyor. Programın olduğu gibi kalabilir.';
   } else {
     $ilk = array_key_first($Y);
-    $konu = "$sehir gezin: " . (count($Y) === 1 ? $S[$ilk]['no'] . '. gün' : count($Y) . ' gün') . ' için küçük bir plan önerimiz var ' . ($KAR ? '❄️' : '☂️');
+    $ik = $KAR ? '❄️' : '☂️';
+    $konu = "$sehir gezin için küçük bir plan önerimiz var $ik";
+    $bas = "$ik $sehir: " . (count($Y) === 1 ? $S[$ilk]['no'] . '. gün ' . ($S[$ilk]['metin'] === 'kar' ? 'kar' : 'yağmur') . ' bekleniyor' : count($Y) . ' gün yağış bekleniyor');
     $oneri[] = 'Hava programına biraz karışabilir ama hiç sorun değil, birlikte hallederiz 🙂';
     $kullanildi = [];
     foreach ($Y as $g => $x) {
@@ -159,14 +162,15 @@ function uyari_metni(array $r, array $y, int $esik, int $kalan, ?array $T): ?arr
       $aday = array_filter($KURU, fn($k) => !isset($kullanildi[$k]), ARRAY_FILTER_USE_KEY);
       uasort($aday, fn($p, $q) => [$p['mm'], abs($p['no'] - $x['no'])] <=> [$q['mm'], abs($q['no'] - $x['no'])]);
       $k = array_key_first($aday);
-      $tur = $x['metin'] === 'kar' ? 'kar yağışı' : ($x['metin'] === 'gök gürültülü sağanak' ? 'sağanak' : $x['metin']);
+      $tur = $x['metin'] === 'kar' ? 'kar yağışı' : ($x['metin'] === 'gök gürültülü sağanak' ? 'sağanak yağış' : $x['metin']);
       if ($k !== null) {
         $kullanildi[$k] = 1;
-        $oneri[] = '• ' . $gad($g) . " $tur görünüyor. " . $gad($k) . ' daha ' . ($S[$k]['metin'] === 'güneşli' ? 'güneşli' : 'kuru') . ' görünüyor; açık havadaki durakları o güne, müze gibi kapalı yerleri ' . $x['no'] . '. güne alalım mı?';
-        if ($b === '') $b = $x['no'] . '. gün ' . $tur . ' görünüyor. ' . $S[$k]['no'] . '. gün daha ' . ($S[$k]['metin'] === 'güneşli' ? 'güneşli' : 'kuru') . ', programı yer değiştirelim mi? 🙂';
+        $hv = $S[$k]['metin'] === 'güneşli' ? 'hava daha güneşli görünüyor' : 'yağış beklenmiyor';
+        $oneri[] = '• ' . $gad($g) . " $tur bekleniyor. " . $gad($k) . " $hv. Açık havadaki durakları " . $S[$k]['no'] . '. güne, müze gibi kapalı yerleri ' . $x['no'] . '. güne alalım mı?';
+        if ($b === '') $b = 'Dert etme, programı ' . $S[$k]['no'] . '. günle yer değiştirebiliriz. Önerimize bakmak için dokun 🙂';
       } else {
-        $oneri[] = '• ' . $gad($g) . " $tur görünüyor. O gün için kapalı yerler iyi bir seçenek olur" . ($x['metin'] === 'kar' ? ', karlı sokaklar da çok güzeldir ama sıkı giyin' : ', şemsiyeyi de unutma') . '.';
-        if ($b === '') $b = $x['no'] . '. gün ' . $tur . ' görünüyor. O gün için kapalı yer önerilerimiz hazır 🙂';
+        $oneri[] = '• ' . $gad($g) . " $tur bekleniyor. O gün kapalı yerleri gezmek iyi olur" . ($x['metin'] === 'kar' ? '; karlı sokaklar da çok güzeldir ama sıkı giyin.' : '; şemsiyeni de unutma.');
+        if ($b === '') $b = 'Dert etme, o gün için kapalı yer önerilerimiz hazır. Bakmak için dokun 🙂';
       }
     }
     $K = kapali_yerler($y, array_keys($Y));
@@ -176,7 +180,7 @@ function uyari_metni(array $r, array $y, int $esik, int $kalan, ?array $T): ?arr
   $m .= "\n\n" . implode("\n", $oneri);
   $m .= $esik === 7 ? "\n\nTahminler değişebilir; gezine 3 gün kala son duruma yeniden bakıp sana yazacağız." : "\n\nİyi yolculuklar!";
   $m .= $imza . "\n\nHava verisi: MET Norway (api.met.no), CC BY 4.0";
-  return ['konu' => $konu, 'eposta' => $m, 'bildirim' => $b];
+  return ['konu' => $konu, 'baslik' => $bas, 'eposta' => $m, 'bildirim' => $b];
 }
 
 $p = db(); $tz = new DateTimeZone('Europe/Istanbul'); $bugun = new DateTimeImmutable('today', $tz);
@@ -204,9 +208,9 @@ foreach ($s->fetchAll() as $r) {
   $T = null;
   if ($esik !== 15) { $k = round($y['la'], 2) . ',' . round($y['lo'], 2); if (!array_key_exists($k, $TAH)) { $TAH[$k] = tahmin($y); $say['sehir_sorgu']++; } $T = $TAH[$k]; }
   $M = uyari_metni($r, $y, $esik, $kalan, $T); if (!$M) { $say['tahmin_yok']++; continue; }
-  if (count($ornek) < 5) $ornek[] = ['esik' => $esik, 'konu' => $M['konu']];
+  if (count($ornek) < 5) $ornek[] = ['esik' => $esik, 'konu' => $M['konu'], 'baslik' => $M['baslik'], 'bildirim' => $M['bildirim']];
   if ($kuru) continue;
-  $ok = push_gonder($p, [(int)$r['uye_id']], $M['konu'], $M['bildirim'], ['sayfa' => 'rota', 'plan' => (int)$r['id']]);
+  $ok = push_gonder($p, [(int)$r['uye_id']], $M['baslik'], $M['bildirim'], ['sayfa' => 'rota', 'plan' => (int)$r['id']]);
   if ($ok) $say['bildirim']++;
   else {
     $kap = site_adresi() . '/api/hava.php?kapat=' . kapat_kodu((int)$r['uye_id']);
