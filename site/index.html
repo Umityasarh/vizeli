@@ -4243,7 +4243,8 @@ body.uc .us-bv{margin-bottom:calc(26px + var(--vz-bb,0px))}
   function eksik(){ var L=[]; durum().forEach(function(x){ if(x.lb) x.lb.classList.toggle('vzr-eks',!x.ok); if(!x.ok) L.push([x.ad,x.el]); }); return L; }
   function eksikYaz(L){ var m=$('rtUy'); if(!L.length){ m.hidden=true; return; } var a=L.map(function(x){ return x[0]; }), son=a.length>1?a.slice(0,-1).join(', ')+' ve '+a[a.length-1]:a[0];
     m.textContent='Rotanı çıkarmak için '+son+' seçimini yap. Kırmızıyla gösterdik.'; m.hidden=false; }
-  $('rota').addEventListener('change',function(){ if(!$('rtUy').hidden) eksikYaz(eksik()); });
+  /* Kırmızı işaret yalnız 'Rotamı çıkar'a basınca konur; alan doldukça kalkar (mesaj görünmese bile) */
+  ['change','input'].forEach(function(t){ $('rota').addEventListener(t,function(){ if(!$('rtUy').hidden||document.querySelector('#rota .vzr-eks')) eksikYaz(eksik()); }); });
   function iso(x){ return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2); }
   /* Öğün önerileri: ülkenin bilinen yemek kültüründen genel fikirler + o günün duraklarına yakın yerleri haritada arama bağlantısı */
   var YM={
@@ -4763,7 +4764,7 @@ body.uc .us-bv{margin-bottom:calc(26px + var(--vz-bb,0px))}
     if(q){ var v=null; try{ v=JSON.parse(decodeURIComponent(escape(atob(q.replace(/-/g,'+').replace(/_/g,'/'))))); }catch(x){} try{ history.replaceState(history.state,'',location.pathname+'#rota'); }catch(x){} if(v&&v.sehir){ VZ.rtYukle(v,{paylas:1}); return; } }
     var P=window.VZ_PLAN_YUKLE; if(P){ window.VZ_PLAN_YUKLE=null; if(P.tur==='plan'){ if(VZ.kvYukle) VZ.kvYukle(P.veri); aktifYaz(); return; } VZ.rtYukle(P.veri||P,{id:P.id,baslik:P.baslik}); return; }
     var A=ls(TK); if(A&&A.id&&A.veri&&A.veri.sehir){ AKT=A; AKT.degisti=false; aktifYaz();
-      formYukle(A.veri).then(function(ok){ if(!ok){ AKT=null; aktifYaz(); return; } /* bağlantı yoksa kayıt silinmez; sonraki açılışta yeniden denenir */ aktifYaz(); var bitti=false, go=function(){ if(bitti) return; bitti=true; if(!eksik().length) calistir(); };
+      formYukle(A.veri).then(function(ok){ if(!ok){ AKT=null; aktifYaz(); return; } /* bağlantı yoksa kayıt silinmez; sonraki açılışta yeniden denenir */ aktifYaz(); var bitti=false, go=function(){ if(bitti) return; bitti=true; /* açılışta eksik alan sessizce kırmızıya boyanmasın */ if(!durum().some(function(x){ return !x.ok; })) calistir(); };
         var p=$('p-rota'); if(p&&!p.hidden) go(); else if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){ if(es.some(function(x){ return x.isIntersecting; })){ io.disconnect(); go(); } }); io.observe($('rota')); } }); return; }
     aktifYaz(); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',acilis); else setTimeout(acilis,0);
