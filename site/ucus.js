@@ -316,11 +316,11 @@ function kon(n){if(!io||n.usK) return;n.usK=1;n.classList.add('us-bek');io.obser
 Object.keys(P).forEach(function(k){if(k!=='home') [].forEach.call(P[k].querySelectorAll(':scope>.card:not(.vzr),:scope>div>.card,:scope>details,:scope>.kzb'),kon);});
 
 /* ---- menü simgeleri ---- */
-(function(){var I={vize:'<path d="M21 3 3 10.500l6.500 2.600L12.500 20z"/>',vizeli:'<rect x="3.500" y="8" width="17" height="12" rx="3"/><path d="M8.500 8V5.500a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V8M9 12v4M15 12v4"/>'};
+(function(){var I={vize:'<rect x="5" y="2.500" width="14" height="19" rx="2.200"/><circle cx="12" cy="10" r="3.400"/><path d="M8.600 10h6.800M12 6.600c-1.200 1-1.200 5.800 0 6.800M12 6.600c1.200 1 1.200 5.800 0 6.800M9 17h6"/>',vizeli:'<rect x="3.500" y="8" width="17" height="12" rx="3"/><path d="M8.500 8V5.500a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V8M9 12v4M15 12v4"/>'};
   Object.keys(I).forEach(function(k){var s='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[k]+'</svg>';
     [].forEach.call(document.querySelectorAll('.vz-bb [data-a="md:'+k+'"] .bi,.vz-md[data-md="'+k+'"] .ic,.vzm-b[data-mode="'+k+'"] .vzm-i'),function(e){e.innerHTML=s;});});
-  /* Profil: başı güneş olan yolcu; alt menüde ve Tümü'deki Hesabım satırında aynı simge */
-  var pr='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="3.4"/><path d="M12 2.6v1.3M6.9 4.6l.9.9M17.1 4.6l-.9.9M4.9 9h1.3M19.1 9h-1.3M5.5 21a6.5 6.5 0 0 1 13 0"/></svg>';
+  /* Profil: yuvarlak içinde kişi; alt menüde ve Tümü'deki Hesabım satırında aynı simge */
+  var pr='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><circle cx="12" cy="10" r="3.200"/><path d="M6.400 18.600a6.600 6.600 0 0 1 11.200 0"/></svg>';
   [].forEach.call(document.querySelectorAll('.vz-bb [data-a="prof"] .bi,nav.tabs .vz-acc .ic'),function(e){e.innerHTML=pr;});})();
 
 /* ---- sol menü: duraklardan geçen yol, uçak seçili durağa yoldan uçar ---- */
