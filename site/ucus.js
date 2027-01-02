@@ -120,7 +120,7 @@ var YOL=[].map.call(document.querySelectorAll('.vzt-ol'),function(o,i){
     Y.a.setAttribute('d',d);Y.b.setAttribute('d',d);Y.ds=p;Y.L=Y.b.getTotalLength();};
   if(window.ResizeObserver) new ResizeObserver(Y.ciz).observe(o);
   Y.uc=function(){if(!Y.L) return;var r=o.getBoundingClientRect();if(!r.width||r.top>innerHeight*1.3||r.bottom<-300) return;
-    var H=r.height+30,hy=cl(innerHeight*.55-r.top,Y.ds[0][1],H),a=0,b=Y.L;for(var i=0;i<14;i++){var m=(a+b)/2;if(Y.b.getPointAtLength(m).y<hy) a=m;else b=m;}
+    var H=r.height+30,hy=cl(innerHeight*.55-r.top,Y.ds[0][1],H),a=0,b=Y.L;if(!Y.dm&&innerHeight+scrollY>=document.documentElement.scrollHeight-8) hy=H; /* sayfa sonunda uçak son adıma varsın */for(var i=0;i<14;i++){var m=(a+b)/2;if(Y.b.getPointAtLength(m).y<hy) a=m;else b=m;}
     Y.up=still?a:lerp(Y.up,a,.14);Y.b.style.strokeDasharray=Y.up+' '+Y.L;var p=Y.b.getPointAtLength(Y.up),n=Y.b.getPointAtLength(Math.min(Y.L,Y.up+3)),g=Y.b.getPointAtLength(Math.max(0,Y.up-3)),son=Y.dm&&Y.up>Y.L-26;
     Y.u.setAttribute('transform','translate('+p.x+' '+p.y+') rotate('+Math.atan2(n.y-g.y,n.x-g.x)*57.3+') scale(1.25)');Y.u.style.opacity=son?0:1;
     [].forEach.call(o.querySelectorAll('.vzt-st'),function(s,i){s.classList.toggle('us-in',p.y>=Y.ds[i][1]-4);});if(Y.dm) Y.dm.classList.toggle('in',!!son);};
