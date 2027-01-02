@@ -3822,13 +3822,19 @@ setInterval(guncelle,700); guncelle();
 #vzRota .vzp-t{margin-left:auto;text-align:right}#vzRota h1{margin:0;font:800 15pt/1.1 var(--f-display,inherit);color:#2a1850}#vzRota .vzp-t p{margin-top:2pt;font-weight:600;color:#4b3d66}
 #vzRota .vzp-o{margin-top:5pt;color:#4b3d66}
 #vzRota .vzp-n{margin-top:5pt;padding:4pt 7pt;border-radius:5pt;background:#f4effc}
+#vzRota .vzp-gb{list-style:none;display:flex;flex-wrap:wrap;gap:2pt 9pt;margin:5pt 0 0;padding:4pt 7pt;border-radius:5pt;background:#fff8ec;font-size:7.4pt;color:#2a1850}#vzRota .vzp-gb b{display:inline-block;margin-right:2.5pt;min-width:9pt;padding:0 2pt;border-radius:5pt;background:#ffc93c;text-align:center}
 #vzRota .vzp-g{margin-top:8pt;column-count:2;column-gap:11pt}
+#vzRota .vzp-b{display:flex;gap:10pt;align-items:stretch;break-inside:avoid;page-break-inside:avoid;margin:1pt 0 6pt;padding:6pt 8pt;border:.8pt solid #e4dcef;border-radius:6pt}
+#vzRota .vzp-bf{flex:1;min-width:0}#vzRota .vzp-b h3{margin:0 0 3pt;font:700 9pt var(--f-display,inherit);color:#2a1850}
+#vzRota .vzp-b dl{display:grid;grid-template-columns:1fr 1fr;gap:5pt 12pt;margin:0}#vzRota .vzp-b dt{font-size:6.8pt;font-weight:700;color:#6b5a8a}#vzRota .vzp-b dd{margin:0;height:11pt;border-bottom:.6pt solid #c9bedb}
+#vzRota .vzp-q{flex:none;width:128pt;display:flex;gap:6pt;align-items:center;padding-left:9pt;border-left:.6pt dashed #e4dcef}#vzRota .vzp-q svg{width:70pt;height:70pt;flex:none}#vzRota .vzp-q p{font-size:6.8pt;color:#6b5a8a;line-height:1.3}#vzRota .vzp-q b{display:block;font-size:7.6pt;color:#2a1850}
 #vzRota .vzp-d{break-inside:avoid;page-break-inside:avoid;display:inline-block;width:100%;box-sizing:border-box;margin:0 0 7pt;padding:5pt 7pt 4pt;border:.8pt solid #e4dcef;border-radius:6pt}
 #vzRota h2{margin:0;font:700 9.4pt/1.3 var(--f-display,inherit);color:#2a1850}#vzRota h2 span{display:inline-block;margin-right:4pt;padding:0 5pt;border-radius:8pt;background:#ffc93c}
 #vzRota .vzp-s{margin:1pt 0 2pt;font-size:7.4pt;color:#6b5a8a}
 #vzRota .vzp-x{margin:2pt 0;font-size:7.4pt;color:#4b3d66}
 #vzRota ol{list-style:none;margin:0;padding:0}
-#vzRota li{display:grid;grid-template-columns:11pt 28pt 1fr;column-gap:4pt;align-items:start;padding:2pt 0;border-top:.5pt solid #efe9f6}
+#vzRota li s{display:block;width:7pt;height:7pt;margin-top:1.8pt;border:.8pt solid #6a35c9;border-radius:1.5pt}
+#vzRota li{display:grid;grid-template-columns:8pt 11pt 28pt 1fr;column-gap:4pt;align-items:start;padding:2pt 0;border-top:.5pt solid #efe9f6}
 #vzRota li i{width:10.5pt;height:10.5pt;border-radius:50%;background:#6a35c9;color:#fff;font:700 6.4pt/10.5pt var(--f-body,inherit);font-style:normal;text-align:center;margin-top:.6pt}
 #vzRota li em{font-style:normal;font-size:6.9pt;font-weight:700;color:#6a35c9;padding-top:1.2pt}
 #vzRota li u{text-decoration:none;margin-left:3pt;padding:0 3.5pt;border:.6pt solid #6a35c9;border-radius:6pt;font-size:6.4pt;color:#6a35c9;white-space:nowrap}
@@ -4706,6 +4712,7 @@ body.uc .us-bv{margin-bottom:calc(26px + var(--vz-bb,0px))}
     if(!PS){ PS=document.createElement('style'); PS.id='vzRotaSayfa'; PS.textContent='@media print{@page{size:A4;margin:10mm 10mm 9mm}}'; bd.appendChild(PS); }
     PS.media=ok?'print':'not all'; if(!ok) return;
     if(!B){ B=document.createElement('div'); B.id='vzRota'; B.setAttribute('aria-hidden','true'); bd.appendChild(B); }
+    if(!window.qrcode&&!baskiYaz.qy){ baskiYaz.qy=1; var qs=document.createElement('script'); qs.src='vendor/qrcode/qrcode.min.js'; qs.async=true; qs.onload=function(){ baskiYaz(); }; document.head.appendChild(qs); }
     var tx=function(el){ return el?el.textContent.replace(/\s*↗/g,'').replace(/\s+/g,' ').trim():''; };
     var v=rtVeri(), G=+v.gun||o.querySelectorAll('.vzr-d').length, d1=v.tarih?tarih(v.tarih,0):null, d2=v.tarih?tarih(v.tarih,Math.max(0,G-1)):null, aralik='';
     if(d1){ aralik=d1.getFullYear()!==d2.getFullYear()?d1.getDate()+' '+AY[d1.getMonth()]+' '+d1.getFullYear()+' – '+d2.getDate()+' '+AY[d2.getMonth()]+' '+d2.getFullYear():(d1.getMonth()!==d2.getMonth()?d1.getDate()+' '+AY[d1.getMonth()]+' – '+d2.getDate()+' '+AY[d2.getMonth()]:(G>1?d1.getDate()+'–'+d2.getDate():d1.getDate())+' '+AY[d1.getMonth()])+' '+d1.getFullYear(); }
@@ -4713,6 +4720,10 @@ body.uc .us-bv{margin-bottom:calc(26px + var(--vz-bb,0px))}
     var alt=[aralik,e(VZ.baslik(v.ulke||'')),v.kisi?v.kisi+' kişi':''].filter(Boolean).join(' · ');
     var h='<header class="vzp-h"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#ffc93c" stroke-width="2" stroke-dasharray="2 4"/><circle cx="24" cy="24" r="16" fill="#ffc93c"/><circle cx="18.5" cy="21" r="2.2" fill="#2a1850"/><circle cx="29.5" cy="21" r="2.2" fill="#2a1850"/><path d="M17 27.5q7 7.5 14 0" stroke="#2a1850" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><p class="vzp-m">Vizeli<small>vizeli.online</small></p><div class="vzp-t"><h1>'+e(VZ.baslik(v.sehir))+', '+G+' gün</h1>'+(alt?'<p>'+alt+'</p>':'')+'</div></header>';
     if(oz) h+='<p class="vzp-o">'+e(oz)+'</p>';
+    var GB=[].map.call(o.querySelectorAll('.vzr-d'),function(d,j){ var h3=d.querySelector('h3'), P=((h3&&h3.getAttribute('aria-label'))||tx(h3)).split(' · ').slice(d1?2:1), a=P.join(', ');
+      if(d.classList.contains('vzr-bos')||/serbest gün/.test(a)) a='Serbest gün'; else if(/günübirlik gezi/.test(a)) a=(a.replace(/^.*günübirlik gezi:?\s*/,'')||'Günübirlik gezi')+' (günübirlik)';
+      return '<li><b>'+(j+1)+'</b>'+e(a||VZ.baslik(v.sehir))+'</li>'; });
+    h+='<ol class="vzp-gb" aria-label="Genel bakış">'+GB.join('')+'</ol>';
     var bn=o.querySelector('.vzr-bn'); if(bn) h+='<p class="vzp-o">'+e(tx(bn))+'</p>';
     var fr=o.querySelector('.vzfr'); if(fr){ var pn=fr.querySelector('.vzfr-pn:not([hidden])')||fr.querySelector('.vzfr-pn'), fk=pn?[].map.call(pn.querySelectorAll('.vzfr-t'),function(t){ return tx(t.querySelector('.vzfr-tu'))+' '+tx(t.querySelector('b'))+' '+tx(t.querySelector('.vzfr-ta')).split(' · ')[0]; }):[];
       h+='<p class="vzp-n">⛴️ <b>Feribot:</b> '+e(tx(fr.querySelector('.vzfr-h b')))+(fk.length&&d1?' · '+e(fk.join(' · ')):'')+'. Sefer saatleri mevsime göre değişir; bileti Ferryscanner’dan al.</p>'; }
@@ -4725,12 +4736,17 @@ body.uc .us-bv{margin-bottom:calc(26px + var(--vz-bb,0px))}
       var ul=d.querySelector(':scope>.vzr-ul'); if(ul){ var tmp=document.createElement('div'); tmp.innerHTML=ul.innerHTML.split(/<br\s*\/?>/i)[0]; h+='<p class="vzp-x">'+e(tx(tmp))+'</p>'; }
       h+='<ol>'; [].forEach.call(d.querySelectorAll(':scope>ol>li'),function(li){ var no=tx(li.querySelector('.vzr-no')), sl=tx(li.querySelector('.sl')).replace(no,'').trim(), ad=li.querySelector('div>b'), yn=li.querySelector('.yn'), nt=tx(li.querySelector('div>.note')), k=nt.indexOf('tahmini');
           if(k>0) nt=nt.slice(k);
-          h+='<li><i>'+e(no)+'</i><em>'+e(sl)+'</em><div><b>'+e(tx(ad))+'</b>'+(li.querySelector('.tg')?'<u>bilet</u>':'')+(yn?' <span class="vzp-l">('+e(tx(yn))+')</span>':'')+(nt?'<span class="vzp-l"> · '+e(nt)+'</span>':'')+'</div></li>'; });
+          h+='<li><s></s><i>'+e(no)+'</i><em>'+e(sl)+'</em><div><b>'+e(tx(ad))+'</b>'+(li.querySelector('.tg')?'<u>bilet</u>':'')+(yn?' <span class="vzp-l">('+e(tx(yn))+')</span>':'')+(nt?'<span class="vzp-l"> · '+e(nt)+'</span>':'')+'</div></li>'; });
       h+='</ol>';
       var yg=d.querySelector('.vzr-ygm'); if(yg){ var A=[].map.call(yg.querySelectorAll('li>b'),function(b){ return tx(b); }); if(A.length) h+='<p class="vzp-x">☔ Hava bozarsa: '+e(A.join(', '))+'</p>'; }
       h+='</section>'; });
-    var bg=new Date();
-    h+='</div><footer><span>Vizeli · Rotamı çıkar ile hazırlandı · '+bg.getDate()+' '+AY[bg.getMonth()]+' '+bg.getFullYear()+'</span><span>Süreler tahminidir; açılış saatleri ve biletler değişebilir, gitmeden resmî siteden bak. Harita ve bağlantılar: vizeli.online</span></footer>';
+    var bg=new Date(), qv={}, qu='', qr='';
+    Object.keys(v).forEach(function(k){ var x=v[k]; if(x===''||x===0||x==null||(Array.isArray(x)&&!x.length&&k!=='ikinci')||(typeof x==='object'&&!Array.isArray(x)&&!Object.keys(x).length)) return; qv[k]=x; });
+    try{ qu='https://vizeli.online/?rota='+btoa(unescape(encodeURIComponent(JSON.stringify(qv)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')+'#rota'; }catch(x){}
+    if(qu&&window.qrcode){ try{ var Q=qrcode(0,'L'); Q.addData(qu); Q.make(); qr=Q.createSvgTag({cellSize:2,margin:0,scalable:true}); }catch(x){ qr=''; } }
+    h+='</div><section class="vzp-b"><div class="vzp-bf"><h3>✈️ Seyahat bilgilerim</h3><dl>'+['Gidiş uçuşu','Dönüş uçuşu','Konaklama','Adres ve telefon','Seyahat sağlık sigortası','Acil durumda aranacak kişi'].map(function(x){ return '<div><dt>'+x+'</dt><dd></dd></div>'; }).join('')+'</dl></div>'+
+      (qr?'<div class="vzp-q">'+qr+'<p><b>Telefonunla okut</b>Planın haritalı ve bağlantılı hâli açılır.</p></div>':'')+'</section>';
+    h+='<footer><span>Vizeli · Rotamı çıkar ile hazırlandı · '+bg.getDate()+' '+AY[bg.getMonth()]+' '+bg.getFullYear()+'</span><span>Süreler tahminidir; açılış saatleri ve biletler değişebilir, gitmeden resmî siteden bak. Harita ve bağlantılar: vizeli.online</span></footer>';
     B.innerHTML=h; }
   window.addEventListener('beforeprint',baskiYaz);
   if(window.matchMedia){ var mqB=window.matchMedia('print'), mqF=function(m){ if(m.matches) baskiYaz(); }; if(mqB.addEventListener) mqB.addEventListener('change',mqF); else if(mqB.addListener) mqB.addListener(mqF); }
